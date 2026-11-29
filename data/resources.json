@@ -1899,5 +1899,101 @@
       "https://arxiv.org/pdf/2611.34363v1"
     ],
     "checked_on": "2026-11-27"
+  },
+  {
+    "id": "revisql-bird",
+    "name": "ReViSQL-BIRD",
+    "kind": "system",
+    "paper_ids": [
+      "revisql"
+    ],
+    "url": "https://github.com/uiuc-kang-lab/ReViSQL",
+    "description": "An RL-trained Text-to-SQL model that explores a database before returning its final query.",
+    "protocol": "The bounded equivalence checker modifies training rewards. It is disabled during inference; the model does not return a certificate of correctness.",
+    "availability": "The author repository lists training and inference scripts. The author model organization lists model weights and a separate adapter. No file payloads or inference runs were checked.",
+    "license_note": "No separate software or model license was verified in the inspected sources.",
+    "evidence": [
+      "https://github.com/uiuc-kang-lab/ReViSQL/blob/9fac371aa22019e9912dcbd6572e8fe8194d352a/README.md",
+      "https://huggingface.co/uiuc-kang-lab/ReViSQL-BIRD-K2.6/tree/922fe5dc24ba2abb86802465b1afc371545f035c",
+      "https://arxiv.org/pdf/2603.20004v4"
+    ],
+    "checked_on": "2026-11-30"
+  },
+  {
+    "id": "bird-platinum",
+    "name": "BIRD-Platinum verified training data",
+    "kind": "dataset",
+    "paper_ids": [
+      "revisql"
+    ],
+    "url": "https://github.com/uiuc-kang-lab/ReViSQL/tree/9fac371aa22019e9912dcbd6572e8fe8194d352a/data",
+    "description": "Expert-reviewed BIRD training pairs with corrections to questions, evidence and SQL.",
+    "protocol": "The pinned repository documents 2,088 training and 374 validation examples. Schema-unanswerable items were removed during curation.",
+    "availability": "Verified train/validation files are listed in GitHub. The separately named BIRD-Platinum Hugging Face card describes 2,463 original candidates, which should not be substituted for the verified splits.",
+    "license_note": "The Hugging Face candidate card states CC BY-SA 4.0. Separate licensing of the corrected files was not established by that card.",
+    "evidence": [
+      "https://github.com/uiuc-kang-lab/ReViSQL/blob/9fac371aa22019e9912dcbd6572e8fe8194d352a/README.md",
+      "https://huggingface.co/datasets/uiuc-kang-lab/bird-platinum/blob/8510f1308640d4e2dba3fd018c1eb17b58fcecbb/README.md",
+      "https://arxiv.org/pdf/2603.20004v4"
+    ],
+    "checked_on": "2026-11-30"
+  },
+  {
+    "id": "arcwise-plat",
+    "name": "Arcwise-Plat Full and SQL-only",
+    "kind": "dataset",
+    "paper_ids": [
+      "annotation-errors",
+      "revisql"
+    ],
+    "url": "https://huggingface.co/datasets/uiuc-kang-lab/arcwise-plat",
+    "description": "Two corrected configurations of the same 498 BIRD Mini-Dev questions for comparing results under different correction policies.",
+    "protocol": "Full can correct questions, external evidence and SQL. SQL-only corrects SQL and preserves the original question and evidence. Matching by question ID supports paired comparisons.",
+    "availability": "Both configurations and their JSON files are listed on the author dataset card, which identifies the upstream annotation-audit repository.",
+    "license_note": "The Arcwise-Plat dataset card declares CC BY-SA 4.0. Source database access and terms remain separate.",
+    "evidence": [
+      "https://huggingface.co/datasets/uiuc-kang-lab/arcwise-plat/blob/8e6eb6e18487a9dabaf761bb9e62b1234e340301/README.md",
+      "https://github.com/uiuc-kang-lab/text_to_sql_benchmarks",
+      "https://arxiv.org/pdf/2603.20004v4"
+    ],
+    "checked_on": "2026-11-30"
+  },
+  {
+    "id": "text2sql-dataset-analyzer",
+    "name": "Text2SQL Dataset Analyzer",
+    "kind": "tool",
+    "paper_ids": [
+      "text2sql-dataset-quality"
+    ],
+    "url": "https://github.com/vsabadosh/text2sql-dataset-analyzer/tree/f6ff1cc96905adf190efacf42c3319afcdb62300",
+    "description": "Dataset audit pipeline combining structural and execution checks with model judgments of question–SQL correspondence.",
+    "protocol": "Semantic flags identify records for further review. The judges’ supplied metadata can change whether they regard a question as answerable.",
+    "availability": "Public source, configuration and validation documentation are visible. The audit was not rerun.",
+    "license_note": "The repository publishes its pipeline under Apache-2.0. The documented license for the bundled Spider sample is CC BY-SA 4.0.",
+    "evidence": [
+      "https://github.com/vsabadosh/text2sql-dataset-analyzer/blob/f6ff1cc96905adf190efacf42c3319afcdb62300/README.md",
+      "https://github.com/vsabadosh/text2sql-dataset-analyzer/blob/f6ff1cc96905adf190efacf42c3319afcdb62300/LICENSE",
+      "https://www.e-informatyka.pl/eisej/papers/e-inf270102/eInformatica2027Art02.pdf"
+    ],
+    "checked_on": "2026-11-30"
+  },
+  {
+    "id": "spider-manual-validation",
+    "name": "Spider manual validation cases (Text2SQL Dataset Analyzer)",
+    "kind": "dataset",
+    "paper_ids": [
+      "text2sql-dataset-quality"
+    ],
+    "url": "https://github.com/vsabadosh/text2sql-dataset-analyzer/tree/f6ff1cc96905adf190efacf42c3319afcdb62300/MainSpiderResults/ManualValidation",
+    "description": "Human-reviewed cases selected from a Spider dataset-quality audit, including questions where model judges agreed or disagreed about answerability.",
+    "protocol": "The release distinguishes 263 unique confirmed defects from 266 group entries. Five review groups include their full audited pools. The two sampled Partially Correct groups release confirmed items only.",
+    "availability": "Pinned repository lists a manual-validation README, audited_items and confirmed_defects directories. Counts are taken from the authors’ documentation.",
+    "license_note": "The repository documents CC BY-SA 4.0 for the Spider sample. A separate annotation-specific license was not verified.",
+    "evidence": [
+      "https://github.com/vsabadosh/text2sql-dataset-analyzer/blob/f6ff1cc96905adf190efacf42c3319afcdb62300/MainSpiderResults/ManualValidation/README.md",
+      "https://github.com/vsabadosh/text2sql-dataset-analyzer/blob/f6ff1cc96905adf190efacf42c3319afcdb62300/README.md",
+      "https://www.e-informatyka.pl/eisej/papers/e-inf270102/eInformatica2027Art02.pdf"
+    ],
+    "checked_on": "2026-11-30"
   }
 ]

@@ -2161,5 +2161,146 @@
       }
     ],
     "checked_on": "2026-11-27"
+  },
+  {
+    "resource_id": "bird-platinum",
+    "label": "BIRD-Platinum",
+    "relevance": "adjacent",
+    "ambiguity": {
+      "status": "not_targeted",
+      "detail": "Question ambiguity can prompt a correction during curation. The released training target is a selected interpretation."
+    },
+    "unanswerability": {
+      "status": "not_targeted",
+      "detail": "Requests impossible from the provided schema were discarded rather than retained for an abstention task."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "Each example has a reference SQL answer. No user clarification is scored."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "Fixed question–database pairs, without a simulated user."
+    },
+    "domain": "BIRD training databases and external knowledge.",
+    "evaluation": "Supervised or RL training on reviewed questions and SQL. Verification during curation does not guarantee unique intent.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/pdf/2603.20004v4",
+        "locator": "Sections 3–4 and Figure 3",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/uiuc-kang-lab/ReViSQL/blob/9fac371aa22019e9912dcbd6572e8fe8194d352a/README.md",
+        "locator": "Data directory and training-split descriptions",
+        "supports": [
+          "domain",
+          "data_access"
+        ]
+      }
+    ],
+    "checked_on": "2026-11-30"
+  },
+  {
+    "resource_id": "arcwise-plat",
+    "label": "Arcwise-Plat",
+    "relevance": "direct",
+    "ambiguity": {
+      "status": "yes",
+      "detail": "The SQL-only condition deliberately preserves input ambiguity while Full can revise the question and its evidence. The release does not label every defensible interpretation."
+    },
+    "unanswerability": {
+      "status": "not_targeted",
+      "detail": "The release compares corrected SQL answers and does not supply an abstention target."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "Each example has a reference SQL answer. No user clarification is scored."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "Fixed question–database pairs, without a simulated user."
+    },
+    "domain": "BIRD Mini-Dev, 498 shared items in each configuration.",
+    "evaluation": "Compare execution-based scores across aligned variants. Residual errors for one model received separate author adjudication; those diagnoses are conditional on that model’s failures.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/pdf/2603.20004v4",
+        "locator": "Sections 5.2–5.3 and Appendices A–B",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://huggingface.co/datasets/uiuc-kang-lab/arcwise-plat/blob/8e6eb6e18487a9dabaf761bb9e62b1234e340301/README.md",
+        "locator": "Configurations, schema and source",
+        "supports": [
+          "domain",
+          "data_access"
+        ]
+      }
+    ],
+    "checked_on": "2026-11-30"
+  },
+  {
+    "resource_id": "spider-manual-validation",
+    "label": "Spider manual validation cases",
+    "relevance": "direct",
+    "ambiguity": {
+      "status": "yes",
+      "detail": "Manual reviews identify ambiguous wording and paraphrases among flagged cases. Ambiguity can be grouped with other causes under Unanswerable."
+    },
+    "unanswerability": {
+      "status": "yes",
+      "detail": "Reviewers re-examined unanimous Unanswerable flags and disagreements between Unanswerable and Incorrect. Selection is conditional on judge flags."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "The audit rates existing question–SQL pairs; no user follow-up is requested."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "Fixed benchmark examples and review records."
+    },
+    "domain": "Selected items from Spider 1.0 databases, evaluated using SQLite.",
+    "evaluation": "Categorical review outcomes for targeted agreement/disagreement groups. The released records are suited to inspecting failure modes, without providing a representative test of unanswerability prevalence.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://www.e-informatyka.pl/eisej/papers/e-inf270102/eInformatica2027Art02.pdf",
+        "locator": "Sections 3.6, 4.5 and 6.2; Appendix A",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/vsabadosh/text2sql-dataset-analyzer/blob/f6ff1cc96905adf190efacf42c3319afcdb62300/MainSpiderResults/ManualValidation/README.md",
+        "locator": "Confirmed defects, unique cases and reviewed pools",
+        "supports": [
+          "evaluation",
+          "data_access"
+        ]
+      }
+    ],
+    "checked_on": "2026-11-30"
   }
 ]

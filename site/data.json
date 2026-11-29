@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked": "2026-11-27",
-  "updated": "2026-11-27",
+  "checked": "2026-11-30",
+  "updated": "2026-11-30",
   "repository": "https://github.com/duyvuleo/awesome-reliable-text-to-sql",
   "counts": {
-    "paper": 136,
-    "system": 28,
-    "tool": 29,
-    "benchmark": 41
+    "paper": 139,
+    "system": 29,
+    "tool": 30,
+    "benchmark": 44
   },
   "categories": {
     "ambiguity": "Ambiguity and multiple interpretations",
@@ -180,6 +180,32 @@
       "kinds": [
         "benchmark",
         "paper"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
+      "id": "arcwise-plat",
+      "name": "Arcwise-Plat Full and SQL-only",
+      "date": "2026",
+      "year": 2026,
+      "kind": "benchmark",
+      "summary": "Two corrected configurations of the same 498 BIRD Mini-Dev questions for comparing results under different correction policies.",
+      "entry_ids": [
+        "arcwise-plat"
+      ],
+      "themes": [
+        "ambiguity",
+        "annotation",
+        "reinforcement-learning",
+        "verification"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "kinds": [
+        "benchmark"
       ],
       "years": [
         2026
@@ -724,6 +750,31 @@
       ]
     },
     {
+      "id": "dualsql",
+      "name": "DualSQL: Text-to-SQL with Multi-Agent Reinforcement Learning",
+      "date": "2026",
+      "year": 2026,
+      "kind": "paper",
+      "summary": "DualSQL’s Robust Execution Match compares result tables while preserving duplicate rows, permitting column permutations and using reference SQL to decide whether row order matters. A reward ablation improves agreement with this metric. Both queries still run on one database, and the measured dialogue is with database tools rather than a user.",
+      "entry_ids": [
+        "dualsql"
+      ],
+      "themes": [
+        "evaluation",
+        "reinforcement-learning",
+        "verification"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "kinds": [
+        "paper"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
       "id": "access-control-probes",
       "name": "Embarrassingly Simple Access Control for Large Language Models",
       "date": "2026",
@@ -902,6 +953,36 @@
       ],
       "kinds": [
         "paper"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
+      "id": "revisql",
+      "name": "Human-Level Text-to-SQL via Reinforcement Learning on Verified Data, Without Pipeline Engineering",
+      "date": "2026",
+      "year": 2026,
+      "kind": "paper",
+      "summary": "ReViSQL trains on corrected BIRD examples and uses bounded equivalence checks to reduce credit for some incorrect SQL. Of 64 residual disagreements across two paired evaluations, the authors judged 44 to be defensible alternate readings. The 64 cases span 43 distinct questions. This audit measures ambiguity among the model’s failures and supplies no test of when to ask the user.",
+      "entry_ids": [
+        "revisql",
+        "revisql-bird",
+        "bird-platinum"
+      ],
+      "themes": [
+        "ambiguity",
+        "annotation",
+        "reinforcement-learning",
+        "verification"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "kinds": [
+        "benchmark",
+        "paper",
+        "system"
       ],
       "years": [
         2026
@@ -2132,6 +2213,36 @@
       "kinds": [
         "benchmark",
         "paper"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
+      "id": "text2sql-dataset-quality",
+      "name": "Text-to-SQL Dataset Quality Assessment: A Multi-Dimensional Validation Framework",
+      "date": "2026",
+      "year": 2026,
+      "kind": "paper",
+      "summary": "A Spider audit combines database checks with two model judges and manual review of selected question–SQL pairs. Reviewers confirmed 26 of 31 unanimous Unanswerable flags. Five answerable cases depended on a column gloss omitted from the judges’ input. The label pools several causes, including ambiguity and missing information, and the audit measures flags rather than runtime abstention.",
+      "entry_ids": [
+        "text2sql-dataset-quality",
+        "text2sql-dataset-analyzer",
+        "spider-manual-validation"
+      ],
+      "themes": [
+        "ambiguity",
+        "annotation",
+        "benchmark-quality",
+        "unanswerability"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "kinds": [
+        "benchmark",
+        "paper",
+        "tool"
       ],
       "years": [
         2026
@@ -12139,6 +12250,187 @@
       "work_id": "sports-agent"
     },
     {
+      "id": "revisql",
+      "name": "Human-Level Text-to-SQL via Reinforcement Learning on Verified Data, Without Pipeline Engineering",
+      "kind": "paper",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Publication year",
+      "summary": "ReViSQL trains on corrected BIRD examples and uses bounded equivalence checks to reduce credit for some incorrect SQL. Of 64 residual disagreements across two paired evaluations, the authors judged 44 to be defensible alternate readings. The 64 cases span 43 distinct questions. This audit measures ambiguity among the model’s failures and supplies no test of when to ask the user.",
+      "tags": [
+        "ambiguity",
+        "annotation",
+        "verification",
+        "reinforcement-learning"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "arXiv preprint",
+      "status": "The verified splits and training/inference source are visible in the author repository. The separately released BIRD-Platinum candidate file precedes verification. ReViSQL-BIRD model weights are listed publicly. The paper is indexed here by its verified arXiv version.",
+      "sources": [
+        "https://arxiv.org/abs/2603.20004",
+        "https://arxiv.org/pdf/2603.20004v4",
+        "https://github.com/uiuc-kang-lab/ReViSQL/blob/9fac371aa22019e9912dcbd6572e8fe8194d352a/README.md",
+        "https://huggingface.co/datasets/uiuc-kang-lab/arcwise-plat/blob/8e6eb6e18487a9dabaf761bb9e62b1234e340301/README.md"
+      ],
+      "checked": "2026-11-30",
+      "added_on": "2026-11-30",
+      "url": "https://arxiv.org/abs/2603.20004",
+      "code_links": [
+        "https://github.com/uiuc-kang-lab/ReViSQL"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#revisql",
+      "original": {
+        "id": "revisql",
+        "title": "Human-Level Text-to-SQL via Reinforcement Learning on Verified Data, Without Pipeline Engineering",
+        "year": 2026,
+        "publication_status": "arXiv preprint",
+        "primary_url": "https://arxiv.org/abs/2603.20004",
+        "code_url": "https://github.com/uiuc-kang-lab/ReViSQL",
+        "dataset_url": "https://github.com/uiuc-kang-lab/ReViSQL/tree/9fac371aa22019e9912dcbd6572e8fe8194d352a/data",
+        "category": "verification",
+        "scope": "adjacent",
+        "topics": [
+          "ambiguity",
+          "annotation",
+          "verification",
+          "reinforcement-learning"
+        ],
+        "summary": "ReViSQL trains on corrected BIRD examples and uses bounded equivalence checks to reduce credit for some incorrect SQL. Of 64 residual disagreements across two paired evaluations, the authors judged 44 to be defensible alternate readings. The 64 cases span 43 distinct questions. This audit measures ambiguity among the model’s failures and supplies no test of when to ask the user.",
+        "evidence": [
+          "https://arxiv.org/abs/2603.20004",
+          "https://arxiv.org/pdf/2603.20004v4",
+          "https://github.com/uiuc-kang-lab/ReViSQL/blob/9fac371aa22019e9912dcbd6572e8fe8194d352a/README.md",
+          "https://huggingface.co/datasets/uiuc-kang-lab/arcwise-plat/blob/8e6eb6e18487a9dabaf761bb9e62b1234e340301/README.md"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/revisql.md",
+        "added_on": "2026-11-30",
+        "checked_on": "2026-11-30",
+        "artifact_status": "The verified splits and training/inference source are visible in the author repository. The separately released BIRD-Platinum candidate file precedes verification. ReViSQL-BIRD model weights are listed publicly. The paper is indexed here by its verified arXiv version."
+      },
+      "work_id": "revisql"
+    },
+    {
+      "id": "dualsql",
+      "name": "DualSQL: Text-to-SQL with Multi-Agent Reinforcement Learning",
+      "kind": "paper",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Publication year",
+      "summary": "DualSQL’s Robust Execution Match compares result tables while preserving duplicate rows, permitting column permutations and using reference SQL to decide whether row order matters. A reward ablation improves agreement with this metric. Both queries still run on one database, and the measured dialogue is with database tools rather than a user.",
+      "tags": [
+        "evaluation",
+        "verification",
+        "reinforcement-learning"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "arXiv preprint",
+      "status": "The paper provides comparator pseudocode, prompts and example trajectories. No author release of the implementation or checkpoints was verified.",
+      "sources": [
+        "https://arxiv.org/abs/2609.18135",
+        "https://arxiv.org/pdf/2609.18135v1"
+      ],
+      "checked": "2026-11-30",
+      "added_on": "2026-11-30",
+      "url": "https://arxiv.org/abs/2609.18135",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#dualsql",
+      "original": {
+        "id": "dualsql",
+        "title": "DualSQL: Text-to-SQL with Multi-Agent Reinforcement Learning",
+        "year": 2026,
+        "publication_status": "arXiv preprint",
+        "primary_url": "https://arxiv.org/abs/2609.18135",
+        "code_url": null,
+        "dataset_url": null,
+        "category": "verification",
+        "scope": "adjacent",
+        "topics": [
+          "evaluation",
+          "verification",
+          "reinforcement-learning"
+        ],
+        "summary": "DualSQL’s Robust Execution Match compares result tables while preserving duplicate rows, permitting column permutations and using reference SQL to decide whether row order matters. A reward ablation improves agreement with this metric. Both queries still run on one database, and the measured dialogue is with database tools rather than a user.",
+        "evidence": [
+          "https://arxiv.org/abs/2609.18135",
+          "https://arxiv.org/pdf/2609.18135v1"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/dualsql.md",
+        "added_on": "2026-11-30",
+        "checked_on": "2026-11-30",
+        "artifact_status": "The paper provides comparator pseudocode, prompts and example trajectories. No author release of the implementation or checkpoints was verified."
+      },
+      "work_id": "dualsql"
+    },
+    {
+      "id": "text2sql-dataset-quality",
+      "name": "Text-to-SQL Dataset Quality Assessment: A Multi-Dimensional Validation Framework",
+      "kind": "paper",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Publication year",
+      "summary": "A Spider audit combines database checks with two model judges and manual review of selected question–SQL pairs. Reviewers confirmed 26 of 31 unanimous Unanswerable flags. Five answerable cases depended on a column gloss omitted from the judges’ input. The label pools several causes, including ambiguity and missing information, and the audit measures flags rather than runtime abstention.",
+      "tags": [
+        "unanswerability",
+        "ambiguity",
+        "annotation",
+        "benchmark-quality"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "Published online 28 August 2026; e-Informatica Software Engineering Journal 21(1), article 270102, 2027 issue",
+      "status": "Public source and manual validation directories are visible. The selected groups have different release coverage. The online-publication year is used for navigation, with the assigned issue year recorded separately.",
+      "sources": [
+        "https://www.e-informatyka.pl/eisej/papers/e-inf270102/",
+        "https://www.e-informatyka.pl/eisej/papers/e-inf270102/eInformatica2027Art02.pdf",
+        "https://github.com/vsabadosh/text2sql-dataset-analyzer/blob/f6ff1cc96905adf190efacf42c3319afcdb62300/README.md",
+        "https://github.com/vsabadosh/text2sql-dataset-analyzer/blob/f6ff1cc96905adf190efacf42c3319afcdb62300/MainSpiderResults/ManualValidation/README.md"
+      ],
+      "checked": "2026-11-30",
+      "added_on": "2026-11-30",
+      "url": "https://www.e-informatyka.pl/eisej/papers/e-inf270102/",
+      "code_links": [
+        "https://github.com/vsabadosh/text2sql-dataset-analyzer"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#text2sql-dataset-quality",
+      "original": {
+        "id": "text2sql-dataset-quality",
+        "title": "Text-to-SQL Dataset Quality Assessment: A Multi-Dimensional Validation Framework",
+        "year": 2026,
+        "publication_status": "Published online 28 August 2026; e-Informatica Software Engineering Journal 21(1), article 270102, 2027 issue",
+        "primary_url": "https://www.e-informatyka.pl/eisej/papers/e-inf270102/",
+        "code_url": "https://github.com/vsabadosh/text2sql-dataset-analyzer",
+        "dataset_url": "https://github.com/vsabadosh/text2sql-dataset-analyzer/tree/f6ff1cc96905adf190efacf42c3319afcdb62300/MainSpiderResults/ManualValidation",
+        "category": "verification",
+        "scope": "adjacent",
+        "topics": [
+          "unanswerability",
+          "ambiguity",
+          "annotation",
+          "benchmark-quality"
+        ],
+        "summary": "A Spider audit combines database checks with two model judges and manual review of selected question–SQL pairs. Reviewers confirmed 26 of 31 unanimous Unanswerable flags. Five answerable cases depended on a column gloss omitted from the judges’ input. The label pools several causes, including ambiguity and missing information, and the audit measures flags rather than runtime abstention.",
+        "evidence": [
+          "https://www.e-informatyka.pl/eisej/papers/e-inf270102/",
+          "https://www.e-informatyka.pl/eisej/papers/e-inf270102/eInformatica2027Art02.pdf",
+          "https://github.com/vsabadosh/text2sql-dataset-analyzer/blob/f6ff1cc96905adf190efacf42c3319afcdb62300/README.md",
+          "https://github.com/vsabadosh/text2sql-dataset-analyzer/blob/f6ff1cc96905adf190efacf42c3319afcdb62300/MainSpiderResults/ManualValidation/README.md"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/text2sql-dataset-quality.md",
+        "added_on": "2026-11-30",
+        "checked_on": "2026-11-30",
+        "artifact_status": "Public source and manual validation directories are visible. The selected groups have different release coverage. The online-publication year is used for navigation, with the assigned issue year recorded separately."
+      },
+      "work_id": "text2sql-dataset-quality"
+    },
+    {
       "id": "clarity-pipeline",
       "name": "CLARITY generation pipeline",
       "kind": "system",
@@ -17228,18 +17520,279 @@
         "checked_on": "2026-11-27"
       },
       "work_id": "counterfactual-sql-rewards"
+    },
+    {
+      "id": "revisql-bird",
+      "name": "ReViSQL-BIRD",
+      "kind": "system",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "An RL-trained Text-to-SQL model that explores a database before returning its final query.",
+      "tags": [
+        "ambiguity",
+        "annotation",
+        "reinforcement-learning",
+        "verification"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "resource",
+      "status": "The author repository lists training and inference scripts. The author model organization lists model weights and a separate adapter. No file payloads or inference runs were checked.",
+      "sources": [
+        "https://github.com/uiuc-kang-lab/ReViSQL/blob/9fac371aa22019e9912dcbd6572e8fe8194d352a/README.md",
+        "https://huggingface.co/uiuc-kang-lab/ReViSQL-BIRD-K2.6/tree/922fe5dc24ba2abb86802465b1afc371545f035c",
+        "https://arxiv.org/pdf/2603.20004v4"
+      ],
+      "checked": "2026-11-30",
+      "added_on": null,
+      "url": "https://github.com/uiuc-kang-lab/ReViSQL",
+      "code_links": [
+        "https://github.com/uiuc-kang-lab/ReViSQL"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#revisql-bird",
+      "original": {
+        "id": "revisql-bird",
+        "name": "ReViSQL-BIRD",
+        "kind": "system",
+        "paper_ids": [
+          "revisql"
+        ],
+        "url": "https://github.com/uiuc-kang-lab/ReViSQL",
+        "description": "An RL-trained Text-to-SQL model that explores a database before returning its final query.",
+        "protocol": "The bounded equivalence checker modifies training rewards. It is disabled during inference; the model does not return a certificate of correctness.",
+        "availability": "The author repository lists training and inference scripts. The author model organization lists model weights and a separate adapter. No file payloads or inference runs were checked.",
+        "license_note": "No separate software or model license was verified in the inspected sources.",
+        "evidence": [
+          "https://github.com/uiuc-kang-lab/ReViSQL/blob/9fac371aa22019e9912dcbd6572e8fe8194d352a/README.md",
+          "https://huggingface.co/uiuc-kang-lab/ReViSQL-BIRD-K2.6/tree/922fe5dc24ba2abb86802465b1afc371545f035c",
+          "https://arxiv.org/pdf/2603.20004v4"
+        ],
+        "checked_on": "2026-11-30"
+      },
+      "work_id": "revisql"
+    },
+    {
+      "id": "bird-platinum",
+      "name": "BIRD-Platinum verified training data",
+      "kind": "benchmark",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "Expert-reviewed BIRD training pairs with corrections to questions, evidence and SQL.",
+      "tags": [
+        "ambiguity",
+        "annotation",
+        "reinforcement-learning",
+        "verification"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "resource",
+      "status": "Verified train/validation files are listed in GitHub. The separately named BIRD-Platinum Hugging Face card describes 2,463 original candidates, which should not be substituted for the verified splits.",
+      "sources": [
+        "https://github.com/uiuc-kang-lab/ReViSQL/blob/9fac371aa22019e9912dcbd6572e8fe8194d352a/README.md",
+        "https://huggingface.co/datasets/uiuc-kang-lab/bird-platinum/blob/8510f1308640d4e2dba3fd018c1eb17b58fcecbb/README.md",
+        "https://arxiv.org/pdf/2603.20004v4"
+      ],
+      "checked": "2026-11-30",
+      "added_on": null,
+      "url": "https://github.com/uiuc-kang-lab/ReViSQL/tree/9fac371aa22019e9912dcbd6572e8fe8194d352a/data",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#bird-platinum",
+      "original": {
+        "id": "bird-platinum",
+        "name": "BIRD-Platinum verified training data",
+        "kind": "dataset",
+        "paper_ids": [
+          "revisql"
+        ],
+        "url": "https://github.com/uiuc-kang-lab/ReViSQL/tree/9fac371aa22019e9912dcbd6572e8fe8194d352a/data",
+        "description": "Expert-reviewed BIRD training pairs with corrections to questions, evidence and SQL.",
+        "protocol": "The pinned repository documents 2,088 training and 374 validation examples. Schema-unanswerable items were removed during curation.",
+        "availability": "Verified train/validation files are listed in GitHub. The separately named BIRD-Platinum Hugging Face card describes 2,463 original candidates, which should not be substituted for the verified splits.",
+        "license_note": "The Hugging Face candidate card states CC BY-SA 4.0. Separate licensing of the corrected files was not established by that card.",
+        "evidence": [
+          "https://github.com/uiuc-kang-lab/ReViSQL/blob/9fac371aa22019e9912dcbd6572e8fe8194d352a/README.md",
+          "https://huggingface.co/datasets/uiuc-kang-lab/bird-platinum/blob/8510f1308640d4e2dba3fd018c1eb17b58fcecbb/README.md",
+          "https://arxiv.org/pdf/2603.20004v4"
+        ],
+        "checked_on": "2026-11-30"
+      },
+      "work_id": "revisql"
+    },
+    {
+      "id": "arcwise-plat",
+      "name": "Arcwise-Plat Full and SQL-only",
+      "kind": "benchmark",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "Two corrected configurations of the same 498 BIRD Mini-Dev questions for comparing results under different correction policies.",
+      "tags": [
+        "ambiguity",
+        "annotation",
+        "benchmark",
+        "reinforcement-learning",
+        "verification"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "resource",
+      "status": "Both configurations and their JSON files are listed on the author dataset card, which identifies the upstream annotation-audit repository.",
+      "sources": [
+        "https://huggingface.co/datasets/uiuc-kang-lab/arcwise-plat/blob/8e6eb6e18487a9dabaf761bb9e62b1234e340301/README.md",
+        "https://github.com/uiuc-kang-lab/text_to_sql_benchmarks",
+        "https://arxiv.org/pdf/2603.20004v4"
+      ],
+      "checked": "2026-11-30",
+      "added_on": null,
+      "url": "https://huggingface.co/datasets/uiuc-kang-lab/arcwise-plat",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#arcwise-plat",
+      "original": {
+        "id": "arcwise-plat",
+        "name": "Arcwise-Plat Full and SQL-only",
+        "kind": "dataset",
+        "paper_ids": [
+          "annotation-errors",
+          "revisql"
+        ],
+        "url": "https://huggingface.co/datasets/uiuc-kang-lab/arcwise-plat",
+        "description": "Two corrected configurations of the same 498 BIRD Mini-Dev questions for comparing results under different correction policies.",
+        "protocol": "Full can correct questions, external evidence and SQL. SQL-only corrects SQL and preserves the original question and evidence. Matching by question ID supports paired comparisons.",
+        "availability": "Both configurations and their JSON files are listed on the author dataset card, which identifies the upstream annotation-audit repository.",
+        "license_note": "The Arcwise-Plat dataset card declares CC BY-SA 4.0. Source database access and terms remain separate.",
+        "evidence": [
+          "https://huggingface.co/datasets/uiuc-kang-lab/arcwise-plat/blob/8e6eb6e18487a9dabaf761bb9e62b1234e340301/README.md",
+          "https://github.com/uiuc-kang-lab/text_to_sql_benchmarks",
+          "https://arxiv.org/pdf/2603.20004v4"
+        ],
+        "checked_on": "2026-11-30"
+      },
+      "work_id": "arcwise-plat"
+    },
+    {
+      "id": "text2sql-dataset-analyzer",
+      "name": "Text2SQL Dataset Analyzer",
+      "kind": "tool",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "Dataset audit pipeline combining structural and execution checks with model judgments of question–SQL correspondence.",
+      "tags": [
+        "ambiguity",
+        "annotation",
+        "benchmark-quality",
+        "unanswerability"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "resource",
+      "status": "Public source, configuration and validation documentation are visible. The audit was not rerun.",
+      "sources": [
+        "https://github.com/vsabadosh/text2sql-dataset-analyzer/blob/f6ff1cc96905adf190efacf42c3319afcdb62300/README.md",
+        "https://github.com/vsabadosh/text2sql-dataset-analyzer/blob/f6ff1cc96905adf190efacf42c3319afcdb62300/LICENSE",
+        "https://www.e-informatyka.pl/eisej/papers/e-inf270102/eInformatica2027Art02.pdf"
+      ],
+      "checked": "2026-11-30",
+      "added_on": null,
+      "url": "https://github.com/vsabadosh/text2sql-dataset-analyzer/tree/f6ff1cc96905adf190efacf42c3319afcdb62300",
+      "code_links": [
+        "https://github.com/vsabadosh/text2sql-dataset-analyzer/tree/f6ff1cc96905adf190efacf42c3319afcdb62300"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#text2sql-dataset-analyzer",
+      "original": {
+        "id": "text2sql-dataset-analyzer",
+        "name": "Text2SQL Dataset Analyzer",
+        "kind": "tool",
+        "paper_ids": [
+          "text2sql-dataset-quality"
+        ],
+        "url": "https://github.com/vsabadosh/text2sql-dataset-analyzer/tree/f6ff1cc96905adf190efacf42c3319afcdb62300",
+        "description": "Dataset audit pipeline combining structural and execution checks with model judgments of question–SQL correspondence.",
+        "protocol": "Semantic flags identify records for further review. The judges’ supplied metadata can change whether they regard a question as answerable.",
+        "availability": "Public source, configuration and validation documentation are visible. The audit was not rerun.",
+        "license_note": "The repository publishes its pipeline under Apache-2.0. The documented license for the bundled Spider sample is CC BY-SA 4.0.",
+        "evidence": [
+          "https://github.com/vsabadosh/text2sql-dataset-analyzer/blob/f6ff1cc96905adf190efacf42c3319afcdb62300/README.md",
+          "https://github.com/vsabadosh/text2sql-dataset-analyzer/blob/f6ff1cc96905adf190efacf42c3319afcdb62300/LICENSE",
+          "https://www.e-informatyka.pl/eisej/papers/e-inf270102/eInformatica2027Art02.pdf"
+        ],
+        "checked_on": "2026-11-30"
+      },
+      "work_id": "text2sql-dataset-quality"
+    },
+    {
+      "id": "spider-manual-validation",
+      "name": "Spider manual validation cases (Text2SQL Dataset Analyzer)",
+      "kind": "benchmark",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "Human-reviewed cases selected from a Spider dataset-quality audit, including questions where model judges agreed or disagreed about answerability.",
+      "tags": [
+        "ambiguity",
+        "annotation",
+        "benchmark-quality",
+        "unanswerability"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "resource",
+      "status": "Pinned repository lists a manual-validation README, audited_items and confirmed_defects directories. Counts are taken from the authors’ documentation.",
+      "sources": [
+        "https://github.com/vsabadosh/text2sql-dataset-analyzer/blob/f6ff1cc96905adf190efacf42c3319afcdb62300/MainSpiderResults/ManualValidation/README.md",
+        "https://github.com/vsabadosh/text2sql-dataset-analyzer/blob/f6ff1cc96905adf190efacf42c3319afcdb62300/README.md",
+        "https://www.e-informatyka.pl/eisej/papers/e-inf270102/eInformatica2027Art02.pdf"
+      ],
+      "checked": "2026-11-30",
+      "added_on": null,
+      "url": "https://github.com/vsabadosh/text2sql-dataset-analyzer/tree/f6ff1cc96905adf190efacf42c3319afcdb62300/MainSpiderResults/ManualValidation",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#spider-manual-validation",
+      "original": {
+        "id": "spider-manual-validation",
+        "name": "Spider manual validation cases (Text2SQL Dataset Analyzer)",
+        "kind": "dataset",
+        "paper_ids": [
+          "text2sql-dataset-quality"
+        ],
+        "url": "https://github.com/vsabadosh/text2sql-dataset-analyzer/tree/f6ff1cc96905adf190efacf42c3319afcdb62300/MainSpiderResults/ManualValidation",
+        "description": "Human-reviewed cases selected from a Spider dataset-quality audit, including questions where model judges agreed or disagreed about answerability.",
+        "protocol": "The release distinguishes 263 unique confirmed defects from 266 group entries. Five review groups include their full audited pools. The two sampled Partially Correct groups release confirmed items only.",
+        "availability": "Pinned repository lists a manual-validation README, audited_items and confirmed_defects directories. Counts are taken from the authors’ documentation.",
+        "license_note": "The repository documents CC BY-SA 4.0 for the Spider sample. A separate annotation-specific license was not verified.",
+        "evidence": [
+          "https://github.com/vsabadosh/text2sql-dataset-analyzer/blob/f6ff1cc96905adf190efacf42c3319afcdb62300/MainSpiderResults/ManualValidation/README.md",
+          "https://github.com/vsabadosh/text2sql-dataset-analyzer/blob/f6ff1cc96905adf190efacf42c3319afcdb62300/README.md",
+          "https://www.e-informatyka.pl/eisej/papers/e-inf270102/eInformatica2027Art02.pdf"
+        ],
+        "checked_on": "2026-11-30"
+      },
+      "work_id": "text2sql-dataset-quality"
     }
   ],
   "themes": [
     {
       "id": "evaluation",
       "label": "Evaluation",
-      "count": 54
+      "count": 55
     },
     {
       "id": "ambiguity",
       "label": "Ambiguity",
-      "count": 49
+      "count": 52
+    },
+    {
+      "id": "verification",
+      "label": "Verification",
+      "count": 41
     },
     {
       "id": "clarification",
@@ -17247,14 +17800,9 @@
       "count": 38
     },
     {
-      "id": "verification",
-      "label": "Verification",
-      "count": 38
-    },
-    {
       "id": "unanswerability",
       "label": "Unanswerability",
-      "count": 26
+      "count": 27
     },
     {
       "id": "abstention",
@@ -17277,14 +17825,14 @@
       "count": 13
     },
     {
-      "id": "human-in-the-loop",
-      "label": "Human in the loop",
+      "id": "benchmark-quality",
+      "label": "Benchmark quality",
       "count": 11
     },
     {
-      "id": "benchmark-quality",
-      "label": "Benchmark quality",
-      "count": 10
+      "id": "human-in-the-loop",
+      "label": "Human in the loop",
+      "count": 11
     },
     {
       "id": "interactive-system",
@@ -17309,6 +17857,11 @@
     {
       "id": "interpretation-coverage",
       "label": "Interpretation coverage",
+      "count": 8
+    },
+    {
+      "id": "reinforcement-learning",
+      "label": "Reinforcement learning",
       "count": 8
     },
     {
@@ -17357,9 +17910,9 @@
       "count": 5
     },
     {
-      "id": "reinforcement-learning",
-      "label": "Reinforcement learning",
-      "count": 5
+      "id": "annotation",
+      "label": "Annotation",
+      "count": 4
     },
     {
       "id": "business-semantics",
@@ -17489,11 +18042,6 @@
     {
       "id": "agent-planning",
       "label": "Agent planning",
-      "count": 1
-    },
-    {
-      "id": "annotation",
-      "label": "Annotation",
       "count": 1
     },
     {
@@ -17689,6 +18237,28 @@
         [
           "spotit-tool",
           "spotit-plus"
+        ]
+      ]
+    },
+    {
+      "source": "arcwise-plat",
+      "target": "annotation-errors",
+      "kind": "paper-resource",
+      "entry_pairs": [
+        [
+          "arcwise-plat",
+          "annotation-errors"
+        ]
+      ]
+    },
+    {
+      "source": "arcwise-plat",
+      "target": "revisql",
+      "kind": "paper-resource",
+      "entry_pairs": [
+        [
+          "arcwise-plat",
+          "revisql"
         ]
       ]
     }
@@ -19856,6 +20426,147 @@
         }
       ],
       "checked_on": "2026-11-27"
+    },
+    {
+      "resource_id": "bird-platinum",
+      "label": "BIRD-Platinum",
+      "relevance": "adjacent",
+      "ambiguity": {
+        "status": "not_targeted",
+        "detail": "Question ambiguity can prompt a correction during curation. The released training target is a selected interpretation."
+      },
+      "unanswerability": {
+        "status": "not_targeted",
+        "detail": "Requests impossible from the provided schema were discarded rather than retained for an abstention task."
+      },
+      "clarification": {
+        "mode": "not_targeted",
+        "detail": "Each example has a reference SQL answer. No user clarification is scored."
+      },
+      "interaction": {
+        "mode": "static",
+        "detail": "Fixed question–database pairs, without a simulated user."
+      },
+      "domain": "BIRD training databases and external knowledge.",
+      "evaluation": "Supervised or RL training on reviewed questions and SQL. Verification during curation does not guarantee unique intent.",
+      "data_access": "public_artifacts",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/pdf/2603.20004v4",
+          "locator": "Sections 3–4 and Figure 3",
+          "supports": [
+            "ambiguity",
+            "unanswerability",
+            "clarification",
+            "interaction",
+            "domain",
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://github.com/uiuc-kang-lab/ReViSQL/blob/9fac371aa22019e9912dcbd6572e8fe8194d352a/README.md",
+          "locator": "Data directory and training-split descriptions",
+          "supports": [
+            "domain",
+            "data_access"
+          ]
+        }
+      ],
+      "checked_on": "2026-11-30"
+    },
+    {
+      "resource_id": "arcwise-plat",
+      "label": "Arcwise-Plat",
+      "relevance": "direct",
+      "ambiguity": {
+        "status": "yes",
+        "detail": "The SQL-only condition deliberately preserves input ambiguity while Full can revise the question and its evidence. The release does not label every defensible interpretation."
+      },
+      "unanswerability": {
+        "status": "not_targeted",
+        "detail": "The release compares corrected SQL answers and does not supply an abstention target."
+      },
+      "clarification": {
+        "mode": "not_targeted",
+        "detail": "Each example has a reference SQL answer. No user clarification is scored."
+      },
+      "interaction": {
+        "mode": "static",
+        "detail": "Fixed question–database pairs, without a simulated user."
+      },
+      "domain": "BIRD Mini-Dev, 498 shared items in each configuration.",
+      "evaluation": "Compare execution-based scores across aligned variants. Residual errors for one model received separate author adjudication; those diagnoses are conditional on that model’s failures.",
+      "data_access": "public_artifacts",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/pdf/2603.20004v4",
+          "locator": "Sections 5.2–5.3 and Appendices A–B",
+          "supports": [
+            "ambiguity",
+            "unanswerability",
+            "clarification",
+            "interaction",
+            "domain",
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://huggingface.co/datasets/uiuc-kang-lab/arcwise-plat/blob/8e6eb6e18487a9dabaf761bb9e62b1234e340301/README.md",
+          "locator": "Configurations, schema and source",
+          "supports": [
+            "domain",
+            "data_access"
+          ]
+        }
+      ],
+      "checked_on": "2026-11-30"
+    },
+    {
+      "resource_id": "spider-manual-validation",
+      "label": "Spider manual validation cases",
+      "relevance": "direct",
+      "ambiguity": {
+        "status": "yes",
+        "detail": "Manual reviews identify ambiguous wording and paraphrases among flagged cases. Ambiguity can be grouped with other causes under Unanswerable."
+      },
+      "unanswerability": {
+        "status": "yes",
+        "detail": "Reviewers re-examined unanimous Unanswerable flags and disagreements between Unanswerable and Incorrect. Selection is conditional on judge flags."
+      },
+      "clarification": {
+        "mode": "not_targeted",
+        "detail": "The audit rates existing question–SQL pairs; no user follow-up is requested."
+      },
+      "interaction": {
+        "mode": "static",
+        "detail": "Fixed benchmark examples and review records."
+      },
+      "domain": "Selected items from Spider 1.0 databases, evaluated using SQLite.",
+      "evaluation": "Categorical review outcomes for targeted agreement/disagreement groups. The released records are suited to inspecting failure modes, without providing a representative test of unanswerability prevalence.",
+      "data_access": "public_artifacts",
+      "evidence": [
+        {
+          "url": "https://www.e-informatyka.pl/eisej/papers/e-inf270102/eInformatica2027Art02.pdf",
+          "locator": "Sections 3.6, 4.5 and 6.2; Appendix A",
+          "supports": [
+            "ambiguity",
+            "unanswerability",
+            "clarification",
+            "interaction",
+            "domain",
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://github.com/vsabadosh/text2sql-dataset-analyzer/blob/f6ff1cc96905adf190efacf42c3319afcdb62300/MainSpiderResults/ManualValidation/README.md",
+          "locator": "Confirmed defects, unique cases and reviewed pools",
+          "supports": [
+            "evaluation",
+            "data_access"
+          ]
+        }
+      ],
+      "checked_on": "2026-11-30"
     }
   ]
 }

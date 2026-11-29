@@ -1493,6 +1493,41 @@
     ]
   },
   {
+    "paper_id": "dualsql",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-11-30",
+    "source_url": "https://arxiv.org/pdf/2609.18135v1",
+    "version": "arXiv:2609.18135v1, 16 September 2026, 22 pages.",
+    "coverage": "Read Sections 1–6, limitations, artifact statement, tables, figures and Appendices A–G, including Algorithm 1, prompts and worked trajectories.",
+    "unread": [],
+    "problem": "A result comparator can discard meaningful duplicate rows or reject two outputs solely because their columns appear in a different order.",
+    "method": "A schema-linking agent and a SQL-generating agent share model weights and inspect the database through tools. Robust Execution Match (REX) aligns result columns by content, accounts for multiplicity and treats an ORDER BY in the reference as a signal to preserve row order.",
+    "evaluation": "The BIRD and Spider comparisons report ordinary execution accuracy and REX. A separate BIRD-Dev experiment changes the execution reward for training a single-agent 8B model and evaluates both resulting models with both scorers.",
+    "findings": "In that ablation, training with REX changes ordinary execution accuracy from 69.2% to 69.6% and REX from 63.7% to 66.7%. For DualSQL-8B, BIRD-Dev scores are 71.1% under ordinary execution accuracy and 68.6% under REX.",
+    "limitations": "A single database can make different computations look identical. Reference ordering is only a proxy for requested ordering. Loose row alignment on wide outputs uses a heuristic. No human-adjudicated accuracy for the comparator was verified.",
+    "relevance": "Makes output matching assumptions explicit for reference-based NL2SQL evaluation. Tool messages supply schema, values and execution results. They do not resolve ambiguity by asking the user.",
+    "claims": [
+      {
+        "claim": "Does REX establish semantic equivalence?",
+        "evidence": "Algorithm 1 computes a matching over returned data, preserving duplicate counts and testing ordering according to the reference. For wide outputs the loose-alignment path uses high-cardinality columns.",
+        "locator": "Section 4.3 and Appendix E, Algorithm 1",
+        "disposition": "Perfect agreement applies to the observed result tables. The experiment does not establish agreement across other legal database states or other plausible intents."
+      },
+      {
+        "claim": "What changed in the 8B ablation?",
+        "evidence": "Table 5 compares the EX-trained and REX-trained single-agent models using both metrics. The larger observed gain is on the metric used as the new training reward.",
+        "locator": "Section 5.2.3, Table 5",
+        "disposition": "This comparison isolates a reward change within the reported setup. It is not an independent validation of which scorer agrees more often with humans."
+      },
+      {
+        "claim": "Who supplies the apparent user turns in the trajectories?",
+        "evidence": "The schema linker selects schema elements, and the generator uses tools for metadata, value search and SQL execution. The provided trajectories place tool responses into user-role messages.",
+        "locator": "Sections 3.1–3.2 and Appendices F–G",
+        "disposition": "Treat this as database exploration. There is no scored user clarification, alternative-intent recovery or abstention decision."
+      }
+    ]
+  },
+  {
     "paper_id": "dysql-bench",
     "status": "full-text-reviewed",
     "reviewed_on": "2026-11-09",
@@ -3540,6 +3575,55 @@
     ]
   },
   {
+    "paper_id": "revisql",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-11-30",
+    "source_url": "https://arxiv.org/pdf/2603.20004v4",
+    "version": "arXiv:2603.20004v4, 21 August 2026, 19 pages. Earlier versions used the title ReViSQL: Achieving Human-Level Text-to-SQL.",
+    "coverage": "Read the full paper, Sections 1–6, Appendices A–E, Figures 1–9 and Tables 1–6. The repository and dataset cards were checked separately to distinguish raw candidates, verified training examples and evaluation variants.",
+    "unread": [],
+    "problem": "Matching a single reference result can reward incorrect SQL. Conversely, a valid interpretation can disagree with the reference when the question leaves a decision open.",
+    "method": "Experts corrected natural-language questions, evidence and SQL in a BIRD training subset and removed requests the schema could not answer. ReViSQL-BIRD uses bounded equivalence checking to discount some positive execution rewards and a separate reward for using external knowledge. At inference the agent may explore the database before returning SQL.",
+    "evaluation": "The authors compare the same 498 BIRD Mini-Dev questions under two correction policies. Full permits edits to questions, evidence and SQL. SQL-only preserves the original inputs. Two authors adjudicate the most frequent incorrect self-consistency prediction for each remaining disagreement in each variant.",
+    "findings": "The authors classify 44 of 64 disagreements as valid alternate interpretations and 20 as model defects. Output specification accounts for 20 of the 44 ambiguity cases. In a separate training pilot, bounded checking refuted an average 32.8% of positively rewarded queries under the study’s verification setup.",
+    "limitations": "The failure audit covers 43 distinct questions across overlapping variants. The adjudicators assume the corrected gold is valid and reach consensus on the model’s differing interpretation. The human score used for comparison comes from historical BIRD Test results on other items. Bounded checking can miss incorrect queries.",
+    "relevance": "Distinguishes three sources of disagreement: flawed references, plausible alternatives, and incorrect model predictions. Unanswerable questions are removed in data preparation; appropriate refusal and user clarification are not inference outcomes.",
+    "claims": [
+      {
+        "claim": "How common was ambiguity among the inspected predictions?",
+        "evidence": "The two variants contribute 30 and 34 failures on 43 unique problems. Of the 64 cases, 20 involve output specification, 15 aggregation or filter scope, and nine entity, column or value mapping. The denominator contains only model–reference disagreements.",
+        "locator": "Appendix B, Table 5, pp. 15–17",
+        "disposition": "The 69% estimate applies only to the adjudicated failures. It cannot be used as the prevalence of ambiguity across all 498 questions."
+      },
+      {
+        "claim": "What does the verifier establish about an execution-match reward?",
+        "evidence": "In the 300-step pilot the checker sought a counterexample under a coarsened schema, a two-tuple bound per table and a timeout. An inconclusive check kept full reward; a counterexample reduced reward from 1.0 to 0.8 in the shaped variant.",
+        "locator": "Sections 4.1–4.2 and Appendix D",
+        "disposition": "The reported rate describes the refuted positive rewards under these assumptions. A non-refutation does not certify either query or resolve the user’s intended meaning."
+      },
+      {
+        "claim": "Do the evaluation variants measure handling an unanswerable request or achieving parity with humans?",
+        "evidence": "Section 3.4 describes excluding schema-unanswerable training examples. The two Arcwise-Plat variants retain the same questions by ID and evaluate SQL; the human comparison uses a published BIRD Test score.",
+        "locator": "Sections 3.4 and 5.2; Appendices A–B",
+        "disposition": "The paired evaluation is useful for studying sensitivity to input corrections. It does not supply a human-versus-model comparison on the same prompts or measure refusal behavior."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Pinned release instructions and split counts",
+        "url": "https://github.com/uiuc-kang-lab/ReViSQL/blob/9fac371aa22019e9912dcbd6572e8fe8194d352a/README.md"
+      },
+      {
+        "label": "Original training candidates",
+        "url": "https://huggingface.co/datasets/uiuc-kang-lab/bird-platinum/blob/8510f1308640d4e2dba3fd018c1eb17b58fcecbb/README.md"
+      },
+      {
+        "label": "Paired evaluation configurations",
+        "url": "https://huggingface.co/datasets/uiuc-kang-lab/arcwise-plat/blob/8e6eb6e18487a9dabaf761bb9e62b1234e340301/README.md"
+      }
+    ]
+  },
+  {
     "paper_id": "role-conditioned-refusals",
     "status": "full-text-reviewed",
     "reviewed_on": "2026-11-17",
@@ -4976,6 +5060,51 @@
         "evidence": "Section 2.5 reports results only for concept-normalized inputs and says surface names and IDs in the two views are not explicitly aligned.",
         "locator": "Section 2.5, printed page 383",
         "disposition": "Limit to downstream SQL generation given gold-like typed identifiers."
+      }
+    ]
+  },
+  {
+    "paper_id": "text2sql-dataset-quality",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-11-30",
+    "source_url": "https://www.e-informatyka.pl/eisej/papers/e-inf270102/eInformatica2027Art02.pdf",
+    "version": "Publisher version, 33 pages, available online 28 August 2026 and assigned to the 2027 issue, DOI 10.37190/e-inf270102.",
+    "coverage": "Read the substantive sections, reported tables and Appendix A, including Tables A1–A5. Checked the manual-validation inventory and the repository licensing documentation separately.",
+    "unread": [],
+    "problem": "A reference query may execute successfully while answering the wrong question. A judge can also mistake an omitted schema description for evidence that a request is impossible.",
+    "method": "The framework checks schema integrity, SQL syntax and complexity, execution, antipatterns, and semantic agreement. For the last dimension, two models give categorical judgments on each question–SQL pair. The authors use agreement and disagreement patterns to select groups for manual review.",
+    "evaluation": "The study examines 11,840 Spider examples including supplementary training items. Manual inspection covers 367 distinct flagged cases from selected groups. The Unanswerable category includes missing concepts, missing external information, ambiguity and contradictions.",
+    "findings": "Of 31 unanimous Unanswerable flags, the reviewers retained 26. In all five overturned cases, a metadata gloss supplied the meaning of a column that the judge prompt had left unexplained. For 47 pairs where one judge said Unanswerable and the other Incorrect, manual review assigned 34, five and eight to Unanswerable, Incorrect and Partially Correct, respectively.",
+    "limitations": "The 263 distinct confirmed defects are from a selected set of flagged examples. The study does not estimate corpus-wide prevalence, compare downstream model rankings, or independently measure a system’s choice among answering, asking and abstaining. Only some adjudication groups expose their complete reviewed pool.",
+    "relevance": "The audit shows why a reproducible answerability label must identify the evidence the reviewer could see and what counts as an unsupported request.",
+    "claims": [
+      {
+        "claim": "Does unanimous Unanswerable establish that the schema cannot answer the question?",
+        "evidence": "All 31 unanimous flags were reviewed. The five overruled cases came from one database and depended on a column definition present in the benchmark metadata but omitted from the judges’ DDL context.",
+        "locator": "Sections 3.6 and 4.5; Appendix A, Table A4",
+        "disposition": "Agreement is a screening signal. An evidence omission in the prompt can create a shared labeling error."
+      },
+      {
+        "claim": "Are all forms of ambiguity distinguished by the published score?",
+        "evidence": "The categorical rubric groups several reasons under Unanswerable. An optional numeric mapping assigns zero to both an incorrect SQL answer and an unanswerable question.",
+        "locator": "Sections 3.6, 5.3–5.4 and 6.2",
+        "disposition": "Retain the categorical/manual disposition when the cause matters. The aggregate score cannot distinguish the need to clarify from the need to fix SQL."
+      },
+      {
+        "claim": "Can the released defect count be divided by the dataset size to estimate prevalence?",
+        "evidence": "Manual review prioritized particular agreement/disagreement groups. The release documentation distinguishes 266 confirmed group entries from 263 distinct items and describes which reviewed pools are included.",
+        "locator": "Section 4.5 and manual-validation README",
+        "disposition": "Neither confirmed positives alone nor this selected pool yields corpus-wide prevalence or judge recall."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Manual review counts and release coverage",
+        "url": "https://github.com/vsabadosh/text2sql-dataset-analyzer/blob/f6ff1cc96905adf190efacf42c3319afcdb62300/MainSpiderResults/ManualValidation/README.md"
+      },
+      {
+        "label": "Tool documentation",
+        "url": "https://github.com/vsabadosh/text2sql-dataset-analyzer/blob/f6ff1cc96905adf190efacf42c3319afcdb62300/README.md"
       }
     ]
   },

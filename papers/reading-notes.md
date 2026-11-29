@@ -6,7 +6,7 @@
 
 Source-located reading notes and explicit full-text access gaps. Completed notes cover the paper body, methods, results and available appendices. These readings are not independent reproductions or guarantees that a paper's claims are correct.
 
-Coverage: **132 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
+Coverage: **135 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
 
 Each note identifies the exact version, material read, remaining access gaps and source locations. Missing access is not evidence that a scientific claim is false.
 
@@ -38,6 +38,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [Developing and Benchmarking Verification Algorithms to Improve Text-to-SQL Generation](notes/verification-algorithms.md) | Full paper read |
 | 2026 | [Disentangling Ambiguity from Instability in Large Language Models: A Clinical Text-to-SQL Case Study](notes/clues.md) | Full paper read |
 | 2026 | [DSABench: Benchmarking Source Discovery, Coordination, and Execution for Multi-Database Agents](notes/dsabench.md) | Full paper read |
+| 2026 | [DualSQL: Text-to-SQL with Multi-Agent Reinforcement Learning](notes/dualsql.md) | Full paper read |
 | 2026 | [Embarrassingly Simple Access Control for Large Language Models](notes/access-control-probes.md) | Full paper read |
 | 2026 | [EntSQL: A Benchmark for Grounding Text-to-SQL in Long-Context Enterprise Knowledge](notes/entsql.md) | Full paper read |
 | 2026 | [Evaluating LLMs on Conversational Text-to-SQL under Chain Ambiguity and Intent Drift](notes/tide-bench.md) | Full paper read |
@@ -45,6 +46,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [FALCON: A Model and Dataset Agnostic Framework for Synthetic Data Generation for NL2SQL Pairs](notes/falcon-synthesis.md) | Full paper read |
 | 2026 | [FlinkEval: A Synthetic Corpus for Evaluating Natural Language Interfaces to Streaming SQL](notes/flinkeval.md) | Full paper read |
 | 2026 | [From Textual Columns to Query Plans: A Unified Relational-Semantic Execution Framework for Hybrid Query Processing](notes/omnitqa.md) | Full paper read |
+| 2026 | [Human-Level Text-to-SQL via Reinforcement Learning on Verified Data, Without Pipeline Engineering](notes/revisql.md) | Full paper read |
 | 2026 | [Know When to Abstain: Conformal Confidence Estimation for Text-to-SQL](notes/conformal-confidence-abstention.md) | Full paper read |
 | 2026 | [Know Your Context Bank: Repairing Inconsistency and Measuring Generalization in Context-Aware Text-to-SQL](notes/context-bank.md) | Full paper read |
 | 2026 | [KODE: Mining Implicit Domain Knowledge from Historical Experience for Text-to-SQL](notes/kode.md) | Full paper read |
@@ -88,6 +90,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [STRATOS: Bridging the Symbolic-to-Numeric Gap in Spatio-Temporal Text-to-SQL for Meteorological Data](notes/stratos.md) | Full paper read |
 | 2026 | [TACO: A Benchmark for Open-Domain Text-to-SQL with Ambiguous and Cross-Database Queries](notes/taco.md) | Full paper read |
 | 2026 | [Text-to-(Single-or-Multi)-SQL: Bridging Real-World Needs with Spider𝕊](notes/spiders.md) | Full paper read |
+| 2026 | [Text-to-SQL Dataset Quality Assessment: A Multi-Dimensional Validation Framework](notes/text2sql-dataset-quality.md) | Full paper read |
 | 2026 | [Text-to-SQL Models Make Choices Without Saying So](notes/specbridge.md) | Full paper read |
 | 2026 | [The Value Semantics Layer: Enabling Machine-Understandable Databases for Agentic AI](notes/value-semantics-layer.md) | Full paper read |
 | 2026 | [TraceSQL: Traceable Answerability Estimation for Reference-Free Text-to-SQL Verification](notes/tracesql.md) | Full paper read |

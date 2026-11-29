@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-30
+
+- Added three full-paper readings on ambiguity in ReViSQL’s residual errors, DualSQL’s execution comparator, and manual review of Spider answerability flags. The paper catalog now contains 139 entries.
+- Added the ReViSQL-BIRD system and Text2SQL Dataset Analyzer tool. Added three data entries: BIRD-Platinum verified training splits, the paired Arcwise-Plat evaluation and selected Spider manual-audit cases. The collection now has 59 systems/tools and 44 dataset/benchmark entries.
+
 ## 2026-11-27
 
 - Added readings of Counterfactual SQL Rewards and Sports Agent. The first distinguishes catching incorrect SQL from improving a trained policy. The second documents partial answers when retrieved evidence is incomplete. The catalog now covers 136 papers.
