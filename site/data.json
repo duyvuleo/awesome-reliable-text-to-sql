@@ -5,7 +5,7 @@
   "repository": "https://github.com/duyvuleo/awesome-reliable-text-to-sql",
   "counts": {
     "paper": 139,
-    "system": 29,
+    "system": 30,
     "tool": 30,
     "benchmark": 44
   },
@@ -3913,6 +3913,23 @@
       "summary": "Semantic-model-backed SQL generation API with a documented alternative-question response when ambiguity prevents SQL generation.",
       "entry_ids": [
         "snowflake-cortex-analyst"
+      ],
+      "themes": [],
+      "categories": [],
+      "kinds": [
+        "system"
+      ],
+      "years": []
+    },
+    {
+      "id": "text2sql-clarification-engine",
+      "name": "Text2SQL Clarification Engine (Chinook prototype)",
+      "date": "Undated",
+      "year": null,
+      "kind": "system",
+      "summary": "A Gemini and SQLite prototype asks a follow-up when sampled queries return different results. It stores the user’s clarification for later requests with the same normalized question text.",
+      "entry_ids": [
+        "text2sql-clarification-engine"
       ],
       "themes": [],
       "categories": [],
@@ -17776,6 +17793,53 @@
         "checked_on": "2026-11-30"
       },
       "work_id": "text2sql-dataset-quality"
+    },
+    {
+      "id": "text2sql-clarification-engine",
+      "name": "Text2SQL Clarification Engine (Chinook prototype)",
+      "kind": "system",
+      "year": null,
+      "date": "Undated",
+      "date_label": "Latest linked paper year",
+      "summary": "A Gemini and SQLite prototype asks a follow-up when sampled queries return different results. It stores the user’s clarification for later requests with the same normalized question text.",
+      "tags": [],
+      "categories": [],
+      "evidence": "resource",
+      "status": "Public source includes the decision logic, web interface and JSON-backed memory. The release names the sample database Chinook.db while the web handler opens chinook.db, which matters on case-sensitive filesystems. The README describes qualitative examples and lists benchmark evaluation as future work. Runtime behavior was not independently tested.",
+      "sources": [
+        "https://github.com/Vipa88gupta/Text2sql-clarification/blob/8f410561ba64cefac386e35f13b74889a5c03fdd/README.md",
+        "https://github.com/Vipa88gupta/Text2sql-clarification/blob/8f410561ba64cefac386e35f13b74889a5c03fdd/clarify_engine.py",
+        "https://github.com/Vipa88gupta/Text2sql-clarification/blob/8f410561ba64cefac386e35f13b74889a5c03fdd/app.py",
+        "https://github.com/Vipa88gupta/Text2sql-clarification/blob/8f410561ba64cefac386e35f13b74889a5c03fdd/memory_store.py",
+        "https://github.com/Vipa88gupta/Text2sql-clarification/blob/8f410561ba64cefac386e35f13b74889a5c03fdd/LICENSE"
+      ],
+      "checked": "2026-11-30",
+      "added_on": null,
+      "url": "https://github.com/Vipa88gupta/Text2sql-clarification/tree/8f410561ba64cefac386e35f13b74889a5c03fdd",
+      "code_links": [
+        "https://github.com/Vipa88gupta/Text2sql-clarification/tree/8f410561ba64cefac386e35f13b74889a5c03fdd"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#text2sql-clarification-engine",
+      "original": {
+        "id": "text2sql-clarification-engine",
+        "name": "Text2SQL Clarification Engine (Chinook prototype)",
+        "kind": "system",
+        "paper_ids": [],
+        "url": "https://github.com/Vipa88gupta/Text2sql-clarification/tree/8f410561ba64cefac386e35f13b74889a5c03fdd",
+        "description": "A Gemini and SQLite prototype asks a follow-up when sampled queries return different results. It stores the user’s clarification for later requests with the same normalized question text.",
+        "protocol": "A model first screens for requests unrelated to the schema. The system samples three SQL candidates and compares sorted rows from at least two successful executions. It asks about differences using the candidate SQL. Agreement on one database can hide competing meanings, and a generation error can cause disagreement. The final answer uses newly generated SQL.",
+        "availability": "Public source includes the decision logic, web interface and JSON-backed memory. The release names the sample database Chinook.db while the web handler opens chinook.db, which matters on case-sensitive filesystems. The README describes qualitative examples and lists benchmark evaluation as future work. Runtime behavior was not independently tested.",
+        "license_note": "The pinned repository includes an MIT software license. Separate terms for the bundled sample database were not verified.",
+        "evidence": [
+          "https://github.com/Vipa88gupta/Text2sql-clarification/blob/8f410561ba64cefac386e35f13b74889a5c03fdd/README.md",
+          "https://github.com/Vipa88gupta/Text2sql-clarification/blob/8f410561ba64cefac386e35f13b74889a5c03fdd/clarify_engine.py",
+          "https://github.com/Vipa88gupta/Text2sql-clarification/blob/8f410561ba64cefac386e35f13b74889a5c03fdd/app.py",
+          "https://github.com/Vipa88gupta/Text2sql-clarification/blob/8f410561ba64cefac386e35f13b74889a5c03fdd/memory_store.py",
+          "https://github.com/Vipa88gupta/Text2sql-clarification/blob/8f410561ba64cefac386e35f13b74889a5c03fdd/LICENSE"
+        ],
+        "checked_on": "2026-11-30"
+      },
+      "work_id": "text2sql-clarification-engine"
     }
   ],
   "themes": [

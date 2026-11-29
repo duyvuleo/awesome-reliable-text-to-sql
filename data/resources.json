@@ -1995,5 +1995,24 @@
       "https://www.e-informatyka.pl/eisej/papers/e-inf270102/eInformatica2027Art02.pdf"
     ],
     "checked_on": "2026-11-30"
+  },
+  {
+    "id": "text2sql-clarification-engine",
+    "name": "Text2SQL Clarification Engine (Chinook prototype)",
+    "kind": "system",
+    "paper_ids": [],
+    "url": "https://github.com/Vipa88gupta/Text2sql-clarification/tree/8f410561ba64cefac386e35f13b74889a5c03fdd",
+    "description": "A Gemini and SQLite prototype asks a follow-up when sampled queries return different results. It stores the user’s clarification for later requests with the same normalized question text.",
+    "protocol": "A model first screens for requests unrelated to the schema. The system samples three SQL candidates and compares sorted rows from at least two successful executions. It asks about differences using the candidate SQL. Agreement on one database can hide competing meanings, and a generation error can cause disagreement. The final answer uses newly generated SQL.",
+    "availability": "Public source includes the decision logic, web interface and JSON-backed memory. The release names the sample database Chinook.db while the web handler opens chinook.db, which matters on case-sensitive filesystems. The README describes qualitative examples and lists benchmark evaluation as future work. Runtime behavior was not independently tested.",
+    "license_note": "The pinned repository includes an MIT software license. Separate terms for the bundled sample database were not verified.",
+    "evidence": [
+      "https://github.com/Vipa88gupta/Text2sql-clarification/blob/8f410561ba64cefac386e35f13b74889a5c03fdd/README.md",
+      "https://github.com/Vipa88gupta/Text2sql-clarification/blob/8f410561ba64cefac386e35f13b74889a5c03fdd/clarify_engine.py",
+      "https://github.com/Vipa88gupta/Text2sql-clarification/blob/8f410561ba64cefac386e35f13b74889a5c03fdd/app.py",
+      "https://github.com/Vipa88gupta/Text2sql-clarification/blob/8f410561ba64cefac386e35f13b74889a5c03fdd/memory_store.py",
+      "https://github.com/Vipa88gupta/Text2sql-clarification/blob/8f410561ba64cefac386e35f13b74889a5c03fdd/LICENSE"
+    ],
+    "checked_on": "2026-11-30"
   }
 ]

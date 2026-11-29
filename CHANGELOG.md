@@ -3,7 +3,8 @@
 ## 2026-11-30
 
 - Added three full-paper readings on ambiguity in ReViSQL’s residual errors, DualSQL’s execution comparator, and manual review of Spider answerability flags. The paper catalog now contains 139 entries.
-- Added the ReViSQL-BIRD system and Text2SQL Dataset Analyzer tool. Added three data entries: BIRD-Platinum verified training splits, the paired Arcwise-Plat evaluation and selected Spider manual-audit cases. The collection now has 59 systems/tools and 44 dataset/benchmark entries.
+- Added the ReViSQL-BIRD system and Text2SQL Dataset Analyzer tool. Added three data entries: BIRD-Platinum verified training splits, the paired Arcwise-Plat evaluation and selected Spider manual-audit cases. The paired evaluation counts its two configurations as one entry.
+- Added Text2SQL Clarification Engine, a standalone SQLite prototype that asks about disagreement between query results and reuses earlier clarifications. The catalog now contains 60 systems/tools and 44 dataset/benchmark entries.
 
 ## 2026-11-27
 
