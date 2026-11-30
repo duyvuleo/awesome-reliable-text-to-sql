@@ -1,5 +1,7 @@
 # Search records
 
+- [2026-12-01: evidence for absence and auditable clinical SQL](2026-12-01.md)
+
 - [2026-11-30: execution matching, paired corrections and answerability audits](2026-11-30.md)
 
 - [2026-11-27: counterfactual SQL rewards, partial answers and annotation audits](2026-11-27.md)

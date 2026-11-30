@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-01
+
+- Added full readings of BASIL-W and VGSG-CoT. The notes distinguish missing values in a partial preview from an established absence, and traceable clinical SQL from a verified choice of meaning.
+- Verified AmbiSQL’s SIGMOD Companion citation and updated the Text2SQL Dataset Analyzer entry to explain what an unresolved rule decision represents. The catalog now contains 141 papers, 60 systems/tools and 44 dataset/benchmark entries.
+
 ## 2026-11-30
 
 - Added three full-paper readings on ambiguity in ReViSQL’s residual errors, DualSQL’s execution comparator, and manual review of Spider answerability flags. The paper catalog now contains 139 entries.

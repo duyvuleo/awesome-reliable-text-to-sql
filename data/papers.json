@@ -91,7 +91,7 @@
     "id": "ambisql",
     "title": "AmbiSQL: Interactive Ambiguity Detection and Resolution for Text-to-SQL",
     "year": 2026,
-    "publication_status": "SIGMOD 2026 demonstration; first preprint 2025",
+    "publication_status": "SIGMOD Companion 2026 demonstration, pp. 26–29 (DOI 10.1145/3788853.3801581); first preprint 2025",
     "primary_url": "https://arxiv.org/abs/2508.15276",
     "code_url": "https://github.com/JustinzjDing/AmbiSQL",
     "dataset_url": null,
@@ -108,9 +108,10 @@
       "https://github.com/JustinzjDing/AmbiSQL",
       "https://arxiv.org/pdf/2508.15276v2",
       "https://2026.sigmod.org/sigmod_demos.shtml",
-      "https://2026.sigmod.org/sigmod_program_detailed.shtml"
+      "https://2026.sigmod.org/sigmod_program_detailed.shtml",
+      "https://api.crossref.org/works/10.1145/3788853.3801581"
     ],
-    "checked_on": "2026-11-16",
+    "checked_on": "2026-12-01",
     "artifact_status": "Apache-2.0 code, frontend, and linked demo verified; live demo not exercised; standalone ambiguity dataset release not verified. Distinct from AmbigSQL in Learning to Clarify; current arXiv v2 has six authors and a demonstration-oriented abstract, unlike older indexed snippets.",
     "category": "ambiguity",
     "source_depth": "full-text-reviewed",
@@ -3965,5 +3966,58 @@
     "added_on": "2026-11-30",
     "checked_on": "2026-11-30",
     "artifact_status": "Public source and manual validation directories are visible. The selected groups have different release coverage. The online-publication year is used for navigation, with the assigned issue year recorded separately."
+  },
+  {
+    "id": "basil-w",
+    "title": "BASIL-W: Scope-Aware Evidence for Text-to-SQL Selection",
+    "year": 2026,
+    "publication_status": "arXiv preprint",
+    "primary_url": "https://arxiv.org/abs/2611.36264",
+    "code_url": null,
+    "dataset_url": null,
+    "category": "verification",
+    "scope": "adjacent",
+    "topics": [
+      "evaluation",
+      "verification",
+      "execution-probing"
+    ],
+    "summary": "BASIL-W tells a SQL selector which part of the data each probe covered. A matching row can establish presence, while an absence claim requires a completed check over the relevant predicate and domain. The combined metadata and instruction improved selection from three fixed candidates and reduced unsupported negative assertions on Spider. The audit did not link individual assertions to corrected selections.",
+    "evidence": [
+      "https://arxiv.org/abs/2611.36264",
+      "https://arxiv.org/pdf/2611.36264v1"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/basil-w.md",
+    "added_on": "2026-12-01",
+    "checked_on": "2026-12-01",
+    "artifact_status": "The paper describes a reporting and serialization package. No independently accessible author release, prediction files or raw audit labels were verified. The evaluated benchmarks are existing resources."
+  },
+  {
+    "id": "vgsg-cot",
+    "title": "Value-grounded schema-graph reasoning for auditable Text-to-SQL in electronic medical records",
+    "year": 2026,
+    "publication_status": "arXiv preprint",
+    "primary_url": "https://arxiv.org/abs/2611.37363",
+    "code_url": null,
+    "dataset_url": null,
+    "category": "verification",
+    "scope": "adjacent",
+    "topics": [
+      "clinical",
+      "verification",
+      "value-grounding",
+      "schema-linking"
+    ],
+    "summary": "VGSG-CoT exposes table, column, value, join and aggregation choices as intermediate SQL fragments. The authors check their agreement with the final SQL and whether declared literals occur in the named columns. A worked example traces a code to diagnoses even though the reference uses procedures. Traceability exposes the choice but cannot determine which meaning the user intended.",
+    "evidence": [
+      "https://arxiv.org/abs/2611.37363",
+      "https://arxiv.org/pdf/2611.37363v1"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/vgsg-cot.md",
+    "added_on": "2026-12-01",
+    "checked_on": "2026-12-01",
+    "artifact_status": "The data-availability statement describes a future code and training-data release. The underlying MIMIC-III records require credentialed access. Only the public paper was reviewed. No new system or dataset release was verified."
   }
 ]

@@ -504,6 +504,41 @@
     ]
   },
   {
+    "paper_id": "basil-w",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-01",
+    "source_url": "https://arxiv.org/pdf/2611.36264v1",
+    "version": "arXiv:2611.36264v1, 26 November 2026, 8 pages.",
+    "coverage": "Read Sections 1–5, limitations, artifact statement and references. Inspected Figures 1–3 and Tables 1–6, including the four primary experimental conditions. No appendix is present.",
+    "unread": [],
+    "problem": "A model choosing between SQL queries may interpret a value missing from a short preview as evidence that the value is missing from an entire table.",
+    "method": "Each observation records the executed probe, its output, whether execution completed, and the predicate and domain it can certify. A two-by-two experiment toggles this metadata and a separate instruction on how to use it. The same model, three candidates and cached observations are used within each comparison.",
+    "evaluation": "GPT-4.1 selects SQL on Spider and WikiSQL test questions. Additional comparisons use other models and BIRD dev. A separate blinded Spider audit labels negative assertions in the selection rationales of 400 questions.",
+    "findings": "The combined condition raised execution accuracy from 85.98% to 88.50% on Spider and from 90.50% to 91.60% on WikiSQL. The Spider audit found 72 unsupported assertions among 600 in the raw condition and 22 among 510 with the combined interface. The affected-question counts were 59 and 20 out of the same 400.",
+    "limitations": "The prompt’s length and presentation change with its content. The primary paired tests do not account for database clustering, and not all baseline comparisons have paired uncertainty estimates. The audit cannot establish which selection improvements, if any, resulted from correcting an unsupported claim.",
+    "relevance": "Helps distinguish absence of evidence in a query result from evidence for a negative answer. The measured output is a choice of candidate SQL, with no user clarification or refusal action.",
+    "claims": [
+      {
+        "claim": "When can a probe support a negative claim?",
+        "evidence": "A completed template-matched existence check, count or eligible exhaustive scan must cover the claimed predicate and domain. A query can exhaust its own LIMIT and still leave most of the source table unexamined.",
+        "locator": "Section 2, Table 1 and Figure 2",
+        "disposition": "Completing a limited query does not suffice for a table-wide absence claim. A returned matching row can establish presence."
+      },
+      {
+        "claim": "Did correcting unsupported assertions cause the execution-accuracy gain?",
+        "evidence": "The fixed-pool experiment measures selection changes, while the separate audit counts unsupported assertions and affected questions. The paper does not connect the two outcomes question by question.",
+        "locator": "Sections 3–5, Tables 2–6 and Limitations",
+        "disposition": "The two results support separate claims about observed behavior. Prompt length and presentation remain possible alternative explanations."
+      },
+      {
+        "claim": "Can the reported gain be applied to any pipeline?",
+        "evidence": "Candidates and probes were fixed across the four primary arms. The observed WikiSQL margin over execution-majority selection was only 0.15 percentage points; paired uncertainty for that comparison was not reported.",
+        "locator": "Sections 3–4, Table 6 and Limitations",
+        "disposition": "The gain over raw evidence has a different baseline from the gain over a matched selection policy. Candidate-generation performance was not tested by this intervention."
+      }
+    ]
+  },
+  {
     "paper_id": "bird-interact",
     "status": "full-text-reviewed",
     "reviewed_on": "2026-11-09",
@@ -5374,6 +5409,41 @@
         "evidence": "Practical Utility prints 3815 − 357 = 3541 and ≥354 removals despite scenario 1 estimate 345.0 with CI 260–356. Section 5.2.6 describes RT OR SE FRR mostly <0.01 while Table 5 reports 0.040.",
         "locator": "Section 5.2.6/Table 5 p. 3738 and Table 7/Practical Utility p. 3740",
         "disposition": "Unresolved reporting conflicts; avoid precise corrected-risk or guaranteed-cleaning claims."
+      }
+    ]
+  },
+  {
+    "paper_id": "vgsg-cot",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-01",
+    "source_url": "https://arxiv.org/pdf/2611.37363v1",
+    "version": "arXiv:2611.37363v1, 27 November 2026, 10 pages.",
+    "coverage": "Read Sections 1–6, end matter, all four figures and seven tables. Checked the examples and the definitions for raw-output coverage, traceability and value support. No appendix is listed.",
+    "unread": [],
+    "problem": "A reviewer of a generated medical-database query needs to see which table, column and value the model chose, especially when a code occurs in several places.",
+    "method": "A retrieval module supplies schema links, stored values and foreign-key paths. Supervised generators emit structured steps and SQL. The system can rewrite string literals after generation. The audit compares structured SQL fragments with the raw final query before that rewrite.",
+    "evaluation": "The authors use the official 1,000-question random MIMICSQL test split and separately adapt the models on Spider training cases before evaluating on Spider. They report execution agreement and structural agreement. Database checks for declared equality literals and schema columns are reported on MIMICSQL.",
+    "findings": "Across the four model/dataset settings, the reported traceability of raw final SQL elements to declared fragments is 100%. For the 7B model on MIMICSQL the authors report 97.36% value support. Figure 4(d) shows a consistent reasoning trace for a query that uses a different table from the reference.",
+    "limitations": "The tests inspect structured SQL elements, without establishing that every natural-language explanation is faithful or clinically appropriate. The grounding ablation changes both prompt evidence and post-generation literal rewriting. No user study, clarification policy or unanswerability test was reported.",
+    "relevance": "A worked collision between a diagnosis code and a procedure code makes a grounding choice inspectable. Agreement between steps and SQL can persist when that choice conflicts with the reference.",
+    "claims": [
+      {
+        "claim": "What does 100% traceability cover?",
+        "evidence": "Equation 6 asks whether elements present in the raw final SQL also appear in the declared SQL fragments, averaging over nonempty denominators. The reverse comparison is coverage. Stored-value support checks equality literals in their specified columns.",
+        "locator": "Section 5.2, Equation 6 and Table 6",
+        "disposition": "These metrics check particular structural relationships. A choice shared by both the steps and final SQL can be wrong."
+      },
+      {
+        "claim": "Can the displayed evidence resolve every ambiguous code?",
+        "evidence": "In Figure 4(d), the same code is present in both diagnosis and procedure tables. The steps and final query consistently use diagnoses, while the reference counts procedures.",
+        "locator": "Figure 4(d) and its discussion",
+        "disposition": "The trace identifies the competing grounding. The study did not evaluate asking the user which one was intended."
+      },
+      {
+        "claim": "Does the small-model ablation identify the effect of the reasoning trace alone?",
+        "evidence": "On MIMICSQL the 1.5B model scores 90.7% on execution accuracy with SQL-only supervision, 87.0% with structured steps alone, and 94.3% with steps and the grounding module. The last condition also enables literal rewriting.",
+        "locator": "Table 7 and grounding ablation discussion",
+        "disposition": "The full configuration improved in this setting. The last comparison does not separate the effects of retrieved input evidence and rewriting."
       }
     ]
   }

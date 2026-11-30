@@ -6,7 +6,7 @@
 
 Source-located reading notes and explicit full-text access gaps. Completed notes cover the paper body, methods, results and available appendices. These readings are not independent reproductions or guarantees that a paper's claims are correct.
 
-Coverage: **135 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
+Coverage: **137 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
 
 Each note identifies the exact version, material read, remaining access gaps and source locations. Missing access is not evidence that a scientific claim is false.
 
@@ -22,6 +22,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [AskWise: Execution-Guided Clarification of Intent and Data in Text-to-SQL](notes/askwise.md) | Full paper read |
 | 2026 | [AtomSQL: Interactive Disambiguation of NL-to-SQL via User-Guided Atom-Level Alignment](notes/atomsql.md) | Full paper read |
 | 2026 | [Auditing and Repairing LLM-as-Judge Failures in a Production Text-to-SQL Pipeline](notes/synca-audit.md) | Full paper read |
+| 2026 | [BASIL-W: Scope-Aware Evidence for Text-to-SQL Selection](notes/basil-w.md) | Full paper read |
 | 2026 | [Beyond Correctness: Resolving Underspecification in Agentic Text-to-SQL](notes/planpool.md) | Full paper read |
 | 2026 | [BIRD-INTERACT: Re-imagining Text-to-SQL Evaluation for Large Language Models via Lens of Dynamic Interactions](notes/bird-interact.md) | Full paper read |
 | 2026 | [Bound to be Complete: Efficient Verification for SQL Equivalence via U-Expressions](notes/sqlution.md) | Partial reading |
@@ -97,6 +98,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [Tracing Recurrent and Emergent Hallucination Patterns in Decomposed Text-to-SQL Generation](notes/drilldown-hallucinations.md) | Full paper read |
 | 2026 | [Trajectory-Derived Confidence for Reliable, Resource-Aware Clinical Text-to-SQL Agents](notes/sentinel.md) | Full paper read |
 | 2026 | [Two Surfaces of Ambiguity: Complementary Detection for Text-to-SQL](notes/two-surfaces.md) | Full paper read |
+| 2026 | [Value-grounded schema-graph reasoning for auditable Text-to-SQL in electronic medical records](notes/vgsg-cot.md) | Full paper read |
 | 2026 | [Verifying Text-to-SQL Queries under Changing Business Semantics](notes/changing-business-semantics.md) | Full paper read |
 | 2026 | [What Is a Clarification? Estimating Model-Dependent Input Ambiguity](notes/circleclar.md) | Full paper read |
 | 2026 | [What Predicts Correctness in Text-to-SQL? A Selective-Prediction Study](notes/selective-prediction.md) | Full paper read |
