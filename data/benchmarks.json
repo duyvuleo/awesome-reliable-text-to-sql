@@ -2302,5 +2302,101 @@
       }
     ],
     "checked_on": "2026-11-30"
+  },
+  {
+    "resource_id": "bird-persona-data",
+    "label": "BIRD-Persona",
+    "relevance": "adjacent",
+    "ambiguity": {
+      "status": "yes",
+      "detail": "Business-style requests can omit gold constraints. The variants preserve a common reference task rather than listing multiple valid answers."
+    },
+    "unanswerability": {
+      "status": "not_targeted",
+      "detail": "The protocol does not supply an intrinsic unanswerability or abstention target."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "The release does not evaluate follow-up questions or replies."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "Fixed examples and annotations are compared offline."
+    },
+    "domain": "English analytics requests across 11 BIRD-Python databases.",
+    "evaluation": "Compare SQL or pandas outputs with a single reference under paired wording and schema conditions.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://aclanthology.org/2026.emnlp-industry.138.pdf",
+        "locator": "Sections 2–4, Table 6 and Appendix B.1.5",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://huggingface.co/datasets/optum-cognition-lab/BIRD-Persona",
+        "locator": "Dataset description, eligibility, evaluation and access conditions",
+        "supports": [
+          "domain",
+          "data_access",
+          "evaluation"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-02"
+  },
+  {
+    "resource_id": "misqal-cross-benchmark-labels",
+    "label": "Cross-benchmark fan-out labels",
+    "relevance": "adjacent",
+    "ambiguity": {
+      "status": "yes",
+      "detail": "The label rubric includes ‘unclear’ if two plausible counting interpretations yield different results. The cases were preselected by a repetition audit."
+    },
+    "unanswerability": {
+      "status": "not_targeted",
+      "detail": "The protocol does not supply an intrinsic unanswerability or abstention target."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "The release does not evaluate follow-up questions or replies."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "Fixed examples and annotations are compared offline."
+    },
+    "domain": "Spider, KaggleDBQA, SQLite Spider 2.0-Lite, ATIS, Advising, FIBEN and BEAVER. ATIS had no definite flag to label.",
+    "evaluation": "Compare model adjudications and changes in answers after correction. Label agreement cannot substitute for human intent annotation.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/pdf/2611.29009v2",
+        "locator": "Section 4, Figure 6, Section 7 and Appendix D Table 5",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/ahmed-mahran/misqal/blob/77d35e41955f9f3f930c132a9bfb4b623e365eeb/benchmarks/other-benchmarks/README.md",
+        "locator": "Label definitions, sampling exception, benchmark table and licensing",
+        "supports": [
+          "domain",
+          "data_access",
+          "evaluation"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-02"
   }
 ]

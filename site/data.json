@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-01",
-  "updated": "2026-12-01",
+  "checked": "2026-12-02",
+  "updated": "2026-12-02",
   "repository": "https://github.com/duyvuleo/awesome-reliable-text-to-sql",
   "counts": {
-    "paper": 141,
+    "paper": 144,
     "system": 30,
     "tool": 30,
-    "benchmark": 44
+    "benchmark": 46
   },
   "categories": {
     "ambiguity": "Ambiguity and multiple interpretations",
@@ -403,6 +403,33 @@
       ]
     },
     {
+      "id": "bird-persona",
+      "name": "BIRD-Persona: A Persona-Aware Benchmark for SQL and pandas Analytics Code Generation",
+      "date": "2026",
+      "year": 2026,
+      "kind": "paper",
+      "summary": "Pairs business-style requests with schema-explicit rewrites for the same reference calculation. SQL accuracy rises with the more explicit wording, which also supplies more information and is longer. In the random audit stratum, 8 of 150 business-style rewrites omitted an output constraint the reviewers could not infer. The benchmark still scores a single intended result.",
+      "entry_ids": [
+        "bird-persona",
+        "bird-persona-data"
+      ],
+      "themes": [
+        "benchmark-quality",
+        "evaluation",
+        "underspecification"
+      ],
+      "categories": [
+        "context"
+      ],
+      "kinds": [
+        "benchmark",
+        "paper"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
       "id": "sqlution",
       "name": "Bound to be Complete: Efficient Verification for SQL Equivalence via U-Expressions",
       "date": "2026",
@@ -743,6 +770,32 @@
       "kinds": [
         "paper",
         "tool"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
+      "id": "governed-confidence",
+      "name": "Does a Governed Confidence Score Know When a Text-to-SQL Answer Is Right? An Exploratory Study on BIRD and a Pre-registered Confirmation on Spider",
+      "date": "2026",
+      "year": 2026,
+      "kind": "paper",
+      "summary": "Audits a rule for showing, warning about or withholding an answer after SQL generation. On Spider the revised score ranks answers better than the original rule, largely through agreement among sampled results. It withholds fewer correct answers and also fewer wrong answers. Correctness labels mainly come from a model judge, and ambiguous items are excluded.",
+      "entry_ids": [
+        "governed-confidence"
+      ],
+      "themes": [
+        "abstention",
+        "confidence",
+        "evaluation",
+        "selective-prediction"
+      ],
+      "categories": [
+        "answerability"
+      ],
+      "kinds": [
+        "paper"
       ],
       "years": [
         2026
@@ -1235,12 +1288,13 @@
       "date": "2026",
       "year": 2026,
       "kind": "paper",
-      "summary": "Audits aggregate fan-out on actual database instances and supplies measure-grain, repetition and dependency evidence to SQL agents. BIRD-FanOut and synthetic GrainTraps expose over-counting that execution against flawed gold can miss. Grain-aware evidence reduces selected fan-out errors, including on held-out questions, but does not establish general accuracy or intent correctness. Labels are LLM-produced, main runs receive reference-query tables, and repetition flags can also mark intended counting.",
+      "summary": "Audits when joins repeat the entities behind an aggregate and tests whether grain-aware evidence helps SQL generators avoid over-counting. Version 2 extends the audit to seven other benchmarks. The frequency of model-labeled errors varies by workload. Repetition alone cannot determine whether a question calls for counting the repeated rows.",
       "entry_ids": [
         "mind-the-trap",
         "misqal-tool",
         "bird-fanout-data",
-        "graintraps-data"
+        "graintraps-data",
+        "misqal-cross-benchmark-labels"
       ],
       "themes": [
         "benchmark-quality",
@@ -1942,6 +1996,31 @@
       ],
       "categories": [
         "ambiguity"
+      ],
+      "kinds": [
+        "paper"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
+      "id": "seqlean",
+      "name": "SeQLean: Verifying SQL queries using Lean",
+      "date": "2026",
+      "year": 2026,
+      "kind": "paper",
+      "summary": "Uses Lean to test whether independently generated SQL candidates agree under a formal relational model. A proof can cover every database satisfying the stated assumptions. The model ignores row multiplicity and order, and a missing database constraint can invalidate a counterexample for the intended SQL problem. Three Spider2 examples illustrate candidate comparison.",
+      "entry_ids": [
+        "seqlean"
+      ],
+      "themes": [
+        "counterexample-generation",
+        "formal-verification",
+        "sql-equivalence"
+      ],
+      "categories": [
+        "verification"
       ],
       "kinds": [
         "paper"
@@ -12019,7 +12098,7 @@
       "year": 2026,
       "date": "2026",
       "date_label": "Publication year",
-      "summary": "Audits aggregate fan-out on actual database instances and supplies measure-grain, repetition and dependency evidence to SQL agents. BIRD-FanOut and synthetic GrainTraps expose over-counting that execution against flawed gold can miss. Grain-aware evidence reduces selected fan-out errors, including on held-out questions, but does not establish general accuracy or intent correctness. Labels are LLM-produced, main runs receive reference-query tables, and repetition flags can also mark intended counting.",
+      "summary": "Audits when joins repeat the entities behind an aggregate and tests whether grain-aware evidence helps SQL generators avoid over-counting. Version 2 extends the audit to seven other benchmarks. The frequency of model-labeled errors varies by workload. Repetition alone cannot determine whether a question calls for counting the repeated rows.",
       "tags": [
         "benchmark-quality",
         "evaluation",
@@ -12032,15 +12111,17 @@
         "verification"
       ],
       "evidence": "arXiv preprint",
-      "status": "Paper-linked misqal repository inspected at 422891572d0d548f8d515444a701d8c18d7352a4: complete tree, README, root Apache-2.0 license, benchmark documentation and targeted audit/evidence source. BIRD-FanOut subset/review files and GrainTraps question/generator paths are present; underlying BIRD databases are external. README declares BIRD-derived subsets and column roles CC BY-SA 4.0. Payload counts, generated databases and results were not independently validated; no project code executed.",
+      "status": "Paper-linked misqal repository inspected at 422891572d0d548f8d515444a701d8c18d7352a4: complete tree, README, root Apache-2.0 license, benchmark documentation and targeted audit/evidence source. BIRD-FanOut subset/review files and GrainTraps question/generator paths are present; underlying BIRD databases are external. README declares BIRD-derived subsets and column roles CC BY-SA 4.0. Payload counts, generated databases and results were not independently validated; no project code executed. The v2 release adds a documented cross-benchmark label file at revision 77d35e41955f9f3f930c132a9bfb4b623e365eeb.",
       "sources": [
         "https://arxiv.org/abs/2611.29009",
         "https://arxiv.org/pdf/2611.29009v1",
         "https://github.com/ahmed-mahran/misqal/blob/422891572d0d548f8d515444a701d8c18d7352a4/README.md",
         "https://github.com/ahmed-mahran/misqal/blob/422891572d0d548f8d515444a701d8c18d7352a4/src/misqal/fanout/audit.py",
-        "https://github.com/ahmed-mahran/misqal/blob/422891572d0d548f8d515444a701d8c18d7352a4/LICENSE"
+        "https://github.com/ahmed-mahran/misqal/blob/422891572d0d548f8d515444a701d8c18d7352a4/LICENSE",
+        "https://arxiv.org/pdf/2611.29009v2",
+        "https://github.com/ahmed-mahran/misqal/blob/77d35e41955f9f3f930c132a9bfb4b623e365eeb/benchmarks/other-benchmarks/README.md"
       ],
-      "checked": "2026-11-25",
+      "checked": "2026-12-02",
       "added_on": "2026-11-25",
       "url": "https://arxiv.org/abs/2611.29009",
       "code_links": [
@@ -12054,7 +12135,7 @@
         "publication_status": "arXiv preprint",
         "primary_url": "https://arxiv.org/abs/2611.29009",
         "code_url": "https://github.com/ahmed-mahran/misqal",
-        "dataset_url": "https://github.com/ahmed-mahran/misqal/tree/422891572d0d548f8d515444a701d8c18d7352a4/benchmarks",
+        "dataset_url": "https://github.com/ahmed-mahran/misqal/tree/77d35e41955f9f3f930c132a9bfb4b623e365eeb/benchmarks",
         "category": "verification",
         "scope": "adjacent",
         "topics": [
@@ -12065,19 +12146,21 @@
           "constraints",
           "underspecification"
         ],
-        "summary": "Audits aggregate fan-out on actual database instances and supplies measure-grain, repetition and dependency evidence to SQL agents. BIRD-FanOut and synthetic GrainTraps expose over-counting that execution against flawed gold can miss. Grain-aware evidence reduces selected fan-out errors, including on held-out questions, but does not establish general accuracy or intent correctness. Labels are LLM-produced, main runs receive reference-query tables, and repetition flags can also mark intended counting.",
+        "summary": "Audits when joins repeat the entities behind an aggregate and tests whether grain-aware evidence helps SQL generators avoid over-counting. Version 2 extends the audit to seven other benchmarks. The frequency of model-labeled errors varies by workload. Repetition alone cannot determine whether a question calls for counting the repeated rows.",
         "evidence": [
           "https://arxiv.org/abs/2611.29009",
           "https://arxiv.org/pdf/2611.29009v1",
           "https://github.com/ahmed-mahran/misqal/blob/422891572d0d548f8d515444a701d8c18d7352a4/README.md",
           "https://github.com/ahmed-mahran/misqal/blob/422891572d0d548f8d515444a701d8c18d7352a4/src/misqal/fanout/audit.py",
-          "https://github.com/ahmed-mahran/misqal/blob/422891572d0d548f8d515444a701d8c18d7352a4/LICENSE"
+          "https://github.com/ahmed-mahran/misqal/blob/422891572d0d548f8d515444a701d8c18d7352a4/LICENSE",
+          "https://arxiv.org/pdf/2611.29009v2",
+          "https://github.com/ahmed-mahran/misqal/blob/77d35e41955f9f3f930c132a9bfb4b623e365eeb/benchmarks/other-benchmarks/README.md"
         ],
         "source_depth": "full-text-reviewed",
         "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/mind-the-trap.md",
         "added_on": "2026-11-25",
-        "checked_on": "2026-11-25",
-        "artifact_status": "Paper-linked misqal repository inspected at 422891572d0d548f8d515444a701d8c18d7352a4: complete tree, README, root Apache-2.0 license, benchmark documentation and targeted audit/evidence source. BIRD-FanOut subset/review files and GrainTraps question/generator paths are present; underlying BIRD databases are external. README declares BIRD-derived subsets and column roles CC BY-SA 4.0. Payload counts, generated databases and results were not independently validated; no project code executed."
+        "checked_on": "2026-12-02",
+        "artifact_status": "Paper-linked misqal repository inspected at 422891572d0d548f8d515444a701d8c18d7352a4: complete tree, README, root Apache-2.0 license, benchmark documentation and targeted audit/evidence source. BIRD-FanOut subset/review files and GrainTraps question/generator paths are present; underlying BIRD databases are external. README declares BIRD-derived subsets and column roles CC BY-SA 4.0. Payload counts, generated databases and results were not independently validated; no project code executed. The v2 release adds a documented cross-benchmark label file at revision 77d35e41955f9f3f930c132a9bfb4b623e365eeb."
       },
       "work_id": "mind-the-trap"
     },
@@ -12611,6 +12694,179 @@
         "artifact_status": "The data-availability statement describes a future code and training-data release. The underlying MIMIC-III records require credentialed access. Only the public paper was reviewed. No new system or dataset release was verified."
       },
       "work_id": "vgsg-cot"
+    },
+    {
+      "id": "governed-confidence",
+      "name": "Does a Governed Confidence Score Know When a Text-to-SQL Answer Is Right? An Exploratory Study on BIRD and a Pre-registered Confirmation on Spider",
+      "kind": "paper",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Publication year",
+      "summary": "Audits a rule for showing, warning about or withholding an answer after SQL generation. On Spider the revised score ranks answers better than the original rule, largely through agreement among sampled results. It withholds fewer correct answers and also fewer wrong answers. Correctness labels mainly come from a model judge, and ambiguous items are excluded.",
+      "tags": [
+        "confidence",
+        "abstention",
+        "selective-prediction",
+        "evaluation"
+      ],
+      "categories": [
+        "answerability"
+      ],
+      "evidence": "arXiv preprint",
+      "status": "The revised paper describes a frozen scorer and a v2.0 artifact. The author-linked repository and release were unavailable at verification. The XSci record is an alternate deposit of this work.",
+      "sources": [
+        "https://arxiv.org/abs/2610.17256",
+        "https://arxiv.org/pdf/2610.17256v2",
+        "https://xsci.com/preprint/doi/10.66977/xsci.2610.003e"
+      ],
+      "checked": "2026-12-02",
+      "added_on": "2026-12-02",
+      "url": "https://arxiv.org/abs/2610.17256",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#governed-confidence",
+      "original": {
+        "id": "governed-confidence",
+        "title": "Does a Governed Confidence Score Know When a Text-to-SQL Answer Is Right? An Exploratory Study on BIRD and a Pre-registered Confirmation on Spider",
+        "year": 2026,
+        "publication_status": "arXiv preprint",
+        "primary_url": "https://arxiv.org/abs/2610.17256",
+        "code_url": null,
+        "dataset_url": null,
+        "category": "answerability",
+        "scope": "core",
+        "topics": [
+          "confidence",
+          "abstention",
+          "selective-prediction",
+          "evaluation"
+        ],
+        "summary": "Audits a rule for showing, warning about or withholding an answer after SQL generation. On Spider the revised score ranks answers better than the original rule, largely through agreement among sampled results. It withholds fewer correct answers and also fewer wrong answers. Correctness labels mainly come from a model judge, and ambiguous items are excluded.",
+        "evidence": [
+          "https://arxiv.org/abs/2610.17256",
+          "https://arxiv.org/pdf/2610.17256v2",
+          "https://xsci.com/preprint/doi/10.66977/xsci.2610.003e"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/governed-confidence.md",
+        "added_on": "2026-12-02",
+        "checked_on": "2026-12-02",
+        "artifact_status": "The revised paper describes a frozen scorer and a v2.0 artifact. The author-linked repository and release were unavailable at verification. The XSci record is an alternate deposit of this work."
+      },
+      "work_id": "governed-confidence"
+    },
+    {
+      "id": "seqlean",
+      "name": "SeQLean: Verifying SQL queries using Lean",
+      "kind": "paper",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Publication year",
+      "summary": "Uses Lean to test whether independently generated SQL candidates agree under a formal relational model. A proof can cover every database satisfying the stated assumptions. The model ignores row multiplicity and order, and a missing database constraint can invalidate a counterexample for the intended SQL problem. Three Spider2 examples illustrate candidate comparison.",
+      "tags": [
+        "sql-equivalence",
+        "formal-verification",
+        "counterexample-generation"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "arXiv preprint",
+      "status": "The paper describes a Lean library and service. No public author release or software license was verified. Previously released equivalence-pair benchmarks were reused.",
+      "sources": [
+        "https://arxiv.org/abs/2611.33181",
+        "https://arxiv.org/pdf/2611.33181v1"
+      ],
+      "checked": "2026-12-02",
+      "added_on": "2026-12-02",
+      "url": "https://arxiv.org/abs/2611.33181",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#seqlean",
+      "original": {
+        "id": "seqlean",
+        "title": "SeQLean: Verifying SQL queries using Lean",
+        "year": 2026,
+        "publication_status": "arXiv preprint",
+        "primary_url": "https://arxiv.org/abs/2611.33181",
+        "code_url": null,
+        "dataset_url": null,
+        "category": "verification",
+        "scope": "adjacent",
+        "topics": [
+          "sql-equivalence",
+          "formal-verification",
+          "counterexample-generation"
+        ],
+        "summary": "Uses Lean to test whether independently generated SQL candidates agree under a formal relational model. A proof can cover every database satisfying the stated assumptions. The model ignores row multiplicity and order, and a missing database constraint can invalidate a counterexample for the intended SQL problem. Three Spider2 examples illustrate candidate comparison.",
+        "evidence": [
+          "https://arxiv.org/abs/2611.33181",
+          "https://arxiv.org/pdf/2611.33181v1"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/seqlean.md",
+        "added_on": "2026-12-02",
+        "checked_on": "2026-12-02",
+        "artifact_status": "The paper describes a Lean library and service. No public author release or software license was verified. Previously released equivalence-pair benchmarks were reused."
+      },
+      "work_id": "seqlean"
+    },
+    {
+      "id": "bird-persona",
+      "name": "BIRD-Persona: A Persona-Aware Benchmark for SQL and pandas Analytics Code Generation",
+      "kind": "paper",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Publication year",
+      "summary": "Pairs business-style requests with schema-explicit rewrites for the same reference calculation. SQL accuracy rises with the more explicit wording, which also supplies more information and is longer. In the random audit stratum, 8 of 150 business-style rewrites omitted an output constraint the reviewers could not infer. The benchmark still scores a single intended result.",
+      "tags": [
+        "underspecification",
+        "evaluation",
+        "benchmark-quality"
+      ],
+      "categories": [
+        "context"
+      ],
+      "evidence": "EMNLP 2026 Industry Track, pp. 2311–2332",
+      "status": "The official dataset card and pinned file manifest are public. Download access is gated, with testing/inference-only conditions. Data and models were not downloaded or executed.",
+      "sources": [
+        "https://aclanthology.org/2026.emnlp-industry.138/",
+        "https://aclanthology.org/2026.emnlp-industry.138.pdf",
+        "https://arxiv.org/abs/2611.28542",
+        "https://huggingface.co/datasets/optum-cognition-lab/BIRD-Persona"
+      ],
+      "checked": "2026-12-02",
+      "added_on": "2026-12-02",
+      "url": "https://aclanthology.org/2026.emnlp-industry.138/",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#bird-persona",
+      "original": {
+        "id": "bird-persona",
+        "title": "BIRD-Persona: A Persona-Aware Benchmark for SQL and pandas Analytics Code Generation",
+        "year": 2026,
+        "publication_status": "EMNLP 2026 Industry Track, pp. 2311–2332",
+        "primary_url": "https://aclanthology.org/2026.emnlp-industry.138/",
+        "code_url": null,
+        "dataset_url": "https://huggingface.co/datasets/optum-cognition-lab/BIRD-Persona",
+        "category": "context",
+        "scope": "adjacent",
+        "topics": [
+          "underspecification",
+          "evaluation",
+          "benchmark-quality"
+        ],
+        "summary": "Pairs business-style requests with schema-explicit rewrites for the same reference calculation. SQL accuracy rises with the more explicit wording, which also supplies more information and is longer. In the random audit stratum, 8 of 150 business-style rewrites omitted an output constraint the reviewers could not infer. The benchmark still scores a single intended result.",
+        "evidence": [
+          "https://aclanthology.org/2026.emnlp-industry.138/",
+          "https://aclanthology.org/2026.emnlp-industry.138.pdf",
+          "https://arxiv.org/abs/2611.28542",
+          "https://huggingface.co/datasets/optum-cognition-lab/BIRD-Persona"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/bird-persona.md",
+        "added_on": "2026-12-02",
+        "checked_on": "2026-12-02",
+        "artifact_status": "The official dataset card and pinned file manifest are public. Download access is gated, with testing/inference-only conditions. Data and models were not downloaded or executed."
+      },
+      "work_id": "bird-persona"
     },
     {
       "id": "clarity-pipeline",
@@ -17347,15 +17603,16 @@
         "verification"
       ],
       "evidence": "resource",
-      "status": "Public audit, cardinality, agent harness, evidence, benchmark generator and test source listed at 422891572d0d548f8d515444a701d8c18d7352a4. README and relevant source inspected as text only. BIRD data and model endpoints are separate dependencies; no runtime, tests or generated databases validated.",
+      "status": "Public audit, cardinality, agent harness, evidence, benchmark generator and test source listed at 422891572d0d548f8d515444a701d8c18d7352a4. README and relevant source inspected as text only. BIRD data and model endpoints are separate dependencies; no runtime, tests or generated databases validated. The later release documents a cross-benchmark audit workflow, SQLite conversions and the accompanying model labels.",
       "sources": [
         "https://github.com/ahmed-mahran/misqal/blob/422891572d0d548f8d515444a701d8c18d7352a4/README.md",
         "https://github.com/ahmed-mahran/misqal/blob/422891572d0d548f8d515444a701d8c18d7352a4/LICENSE",
         "https://github.com/ahmed-mahran/misqal/blob/422891572d0d548f8d515444a701d8c18d7352a4/src/misqal/fanout/audit.py",
         "https://github.com/ahmed-mahran/misqal/blob/422891572d0d548f8d515444a701d8c18d7352a4/src/misqal/harness/evidence_v2.py",
-        "https://arxiv.org/pdf/2611.29009v1"
+        "https://arxiv.org/pdf/2611.29009v1",
+        "https://github.com/ahmed-mahran/misqal/blob/77d35e41955f9f3f930c132a9bfb4b623e365eeb/benchmarks/other-benchmarks/README.md"
       ],
-      "checked": "2026-11-25",
+      "checked": "2026-12-02",
       "added_on": null,
       "url": "https://github.com/ahmed-mahran/misqal",
       "code_links": [
@@ -17372,16 +17629,17 @@
         "url": "https://github.com/ahmed-mahran/misqal",
         "description": "Instance-based SQL fan-out auditing and table dependency/grain evidence for Text-to-SQL experiments.",
         "protocol": "Parses SQLite query scopes and probes repeated base-table rows under their joins/filters; static exposure and realized repetition are separate. Grain-aware evidence supplies measure grain, repetition and NULL-aware facts. Flags do not establish whether repetition is intended or prove semantic equivalence.",
-        "availability": "Public audit, cardinality, agent harness, evidence, benchmark generator and test source listed at 422891572d0d548f8d515444a701d8c18d7352a4. README and relevant source inspected as text only. BIRD data and model endpoints are separate dependencies; no runtime, tests or generated databases validated.",
+        "availability": "Public audit, cardinality, agent harness, evidence, benchmark generator and test source listed at 422891572d0d548f8d515444a701d8c18d7352a4. README and relevant source inspected as text only. BIRD data and model endpoints are separate dependencies; no runtime, tests or generated databases validated. The later release documents a cross-benchmark audit workflow, SQLite conversions and the accompanying model labels.",
         "license_note": "Root source license explicitly Apache-2.0. BIRD-derived benchmark subsets and column roles are separately declared CC BY-SA 4.0; external data, models and dependencies retain their own terms.",
         "evidence": [
           "https://github.com/ahmed-mahran/misqal/blob/422891572d0d548f8d515444a701d8c18d7352a4/README.md",
           "https://github.com/ahmed-mahran/misqal/blob/422891572d0d548f8d515444a701d8c18d7352a4/LICENSE",
           "https://github.com/ahmed-mahran/misqal/blob/422891572d0d548f8d515444a701d8c18d7352a4/src/misqal/fanout/audit.py",
           "https://github.com/ahmed-mahran/misqal/blob/422891572d0d548f8d515444a701d8c18d7352a4/src/misqal/harness/evidence_v2.py",
-          "https://arxiv.org/pdf/2611.29009v1"
+          "https://arxiv.org/pdf/2611.29009v1",
+          "https://github.com/ahmed-mahran/misqal/blob/77d35e41955f9f3f930c132a9bfb4b623e365eeb/benchmarks/other-benchmarks/README.md"
         ],
-        "checked_on": "2026-11-25"
+        "checked_on": "2026-12-02"
       },
       "work_id": "mind-the-trap"
     },
@@ -18007,13 +18265,114 @@
         "checked_on": "2026-11-30"
       },
       "work_id": "text2sql-clarification-engine"
+    },
+    {
+      "id": "bird-persona-data",
+      "name": "BIRD-Persona",
+      "kind": "benchmark",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "Matched business-style and schema-explicit rewrites for BIRD-Python tasks with SQL and pandas targets. Wording can omit details required to reconstruct the one reference answer.",
+      "tags": [
+        "benchmark-quality",
+        "evaluation",
+        "underspecification"
+      ],
+      "categories": [
+        "context"
+      ],
+      "evidence": "resource",
+      "status": "The public card and pinned file listing identify task records, schema variants, reference outputs and database assets. Downloads require accepting the access conditions. No payloads were inspected.",
+      "sources": [
+        "https://aclanthology.org/2026.emnlp-industry.138/",
+        "https://aclanthology.org/2026.emnlp-industry.138.pdf",
+        "https://huggingface.co/datasets/optum-cognition-lab/BIRD-Persona",
+        "https://huggingface.co/datasets/optum-cognition-lab/BIRD-Persona/tree/139c8984503f5e92fca009d32009a9ad9cb8d787"
+      ],
+      "checked": "2026-12-02",
+      "added_on": null,
+      "url": "https://huggingface.co/datasets/optum-cognition-lab/BIRD-Persona",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#bird-persona-data",
+      "original": {
+        "id": "bird-persona-data",
+        "name": "BIRD-Persona",
+        "kind": "dataset",
+        "paper_ids": [
+          "bird-persona"
+        ],
+        "url": "https://huggingface.co/datasets/optum-cognition-lab/BIRD-Persona",
+        "description": "Matched business-style and schema-explicit rewrites for BIRD-Python tasks with SQL and pandas targets. Wording can omit details required to reconstruct the one reference answer.",
+        "protocol": "Compare original and two rewritten questions on the same task across schema views and target languages. The primary complete-case evaluation uses 1,516 tasks; the release retains 1,534 source records.",
+        "availability": "The public card and pinned file listing identify task records, schema variants, reference outputs and database assets. Downloads require accepting the access conditions. No payloads were inspected.",
+        "license_note": "The dataset card declares CC BY-SA 4.0 and separately requires agreement to testing/inference-only access conditions excluding model training or fine-tuning.",
+        "evidence": [
+          "https://aclanthology.org/2026.emnlp-industry.138/",
+          "https://aclanthology.org/2026.emnlp-industry.138.pdf",
+          "https://huggingface.co/datasets/optum-cognition-lab/BIRD-Persona",
+          "https://huggingface.co/datasets/optum-cognition-lab/BIRD-Persona/tree/139c8984503f5e92fca009d32009a9ad9cb8d787"
+        ],
+        "checked_on": "2026-12-02"
+      },
+      "work_id": "bird-persona"
+    },
+    {
+      "id": "misqal-cross-benchmark-labels",
+      "name": "misqal cross-benchmark fan-out audit labels",
+      "kind": "benchmark",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "Labels for selected reference queries flagged for possible over-counting across seven additional benchmarks. Two model reviewers assess whether repetition distorts the requested calculation, is intended, or leaves multiple readings plausible.",
+      "tags": [
+        "benchmark-quality",
+        "constraints",
+        "data-semantics",
+        "evaluation",
+        "underspecification",
+        "verification"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "resource",
+      "status": "The paper-linked release documents the label fields, selection policy and source-specific coverage. Metadata and documentation were inspected without downloading the label file or databases.",
+      "sources": [
+        "https://arxiv.org/pdf/2611.29009v2",
+        "https://github.com/ahmed-mahran/misqal/blob/77d35e41955f9f3f930c132a9bfb4b623e365eeb/benchmarks/other-benchmarks/README.md"
+      ],
+      "checked": "2026-12-02",
+      "added_on": null,
+      "url": "https://github.com/ahmed-mahran/misqal/tree/77d35e41955f9f3f930c132a9bfb4b623e365eeb/benchmarks/other-benchmarks",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#misqal-cross-benchmark-labels",
+      "original": {
+        "id": "misqal-cross-benchmark-labels",
+        "name": "misqal cross-benchmark fan-out audit labels",
+        "kind": "dataset",
+        "paper_ids": [
+          "mind-the-trap"
+        ],
+        "url": "https://github.com/ahmed-mahran/misqal/tree/77d35e41955f9f3f930c132a9bfb4b623e365eeb/benchmarks/other-benchmarks",
+        "description": "Labels for selected reference queries flagged for possible over-counting across seven additional benchmarks. Two model reviewers assess whether repetition distorts the requested calculation, is intended, or leaves multiple readings plausible.",
+        "protocol": "The authors document 484 labeled flags, including a sample of 200 flagged template-generated BEAVER warehouse questions. A distorted label requires both reviewers to agree. Rates depend on flagging, SQLite conversion and the denominator for each benchmark.",
+        "availability": "The paper-linked release documents the label fields, selection policy and source-specific coverage. Metadata and documentation were inspected without downloading the label file or databases.",
+        "license_note": "The authors release the combined labels file under CC BY-SA 4.0 and provide separate attribution and terms for upstream benchmark components.",
+        "evidence": [
+          "https://arxiv.org/pdf/2611.29009v2",
+          "https://github.com/ahmed-mahran/misqal/blob/77d35e41955f9f3f930c132a9bfb4b623e365eeb/benchmarks/other-benchmarks/README.md"
+        ],
+        "checked_on": "2026-12-02"
+      },
+      "work_id": "mind-the-trap"
     }
   ],
   "themes": [
     {
       "id": "evaluation",
       "label": "Evaluation",
-      "count": 56
+      "count": 58
     },
     {
       "id": "ambiguity",
@@ -18038,7 +18397,7 @@
     {
       "id": "abstention",
       "label": "Abstention",
-      "count": 24
+      "count": 25
     },
     {
       "id": "uncertainty",
@@ -18058,7 +18417,7 @@
     {
       "id": "benchmark-quality",
       "label": "Benchmark quality",
-      "count": 11
+      "count": 12
     },
     {
       "id": "human-in-the-loop",
@@ -18071,13 +18430,13 @@
       "count": 11
     },
     {
-      "id": "interactive-system",
-      "label": "Interactive system",
-      "count": 10
-    },
-    {
       "id": "sql-equivalence",
       "label": "SQL equivalence",
+      "count": 11
+    },
+    {
+      "id": "interactive-system",
+      "label": "Interactive system",
       "count": 10
     },
     {
@@ -18096,18 +18455,23 @@
       "count": 8
     },
     {
+      "id": "underspecification",
+      "label": "Underspecification",
+      "count": 8
+    },
+    {
       "id": "calibration",
       "label": "Calibration",
       "count": 7
     },
     {
-      "id": "error-detection",
-      "label": "Error detection",
+      "id": "confidence",
+      "label": "Confidence",
       "count": 7
     },
     {
-      "id": "underspecification",
-      "label": "Underspecification",
+      "id": "error-detection",
+      "label": "Error detection",
       "count": 7
     },
     {
@@ -18118,11 +18482,6 @@
     {
       "id": "answerability",
       "label": "Answerability",
-      "count": 6
-    },
-    {
-      "id": "confidence",
-      "label": "Confidence",
       "count": 6
     },
     {
@@ -18138,6 +18497,11 @@
     {
       "id": "explanation",
       "label": "Explanation",
+      "count": 5
+    },
+    {
+      "id": "selective-prediction",
+      "label": "Selective prediction",
       "count": 5
     },
     {
@@ -18161,23 +18525,23 @@
       "count": 4
     },
     {
+      "id": "formal-verification",
+      "label": "Formal verification",
+      "count": 4
+    },
+    {
       "id": "natural-language-feedback",
       "label": "Natural language feedback",
       "count": 4
     },
     {
-      "id": "selective-prediction",
-      "label": "Selective prediction",
-      "count": 4
+      "id": "counterexample-generation",
+      "label": "Counterexample generation",
+      "count": 3
     },
     {
       "id": "detection",
       "label": "Detection",
-      "count": 3
-    },
-    {
-      "id": "formal-verification",
-      "label": "Formal verification",
       "count": 3
     },
     {
@@ -18229,11 +18593,6 @@
       "id": "visual-interface",
       "label": "Visual interface",
       "count": 3
-    },
-    {
-      "id": "counterexample-generation",
-      "label": "Counterexample generation",
-      "count": 2
     },
     {
       "id": "data-semantics",
@@ -20798,6 +21157,102 @@
         }
       ],
       "checked_on": "2026-11-30"
+    },
+    {
+      "resource_id": "bird-persona-data",
+      "label": "BIRD-Persona",
+      "relevance": "adjacent",
+      "ambiguity": {
+        "status": "yes",
+        "detail": "Business-style requests can omit gold constraints. The variants preserve a common reference task rather than listing multiple valid answers."
+      },
+      "unanswerability": {
+        "status": "not_targeted",
+        "detail": "The protocol does not supply an intrinsic unanswerability or abstention target."
+      },
+      "clarification": {
+        "mode": "not_targeted",
+        "detail": "The release does not evaluate follow-up questions or replies."
+      },
+      "interaction": {
+        "mode": "static",
+        "detail": "Fixed examples and annotations are compared offline."
+      },
+      "domain": "English analytics requests across 11 BIRD-Python databases.",
+      "evaluation": "Compare SQL or pandas outputs with a single reference under paired wording and schema conditions.",
+      "data_access": "public_artifacts",
+      "evidence": [
+        {
+          "url": "https://aclanthology.org/2026.emnlp-industry.138.pdf",
+          "locator": "Sections 2–4, Table 6 and Appendix B.1.5",
+          "supports": [
+            "ambiguity",
+            "unanswerability",
+            "clarification",
+            "interaction",
+            "domain",
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://huggingface.co/datasets/optum-cognition-lab/BIRD-Persona",
+          "locator": "Dataset description, eligibility, evaluation and access conditions",
+          "supports": [
+            "domain",
+            "data_access",
+            "evaluation"
+          ]
+        }
+      ],
+      "checked_on": "2026-12-02"
+    },
+    {
+      "resource_id": "misqal-cross-benchmark-labels",
+      "label": "Cross-benchmark fan-out labels",
+      "relevance": "adjacent",
+      "ambiguity": {
+        "status": "yes",
+        "detail": "The label rubric includes ‘unclear’ if two plausible counting interpretations yield different results. The cases were preselected by a repetition audit."
+      },
+      "unanswerability": {
+        "status": "not_targeted",
+        "detail": "The protocol does not supply an intrinsic unanswerability or abstention target."
+      },
+      "clarification": {
+        "mode": "not_targeted",
+        "detail": "The release does not evaluate follow-up questions or replies."
+      },
+      "interaction": {
+        "mode": "static",
+        "detail": "Fixed examples and annotations are compared offline."
+      },
+      "domain": "Spider, KaggleDBQA, SQLite Spider 2.0-Lite, ATIS, Advising, FIBEN and BEAVER. ATIS had no definite flag to label.",
+      "evaluation": "Compare model adjudications and changes in answers after correction. Label agreement cannot substitute for human intent annotation.",
+      "data_access": "public_artifacts",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/pdf/2611.29009v2",
+          "locator": "Section 4, Figure 6, Section 7 and Appendix D Table 5",
+          "supports": [
+            "ambiguity",
+            "unanswerability",
+            "clarification",
+            "interaction",
+            "domain",
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://github.com/ahmed-mahran/misqal/blob/77d35e41955f9f3f930c132a9bfb4b623e365eeb/benchmarks/other-benchmarks/README.md",
+          "locator": "Label definitions, sampling exception, benchmark table and licensing",
+          "supports": [
+            "domain",
+            "data_access",
+            "evaluation"
+          ]
+        }
+      ],
+      "checked_on": "2026-12-02"
     }
   ]
 }

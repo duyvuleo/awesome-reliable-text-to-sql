@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-02
+
+- Added three full-paper readings on confidence-based withholding, Lean checks for alternative SQL, and BIRD-Persona’s paired requests. The catalog now contains 144 papers.
+- Updated Mind the Trap and the misqal tool for the version-two cross-benchmark audit. Added its model-labeled fan-out cases and the gated BIRD-Persona release, bringing the collection to 46 dataset/benchmark entries and 60 systems/tools.
+
 ## 2026-12-01
 
 - Added full readings of BASIL-W and VGSG-CoT. The notes distinguish missing values in a partial preview from an established absence, and traceable clinical SQL from a verified choice of meaning.

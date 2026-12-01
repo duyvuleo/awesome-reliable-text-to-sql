@@ -3747,7 +3747,7 @@
     "publication_status": "arXiv preprint",
     "primary_url": "https://arxiv.org/abs/2611.29009",
     "code_url": "https://github.com/ahmed-mahran/misqal",
-    "dataset_url": "https://github.com/ahmed-mahran/misqal/tree/422891572d0d548f8d515444a701d8c18d7352a4/benchmarks",
+    "dataset_url": "https://github.com/ahmed-mahran/misqal/tree/77d35e41955f9f3f930c132a9bfb4b623e365eeb/benchmarks",
     "category": "verification",
     "scope": "adjacent",
     "topics": [
@@ -3758,19 +3758,21 @@
       "constraints",
       "underspecification"
     ],
-    "summary": "Audits aggregate fan-out on actual database instances and supplies measure-grain, repetition and dependency evidence to SQL agents. BIRD-FanOut and synthetic GrainTraps expose over-counting that execution against flawed gold can miss. Grain-aware evidence reduces selected fan-out errors, including on held-out questions, but does not establish general accuracy or intent correctness. Labels are LLM-produced, main runs receive reference-query tables, and repetition flags can also mark intended counting.",
+    "summary": "Audits when joins repeat the entities behind an aggregate and tests whether grain-aware evidence helps SQL generators avoid over-counting. Version 2 extends the audit to seven other benchmarks. The frequency of model-labeled errors varies by workload. Repetition alone cannot determine whether a question calls for counting the repeated rows.",
     "evidence": [
       "https://arxiv.org/abs/2611.29009",
       "https://arxiv.org/pdf/2611.29009v1",
       "https://github.com/ahmed-mahran/misqal/blob/422891572d0d548f8d515444a701d8c18d7352a4/README.md",
       "https://github.com/ahmed-mahran/misqal/blob/422891572d0d548f8d515444a701d8c18d7352a4/src/misqal/fanout/audit.py",
-      "https://github.com/ahmed-mahran/misqal/blob/422891572d0d548f8d515444a701d8c18d7352a4/LICENSE"
+      "https://github.com/ahmed-mahran/misqal/blob/422891572d0d548f8d515444a701d8c18d7352a4/LICENSE",
+      "https://arxiv.org/pdf/2611.29009v2",
+      "https://github.com/ahmed-mahran/misqal/blob/77d35e41955f9f3f930c132a9bfb4b623e365eeb/benchmarks/other-benchmarks/README.md"
     ],
     "source_depth": "full-text-reviewed",
     "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/mind-the-trap.md",
     "added_on": "2026-11-25",
-    "checked_on": "2026-11-25",
-    "artifact_status": "Paper-linked misqal repository inspected at 422891572d0d548f8d515444a701d8c18d7352a4: complete tree, README, root Apache-2.0 license, benchmark documentation and targeted audit/evidence source. BIRD-FanOut subset/review files and GrainTraps question/generator paths are present; underlying BIRD databases are external. README declares BIRD-derived subsets and column roles CC BY-SA 4.0. Payload counts, generated databases and results were not independently validated; no project code executed."
+    "checked_on": "2026-12-02",
+    "artifact_status": "Paper-linked misqal repository inspected at 422891572d0d548f8d515444a701d8c18d7352a4: complete tree, README, root Apache-2.0 license, benchmark documentation and targeted audit/evidence source. BIRD-FanOut subset/review files and GrainTraps question/generator paths are present; underlying BIRD databases are external. README declares BIRD-derived subsets and column roles CC BY-SA 4.0. Payload counts, generated databases and results were not independently validated; no project code executed. The v2 release adds a documented cross-benchmark label file at revision 77d35e41955f9f3f930c132a9bfb4b623e365eeb."
   },
   {
     "id": "sqlution",
@@ -4019,5 +4021,87 @@
     "added_on": "2026-12-01",
     "checked_on": "2026-12-01",
     "artifact_status": "The data-availability statement describes a future code and training-data release. The underlying MIMIC-III records require credentialed access. Only the public paper was reviewed. No new system or dataset release was verified."
+  },
+  {
+    "id": "governed-confidence",
+    "title": "Does a Governed Confidence Score Know When a Text-to-SQL Answer Is Right? An Exploratory Study on BIRD and a Pre-registered Confirmation on Spider",
+    "year": 2026,
+    "publication_status": "arXiv preprint",
+    "primary_url": "https://arxiv.org/abs/2610.17256",
+    "code_url": null,
+    "dataset_url": null,
+    "category": "answerability",
+    "scope": "core",
+    "topics": [
+      "confidence",
+      "abstention",
+      "selective-prediction",
+      "evaluation"
+    ],
+    "summary": "Audits a rule for showing, warning about or withholding an answer after SQL generation. On Spider the revised score ranks answers better than the original rule, largely through agreement among sampled results. It withholds fewer correct answers and also fewer wrong answers. Correctness labels mainly come from a model judge, and ambiguous items are excluded.",
+    "evidence": [
+      "https://arxiv.org/abs/2610.17256",
+      "https://arxiv.org/pdf/2610.17256v2",
+      "https://xsci.com/preprint/doi/10.66977/xsci.2610.003e"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/governed-confidence.md",
+    "added_on": "2026-12-02",
+    "checked_on": "2026-12-02",
+    "artifact_status": "The revised paper describes a frozen scorer and a v2.0 artifact. The author-linked repository and release were unavailable at verification. The XSci record is an alternate deposit of this work."
+  },
+  {
+    "id": "seqlean",
+    "title": "SeQLean: Verifying SQL queries using Lean",
+    "year": 2026,
+    "publication_status": "arXiv preprint",
+    "primary_url": "https://arxiv.org/abs/2611.33181",
+    "code_url": null,
+    "dataset_url": null,
+    "category": "verification",
+    "scope": "adjacent",
+    "topics": [
+      "sql-equivalence",
+      "formal-verification",
+      "counterexample-generation"
+    ],
+    "summary": "Uses Lean to test whether independently generated SQL candidates agree under a formal relational model. A proof can cover every database satisfying the stated assumptions. The model ignores row multiplicity and order, and a missing database constraint can invalidate a counterexample for the intended SQL problem. Three Spider2 examples illustrate candidate comparison.",
+    "evidence": [
+      "https://arxiv.org/abs/2611.33181",
+      "https://arxiv.org/pdf/2611.33181v1"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/seqlean.md",
+    "added_on": "2026-12-02",
+    "checked_on": "2026-12-02",
+    "artifact_status": "The paper describes a Lean library and service. No public author release or software license was verified. Previously released equivalence-pair benchmarks were reused."
+  },
+  {
+    "id": "bird-persona",
+    "title": "BIRD-Persona: A Persona-Aware Benchmark for SQL and pandas Analytics Code Generation",
+    "year": 2026,
+    "publication_status": "EMNLP 2026 Industry Track, pp. 2311–2332",
+    "primary_url": "https://aclanthology.org/2026.emnlp-industry.138/",
+    "code_url": null,
+    "dataset_url": "https://huggingface.co/datasets/optum-cognition-lab/BIRD-Persona",
+    "category": "context",
+    "scope": "adjacent",
+    "topics": [
+      "underspecification",
+      "evaluation",
+      "benchmark-quality"
+    ],
+    "summary": "Pairs business-style requests with schema-explicit rewrites for the same reference calculation. SQL accuracy rises with the more explicit wording, which also supplies more information and is longer. In the random audit stratum, 8 of 150 business-style rewrites omitted an output constraint the reviewers could not infer. The benchmark still scores a single intended result.",
+    "evidence": [
+      "https://aclanthology.org/2026.emnlp-industry.138/",
+      "https://aclanthology.org/2026.emnlp-industry.138.pdf",
+      "https://arxiv.org/abs/2611.28542",
+      "https://huggingface.co/datasets/optum-cognition-lab/BIRD-Persona"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/bird-persona.md",
+    "added_on": "2026-12-02",
+    "checked_on": "2026-12-02",
+    "artifact_status": "The official dataset card and pinned file manifest are public. Download access is gated, with testing/inference-only conditions. Data and models were not downloaded or executed."
   }
 ]

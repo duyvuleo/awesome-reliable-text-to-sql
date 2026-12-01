@@ -574,6 +574,51 @@
     ]
   },
   {
+    "paper_id": "bird-persona",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-02",
+    "source_url": "https://aclanthology.org/2026.emnlp-industry.138.pdf",
+    "version": "EMNLP 2026 Industry Track proceedings, pp. 2311–2332, DOI 10.18653/2026.emnlp-industry.138.",
+    "coverage": "Reviewed the 22-page published paper and corresponding arXiv text, Sections 1–5, Appendices A–C, dataset construction, human audit and tables. The official dataset card and public manifest were inspected separately.",
+    "unread": [],
+    "problem": "Models must often infer details that a business user leaves implicit. Experiments comparing SQL and pandas can confound how a request is phrased with the underlying task or schema representation.",
+    "method": "A generator given the original request and gold SQL rewrites each task in business-style and schema-explicit language. Both rewrites keep the same target calculation. The benchmark crosses phrasing, schema representation and output language. Human reviewers audit reference-task preservation and whether stated constraints have gold support.",
+    "evaluation": "The release retains 1,534 development records over 11 databases. The primary evaluation uses 1,516 complete tasks, nine systems, three phrasings, three schema representations and two target languages. The blind human audit covers 150 randomly sampled triples plus 100 targeted triples.",
+    "findings": "Average SQL accuracy is 56.1% for business-style wording and 88.9% for schema-explicit wording. All 250 audited pairs retained the reference task, but eight business-style rewrites in the 150-case random stratum lacked an inferable gold output constraint. Four expert rewrites in the full audit added an unsupported explicit constraint.",
+    "limitations": "A single model generated the paired phrasings with access to reference SQL. Expert rewrites averaged about 58 words versus 14 for business-style rewrites. Length, detail and phrasing changed together. The register names are not observed human expertise levels.",
+    "relevance": "A controlled way to study sensitivity to underspecification under a fixed target. The release does not enumerate plausible alternative intents or supply interactive user feedback.",
+    "claims": [
+      {
+        "claim": "Is a retained task always fully specified by the rewrite?",
+        "evidence": "The audit checked entity, measure, population and goal separately from whether the request determined the gold output. Eight of 150 randomly sampled business-style requests omitted an output detail reviewers could not infer.",
+        "locator": "Section 3.2 and Appendix B.1.5",
+        "disposition": "A reference can remain the intended task while alternative outputs are defensible. The targeted audit strata should not be pooled to estimate population prevalence."
+      },
+      {
+        "claim": "Is the performance gap evidence about human expertise?",
+        "evidence": "The generator creates both rewrites from the original request and reference SQL. The schema-explicit condition is longer and makes more details explicit. Table 6 aggregates over models and schema representations.",
+        "locator": "Sections 2.1.1 and 3–5, Table 6 and Appendix C",
+        "disposition": "Interpret the gap as sensitivity to the supplied wording and information. The experiment does not measure what would happen if a real user answered a clarification."
+      },
+      {
+        "claim": "How many independent requests does the release represent?",
+        "evidence": "The manifest retains 1,534 source tasks. Seventeen lack gold SQL and one further item lacks the original question used for the full crossing. Analyses requiring only gold SQL can therefore use 1,517.",
+        "locator": "Section 3.1 and Appendices B.2–B.4",
+        "disposition": "Count conditions as repeated measurements on tasks, and state which eligibility rule supplies each denominator."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Author dataset card and access conditions",
+        "url": "https://huggingface.co/datasets/optum-cognition-lab/BIRD-Persona"
+      },
+      {
+        "label": "Public release inventory",
+        "url": "https://huggingface.co/datasets/optum-cognition-lab/BIRD-Persona/tree/139c8984503f5e92fca009d32009a9ad9cb8d787"
+      }
+    ]
+  },
+  {
     "paper_id": "bridge-disambiguation",
     "status": "full-text-reviewed",
     "reviewed_on": "2026-11-17",
@@ -1860,6 +1905,47 @@
     ]
   },
   {
+    "paper_id": "governed-confidence",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-02",
+    "source_url": "https://arxiv.org/pdf/2610.17256v2",
+    "version": "arXiv:2610.17256v2, 30 October 2026, 26 pages. The XSci record is a second preprint deposit.",
+    "coverage": "Read Sections 1–12 and Appendices A–D, all four figures and twelve tables in the revised paper. Checked the version of the XSci PDF separately from the abstract on its landing page.",
+    "unread": [],
+    "problem": "When should a system show a generated answer, add a warning, or withhold it? A confidence checklist may suppress a correct answer because of a claim in the surrounding commentary.",
+    "method": "On BIRD dev, the authors examine how signals contribute to a designed score. For confirmation they fix a rule based on the share of five sampled answers agreeing with the displayed answer, with additional vetoes and score caps. The paper describes freezing the rule before generating the Spider answers and rebuilding the answering harness afterward.",
+    "evaluation": "The primary comparison uses model judgments of core-answer correctness on 983 of 1,034 Spider dev questions. It reports ranking, pass coverage, accuracy among passed answers, and withholding of both correct and wrong answers. A blinded human pilot covers ten examples; separate post hoc analyses use another model family and an explicit correctness judge.",
+    "findings": "Spider AUROC rises from 0.566 to 0.725 relative to the original score. The correct-answer withholding rate falls from 49.0% to 8.8%, while the wrong-answer withholding rate falls from 54.8% to 35.6%. Agreement alone has a higher point estimate for AUROC, with uncertainty too large to resolve the difference between the agreement-based rules.",
+    "limitations": "The model judge provides most labels. Only 73 retained Spider answers were judged wrong, below the authors’ adequacy target of 100. Exclusions, the privately recorded freeze and subsequent prompt changes limit interpretation. Missing business definitions can produce agreement on a shared mistake.",
+    "relevance": "The study measures selective prediction after generation. It does not evaluate detection of intrinsic question unanswerability or a policy that asks clarifying questions.",
+    "claims": [
+      {
+        "claim": "Did the revised rule improve discrimination over its predecessor?",
+        "evidence": "On the retained Spider questions the paired AUROC difference is +0.159, with a database-level interval of +0.098 to +0.234. The primary label evaluates the core answer using a model judge.",
+        "locator": "Sections 5–7, Tables 4–7",
+        "disposition": "The reported improvement depends on the comparison with the original score and the label definition. It does not establish superiority over agreement alone."
+      },
+      {
+        "claim": "What happens to incorrect answers when withholding decreases?",
+        "evidence": "Both correct- and wrong-answer withholding fall. Compared with agreement alone, the checks also move some answers out of PASS, including 157 correct and nine wrong answers.",
+        "locator": "Sections 6–8, Tables 5 and 9",
+        "disposition": "Report coverage and where wrong answers go as well as accuracy among passed answers. A warning is a different outcome from withholding."
+      },
+      {
+        "claim": "How independent are the labels and post hoc improvements?",
+        "evidence": "Two blinded annotators checked ten examples. The confirmatory analysis excludes 51 unclear or ambiguous Spider questions. A probability-of-correctness judge and cross-family comparisons were added after review.",
+        "locator": "Sections 5–8 and appendices",
+        "disposition": "This does not establish population-level human agreement, or validation on the ambiguous questions that were excluded."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Alternate XSci preprint deposit",
+        "url": "https://xsci.com/preprint/doi/10.66977/xsci.2610.003e"
+      }
+    ]
+  },
+  {
     "paper_id": "inqure",
     "status": "full-text-reviewed",
     "reviewed_on": "2026-11-13",
@@ -2366,7 +2452,7 @@
     "reviewed_on": "2026-11-25",
     "source_url": "https://arxiv.org/pdf/2611.29009v1",
     "version": "arXiv:2611.29009v1, 21 November 2026",
-    "coverage": "All 17 PDF pages: Sections 1–8, Proposition 2.1, references, Appendices A–E, Figures 1–14 and Tables 1–12. All figures visually inspected on rendered pp.1,3,5,7,8,9,10,11,15; associated tables and captions read. The arXiv comment says nine tables, but this PDF includes Tables 1–12.",
+    "coverage": "All 17 PDF pages: Sections 1–8, Proposition 2.1, references, Appendices A–E, Figures 1–14 and Tables 1–12. All figures visually inspected on rendered pp.1,3,5,7,8,9,10,11,15; associated tables and captions read. The arXiv comment says nine tables, but this PDF includes Tables 1–12. On 2 December 2026 the revised 18-page v2 was compared with v1, with targeted reading of Proposition 2.1, Section 4, Section 7 and Appendix D/Table 5. Earlier figure and page references in this note refer to v1.",
     "unread": [],
     "problem": "An aggregate can silently count repeated entities, and benchmark gold can encode the same mistake. Deciding whether repetition is wrong also requires the intended counting grain.",
     "method": "Uses sqlglot scopes and instance-level SQL probes to expose repeated rows, then LLM review to distinguish distorted from intended gold. Agent evidence adds measure grain, identifier repetition, NULL-aware dependencies and required-key scoping to ordinary dependency profiles.",
@@ -2398,6 +2484,12 @@
         "evidence": "Answer changes occur in 36/82 definite-flag questions versus 217/1,397 unflagged questions; 55 weaker flags are set aside. The 32/36 detected fan-out fixes use LLM judgments of revision meaning, and missed-fix search only examines changes adding DISTINCT.",
         "locator": "Section 4/Figure 6, p.5",
         "disposition": "Provides corroborating enrichment in an independently revised release, not exhaustive detection performance or proof that every changed answer was a fan-out correction."
+      },
+      {
+        "claim": "How widely do the new cross-benchmark rates generalize?",
+        "evidence": "Version 2 reports 22 of 92 BEAVER warehouse query-log questions labeled distorted. For the template-generated warehouse group, 200 of 1,186 definite flags were labeled and the count was scaled. Both reviewers were Claude agents. Converted workloads use SQLite and only gold queries that run.",
+        "locator": "v2 Section 4, Figure 6, Section 7 and Appendix D, Table 5",
+        "disposition": "These results distinguish workloads within the audit. They do not measure a human-adjudicated error rate for all enterprise SQL or all questions in the upstream datasets."
       }
     ],
     "additional_sources": [
@@ -2412,6 +2504,14 @@
       {
         "label": "Static grain-aware evidence source; targeted inspection",
         "url": "https://github.com/ahmed-mahran/misqal/blob/422891572d0d548f8d515444a701d8c18d7352a4/src/misqal/harness/evidence_v2.py"
+      },
+      {
+        "label": "Revised preprint, v2, 28 November 2026",
+        "url": "https://arxiv.org/pdf/2611.29009v2"
+      },
+      {
+        "label": "Cross-benchmark audit release and denominator definitions",
+        "url": "https://github.com/ahmed-mahran/misqal/blob/77d35e41955f9f3f930c132a9bfb4b623e365eeb/benchmarks/other-benchmarks/README.md"
       }
     ]
   },
@@ -4095,6 +4195,41 @@
         "evidence": "Two authors agree on 93/100 selected hard cases; judge agrees on 69 of 93, with 11 false positives and 13 false negatives.",
         "locator": "Appendix B",
         "disposition": "Near-balanced errors in this selected audit do not establish unbiasedness outside it; label uncertainty affects results."
+      }
+    ]
+  },
+  {
+    "paper_id": "seqlean",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-02",
+    "source_url": "https://arxiv.org/pdf/2611.33181v1",
+    "version": "arXiv:2611.33181v1. The submission history lists 25 October 2026 and the paper appeared in the November cs.DB listing.",
+    "coverage": "Read the 31-page preprint, Sections 1–5 and Appendices A–C, including the Spider2 examples, supported semantics and benchmark accounting in Tables 2 and 7.",
+    "unread": [],
+    "problem": "When a reference SQL query is unavailable, two independently generated answers can be checked for internal consistency. This requires an explicit statement of which database states and output differences matter.",
+    "method": "SeQLean translates SQL and its schema into Lean and asks for proofs of equivalence or other relationships, or for a checked counterexample. Equivalence experiments compare sets of rows while ignoring column labels. Unsupported or unresolved cases can yield no verdict.",
+    "evaluation": "Calcite and Literature use previously labeled SQL pairs. The paper also walks through three Spider2/Snowflake questions using separately generated candidates the authors describe as already validated. The examples concern casts, common-table-expression names and an aggregate alias.",
+    "findings": "The authors count 112 of 397 Calcite pairs as resolved, all by proof. On Literature they count 42 of 64, with 27 proofs and 15 refutations. Fifteen candidate Calcite refutations were discarded when checked against the external benchmark labels.",
+    "limitations": "The kernel checks the translated proposition. Trust in the translation, modeled types and integrity constraints is separate. The model omits SQL bag multiplicity and row order, and the grammar excludes LIMIT and OFFSET. Two programs may encode the same mistaken reading.",
+    "relevance": "Explains what a proof between alternative SQL answers buys a selector and where checks against user intent and database semantics are still needed.",
+    "claims": [
+      {
+        "claim": "Do the reported coverage rates measure end-to-end Text-to-SQL accuracy?",
+        "evidence": "The benchmark units are SQL pairs with existing equivalence labels. The three text-to-SQL demonstrations begin with candidate answers that were separately validated.",
+        "locator": "Section 3, Table 2; Appendices A.1, A.4 and C",
+        "disposition": "The fractions measure resolved query pairs under the formalization. No gain in user-intent accuracy is measured."
+      },
+      {
+        "claim": "What are the 15 discarded Calcite witnesses?",
+        "evidence": "The sampler did not enforce the declared keys and foreign keys. None of the 15 candidate refutations matched an externally labeled inequivalent Calcite pair. All 112 credited Calcite results were proofs.",
+        "locator": "Appendix C.3, Table 7",
+        "disposition": "A witness accepted in the modeled setting still requires applicable database constraints. The authors did not individually audit the Literature witnesses against their external labels."
+      },
+      {
+        "claim": "Does a certified result cover ordinary ordered or duplicate-sensitive SQL?",
+        "evidence": "Appendix A specifies set semantics, no row ordering, and unsupported LIMIT/OFFSET constructs. Assumptions can be encoded as hypotheses.",
+        "locator": "Sections 1–2 and Appendix A.7",
+        "disposition": "Use the proof within its modeled semantics. Distinctions about duplicate rows, requested order or user preference require separate checks."
       }
     ]
   },

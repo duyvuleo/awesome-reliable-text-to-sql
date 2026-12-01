@@ -6,7 +6,7 @@
 
 Source-located reading notes and explicit full-text access gaps. Completed notes cover the paper body, methods, results and available appendices. These readings are not independent reproductions or guarantees that a paper's claims are correct.
 
-Coverage: **137 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
+Coverage: **140 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
 
 Each note identifies the exact version, material read, remaining access gaps and source locations. Missing access is not evidence that a scientific claim is false.
 
@@ -25,6 +25,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [BASIL-W: Scope-Aware Evidence for Text-to-SQL Selection](notes/basil-w.md) | Full paper read |
 | 2026 | [Beyond Correctness: Resolving Underspecification in Agentic Text-to-SQL](notes/planpool.md) | Full paper read |
 | 2026 | [BIRD-INTERACT: Re-imagining Text-to-SQL Evaluation for Large Language Models via Lens of Dynamic Interactions](notes/bird-interact.md) | Full paper read |
+| 2026 | [BIRD-Persona: A Persona-Aware Benchmark for SQL and pandas Analytics Code Generation](notes/bird-persona.md) | Full paper read |
 | 2026 | [Bound to be Complete: Efficient Verification for SQL Equivalence via U-Expressions](notes/sqlution.md) | Partial reading |
 | 2026 | [Boundary-Aware NL2SQL: Integrating Reliability through Hybrid Reward and Data Synthesis](notes/bar-sql.md) | Full paper read |
 | 2026 | [Bounded Semantic Planning and Deterministic Compilation for Reliable Enterprise Text-to-SQL](notes/semantic-path-compilation.md) | Full paper read |
@@ -38,6 +39,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [Conversational Interaction for LLM-Based Clinical Text-to-SQL: A User Study with Healthcare Professionals](notes/clinical-conversational-user-study.md) | Full paper read |
 | 2026 | [Developing and Benchmarking Verification Algorithms to Improve Text-to-SQL Generation](notes/verification-algorithms.md) | Full paper read |
 | 2026 | [Disentangling Ambiguity from Instability in Large Language Models: A Clinical Text-to-SQL Case Study](notes/clues.md) | Full paper read |
+| 2026 | [Does a Governed Confidence Score Know When a Text-to-SQL Answer Is Right? An Exploratory Study on BIRD and a Pre-registered Confirmation on Spider](notes/governed-confidence.md) | Full paper read |
 | 2026 | [DSABench: Benchmarking Source Discovery, Coordination, and Execution for Multi-Database Agents](notes/dsabench.md) | Full paper read |
 | 2026 | [DualSQL: Text-to-SQL with Multi-Agent Reinforcement Learning](notes/dualsql.md) | Full paper read |
 | 2026 | [Embarrassingly Simple Access Control for Large Language Models](notes/access-control-probes.md) | Full paper read |
@@ -81,6 +83,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [SCARE: A Benchmark for SQL Correction and Question Answerability Classification for Reliable EHR Question Answering](notes/scare.md) | Full paper read |
 | 2026 | [Schema-Free Text-to-SQL: Learning Enterprise Database Structure from Query Logs](notes/schema-free-query-logs.md) | Full paper read |
 | 2026 | [Semantic-aware Decoding for Diverse Text-to-SQL under Schema Ambiguity](notes/semantic-aware-decoding.md) | Full paper read |
+| 2026 | [SeQLean: Verifying SQL queries using Lean](notes/seqlean.md) | Full paper read |
 | 2026 | [Single-Database Rewards Are Hackable: Counterfactual Execution for Trustworthy Text-to-SQL RL](notes/counterfactual-sql-rewards.md) | Full paper read |
 | 2026 | [SOMA-SQL: Resolving Multi-Source Ambiguity in NL-to-SQL via Synthetic Log and Execution Probing](notes/soma-sql.md) | Full paper read |
 | 2026 | [Sports Agent: A Self-Evolving System for Conversational Data Analytics](notes/sports-agent.md) | Full paper read |
