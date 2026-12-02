@@ -6,7 +6,7 @@
 
 Source-located reading notes and explicit full-text access gaps. Completed notes cover the paper body, methods, results and available appendices. These readings are not independent reproductions or guarantees that a paper's claims are correct.
 
-Coverage: **140 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
+Coverage: **143 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
 
 Each note identifies the exact version, material read, remaining access gaps and source locations. Missing access is not evidence that a scientific claim is false.
 
@@ -23,6 +23,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [AtomSQL: Interactive Disambiguation of NL-to-SQL via User-Guided Atom-Level Alignment](notes/atomsql.md) | Full paper read |
 | 2026 | [Auditing and Repairing LLM-as-Judge Failures in a Production Text-to-SQL Pipeline](notes/synca-audit.md) | Full paper read |
 | 2026 | [BASIL-W: Scope-Aware Evidence for Text-to-SQL Selection](notes/basil-w.md) | Full paper read |
+| 2026 | [Benchmarking Text-to-Python against Text-to-SQL: The Impact of Explicit Logic and Ambiguity](notes/bird-python.md) | Full paper read |
 | 2026 | [Beyond Correctness: Resolving Underspecification in Agentic Text-to-SQL](notes/planpool.md) | Full paper read |
 | 2026 | [BIRD-INTERACT: Re-imagining Text-to-SQL Evaluation for Large Language Models via Lens of Dynamic Interactions](notes/bird-interact.md) | Full paper read |
 | 2026 | [BIRD-Persona: A Persona-Aware Benchmark for SQL and pandas Analytics Code Generation](notes/bird-persona.md) | Full paper read |
@@ -141,12 +142,14 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2023 | [Benchmarking and Improving Text-to-SQL Generation under Ambiguity](notes/ambiqt.md) | Full paper read |
 | 2023 | [Calibrated Interpretation: Confidence Estimation in Semantic Parsing](notes/calibrated-interpretation.md) | Full paper read |
 | 2023 | [Data Ambiguity Strikes Back: How Documentation Improves GPT’s Text-to-SQL](notes/data-ambiguity-documentation.md) | Full paper read |
+| 2023 | [Evaluating Cross-Domain Text-to-SQL Models and Benchmarks](notes/cross-domain-evaluation.md) | Full paper read |
 | 2023 | [Interactive Text-to-SQL Generation via Editable Step-by-Step Explanations](notes/steps.md) | Full paper read |
 | 2023 | [Know What I don’t Know: Handling Ambiguous and Unanswerable Questions for Text-to-SQL](notes/dte-noisysp.md) | Full paper read |
 | 2023 | [Non-Programmers Can Label Programs Indirectly via Active Examples: A Case Study with Text-to-SQL](notes/apel.md) | Full paper read |
 | 2022 | [EHRSQL: A Practical Text-to-SQL Benchmark for Electronic Health Records](notes/ehrsql.md) | Full paper read |
 | 2021 | [DIY: Assessing the Correctness of Natural Language to SQL Systems](notes/diy.md) | Full paper read |
 | 2021 | [NL-EDIT: Correcting Semantic Parse Errors through Natural Language Interaction](notes/nl-edit.md) | Full paper read |
+| 2021 | [Text-to-SQL in the Wild: A Naturally-Occurring Dataset Based on Stack Exchange Data](notes/sede.md) | Full paper read |
 | 2020 | [Did You Ask a Good Question? A Cross-Domain Question Intention Classification Benchmark for Text-to-SQL](notes/triagesql.md) | Full paper read |
 | 2020 | [Semantic Evaluation for Text-to-SQL with Distilled Test Suites](notes/test-suites.md) | Full paper read |
 | 2020 | [Speak to your Parser: Interactive Text-to-SQL with Natural Language Feedback](notes/splash.md) | Full paper read |

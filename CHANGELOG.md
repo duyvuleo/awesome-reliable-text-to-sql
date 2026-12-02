@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-03
+
+- Added three complete readings on naturally underspecified Stack Exchange queries, human review of cross-domain benchmark disagreements and BIRD-Python’s reference-informed clarification protocol. The collection now includes 147 papers.
+- Added three datasets and three systems/tools: SEDE and its partial-match scorer, a cross-domain SQL audit collection, BIRD-Python and its Logic Completion Framework, and the CAREFUL evaluation harness. The catalog now includes 63 systems/tools and 49 dataset/benchmark entries.
+
 ## 2026-12-02
 
 - Added three full-paper readings on confidence-based withholding, Lean checks for alternative SQL, and BIRD-Persona’s paired requests. The catalog now contains 144 papers.

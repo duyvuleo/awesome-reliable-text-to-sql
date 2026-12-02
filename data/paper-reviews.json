@@ -619,6 +619,35 @@
     ]
   },
   {
+    "paper_id": "bird-python",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-03",
+    "source_url": "https://arxiv.org/pdf/2601.15728v2",
+    "version": "arXiv:2601.15728v2, 23 January 2026, 15 pages.",
+    "coverage": "Read main Sections 1–6, limitations and Appendices A–E, including the reference-validation procedure, judging prompts and example clarification exchange.",
+    "unread": [],
+    "problem": "When several programming languages implement the same analytics task, missing business logic can confound a comparison of code generation ability.",
+    "method": "The authors reconstruct pandas counterparts for BIRD dev SQL and review disagreements over references. In the Logic Completion Framework the evaluated model must ask a question. A simulated expert consults the reference program, replies in natural language, and the model generates its final program.",
+    "evaluation": "The corpus starts from 1,534 BIRD development tasks. The authors report accepting 1,193 SQL references by three-model consensus and reviewing 341 disputed items. A separate expert audit considers 600 prediction/reference output pairs. Clarification results compare generation with and without the simulated expert.",
+    "findings": "For Qwen3-7B, SQL accuracy increases from 61.22% to 71.38% and pandas accuracy from 53.19% to 71.19% with the clarification phase. Larger models retain a SQL–pandas gap in the reported experiments.",
+    "limitations": "The expert sees a single target and can disclose exact columns or values. The output judge permits some differences in ordering, projection and duplicate handling. The expert review checks output judgments, not the quality of conversations with real users.",
+    "relevance": "A reference-informed clarification protocol helps diagnose how much a missing constraint matters. The original paired programs and the later BIRD-Persona wording variants serve different experiments.",
+    "claims": [
+      {
+        "claim": "Does this measure when the model chooses to clarify?",
+        "evidence": "The initial prompt explicitly requests a clarifying question. The simulated expert is shown the gold program, answers the inquiry, and can identify a column or value that resolves the implementation choice.",
+        "locator": "Sections 4 and 5.4, Table 2, Appendix E",
+        "disposition": "The gain measures performance with one reference-informed interaction. The paper does not evaluate spontaneous clarification, multiple acceptable intents or appropriate refusal."
+      },
+      {
+        "claim": "Was every reference independently validated by a human?",
+        "evidence": "Of 1,534 source tasks, 1,193 were accepted by model consensus; expert review of the 341 disagreements corrected 259 and retained 82. A separate review of 600 output pairs compared human and model judgments.",
+        "locator": "Sections 3.2–3.2.3; Appendix C, Table 11",
+        "disposition": "Distinguish review of disputed references, pandas refinements and auditing of the judge. No quantified human agreement for real clarification dialogue follows from these counts."
+      }
+    ]
+  },
+  {
     "paper_id": "bridge-disambiguation",
     "status": "full-text-reviewed",
     "reviewed_on": "2026-11-17",
@@ -1202,6 +1231,35 @@
       {
         "label": "Pinned dataset card and licensing details",
         "url": "https://huggingface.co/datasets/counterfactual-sql/counterfactual-sql-data/blob/8bf2b42a1578534a2dbd630b5bb12479bc0f12df/README.md"
+      }
+    ]
+  },
+  {
+    "paper_id": "cross-domain-evaluation",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-03",
+    "source_url": "https://aclanthology.org/2023.emnlp-main.99.pdf",
+    "version": "EMNLP 2023 proceedings version, pp. 1601–1611.",
+    "coverage": "Read all 11 pages, Sections 1–8, limitations and ethics, Figures 1–7 and Tables 1–4. No appendix is present.",
+    "unread": [],
+    "problem": "A tie, a request for a name with two plausible schema fields, or a uniqueness assumption may make the reference and a plausible prediction return different rows.",
+    "method": "The authors compare alternative tie and grouping conventions, migrate queries from SQLite to PostgreSQL, and manually judge outputs on selected shared model failures. Reviewers are the two authors, with query origins hidden during judgment.",
+    "evaluation": "On Spider dev, 206 rewritten references and 828 untouched queries are compared against the originals. The separate human review concerns 102 questions out of 1,034 where both DIN-SQL and T5-large+PICARD failed official execution scoring.",
+    "findings": "Agreement over the full Spider split was 92.3% by test-suite execution and 81.6% by exact set match after the rewrite. For the selected shared failures, Section 6.2 and Table 3 report 81.6% judged correct for DIN-SQL and 67.3% for the references. Four cases remained unresolved.",
+    "limitations": "The introduction reports a different DIN-SQL figure from Table 3. Both reviewers are authors, and original users did not adjudicate the intended readings. Performance on common failures does not establish overall model superiority.",
+    "relevance": "Separates a benchmark disagreement from an uninterpretable or impossible request. The released judgments can support inspection of false negatives; clarification is not part of the task.",
+    "claims": [
+      {
+        "claim": "What is the population for the 81.6% DIN-SQL judgment?",
+        "evidence": "Table 3 follows a review restricted to cases failed by both models. It reports 81.6% for DIN-SQL and 25.5% for T5-large+PICARD. The introduction instead gives 87% for DIN-SQL. Four cases were unresolved.",
+        "locator": "Introduction and Section 6.2, Table 3",
+        "disposition": "Retain the table figure and selection rule. Avoid extrapolating it to the entire dev set or reconstructing counts without the unresolved-case denominator."
+      },
+      {
+        "claim": "Are all 234 flagged Spider references observed ambiguity errors?",
+        "evidence": "Table 1 counts queries with structural patterns susceptible to ties or ordering/grouping effects. Table 2 instead changes a specific convention in 206 Spider queries and measures agreement across all 1,034.",
+        "locator": "Sections 5–6.1, Tables 1–2",
+        "disposition": "Structural susceptibility, a changed execution result and disagreement about a user’s intended meaning are separate observations."
       }
     ]
   },
@@ -4049,6 +4107,35 @@
         "evidence": "83% agreement is restricted to clear human preferences in the small internal sample.",
         "locator": "Section 6.3; Table 3",
         "disposition": "Do not generalize this agreement to every judge, domain or metric."
+      }
+    ]
+  },
+  {
+    "paper_id": "sede",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-03",
+    "source_url": "https://aclanthology.org/2021.nlp4prog-1.9.pdf",
+    "version": "NLP4Prog 2021 proceedings version, pp. 77–87, 11 pages.",
+    "coverage": "Read Sections 1–6, references, Tables 1–6 and Figure 1, including the worked partial-score example. No appendix is present.",
+    "unread": [],
+    "problem": "A saved query can contain a filter, definition or output convention that the same author omitted from its short title. That complicates evaluation even on a familiar schema.",
+    "method": "The authors filter Stack Exchange Data Explorer logs, retain one qualifying version per saved query and manually inspect evaluation pairs. They sample 100 pairs each from SEDE, Spider and ATIS to categorize hidden assumptions and other challenges.",
+    "evaluation": "SEDE contains 12,023 T-SQL pairs over one schema. Of 2,000 pairs reviewed for development and test, 1,024 were kept as written and 690 were edited. Experiments train T5 on titles, compare SQL components with PCM-F1 and restrict scoring to parseable references.",
+    "findings": "Table 2 reports underspecification or hidden assumptions in 87/100 SEDE, 14/100 Spider and 15/100 ATIS pairs. On the parseable SEDE test subset, T5-Large without schema input scores 50.6 PCM-F1 and 4.1 PCM exact match.",
+    "limitations": "The SQL authors also wrote the titles. The training split did not receive the same manual review as development and test. Missing words can leave several readings possible, and the scorer compares with just one reference.",
+    "relevance": "Provides naturally occurring evidence of underspecification and a diagnostic for partial SQL matches. Parameter placeholders can expose an omitted value, but the corpus does not record clarification dialogue.",
+    "claims": [
+      {
+        "claim": "What does the 87% figure describe?",
+        "evidence": "The authors examined 100 SEDE pairs and counted a category combining ambiguous wording with SQL expressions left unstated. An implicit filter excluding a special community user also qualifies.",
+        "locator": "Section 3.2 and Table 2, pp. 79–81",
+        "disposition": "This is a manual sample under a broad criterion. It is neither a corpus-wide annotation nor the fraction of requests that require asking the user."
+      },
+      {
+        "claim": "What earns partial credit?",
+        "evidence": "PCM-F1 compares SQL sub-tree elements within clause categories. Only 92.5% of test references parsed with the chosen parser; a prediction that fails to parse receives zero in the evaluated subset.",
+        "locator": "Section 4, Figure 1 and Section 4.2, pp. 81–83",
+        "disposition": "Matching fragments measures similarity to the recorded query. Different valid implementations or interpretations can still score poorly."
       }
     ]
   },

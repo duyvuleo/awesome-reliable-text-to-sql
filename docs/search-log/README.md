@@ -1,5 +1,7 @@
 # Search records
 
+- [2026-12-03: real query logs, reference disagreements and simulated clarification](2026-12-03.md)
+
 - [2026-12-02: confidence gates, SQL proofs and underspecified requests](2026-12-02.md)
 
 - [2026-12-01: evidence for absence and auditable clinical SQL](2026-12-01.md)

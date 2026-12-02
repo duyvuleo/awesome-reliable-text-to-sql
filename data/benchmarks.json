@@ -2398,5 +2398,146 @@
       }
     ],
     "checked_on": "2026-12-02"
+  },
+  {
+    "resource_id": "sede-data",
+    "label": "SEDE",
+    "relevance": "direct",
+    "ambiguity": {
+      "status": "yes",
+      "detail": "The study documents hidden filters and competing interpretations in a sample. The dataset does not enumerate the acceptable readings of each title."
+    },
+    "unanswerability": {
+      "status": "not_targeted",
+      "detail": "No intrinsic-unanswerability or abstention target."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "The paper discusses follow-ups as future use; parameterized queries are not clarification transcripts."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "Saved titles/descriptions and SQL from a query log."
+    },
+    "domain": "One Stack Exchange schema and its T-SQL dialect.",
+    "evaluation": "Partial clause-level matching and exact component matching on parseable references.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://aclanthology.org/2021.nlp4prog-1.9.pdf",
+        "locator": "Sections 3–5, Tables 2–5",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/hirupert/sede/blob/2bf261248feb330889a9e84f74e33ff7df0d6a86/README.md",
+        "locator": "Dataset overview and folder navigation",
+        "supports": [
+          "data_access",
+          "domain"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-03"
+  },
+  {
+    "resource_id": "cross-domain-audit-data",
+    "label": "Cross-domain human audit",
+    "relevance": "direct",
+    "ambiguity": {
+      "status": "yes",
+      "detail": "The paper and workbook examine selected model/reference disagreements, including ambiguous schema mappings and tie conventions."
+    },
+    "unanswerability": {
+      "status": "not_targeted",
+      "detail": "No negative-class test of schema answerability."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "Reviewers judge SQL outputs; no user is asked for clarification."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "Offline selected-failure judgments and reference rewrites."
+    },
+    "domain": "Spider dev for the human audit; additional query migration files cover Spider-DK and BIRD.",
+    "evaluation": "Origin-blinded manual judgments on the shared-failure set, and a separate comparison of rewritten references.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://aclanthology.org/2023.emnlp-main.99.pdf",
+        "locator": "Sections 5–6, Figures 1–5 and Tables 1–4",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/MohammadrezaPourreza/Evaluating-Cross-Domain-Text-to-SQL-Models-and-Benchmarks/blob/fae1658e843ff8f66c78a541fe9bc817a2be089a/README.md",
+        "locator": "Overview and named annotation files",
+        "supports": [
+          "data_access",
+          "domain"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-03"
+  },
+  {
+    "resource_id": "bird-python-data",
+    "label": "BIRD-Python",
+    "relevance": "direct",
+    "ambiguity": {
+      "status": "yes",
+      "detail": "The paper probes missing logic by generating clarification questions against a single intended program. It does not label alternate readings."
+    },
+    "unanswerability": {
+      "status": "not_targeted",
+      "detail": "No unanswerable-request or refusal target was verified."
+    },
+    "clarification": {
+      "mode": "generated",
+      "detail": "The subject generates the question and a simulated expert answers from the gold program."
+    },
+    "interaction": {
+      "mode": "simulated",
+      "detail": "One clarification exchange precedes generation in the LCF setting. The standard condition omits it."
+    },
+    "domain": "BIRD development databases, with SQL and pandas targets.",
+    "evaluation": "Compares generated outputs against references using a model-based judge and a separate sampled human check.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/pdf/2601.15728v2",
+        "locator": "Sections 3–5 and Appendices C and E",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/1050727345hu-web/Bird_Pandas/blob/82c8bf151200c0da654ef559e648e4b90e0db579/README.md",
+        "locator": "Project overview, files and data dependencies",
+        "supports": [
+          "data_access",
+          "domain"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-03"
   }
 ]

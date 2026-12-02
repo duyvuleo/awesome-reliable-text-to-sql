@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-02",
-  "updated": "2026-12-02",
+  "checked": "2026-12-03",
+  "updated": "2026-12-03",
   "repository": "https://github.com/duyvuleo/awesome-reliable-text-to-sql",
   "counts": {
-    "paper": 144,
-    "system": 30,
-    "tool": 30,
-    "benchmark": 46
+    "paper": 147,
+    "system": 31,
+    "tool": 32,
+    "benchmark": 49
   },
   "categories": {
     "ambiguity": "Ambiguity and multiple interpretations",
@@ -343,6 +343,36 @@
       ],
       "kinds": [
         "paper"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
+      "id": "bird-python",
+      "name": "Benchmarking Text-to-Python against Text-to-SQL: The Impact of Explicit Logic and Ambiguity",
+      "date": "2026",
+      "year": 2026,
+      "kind": "paper",
+      "summary": "Pairs SQL and pandas reference programs and tests what changes when a model asks a clarification question. A simulated expert sees the reference code and answers the inquiry before final generation. This improves measured accuracy for the reported Qwen models. The comparison tests access to reference-informed advice, while leaving the decision of when to ask untested.",
+      "entry_ids": [
+        "bird-python",
+        "bird-python-data",
+        "bird-python-lcf"
+      ],
+      "themes": [
+        "clarification",
+        "evaluation",
+        "simulation",
+        "underspecification"
+      ],
+      "categories": [
+        "interaction"
+      ],
+      "kinds": [
+        "benchmark",
+        "paper",
+        "system"
       ],
       "years": [
         2026
@@ -3587,6 +3617,34 @@
       ]
     },
     {
+      "id": "cross-domain-evaluation",
+      "name": "Evaluating Cross-Domain Text-to-SQL Models and Benchmarks",
+      "date": "2023",
+      "year": 2023,
+      "kind": "paper",
+      "summary": "Examines ties, ambiguous schema mappings and assumptions about data in SQL evaluation. For 102 Spider questions on which two models both failed execution scoring, the authors reviewed their outputs alongside the references with origins hidden. They found acceptable predictions among the apparent errors. The selected subset cannot estimate accuracy over all requests.",
+      "entry_ids": [
+        "cross-domain-evaluation",
+        "cross-domain-audit-data"
+      ],
+      "themes": [
+        "ambiguity",
+        "annotation",
+        "benchmark-quality",
+        "evaluation"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "kinds": [
+        "benchmark",
+        "paper"
+      ],
+      "years": [
+        2023
+      ]
+    },
+    {
       "id": "steps",
       "name": "Interactive Text-to-SQL Generation via Editable Step-by-Step Explanations",
       "date": "2023",
@@ -3744,6 +3802,36 @@
         "interaction"
       ],
       "kinds": [
+        "paper",
+        "tool"
+      ],
+      "years": [
+        2021
+      ]
+    },
+    {
+      "id": "sede",
+      "name": "Text-to-SQL in the Wild: A Naturally-Occurring Dataset Based on Stack Exchange Data",
+      "date": "2021",
+      "year": 2021,
+      "kind": "paper",
+      "summary": "Pairs Stack Exchange users’ saved SQL with their titles and descriptions. In a manual sample, 87 of 100 pairs contained an unstated assumption or an underspecified choice, such as which users count as active. A partial component score measures how much of one reference query a prediction recovers. It cannot establish that a different interpretation is wrong.",
+      "entry_ids": [
+        "sede",
+        "sede-data",
+        "sede-pcm"
+      ],
+      "themes": [
+        "ambiguity",
+        "benchmark-quality",
+        "evaluation",
+        "underspecification"
+      ],
+      "categories": [
+        "ambiguity"
+      ],
+      "kinds": [
+        "benchmark",
         "paper",
         "tool"
       ],
@@ -3982,6 +4070,23 @@
       "years": [
         2014
       ]
+    },
+    {
+      "id": "careful-evaluator",
+      "name": "CAREFUL evaluation harness",
+      "date": "Undated",
+      "year": null,
+      "kind": "tool",
+      "summary": "A PostgreSQL task runner lets an agent request clarification from a scenario-defined simulated user, then grades a final decision to execute or reject the request.",
+      "entry_ids": [
+        "careful-evaluator"
+      ],
+      "themes": [],
+      "categories": [],
+      "kinds": [
+        "tool"
+      ],
+      "years": []
     },
     {
       "id": "databricks-genie",
@@ -12869,6 +12974,189 @@
       "work_id": "bird-persona"
     },
     {
+      "id": "sede",
+      "name": "Text-to-SQL in the Wild: A Naturally-Occurring Dataset Based on Stack Exchange Data",
+      "kind": "paper",
+      "year": 2021,
+      "date": "2021",
+      "date_label": "Publication year",
+      "summary": "Pairs Stack Exchange users’ saved SQL with their titles and descriptions. In a manual sample, 87 of 100 pairs contained an unstated assumption or an underspecified choice, such as which users count as active. A partial component score measures how much of one reference query a prediction recovers. It cannot establish that a different interpretation is wrong.",
+      "tags": [
+        "underspecification",
+        "ambiguity",
+        "benchmark-quality",
+        "evaluation"
+      ],
+      "categories": [
+        "ambiguity"
+      ],
+      "evidence": "NLP4Prog 2021, pp. 77–87",
+      "status": "The author repository lists training, original and reviewed evaluation splits, schema metadata and the component scorer. The paper reports counts and evaluation results; the catalog checked documentation and code without loading examples.",
+      "sources": [
+        "https://aclanthology.org/2021.nlp4prog-1.9/",
+        "https://aclanthology.org/2021.nlp4prog-1.9.pdf",
+        "https://github.com/hirupert/sede/blob/2bf261248feb330889a9e84f74e33ff7df0d6a86/README.md"
+      ],
+      "checked": "2026-12-03",
+      "added_on": "2026-12-03",
+      "url": "https://aclanthology.org/2021.nlp4prog-1.9/",
+      "code_links": [
+        "https://github.com/hirupert/sede"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#sede",
+      "original": {
+        "id": "sede",
+        "title": "Text-to-SQL in the Wild: A Naturally-Occurring Dataset Based on Stack Exchange Data",
+        "year": 2021,
+        "publication_status": "NLP4Prog 2021, pp. 77–87",
+        "primary_url": "https://aclanthology.org/2021.nlp4prog-1.9/",
+        "code_url": "https://github.com/hirupert/sede",
+        "dataset_url": "https://github.com/hirupert/sede/tree/2bf261248feb330889a9e84f74e33ff7df0d6a86/data/sede",
+        "category": "ambiguity",
+        "scope": "core",
+        "topics": [
+          "underspecification",
+          "ambiguity",
+          "benchmark-quality",
+          "evaluation"
+        ],
+        "summary": "Pairs Stack Exchange users’ saved SQL with their titles and descriptions. In a manual sample, 87 of 100 pairs contained an unstated assumption or an underspecified choice, such as which users count as active. A partial component score measures how much of one reference query a prediction recovers. It cannot establish that a different interpretation is wrong.",
+        "evidence": [
+          "https://aclanthology.org/2021.nlp4prog-1.9/",
+          "https://aclanthology.org/2021.nlp4prog-1.9.pdf",
+          "https://github.com/hirupert/sede/blob/2bf261248feb330889a9e84f74e33ff7df0d6a86/README.md"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/sede.md",
+        "added_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "artifact_status": "The author repository lists training, original and reviewed evaluation splits, schema metadata and the component scorer. The paper reports counts and evaluation results; the catalog checked documentation and code without loading examples."
+      },
+      "work_id": "sede"
+    },
+    {
+      "id": "cross-domain-evaluation",
+      "name": "Evaluating Cross-Domain Text-to-SQL Models and Benchmarks",
+      "kind": "paper",
+      "year": 2023,
+      "date": "2023",
+      "date_label": "Publication year",
+      "summary": "Examines ties, ambiguous schema mappings and assumptions about data in SQL evaluation. For 102 Spider questions on which two models both failed execution scoring, the authors reviewed their outputs alongside the references with origins hidden. They found acceptable predictions among the apparent errors. The selected subset cannot estimate accuracy over all requests.",
+      "tags": [
+        "ambiguity",
+        "annotation",
+        "benchmark-quality",
+        "evaluation"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "EMNLP 2023, pp. 1601–1611",
+      "status": "The author repository lists a human-annotation workbook, modified Spider references, and PostgreSQL-adapted and failed queries. No standalone evaluator implementation or reuse license was verified.",
+      "sources": [
+        "https://aclanthology.org/2023.emnlp-main.99/",
+        "https://aclanthology.org/2023.emnlp-main.99.pdf",
+        "https://github.com/MohammadrezaPourreza/Evaluating-Cross-Domain-Text-to-SQL-Models-and-Benchmarks/blob/fae1658e843ff8f66c78a541fe9bc817a2be089a/README.md"
+      ],
+      "checked": "2026-12-03",
+      "added_on": "2026-12-03",
+      "url": "https://aclanthology.org/2023.emnlp-main.99/",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#cross-domain-evaluation",
+      "original": {
+        "id": "cross-domain-evaluation",
+        "title": "Evaluating Cross-Domain Text-to-SQL Models and Benchmarks",
+        "year": 2023,
+        "publication_status": "EMNLP 2023, pp. 1601–1611",
+        "primary_url": "https://aclanthology.org/2023.emnlp-main.99/",
+        "code_url": null,
+        "dataset_url": "https://github.com/MohammadrezaPourreza/Evaluating-Cross-Domain-Text-to-SQL-Models-and-Benchmarks/tree/fae1658e843ff8f66c78a541fe9bc817a2be089a",
+        "category": "verification",
+        "scope": "core",
+        "topics": [
+          "ambiguity",
+          "annotation",
+          "benchmark-quality",
+          "evaluation"
+        ],
+        "summary": "Examines ties, ambiguous schema mappings and assumptions about data in SQL evaluation. For 102 Spider questions on which two models both failed execution scoring, the authors reviewed their outputs alongside the references with origins hidden. They found acceptable predictions among the apparent errors. The selected subset cannot estimate accuracy over all requests.",
+        "evidence": [
+          "https://aclanthology.org/2023.emnlp-main.99/",
+          "https://aclanthology.org/2023.emnlp-main.99.pdf",
+          "https://github.com/MohammadrezaPourreza/Evaluating-Cross-Domain-Text-to-SQL-Models-and-Benchmarks/blob/fae1658e843ff8f66c78a541fe9bc817a2be089a/README.md"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/cross-domain-evaluation.md",
+        "added_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "artifact_status": "The author repository lists a human-annotation workbook, modified Spider references, and PostgreSQL-adapted and failed queries. No standalone evaluator implementation or reuse license was verified."
+      },
+      "work_id": "cross-domain-evaluation"
+    },
+    {
+      "id": "bird-python",
+      "name": "Benchmarking Text-to-Python against Text-to-SQL: The Impact of Explicit Logic and Ambiguity",
+      "kind": "paper",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Publication year",
+      "summary": "Pairs SQL and pandas reference programs and tests what changes when a model asks a clarification question. A simulated expert sees the reference code and answers the inquiry before final generation. This improves measured accuracy for the reported Qwen models. The comparison tests access to reference-informed advice, while leaving the decision of when to ask untested.",
+      "tags": [
+        "clarification",
+        "underspecification",
+        "evaluation",
+        "simulation"
+      ],
+      "categories": [
+        "interaction"
+      ],
+      "evidence": "arXiv preprint",
+      "status": "The author repository lists paired annotations, clarification outputs and scripts. Its table inputs come from upstream BIRD. BIRD-Persona subsequently reused these tasks and added its own paired phrasings.",
+      "sources": [
+        "https://arxiv.org/abs/2601.15728",
+        "https://arxiv.org/pdf/2601.15728v2",
+        "https://github.com/1050727345hu-web/Bird_Pandas/blob/82c8bf151200c0da654ef559e648e4b90e0db579/README.md",
+        "https://github.com/1050727345hu-web/Bird_Pandas/blob/82c8bf151200c0da654ef559e648e4b90e0db579/Logic%20Completion%20Framework/LCP_SQL_Test.py"
+      ],
+      "checked": "2026-12-03",
+      "added_on": "2026-12-03",
+      "url": "https://arxiv.org/abs/2601.15728",
+      "code_links": [
+        "https://github.com/1050727345hu-web/Bird_Pandas"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#bird-python",
+      "original": {
+        "id": "bird-python",
+        "title": "Benchmarking Text-to-Python against Text-to-SQL: The Impact of Explicit Logic and Ambiguity",
+        "year": 2026,
+        "publication_status": "arXiv preprint",
+        "primary_url": "https://arxiv.org/abs/2601.15728",
+        "code_url": "https://github.com/1050727345hu-web/Bird_Pandas",
+        "dataset_url": "https://github.com/1050727345hu-web/Bird_Pandas/tree/82c8bf151200c0da654ef559e648e4b90e0db579",
+        "category": "interaction",
+        "scope": "core",
+        "topics": [
+          "clarification",
+          "underspecification",
+          "evaluation",
+          "simulation"
+        ],
+        "summary": "Pairs SQL and pandas reference programs and tests what changes when a model asks a clarification question. A simulated expert sees the reference code and answers the inquiry before final generation. This improves measured accuracy for the reported Qwen models. The comparison tests access to reference-informed advice, while leaving the decision of when to ask untested.",
+        "evidence": [
+          "https://arxiv.org/abs/2601.15728",
+          "https://arxiv.org/pdf/2601.15728v2",
+          "https://github.com/1050727345hu-web/Bird_Pandas/blob/82c8bf151200c0da654ef559e648e4b90e0db579/README.md",
+          "https://github.com/1050727345hu-web/Bird_Pandas/blob/82c8bf151200c0da654ef559e648e4b90e0db579/Logic%20Completion%20Framework/LCP_SQL_Test.py"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/bird-python.md",
+        "added_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "artifact_status": "The author repository lists paired annotations, clarification outputs and scripts. Its table inputs come from upstream BIRD. BIRD-Persona subsequently reused these tasks and added its own paired phrasings."
+      },
+      "work_id": "bird-python"
+    },
+    {
       "id": "clarity-pipeline",
       "name": "CLARITY generation pipeline",
       "kind": "system",
@@ -18366,18 +18654,321 @@
         "checked_on": "2026-12-02"
       },
       "work_id": "mind-the-trap"
+    },
+    {
+      "id": "sede-data",
+      "name": "Stack Exchange Data Explorer (SEDE)",
+      "kind": "benchmark",
+      "year": 2021,
+      "date": "2021",
+      "date_label": "Latest linked paper year",
+      "summary": "Saved T-SQL queries and their user-written titles and optional descriptions over a Stack Exchange schema.",
+      "tags": [
+        "ambiguity",
+        "benchmark-quality",
+        "evaluation",
+        "underspecification"
+      ],
+      "categories": [
+        "ambiguity"
+      ],
+      "evidence": "resource",
+      "status": "Author repository lists training, validation and test JSONL, including original validation/test records alongside the reviewed versions.",
+      "sources": [
+        "https://aclanthology.org/2021.nlp4prog-1.9.pdf",
+        "https://github.com/hirupert/sede/blob/2bf261248feb330889a9e84f74e33ff7df0d6a86/README.md",
+        "https://github.com/hirupert/sede/tree/2bf261248feb330889a9e84f74e33ff7df0d6a86/data/sede"
+      ],
+      "checked": "2026-12-03",
+      "added_on": null,
+      "url": "https://github.com/hirupert/sede/tree/2bf261248feb330889a9e84f74e33ff7df0d6a86/data/sede",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#sede-data",
+      "original": {
+        "id": "sede-data",
+        "name": "Stack Exchange Data Explorer (SEDE)",
+        "kind": "dataset",
+        "paper_ids": [
+          "sede"
+        ],
+        "url": "https://github.com/hirupert/sede/tree/2bf261248feb330889a9e84f74e33ff7df0d6a86/data/sede",
+        "description": "Saved T-SQL queries and their user-written titles and optional descriptions over a Stack Exchange schema.",
+        "protocol": "Human review covers retained development and test examples. Hidden assumptions and underspecification were characterized in a separate 100-pair sample. There is one recorded query per example.",
+        "availability": "Author repository lists training, validation and test JSONL, including original validation/test records alongside the reviewed versions.",
+        "license_note": "Repository software has an Apache-2.0 license. Separate terms for the released query/title pairs were not verified.",
+        "evidence": [
+          "https://aclanthology.org/2021.nlp4prog-1.9.pdf",
+          "https://github.com/hirupert/sede/blob/2bf261248feb330889a9e84f74e33ff7df0d6a86/README.md",
+          "https://github.com/hirupert/sede/tree/2bf261248feb330889a9e84f74e33ff7df0d6a86/data/sede"
+        ],
+        "checked_on": "2026-12-03"
+      },
+      "work_id": "sede"
+    },
+    {
+      "id": "cross-domain-audit-data",
+      "name": "Cross-domain evaluation audit files",
+      "kind": "benchmark",
+      "year": 2023,
+      "date": "2023",
+      "date_label": "Latest linked paper year",
+      "summary": "Author-released judgments for shared Spider model failures, modified Spider references and query collections from a PostgreSQL migration.",
+      "tags": [
+        "ambiguity",
+        "annotation",
+        "benchmark-quality",
+        "evaluation"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "resource",
+      "status": "The pinned repository lists Spider_human_annotation.xlsx, Gold.txt and separate clean/failed query files for Spider, Spider-DK and BIRD.",
+      "sources": [
+        "https://aclanthology.org/2023.emnlp-main.99.pdf",
+        "https://github.com/MohammadrezaPourreza/Evaluating-Cross-Domain-Text-to-SQL-Models-and-Benchmarks/blob/fae1658e843ff8f66c78a541fe9bc817a2be089a/README.md",
+        "https://github.com/MohammadrezaPourreza/Evaluating-Cross-Domain-Text-to-SQL-Models-and-Benchmarks/tree/fae1658e843ff8f66c78a541fe9bc817a2be089a"
+      ],
+      "checked": "2026-12-03",
+      "added_on": null,
+      "url": "https://github.com/MohammadrezaPourreza/Evaluating-Cross-Domain-Text-to-SQL-Models-and-Benchmarks/tree/fae1658e843ff8f66c78a541fe9bc817a2be089a",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#cross-domain-audit-data",
+      "original": {
+        "id": "cross-domain-audit-data",
+        "name": "Cross-domain evaluation audit files",
+        "kind": "dataset",
+        "paper_ids": [
+          "cross-domain-evaluation"
+        ],
+        "url": "https://github.com/MohammadrezaPourreza/Evaluating-Cross-Domain-Text-to-SQL-Models-and-Benchmarks/tree/fae1658e843ff8f66c78a541fe9bc817a2be089a",
+        "description": "Author-released judgments for shared Spider model failures, modified Spider references and query collections from a PostgreSQL migration.",
+        "protocol": "Judgments concern selected failures from two named models. Tie rewrites and migration failures answer separate questions. The released files do not assign ambiguity labels to all benchmark questions.",
+        "availability": "The pinned repository lists Spider_human_annotation.xlsx, Gold.txt and separate clean/failed query files for Spider, Spider-DK and BIRD.",
+        "license_note": "No license file was identified in this author release; upstream benchmark terms were not reassessed.",
+        "evidence": [
+          "https://aclanthology.org/2023.emnlp-main.99.pdf",
+          "https://github.com/MohammadrezaPourreza/Evaluating-Cross-Domain-Text-to-SQL-Models-and-Benchmarks/blob/fae1658e843ff8f66c78a541fe9bc817a2be089a/README.md",
+          "https://github.com/MohammadrezaPourreza/Evaluating-Cross-Domain-Text-to-SQL-Models-and-Benchmarks/tree/fae1658e843ff8f66c78a541fe9bc817a2be089a"
+        ],
+        "checked_on": "2026-12-03"
+      },
+      "work_id": "cross-domain-evaluation"
+    },
+    {
+      "id": "bird-python-data",
+      "name": "BIRD-Python",
+      "kind": "benchmark",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "BIRD dev tasks paired with reviewed SQL and corresponding pandas code, with additional outputs from simulated clarification.",
+      "tags": [
+        "clarification",
+        "evaluation",
+        "simulation",
+        "underspecification"
+      ],
+      "categories": [
+        "interaction"
+      ],
+      "evidence": "resource",
+      "status": "Pinned author tree lists original and verified task files, clarification-enhanced files, and evaluation scripts. Database and CSV inputs are separate dependencies.",
+      "sources": [
+        "https://arxiv.org/pdf/2601.15728v2",
+        "https://github.com/1050727345hu-web/Bird_Pandas/tree/82c8bf151200c0da654ef559e648e4b90e0db579",
+        "https://github.com/1050727345hu-web/Bird_Pandas/blob/82c8bf151200c0da654ef559e648e4b90e0db579/README.md",
+        "https://bird-bench.github.io/"
+      ],
+      "checked": "2026-12-03",
+      "added_on": null,
+      "url": "https://github.com/1050727345hu-web/Bird_Pandas/tree/82c8bf151200c0da654ef559e648e4b90e0db579",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#bird-python-data",
+      "original": {
+        "id": "bird-python-data",
+        "name": "BIRD-Python",
+        "kind": "dataset",
+        "paper_ids": [
+          "bird-python"
+        ],
+        "url": "https://github.com/1050727345hu-web/Bird_Pandas/tree/82c8bf151200c0da654ef559e648e4b90e0db579",
+        "description": "BIRD dev tasks paired with reviewed SQL and corresponding pandas code, with additional outputs from simulated clarification.",
+        "protocol": "The oracle can see the reference program and supply a missing constraint in response to a model question. Use the original benchmark’s protocol when comparing SQL and pandas. BIRD-Persona is a distinct downstream release.",
+        "availability": "Pinned author tree lists original and verified task files, clarification-enhanced files, and evaluation scripts. Database and CSV inputs are separate dependencies.",
+        "license_note": "The pinned project did not identify a separate license for its modified code or paired records. Upstream BIRD states CC BY-SA 4.0; downstream BIRD-Persona has its own access terms.",
+        "evidence": [
+          "https://arxiv.org/pdf/2601.15728v2",
+          "https://github.com/1050727345hu-web/Bird_Pandas/tree/82c8bf151200c0da654ef559e648e4b90e0db579",
+          "https://github.com/1050727345hu-web/Bird_Pandas/blob/82c8bf151200c0da654ef559e648e4b90e0db579/README.md",
+          "https://bird-bench.github.io/"
+        ],
+        "checked_on": "2026-12-03"
+      },
+      "work_id": "bird-python"
+    },
+    {
+      "id": "sede-pcm",
+      "name": "SEDE partial component match evaluator",
+      "kind": "tool",
+      "year": 2021,
+      "date": "2021",
+      "date_label": "Latest linked paper year",
+      "summary": "Scores overlap between elements of the predicted and reference SQL parse trees, grouped by clause.",
+      "tags": [
+        "ambiguity",
+        "benchmark-quality",
+        "evaluation",
+        "underspecification"
+      ],
+      "categories": [
+        "ambiguity"
+      ],
+      "evidence": "resource",
+      "status": "The public repository lists scorer and evaluation code. The README documents a separate JSqlParser service dependency; runtime was not tested.",
+      "sources": [
+        "https://github.com/hirupert/sede/blob/2bf261248feb330889a9e84f74e33ff7df0d6a86/src/metrics/partial_match_eval/evaluate.py",
+        "https://github.com/hirupert/sede/blob/2bf261248feb330889a9e84f74e33ff7df0d6a86/README.md",
+        "https://github.com/hirupert/sede/blob/2bf261248feb330889a9e84f74e33ff7df0d6a86/LICENSE",
+        "https://aclanthology.org/2021.nlp4prog-1.9.pdf"
+      ],
+      "checked": "2026-12-03",
+      "added_on": null,
+      "url": "https://github.com/hirupert/sede/blob/2bf261248feb330889a9e84f74e33ff7df0d6a86/src/metrics/partial_match_eval/evaluate.py",
+      "code_links": [
+        "https://github.com/hirupert/sede/blob/2bf261248feb330889a9e84f74e33ff7df0d6a86/src/metrics/partial_match_eval/evaluate.py"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#sede-pcm",
+      "original": {
+        "id": "sede-pcm",
+        "name": "SEDE partial component match evaluator",
+        "kind": "tool",
+        "paper_ids": [
+          "sede"
+        ],
+        "url": "https://github.com/hirupert/sede/blob/2bf261248feb330889a9e84f74e33ff7df0d6a86/src/metrics/partial_match_eval/evaluate.py",
+        "description": "Scores overlap between elements of the predicted and reference SQL parse trees, grouped by clause.",
+        "protocol": "PCM-F1 gives credit for partially matching clauses. It uses one reference and depends on the parser accepting its SQL dialect.",
+        "availability": "The public repository lists scorer and evaluation code. The README documents a separate JSqlParser service dependency; runtime was not tested.",
+        "license_note": "The repository includes an Apache-2.0 software license. External parser and data terms are separate.",
+        "evidence": [
+          "https://github.com/hirupert/sede/blob/2bf261248feb330889a9e84f74e33ff7df0d6a86/src/metrics/partial_match_eval/evaluate.py",
+          "https://github.com/hirupert/sede/blob/2bf261248feb330889a9e84f74e33ff7df0d6a86/README.md",
+          "https://github.com/hirupert/sede/blob/2bf261248feb330889a9e84f74e33ff7df0d6a86/LICENSE",
+          "https://aclanthology.org/2021.nlp4prog-1.9.pdf"
+        ],
+        "checked_on": "2026-12-03"
+      },
+      "work_id": "sede"
+    },
+    {
+      "id": "bird-python-lcf",
+      "name": "Logic Completion Framework (BIRD-Python)",
+      "kind": "system",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "A simulated analyst answers one clarifying question to help generate the final SQL or pandas solution.",
+      "tags": [
+        "clarification",
+        "evaluation",
+        "simulation",
+        "underspecification"
+      ],
+      "categories": [
+        "interaction"
+      ],
+      "evidence": "resource",
+      "status": "Pinned release contains separate SQL and pandas scripts for the three-phase procedure. The SQL prompt construction was inspected as source; the system was not run.",
+      "sources": [
+        "https://github.com/1050727345hu-web/Bird_Pandas/blob/82c8bf151200c0da654ef559e648e4b90e0db579/Logic%20Completion%20Framework/LCP_SQL_Test.py",
+        "https://github.com/1050727345hu-web/Bird_Pandas/blob/82c8bf151200c0da654ef559e648e4b90e0db579/README.md",
+        "https://arxiv.org/pdf/2601.15728v2"
+      ],
+      "checked": "2026-12-03",
+      "added_on": null,
+      "url": "https://github.com/1050727345hu-web/Bird_Pandas/tree/82c8bf151200c0da654ef559e648e4b90e0db579/Logic%20Completion%20Framework",
+      "code_links": [
+        "https://github.com/1050727345hu-web/Bird_Pandas/tree/82c8bf151200c0da654ef559e648e4b90e0db579/Logic%20Completion%20Framework"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#bird-python-lcf",
+      "original": {
+        "id": "bird-python-lcf",
+        "name": "Logic Completion Framework (BIRD-Python)",
+        "kind": "system",
+        "paper_ids": [
+          "bird-python"
+        ],
+        "url": "https://github.com/1050727345hu-web/Bird_Pandas/tree/82c8bf151200c0da654ef559e648e4b90e0db579/Logic%20Completion%20Framework",
+        "description": "A simulated analyst answers one clarifying question to help generate the final SQL or pandas solution.",
+        "protocol": "The subject model asks a question before generation. The oracle uses gold code to provide natural-language guidance. It is a benchmark-time procedure requiring a known reference.",
+        "availability": "Pinned release contains separate SQL and pandas scripts for the three-phase procedure. The SQL prompt construction was inspected as source; the system was not run.",
+        "license_note": "No software license was verified in the pinned release.",
+        "evidence": [
+          "https://github.com/1050727345hu-web/Bird_Pandas/blob/82c8bf151200c0da654ef559e648e4b90e0db579/Logic%20Completion%20Framework/LCP_SQL_Test.py",
+          "https://github.com/1050727345hu-web/Bird_Pandas/blob/82c8bf151200c0da654ef559e648e4b90e0db579/README.md",
+          "https://arxiv.org/pdf/2601.15728v2"
+        ],
+        "checked_on": "2026-12-03"
+      },
+      "work_id": "bird-python"
+    },
+    {
+      "id": "careful-evaluator",
+      "name": "CAREFUL evaluation harness",
+      "kind": "tool",
+      "year": null,
+      "date": "Undated",
+      "date_label": "Latest linked paper year",
+      "summary": "A PostgreSQL task runner lets an agent request clarification from a scenario-defined simulated user, then grades a final decision to execute or reject the request.",
+      "tags": [],
+      "categories": [],
+      "evidence": "resource",
+      "status": "The pinned public tree includes runner, evaluator and simulated-user source. The README requires task scenarios, reference databases and upstream semantic metadata separately. The task files were not present and a separate author download was not verified.",
+      "sources": [
+        "https://neurips.cc/virtual/2026/poster/139633",
+        "https://github.com/haonanw98/careful-bench/blob/735488389881bdabf3ae8bcd44ec52ba3d43b22c/README.md",
+        "https://github.com/haonanw98/careful-bench/blob/735488389881bdabf3ae8bcd44ec52ba3d43b22c/eval.py",
+        "https://github.com/haonanw98/careful-bench/blob/735488389881bdabf3ae8bcd44ec52ba3d43b22c/LICENSE"
+      ],
+      "checked": "2026-12-03",
+      "added_on": null,
+      "url": "https://github.com/haonanw98/careful-bench/tree/735488389881bdabf3ae8bcd44ec52ba3d43b22c",
+      "code_links": [
+        "https://github.com/haonanw98/careful-bench/tree/735488389881bdabf3ae8bcd44ec52ba3d43b22c"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#careful-evaluator",
+      "original": {
+        "id": "careful-evaluator",
+        "name": "CAREFUL evaluation harness",
+        "kind": "tool",
+        "paper_ids": [],
+        "url": "https://github.com/haonanw98/careful-bench/tree/735488389881bdabf3ae8bcd44ec52ba3d43b22c",
+        "description": "A PostgreSQL task runner lets an agent request clarification from a scenario-defined simulated user, then grades a final decision to execute or reject the request.",
+        "protocol": "The evaluator checks the terminal decision against the scenario’s allowed actions, and successful reads or writes against the expected result or state change. A rejection fails if the agent has already used the write tool. Follow-up answers affect success only when the scenario requires them. The available sources do not give a separate measure of clarification quality.",
+        "availability": "The pinned public tree includes runner, evaluator and simulated-user source. The README requires task scenarios, reference databases and upstream semantic metadata separately. The task files were not present and a separate author download was not verified.",
+        "license_note": "The repository marks the code MIT and states CC BY-SA 4.0 for its task data. Upstream database terms are separate.",
+        "evidence": [
+          "https://neurips.cc/virtual/2026/poster/139633",
+          "https://github.com/haonanw98/careful-bench/blob/735488389881bdabf3ae8bcd44ec52ba3d43b22c/README.md",
+          "https://github.com/haonanw98/careful-bench/blob/735488389881bdabf3ae8bcd44ec52ba3d43b22c/eval.py",
+          "https://github.com/haonanw98/careful-bench/blob/735488389881bdabf3ae8bcd44ec52ba3d43b22c/LICENSE"
+        ],
+        "checked_on": "2026-12-03"
+      },
+      "work_id": "careful-evaluator"
     }
   ],
   "themes": [
     {
       "id": "evaluation",
       "label": "Evaluation",
-      "count": 58
+      "count": 61
     },
     {
       "id": "ambiguity",
       "label": "Ambiguity",
-      "count": 52
+      "count": 54
     },
     {
       "id": "verification",
@@ -18387,7 +18978,7 @@
     {
       "id": "clarification",
       "label": "Clarification",
-      "count": 38
+      "count": 39
     },
     {
       "id": "unanswerability",
@@ -18405,6 +18996,11 @@
       "count": 22
     },
     {
+      "id": "benchmark-quality",
+      "label": "Benchmark quality",
+      "count": 14
+    },
+    {
       "id": "clinical",
       "label": "Clinical",
       "count": 14
@@ -18413,11 +19009,6 @@
       "id": "context",
       "label": "Context",
       "count": 13
-    },
-    {
-      "id": "benchmark-quality",
-      "label": "Benchmark quality",
-      "count": 12
     },
     {
       "id": "human-in-the-loop",
@@ -18440,6 +19031,11 @@
       "count": 10
     },
     {
+      "id": "underspecification",
+      "label": "Underspecification",
+      "count": 10
+    },
+    {
       "id": "error-correction",
       "label": "Error correction",
       "count": 8
@@ -18452,11 +19048,6 @@
     {
       "id": "reinforcement-learning",
       "label": "Reinforcement learning",
-      "count": 8
-    },
-    {
-      "id": "underspecification",
-      "label": "Underspecification",
       "count": 8
     },
     {
@@ -18485,6 +19076,11 @@
       "count": 6
     },
     {
+      "id": "annotation",
+      "label": "Annotation",
+      "count": 5
+    },
+    {
       "id": "constraints",
       "label": "Constraints",
       "count": 5
@@ -18503,11 +19099,6 @@
       "id": "selective-prediction",
       "label": "Selective prediction",
       "count": 5
-    },
-    {
-      "id": "annotation",
-      "label": "Annotation",
-      "count": 4
     },
     {
       "id": "business-semantics",
@@ -18622,6 +19213,11 @@
     {
       "id": "multilingual",
       "label": "Multilingual",
+      "count": 2
+    },
+    {
+      "id": "simulation",
+      "label": "Simulation",
       "count": 2
     },
     {
@@ -18757,11 +19353,6 @@
     {
       "id": "semantic-parsing",
       "label": "Semantic parsing",
-      "count": 1
-    },
-    {
-      "id": "simulation",
-      "label": "Simulation",
       "count": 1
     },
     {
@@ -21253,6 +21844,147 @@
         }
       ],
       "checked_on": "2026-12-02"
+    },
+    {
+      "resource_id": "sede-data",
+      "label": "SEDE",
+      "relevance": "direct",
+      "ambiguity": {
+        "status": "yes",
+        "detail": "The study documents hidden filters and competing interpretations in a sample. The dataset does not enumerate the acceptable readings of each title."
+      },
+      "unanswerability": {
+        "status": "not_targeted",
+        "detail": "No intrinsic-unanswerability or abstention target."
+      },
+      "clarification": {
+        "mode": "not_targeted",
+        "detail": "The paper discusses follow-ups as future use; parameterized queries are not clarification transcripts."
+      },
+      "interaction": {
+        "mode": "static",
+        "detail": "Saved titles/descriptions and SQL from a query log."
+      },
+      "domain": "One Stack Exchange schema and its T-SQL dialect.",
+      "evaluation": "Partial clause-level matching and exact component matching on parseable references.",
+      "data_access": "public_artifacts",
+      "evidence": [
+        {
+          "url": "https://aclanthology.org/2021.nlp4prog-1.9.pdf",
+          "locator": "Sections 3–5, Tables 2–5",
+          "supports": [
+            "ambiguity",
+            "unanswerability",
+            "clarification",
+            "interaction",
+            "domain",
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://github.com/hirupert/sede/blob/2bf261248feb330889a9e84f74e33ff7df0d6a86/README.md",
+          "locator": "Dataset overview and folder navigation",
+          "supports": [
+            "data_access",
+            "domain"
+          ]
+        }
+      ],
+      "checked_on": "2026-12-03"
+    },
+    {
+      "resource_id": "cross-domain-audit-data",
+      "label": "Cross-domain human audit",
+      "relevance": "direct",
+      "ambiguity": {
+        "status": "yes",
+        "detail": "The paper and workbook examine selected model/reference disagreements, including ambiguous schema mappings and tie conventions."
+      },
+      "unanswerability": {
+        "status": "not_targeted",
+        "detail": "No negative-class test of schema answerability."
+      },
+      "clarification": {
+        "mode": "not_targeted",
+        "detail": "Reviewers judge SQL outputs; no user is asked for clarification."
+      },
+      "interaction": {
+        "mode": "static",
+        "detail": "Offline selected-failure judgments and reference rewrites."
+      },
+      "domain": "Spider dev for the human audit; additional query migration files cover Spider-DK and BIRD.",
+      "evaluation": "Origin-blinded manual judgments on the shared-failure set, and a separate comparison of rewritten references.",
+      "data_access": "public_artifacts",
+      "evidence": [
+        {
+          "url": "https://aclanthology.org/2023.emnlp-main.99.pdf",
+          "locator": "Sections 5–6, Figures 1–5 and Tables 1–4",
+          "supports": [
+            "ambiguity",
+            "unanswerability",
+            "clarification",
+            "interaction",
+            "domain",
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://github.com/MohammadrezaPourreza/Evaluating-Cross-Domain-Text-to-SQL-Models-and-Benchmarks/blob/fae1658e843ff8f66c78a541fe9bc817a2be089a/README.md",
+          "locator": "Overview and named annotation files",
+          "supports": [
+            "data_access",
+            "domain"
+          ]
+        }
+      ],
+      "checked_on": "2026-12-03"
+    },
+    {
+      "resource_id": "bird-python-data",
+      "label": "BIRD-Python",
+      "relevance": "direct",
+      "ambiguity": {
+        "status": "yes",
+        "detail": "The paper probes missing logic by generating clarification questions against a single intended program. It does not label alternate readings."
+      },
+      "unanswerability": {
+        "status": "not_targeted",
+        "detail": "No unanswerable-request or refusal target was verified."
+      },
+      "clarification": {
+        "mode": "generated",
+        "detail": "The subject generates the question and a simulated expert answers from the gold program."
+      },
+      "interaction": {
+        "mode": "simulated",
+        "detail": "One clarification exchange precedes generation in the LCF setting. The standard condition omits it."
+      },
+      "domain": "BIRD development databases, with SQL and pandas targets.",
+      "evaluation": "Compares generated outputs against references using a model-based judge and a separate sampled human check.",
+      "data_access": "public_artifacts",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/pdf/2601.15728v2",
+          "locator": "Sections 3–5 and Appendices C and E",
+          "supports": [
+            "ambiguity",
+            "unanswerability",
+            "clarification",
+            "interaction",
+            "domain",
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://github.com/1050727345hu-web/Bird_Pandas/blob/82c8bf151200c0da654ef559e648e4b90e0db579/README.md",
+          "locator": "Project overview, files and data dependencies",
+          "supports": [
+            "data_access",
+            "domain"
+          ]
+        }
+      ],
+      "checked_on": "2026-12-03"
     }
   ]
 }

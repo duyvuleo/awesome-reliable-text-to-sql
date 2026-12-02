@@ -2054,5 +2054,120 @@
       "https://github.com/ahmed-mahran/misqal/blob/77d35e41955f9f3f930c132a9bfb4b623e365eeb/benchmarks/other-benchmarks/README.md"
     ],
     "checked_on": "2026-12-02"
+  },
+  {
+    "id": "sede-data",
+    "name": "Stack Exchange Data Explorer (SEDE)",
+    "kind": "dataset",
+    "paper_ids": [
+      "sede"
+    ],
+    "url": "https://github.com/hirupert/sede/tree/2bf261248feb330889a9e84f74e33ff7df0d6a86/data/sede",
+    "description": "Saved T-SQL queries and their user-written titles and optional descriptions over a Stack Exchange schema.",
+    "protocol": "Human review covers retained development and test examples. Hidden assumptions and underspecification were characterized in a separate 100-pair sample. There is one recorded query per example.",
+    "availability": "Author repository lists training, validation and test JSONL, including original validation/test records alongside the reviewed versions.",
+    "license_note": "Repository software has an Apache-2.0 license. Separate terms for the released query/title pairs were not verified.",
+    "evidence": [
+      "https://aclanthology.org/2021.nlp4prog-1.9.pdf",
+      "https://github.com/hirupert/sede/blob/2bf261248feb330889a9e84f74e33ff7df0d6a86/README.md",
+      "https://github.com/hirupert/sede/tree/2bf261248feb330889a9e84f74e33ff7df0d6a86/data/sede"
+    ],
+    "checked_on": "2026-12-03"
+  },
+  {
+    "id": "cross-domain-audit-data",
+    "name": "Cross-domain evaluation audit files",
+    "kind": "dataset",
+    "paper_ids": [
+      "cross-domain-evaluation"
+    ],
+    "url": "https://github.com/MohammadrezaPourreza/Evaluating-Cross-Domain-Text-to-SQL-Models-and-Benchmarks/tree/fae1658e843ff8f66c78a541fe9bc817a2be089a",
+    "description": "Author-released judgments for shared Spider model failures, modified Spider references and query collections from a PostgreSQL migration.",
+    "protocol": "Judgments concern selected failures from two named models. Tie rewrites and migration failures answer separate questions. The released files do not assign ambiguity labels to all benchmark questions.",
+    "availability": "The pinned repository lists Spider_human_annotation.xlsx, Gold.txt and separate clean/failed query files for Spider, Spider-DK and BIRD.",
+    "license_note": "No license file was identified in this author release; upstream benchmark terms were not reassessed.",
+    "evidence": [
+      "https://aclanthology.org/2023.emnlp-main.99.pdf",
+      "https://github.com/MohammadrezaPourreza/Evaluating-Cross-Domain-Text-to-SQL-Models-and-Benchmarks/blob/fae1658e843ff8f66c78a541fe9bc817a2be089a/README.md",
+      "https://github.com/MohammadrezaPourreza/Evaluating-Cross-Domain-Text-to-SQL-Models-and-Benchmarks/tree/fae1658e843ff8f66c78a541fe9bc817a2be089a"
+    ],
+    "checked_on": "2026-12-03"
+  },
+  {
+    "id": "bird-python-data",
+    "name": "BIRD-Python",
+    "kind": "dataset",
+    "paper_ids": [
+      "bird-python"
+    ],
+    "url": "https://github.com/1050727345hu-web/Bird_Pandas/tree/82c8bf151200c0da654ef559e648e4b90e0db579",
+    "description": "BIRD dev tasks paired with reviewed SQL and corresponding pandas code, with additional outputs from simulated clarification.",
+    "protocol": "The oracle can see the reference program and supply a missing constraint in response to a model question. Use the original benchmark’s protocol when comparing SQL and pandas. BIRD-Persona is a distinct downstream release.",
+    "availability": "Pinned author tree lists original and verified task files, clarification-enhanced files, and evaluation scripts. Database and CSV inputs are separate dependencies.",
+    "license_note": "The pinned project did not identify a separate license for its modified code or paired records. Upstream BIRD states CC BY-SA 4.0; downstream BIRD-Persona has its own access terms.",
+    "evidence": [
+      "https://arxiv.org/pdf/2601.15728v2",
+      "https://github.com/1050727345hu-web/Bird_Pandas/tree/82c8bf151200c0da654ef559e648e4b90e0db579",
+      "https://github.com/1050727345hu-web/Bird_Pandas/blob/82c8bf151200c0da654ef559e648e4b90e0db579/README.md",
+      "https://bird-bench.github.io/"
+    ],
+    "checked_on": "2026-12-03"
+  },
+  {
+    "id": "sede-pcm",
+    "name": "SEDE partial component match evaluator",
+    "kind": "tool",
+    "paper_ids": [
+      "sede"
+    ],
+    "url": "https://github.com/hirupert/sede/blob/2bf261248feb330889a9e84f74e33ff7df0d6a86/src/metrics/partial_match_eval/evaluate.py",
+    "description": "Scores overlap between elements of the predicted and reference SQL parse trees, grouped by clause.",
+    "protocol": "PCM-F1 gives credit for partially matching clauses. It uses one reference and depends on the parser accepting its SQL dialect.",
+    "availability": "The public repository lists scorer and evaluation code. The README documents a separate JSqlParser service dependency; runtime was not tested.",
+    "license_note": "The repository includes an Apache-2.0 software license. External parser and data terms are separate.",
+    "evidence": [
+      "https://github.com/hirupert/sede/blob/2bf261248feb330889a9e84f74e33ff7df0d6a86/src/metrics/partial_match_eval/evaluate.py",
+      "https://github.com/hirupert/sede/blob/2bf261248feb330889a9e84f74e33ff7df0d6a86/README.md",
+      "https://github.com/hirupert/sede/blob/2bf261248feb330889a9e84f74e33ff7df0d6a86/LICENSE",
+      "https://aclanthology.org/2021.nlp4prog-1.9.pdf"
+    ],
+    "checked_on": "2026-12-03"
+  },
+  {
+    "id": "bird-python-lcf",
+    "name": "Logic Completion Framework (BIRD-Python)",
+    "kind": "system",
+    "paper_ids": [
+      "bird-python"
+    ],
+    "url": "https://github.com/1050727345hu-web/Bird_Pandas/tree/82c8bf151200c0da654ef559e648e4b90e0db579/Logic%20Completion%20Framework",
+    "description": "A simulated analyst answers one clarifying question to help generate the final SQL or pandas solution.",
+    "protocol": "The subject model asks a question before generation. The oracle uses gold code to provide natural-language guidance. It is a benchmark-time procedure requiring a known reference.",
+    "availability": "Pinned release contains separate SQL and pandas scripts for the three-phase procedure. The SQL prompt construction was inspected as source; the system was not run.",
+    "license_note": "No software license was verified in the pinned release.",
+    "evidence": [
+      "https://github.com/1050727345hu-web/Bird_Pandas/blob/82c8bf151200c0da654ef559e648e4b90e0db579/Logic%20Completion%20Framework/LCP_SQL_Test.py",
+      "https://github.com/1050727345hu-web/Bird_Pandas/blob/82c8bf151200c0da654ef559e648e4b90e0db579/README.md",
+      "https://arxiv.org/pdf/2601.15728v2"
+    ],
+    "checked_on": "2026-12-03"
+  },
+  {
+    "id": "careful-evaluator",
+    "name": "CAREFUL evaluation harness",
+    "kind": "tool",
+    "paper_ids": [],
+    "url": "https://github.com/haonanw98/careful-bench/tree/735488389881bdabf3ae8bcd44ec52ba3d43b22c",
+    "description": "A PostgreSQL task runner lets an agent request clarification from a scenario-defined simulated user, then grades a final decision to execute or reject the request.",
+    "protocol": "The evaluator checks the terminal decision against the scenario’s allowed actions, and successful reads or writes against the expected result or state change. A rejection fails if the agent has already used the write tool. Follow-up answers affect success only when the scenario requires them. The available sources do not give a separate measure of clarification quality.",
+    "availability": "The pinned public tree includes runner, evaluator and simulated-user source. The README requires task scenarios, reference databases and upstream semantic metadata separately. The task files were not present and a separate author download was not verified.",
+    "license_note": "The repository marks the code MIT and states CC BY-SA 4.0 for its task data. Upstream database terms are separate.",
+    "evidence": [
+      "https://neurips.cc/virtual/2026/poster/139633",
+      "https://github.com/haonanw98/careful-bench/blob/735488389881bdabf3ae8bcd44ec52ba3d43b22c/README.md",
+      "https://github.com/haonanw98/careful-bench/blob/735488389881bdabf3ae8bcd44ec52ba3d43b22c/eval.py",
+      "https://github.com/haonanw98/careful-bench/blob/735488389881bdabf3ae8bcd44ec52ba3d43b22c/LICENSE"
+    ],
+    "checked_on": "2026-12-03"
   }
 ]
