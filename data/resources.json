@@ -173,13 +173,14 @@
     "url": "https://github.com/wbbeyourself/DTE",
     "description": "Detects and localizes ambiguous or unanswerable question spans and produces explanations.",
     "protocol": "Weakly supervised detection and explanation with counterfactual examples; distinct from complete conversational intent repair.",
-    "availability": "Public source and usage instructions inspected; not executed or independently reproduced.",
+    "availability": "The pinned repository lists model, training and inference source. NoisySP is distributed through a separate author-linked data archive. File contents and runtime behavior were not independently tested.",
     "license_note": "License not verified; consult the resource and any upstream data terms before reuse.",
     "evidence": [
       "https://github.com/wbbeyourself/DTE",
-      "https://aclanthology.org/2023.findings-acl.352/"
+      "https://aclanthology.org/2023.findings-acl.352/",
+      "https://github.com/wbbeyourself/DTE/blob/60634e5b24a0b3722df1e8c300a46817643b1e6f/README.md"
     ],
-    "checked_on": "2026-10-22"
+    "checked_on": "2026-12-04"
   },
   {
     "id": "intentsql-system",
@@ -2169,5 +2170,61 @@
       "https://github.com/haonanw98/careful-bench/blob/735488389881bdabf3ae8bcd44ec52ba3d43b22c/LICENSE"
     ],
     "checked_on": "2026-12-03"
+  },
+  {
+    "id": "precise-java",
+    "name": "PRECISE Java reimplementation (Everling)",
+    "kind": "system",
+    "paper_ids": [
+      "precise-replication"
+    ],
+    "url": "https://github.com/everling/PRECISE/tree/658bf99d05dbb909143ef5c7039316bd6cec779a",
+    "description": "Independent Java implementation of lexical and syntactic mapping from natural-language questions to SQL, with a GeoQuery lexicon and test interface.",
+    "protocol": "The reported initial evaluation counts multiple distinct SQL interpretations as unanswered. This artifact is associated with the independent replication, distinct from the original University of Washington implementation.",
+    "availability": "Pinned v0.1 source, GUI and lexicon are visible. The README lists external Stanford parser models and WordNet. The public revision predates the v2 report; no outcome for the later repair was verified.",
+    "license_note": "The repository lists GPL-2.0 for its software. Terms for the external dependencies are separate.",
+    "evidence": [
+      "https://github.com/everling/PRECISE/blob/658bf99d05dbb909143ef5c7039316bd6cec779a/README.md",
+      "https://github.com/everling/PRECISE/blob/658bf99d05dbb909143ef5c7039316bd6cec779a/LICENSE",
+      "https://arxiv.org/pdf/1508.01306v2"
+    ],
+    "checked_on": "2026-12-04"
+  },
+  {
+    "id": "gym-text2sql-clarification",
+    "name": "Text-to-SQL Clarification Engine (MySQL gym prototype)",
+    "kind": "system",
+    "paper_ids": [],
+    "url": "https://github.com/AbdulMuhaiminKhan/text2sql-clarification-engine/tree/244a86be20264c52e1b05c58120c976746ddb2bf",
+    "description": "An LLM checks a gym analytics request against the MySQL schema and domain notes, and can ask up to two multiple-choice questions before producing SQL.",
+    "protocol": "The 20-case fixture contains ten clear and ten ambiguous requests. For a flagged ambiguous request the runner supplies the same scripted answer to each follow-up. Asking on a clear item counts as a miss. Scoring requires the same row count but permits extra output columns, so a pass establishes only the runner’s result criterion.",
+    "availability": "Public release includes engine source, a CLI, fixtures, evaluation code and author-reported results. The README reports 9/10 ambiguous cases correct in its latest run; it does not independently validate that each follow-up was useful. No execution was reproduced.",
+    "license_note": "The repository declares MIT for the software.",
+    "evidence": [
+      "https://github.com/AbdulMuhaiminKhan/text2sql-clarification-engine/blob/244a86be20264c52e1b05c58120c976746ddb2bf/README.md",
+      "https://github.com/AbdulMuhaiminKhan/text2sql-clarification-engine/blob/244a86be20264c52e1b05c58120c976746ddb2bf/text2sql/engine.py",
+      "https://github.com/AbdulMuhaiminKhan/text2sql-clarification-engine/blob/244a86be20264c52e1b05c58120c976746ddb2bf/eval/run_eval.py",
+      "https://github.com/AbdulMuhaiminKhan/text2sql-clarification-engine/blob/244a86be20264c52e1b05c58120c976746ddb2bf/LICENSE"
+    ],
+    "checked_on": "2026-12-04"
+  },
+  {
+    "id": "noisysp-data",
+    "name": "NoisySP",
+    "kind": "dataset",
+    "paper_ids": [
+      "dte-noisysp"
+    ],
+    "url": "https://github.com/wbbeyourself/DTE/blob/60634e5b24a0b3722df1e8c300a46817643b1e6f/README.md",
+    "description": "Counterfactual variants of WikiSQL and SQL-annotated WikiTableQuestions used to detect ambiguous and unanswerable spans before SQL generation.",
+    "protocol": "Changing a schema can leave several plausible column mappings or remove the column the request needs. The paper reports about 23,000 generated problematic examples. Its broader taxonomy also includes cases beyond these two main synthesis mechanisms.",
+    "availability": "The pinned author README links a separate data.zip archive; the public Google Drive landing page was confirmed. The Git repository’s data directory contains only a placeholder. Archive contents and split counts were not independently inspected.",
+    "license_note": "No licensing statement specific to the archive, or repository-level software license, was identified in the inspected release.",
+    "evidence": [
+      "https://aclanthology.org/2023.findings-acl.352.pdf",
+      "https://github.com/wbbeyourself/DTE/blob/60634e5b24a0b3722df1e8c300a46817643b1e6f/README.md",
+      "https://drive.google.com/file/d/1iucIjvQ7K1X5hxHdtmWhOWORmAVhUVEV/view?usp=sharing"
+    ],
+    "checked_on": "2026-12-04"
   }
 ]

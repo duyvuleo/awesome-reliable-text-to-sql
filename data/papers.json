@@ -549,7 +549,7 @@
     "publication_status": "Findings of ACL 2023",
     "primary_url": "https://aclanthology.org/2023.findings-acl.352/",
     "code_url": "https://github.com/wbbeyourself/DTE",
-    "dataset_url": "https://github.com/wbbeyourself/DTE",
+    "dataset_url": "https://drive.google.com/file/d/1iucIjvQ7K1X5hxHdtmWhOWORmAVhUVEV/view?usp=sharing",
     "topics": [
       "ambiguity",
       "unanswerability",
@@ -562,12 +562,14 @@
     "evidence": [
       "https://aclanthology.org/2023.findings-acl.352/",
       "https://aclanthology.org/2023.findings-acl.352.pdf",
-      "https://github.com/wbbeyourself/DTE"
+      "https://github.com/wbbeyourself/DTE",
+      "https://github.com/wbbeyourself/DTE/blob/60634e5b24a0b3722df1e8c300a46817643b1e6f/README.md",
+      "https://drive.google.com/file/d/1iucIjvQ7K1X5hxHdtmWhOWORmAVhUVEV/view?usp=sharing"
     ],
-    "checked_on": "2026-11-09",
+    "checked_on": "2026-12-04",
     "category": "ambiguity",
     "source_depth": "full-text-reviewed",
-    "artifact_status": "Artifact execution and independent reproduction were not assessed.",
+    "artifact_status": "Training and inference source are visible. The author README links a separate data.zip download; the tracked data directory contains only a placeholder. The landing page was verified, but archive contents and data licensing were not independently checked.",
     "added_on": "2026-10-22",
     "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/dte-noisysp.md"
   },
@@ -4188,5 +4190,90 @@
     "added_on": "2026-12-03",
     "checked_on": "2026-12-03",
     "artifact_status": "The author repository lists paired annotations, clarification outputs and scripts. Its table inputs come from upstream BIRD. BIRD-Persona subsequently reused these tasks and added its own paired phrasings."
+  },
+  {
+    "id": "precise-iui",
+    "title": "Towards a Theory of Natural Language Interfaces to Databases",
+    "year": 2003,
+    "publication_status": "ACM IUI 2003, pp. 149–157, DOI 10.1145/604045.604070",
+    "primary_url": "https://turing.cs.washington.edu/papers/nli-iui03.pdf",
+    "code_url": null,
+    "dataset_url": null,
+    "category": "ambiguity",
+    "scope": "core",
+    "topics": [
+      "ambiguity",
+      "clarification",
+      "semantic-parsing",
+      "interaction"
+    ],
+    "summary": "PRECISE maps words to database elements under lexical and syntactic constraints. A unique interpretation yields SQL, multiple inequivalent interpretations prompt a choice, and no valid mapping prompts a paraphrase. Its guarantee is relative to the modeled lexicon and attachments. The paper reports precision among answered questions, without measuring whether users successfully resolved the others.",
+    "evidence": [
+      "https://turing.cs.washington.edu/papers/nli-iui03.pdf",
+      "https://api.crossref.org/works/10.1145/604045.604070",
+      "https://projectsweb.cs.washington.edu/research/nli/"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/precise-iui.md",
+    "added_on": "2026-12-04",
+    "checked_on": "2026-12-04",
+    "artifact_status": "The authors describe an implemented system and their university project page identifies both PRECISE papers. A distribution or license for their original software was not verified. The independent Java implementation is cataloged with the 2015 report."
+  },
+  {
+    "id": "precise-coling",
+    "title": "Modern Natural Language Interfaces to Databases: Composing Statistical Parsing with Semantic Tractability",
+    "year": 2004,
+    "publication_status": "COLING 2004, pp. 141–147",
+    "primary_url": "https://aclanthology.org/C04-1021/",
+    "code_url": null,
+    "dataset_url": null,
+    "category": "ambiguity",
+    "scope": "core",
+    "topics": [
+      "ambiguity",
+      "semantic-parsing",
+      "schema-linking",
+      "evaluation"
+    ],
+    "summary": "Extends PRECISE with a statistical parser, domain-specific tagger training and semantic rules that repair syntactic attachments. On 448 context-independent ATIS questions the combined method includes the correct SQL among its outputs for 94.0%. Choosing just one interpretation scores about 89%. The comparison evaluates automatic interpretation and does not measure a clarification conversation.",
+    "evidence": [
+      "https://aclanthology.org/C04-1021/",
+      "https://aclanthology.org/C04-1021.pdf",
+      "https://projectsweb.cs.washington.edu/research/nli/"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/precise-coling.md",
+    "added_on": "2026-12-04",
+    "checked_on": "2026-12-04",
+    "artifact_status": "Uses the PRECISE system previously described at IUI. The project page lists both publications. Neither a separate system release nor a new ATIS benchmark was verified."
+  },
+  {
+    "id": "precise-replication",
+    "title": "Replication and Generalization of PRECISE",
+    "year": 2015,
+    "publication_status": "arXiv research report, v2",
+    "primary_url": "https://arxiv.org/abs/1508.01306",
+    "code_url": "https://github.com/everling/PRECISE",
+    "dataset_url": null,
+    "category": "ambiguity",
+    "scope": "core",
+    "topics": [
+      "ambiguity",
+      "abstention",
+      "semantic-parsing",
+      "evaluation"
+    ],
+    "summary": "An independent Java reimplementation returned a single, manually accepted SQL interpretation for 162 of 448 evaluated GeoQuery questions. Multiple distinct outputs counted as unanswered. The lexicon, supported grammar and scoring differ from the original evaluations. A later revision reports a repair to the implementation but gives no completed evaluation of that repair.",
+    "evidence": [
+      "https://arxiv.org/abs/1508.01306",
+      "https://arxiv.org/pdf/1508.01306v2",
+      "https://github.com/everling/PRECISE/blob/658bf99d05dbb909143ef5c7039316bd6cec779a/README.md",
+      "https://www.diva-portal.org/smash/get/diva2%3A811351/FULLTEXT01.pdf"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/precise-replication.md",
+    "added_on": "2026-12-04",
+    "checked_on": "2026-12-04",
+    "artifact_status": "The public Java v0.1 repository includes source and a GeoQuery lexicon; its public revision predates the revised report. The thesis provides fuller evaluation details for the same study. No software was run or later repaired version independently verified."
   }
 ]

@@ -6,7 +6,7 @@
 
 Source-located reading notes and explicit full-text access gaps. Completed notes cover the paper body, methods, results and available appendices. These readings are not independent reproductions or guarantees that a paper's claims are correct.
 
-Coverage: **143 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
+Coverage: **146 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
 
 Each note identifies the exact version, material read, remaining access gaps and source locations. Missing access is not evidence that a scientific claim is false.
 
@@ -158,4 +158,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2019 | [Model-based Interactive Semantic Parsing: A Unified Framework and A Text-to-SQL Case Study](notes/misp.md) | Full paper read |
 | 2019 | [SParC: Cross-Domain Semantic Parsing in Context](notes/sparc.md) | Full paper read |
 | 2018 | [DialSQL: Dialogue Based Structured Query Generation](notes/dialsql.md) | Full paper read |
+| 2015 | [Replication and Generalization of PRECISE](notes/precise-replication.md) | Full paper read |
 | 2014 | [Constructing an Interactive Natural Language Interface for Relational Databases](notes/nalir.md) | Full paper read |
+| 2004 | [Modern Natural Language Interfaces to Databases: Composing Statistical Parsing with Semantic Tractability](notes/precise-coling.md) | Full paper read |
+| 2003 | [Towards a Theory of Natural Language Interfaces to Databases](notes/precise-iui.md) | Full paper read |

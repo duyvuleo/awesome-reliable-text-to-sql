@@ -3461,6 +3461,103 @@
     ]
   },
   {
+    "paper_id": "precise-coling",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-04",
+    "source_url": "https://aclanthology.org/C04-1021.pdf",
+    "version": "COLING 2004 proceedings, seven pages, pp. 141–147.",
+    "coverage": "Read Sections 1–6, Figure 1 and both result tables. No appendix is present.",
+    "unread": [],
+    "problem": "A lexical mapping can be semantically appropriate yet lost because a general-purpose parser attaches a phrase to the wrong part of the question.",
+    "method": "The authors combine statistical parsing with database constraints. Semantic type restrictions can reattach a phrase such as a date to a flight rather than a city. They also retrain a tagger using 150 hand-tagged ATIS questions.",
+    "evaluation": "Parser configurations are compared on 448 context-independent ATIS questions. Scores distinguish the correct SQL appearing in the set of interpretations from being correct when the system must output one SQL query.",
+    "findings": "Correct-set inclusion rises from 61.9% with the original parser to 89.7% with attachment repair, 92.4% with retraining alone, and 94.0% with both. Manually corrected parses give 95.8% on the same inclusion criterion.",
+    "limitations": "The questions were cleaned and the lexicon was augmented manually. The forced-single combined score differs slightly between Table 1 (89.2%) and Table 2/prose (89.1%). The formal guarantees assume adequate lexical and attachment information.",
+    "relevance": "Shows how fixing parser errors changes coverage without demonstrating that ambiguity was resolved by a user. Domain-specific ATIS results belong to this paper; earlier non-ATIS results are reused.",
+    "claims": [
+      {
+        "claim": "Does 94.0% mean the system independently chose the right interpretation?",
+        "evidence": "Table 1 credits the system when the correct SQL appears among the returned interpretations. The separate forced-single score is approximately 89%.",
+        "locator": "Section 4 and Tables 1–2",
+        "disposition": "Report candidate-set inclusion and single-choice accuracy separately. The paper provides no interactive clarification success rate."
+      },
+      {
+        "claim": "Is the reported 95.8% a general upper bound on answerability?",
+        "evidence": "The manually corrected parser condition is evaluated on a cleaned, context-independent air-travel set using the authors’ tractability criterion.",
+        "locator": "Sections 2–4 and Table 1",
+        "disposition": "This is a result for a particular lexicon, parsing setup and set of questions. It does not classify what the underlying database could answer under arbitrary wording."
+      }
+    ]
+  },
+  {
+    "paper_id": "precise-iui",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-04",
+    "source_url": "https://turing.cs.washington.edu/papers/nli-iui03.pdf",
+    "version": "IUI 2003 proceedings article, nine pages, pp. 149–157.",
+    "coverage": "Read Sections 1–9, Figures 1–7 and Table 1 of the author-hosted paper. Checked the publication identity against ACM-deposited metadata.",
+    "unread": [],
+    "problem": "How can a database interface recognize a subset of natural-language questions for which it can return a valid interpretation, and handle the remaining cases explicitly?",
+    "method": "Tokenization, lexical matches to relations, attributes and values, and syntactic attachments constrain a matching problem. The system constructs SQL for surviving interpretations, checks equivalence and can offer the user a choice between inequivalent mappings.",
+    "evaluation": "The evaluation uses independently collected questions in restaurant, geography and jobs domains, plus a second set of 70 questions per domain. The authors distinguish precision on answered questions from the fraction of inputs they can handle.",
+    "findings": "Table 1 reports tractability on 97% of restaurant questions, 77.5% of geography questions and 88% of jobs questions in the Mooney collection. The authors report 100% precision among answered questions in the tested settings.",
+    "limitations": "Soundness and completeness concern the paper’s formally defined class for a given lexicon and attachment function. Missing vocabulary, unsupported operations and unavailable data can all prevent a mapping. No measured clarification completion rate is supplied.",
+    "relevance": "An early explicit distinction between a unique mapping, several mappings the user can choose between, and a question the system cannot parse.",
+    "claims": [
+      {
+        "claim": "What is guaranteed by enumerating the mappings?",
+        "evidence": "Theorem 1 and its corollary condition the result on the formal definition of a tractable question, the supplied lexicon and attachment information.",
+        "locator": "Sections 5–5.1, Theorem 1 and Corollary 1",
+        "disposition": "A guarantee about valid mappings does not identify the speaker’s intent when more than one interpretation survives."
+      },
+      {
+        "claim": "Does reported perfect precision mean every question was answered correctly?",
+        "evidence": "The paper reports both answered-question precision and the fraction of all questions handled. Section 4.6 describes offering a choice when a phrase can map in different ways. Section 6 does not report dialogue success after the choice or paraphrase request.",
+        "locator": "Sections 4.6 and 6, Table 1 and Figures 5–7",
+        "disposition": "Keep conditional precision, coverage and actual user resolution separate."
+      }
+    ]
+  },
+  {
+    "paper_id": "precise-replication",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-04",
+    "source_url": "https://arxiv.org/pdf/1508.01306v2",
+    "version": "arXiv:1508.01306v2, 2 September 2015, five pages.",
+    "coverage": "Read the revised report and checked the associated degree project's evaluation discussion. The v2 note distinguishes the original experiment from a later repaired implementation.",
+    "unread": [],
+    "problem": "How well does an independent implementation recover the earlier precision and coverage claims under an explicit formalization?",
+    "method": "The authors reconstruct lexicon matching, syntactic attachment constraints and SQL generation in Java. They configure a GeoQuery lexicon and exclude some operations. Outputs were assessed manually; cases with distinct SQL alternatives were counted as unanswered.",
+    "evaluation": "The evaluated filtered GeoQuery set has 448 questions, despite a conflicting intermediate figure of 442 in Section 4. The reported answer and nonanswer counts sum to 448. This is a different set from the 448 ATIS questions in the COLING paper.",
+    "findings": "The initial implementation answered 162 questions with no single answer judged incorrect. Of 286 nonanswers, 89 produced multiple distinct interpretations. Other nonanswers included lexical, tokenization and mapping failures.",
+    "limitations": "The protocol has manual lexicon and attachment choices, manual correctness judgments, and no execution-based equivalence evaluation. The v2 report describes a repair after consultation with an original author; the revised evaluation was unfinished.",
+    "relevance": "Shows why refusing to choose among candidate parses can preserve observed precision while coverage falls. Multiple generated mappings do not establish that the user’s question was inherently ambiguous.",
+    "claims": [
+      {
+        "claim": "Is the 162/448 result a direct repeat of the IUI coverage calculation?",
+        "evidence": "The independent GeoQuery study counts multiple distinct translations as unanswered. IUI counts one or more interpretations when reporting tractability; the lexicons and data selection also differ.",
+        "locator": "Sections 2–4 and 6; degree project evaluation; IUI Section 6",
+        "disposition": "Compare the operational criteria before comparing percentages. The common study name does not make these matched experiments."
+      },
+      {
+        "claim": "Do these outcomes apply to the repaired implementation?",
+        "evidence": "The v2 opening note describes subsequent lexicon-related changes and an unfinished evaluation. The quantitative table and conclusion concern the initial experiment.",
+        "locator": "v2 opening note and Sections 4–6",
+        "disposition": "The released implementation and original results are documented. No new accuracy or coverage number for the repair was verified."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Degree project describing the same implementation and evaluation",
+        "url": "https://www.diva-portal.org/smash/get/diva2%3A811351/FULLTEXT01.pdf"
+      },
+      {
+        "label": "Pinned Java implementation",
+        "url": "https://github.com/everling/PRECISE/tree/658bf99d05dbb909143ef5c7039316bd6cec779a"
+      }
+    ]
+  },
+  {
     "paper_id": "premisesql",
     "status": "full-text-reviewed",
     "reviewed_on": "2026-11-09",

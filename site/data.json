@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-03",
-  "updated": "2026-12-03",
+  "checked": "2026-12-04",
+  "updated": "2026-12-04",
   "repository": "https://github.com/duyvuleo/awesome-reliable-text-to-sql",
   "counts": {
-    "paper": 147,
-    "system": 31,
+    "paper": 150,
+    "system": 33,
     "tool": 32,
-    "benchmark": 49
+    "benchmark": 50
   },
   "categories": {
     "ambiguity": "Ambiguity and multiple interpretations",
@@ -3682,7 +3682,8 @@
       "summary": "Uses SQL-derived weak supervision to label problematic question spans, ground concepts and generate template explanations. Its six-category taxonomy is broader than NoisySP synthesis, which mainly creates column ambiguity and missing-column cases. Commercial evaluation uses failed requests; ordinary-query SQL tests are separate, and no complete clarification-to-SQL policy is established.",
       "entry_ids": [
         "dte-noisysp",
-        "dte-system"
+        "dte-system",
+        "noisysp-data"
       ],
       "themes": [
         "ambiguity",
@@ -3694,6 +3695,7 @@
         "ambiguity"
       ],
       "kinds": [
+        "benchmark",
         "paper",
         "system"
       ],
@@ -4047,6 +4049,34 @@
       ]
     },
     {
+      "id": "precise-replication",
+      "name": "Replication and Generalization of PRECISE",
+      "date": "2015",
+      "year": 2015,
+      "kind": "paper",
+      "summary": "An independent Java reimplementation returned a single, manually accepted SQL interpretation for 162 of 448 evaluated GeoQuery questions. Multiple distinct outputs counted as unanswered. The lexicon, supported grammar and scoring differ from the original evaluations. A later revision reports a repair to the implementation but gives no completed evaluation of that repair.",
+      "entry_ids": [
+        "precise-replication",
+        "precise-java"
+      ],
+      "themes": [
+        "abstention",
+        "ambiguity",
+        "evaluation",
+        "semantic-parsing"
+      ],
+      "categories": [
+        "ambiguity"
+      ],
+      "kinds": [
+        "paper",
+        "system"
+      ],
+      "years": [
+        2015
+      ]
+    },
+    {
       "id": "nalir",
       "name": "Constructing an Interactive Natural Language Interface for Relational Databases",
       "date": "2014",
@@ -4069,6 +4099,58 @@
       ],
       "years": [
         2014
+      ]
+    },
+    {
+      "id": "precise-coling",
+      "name": "Modern Natural Language Interfaces to Databases: Composing Statistical Parsing with Semantic Tractability",
+      "date": "2004",
+      "year": 2004,
+      "kind": "paper",
+      "summary": "Extends PRECISE with a statistical parser, domain-specific tagger training and semantic rules that repair syntactic attachments. On 448 context-independent ATIS questions the combined method includes the correct SQL among its outputs for 94.0%. Choosing just one interpretation scores about 89%. The comparison evaluates automatic interpretation and does not measure a clarification conversation.",
+      "entry_ids": [
+        "precise-coling"
+      ],
+      "themes": [
+        "ambiguity",
+        "evaluation",
+        "schema-linking",
+        "semantic-parsing"
+      ],
+      "categories": [
+        "ambiguity"
+      ],
+      "kinds": [
+        "paper"
+      ],
+      "years": [
+        2004
+      ]
+    },
+    {
+      "id": "precise-iui",
+      "name": "Towards a Theory of Natural Language Interfaces to Databases",
+      "date": "2003",
+      "year": 2003,
+      "kind": "paper",
+      "summary": "PRECISE maps words to database elements under lexical and syntactic constraints. A unique interpretation yields SQL, multiple inequivalent interpretations prompt a choice, and no valid mapping prompts a paraphrase. Its guarantee is relative to the modeled lexicon and attachments. The paper reports precision among answered questions, without measuring whether users successfully resolved the others.",
+      "entry_ids": [
+        "precise-iui"
+      ],
+      "themes": [
+        "ambiguity",
+        "clarification",
+        "interaction",
+        "semantic-parsing"
+      ],
+      "categories": [
+        "ambiguity"
+      ],
+      "kinds": [
+        "paper"
+      ],
+      "years": [
+        2003
       ]
     },
     {
@@ -4148,6 +4230,23 @@
       "summary": "Semantic-model-backed SQL generation API with a documented alternative-question response when ambiguity prevents SQL generation.",
       "entry_ids": [
         "snowflake-cortex-analyst"
+      ],
+      "themes": [],
+      "categories": [],
+      "kinds": [
+        "system"
+      ],
+      "years": []
+    },
+    {
+      "id": "gym-text2sql-clarification",
+      "name": "Text-to-SQL Clarification Engine (MySQL gym prototype)",
+      "date": "Undated",
+      "year": null,
+      "kind": "system",
+      "summary": "An LLM checks a gym analytics request against the MySQL schema and domain notes, and can ask up to two multiple-choice questions before producing SQL.",
+      "entry_ids": [
+        "gym-text2sql-clarification"
       ],
       "themes": [],
       "categories": [],
@@ -5361,13 +5460,15 @@
         "ambiguity"
       ],
       "evidence": "Findings of ACL 2023",
-      "status": "Artifact execution and independent reproduction were not assessed.",
+      "status": "Training and inference source are visible. The author README links a separate data.zip download; the tracked data directory contains only a placeholder. The landing page was verified, but archive contents and data licensing were not independently checked.",
       "sources": [
         "https://aclanthology.org/2023.findings-acl.352/",
         "https://aclanthology.org/2023.findings-acl.352.pdf",
-        "https://github.com/wbbeyourself/DTE"
+        "https://github.com/wbbeyourself/DTE",
+        "https://github.com/wbbeyourself/DTE/blob/60634e5b24a0b3722df1e8c300a46817643b1e6f/README.md",
+        "https://drive.google.com/file/d/1iucIjvQ7K1X5hxHdtmWhOWORmAVhUVEV/view?usp=sharing"
       ],
-      "checked": "2026-11-09",
+      "checked": "2026-12-04",
       "added_on": "2026-10-22",
       "url": "https://aclanthology.org/2023.findings-acl.352/",
       "code_links": [
@@ -5381,7 +5482,7 @@
         "publication_status": "Findings of ACL 2023",
         "primary_url": "https://aclanthology.org/2023.findings-acl.352/",
         "code_url": "https://github.com/wbbeyourself/DTE",
-        "dataset_url": "https://github.com/wbbeyourself/DTE",
+        "dataset_url": "https://drive.google.com/file/d/1iucIjvQ7K1X5hxHdtmWhOWORmAVhUVEV/view?usp=sharing",
         "topics": [
           "ambiguity",
           "unanswerability",
@@ -5394,12 +5495,14 @@
         "evidence": [
           "https://aclanthology.org/2023.findings-acl.352/",
           "https://aclanthology.org/2023.findings-acl.352.pdf",
-          "https://github.com/wbbeyourself/DTE"
+          "https://github.com/wbbeyourself/DTE",
+          "https://github.com/wbbeyourself/DTE/blob/60634e5b24a0b3722df1e8c300a46817643b1e6f/README.md",
+          "https://drive.google.com/file/d/1iucIjvQ7K1X5hxHdtmWhOWORmAVhUVEV/view?usp=sharing"
         ],
-        "checked_on": "2026-11-09",
+        "checked_on": "2026-12-04",
         "category": "ambiguity",
         "source_depth": "full-text-reviewed",
-        "artifact_status": "Artifact execution and independent reproduction were not assessed.",
+        "artifact_status": "Training and inference source are visible. The author README links a separate data.zip download; the tracked data directory contains only a placeholder. The landing page was verified, but archive contents and data licensing were not independently checked.",
         "added_on": "2026-10-22",
         "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/dte-noisysp.md"
       },
@@ -13157,6 +13260,187 @@
       "work_id": "bird-python"
     },
     {
+      "id": "precise-iui",
+      "name": "Towards a Theory of Natural Language Interfaces to Databases",
+      "kind": "paper",
+      "year": 2003,
+      "date": "2003",
+      "date_label": "Publication year",
+      "summary": "PRECISE maps words to database elements under lexical and syntactic constraints. A unique interpretation yields SQL, multiple inequivalent interpretations prompt a choice, and no valid mapping prompts a paraphrase. Its guarantee is relative to the modeled lexicon and attachments. The paper reports precision among answered questions, without measuring whether users successfully resolved the others.",
+      "tags": [
+        "ambiguity",
+        "clarification",
+        "semantic-parsing",
+        "interaction"
+      ],
+      "categories": [
+        "ambiguity"
+      ],
+      "evidence": "ACM IUI 2003, pp. 149–157, DOI 10.1145/604045.604070",
+      "status": "The authors describe an implemented system and their university project page identifies both PRECISE papers. A distribution or license for their original software was not verified. The independent Java implementation is cataloged with the 2015 report.",
+      "sources": [
+        "https://turing.cs.washington.edu/papers/nli-iui03.pdf",
+        "https://api.crossref.org/works/10.1145/604045.604070",
+        "https://projectsweb.cs.washington.edu/research/nli/"
+      ],
+      "checked": "2026-12-04",
+      "added_on": "2026-12-04",
+      "url": "https://turing.cs.washington.edu/papers/nli-iui03.pdf",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#precise-iui",
+      "original": {
+        "id": "precise-iui",
+        "title": "Towards a Theory of Natural Language Interfaces to Databases",
+        "year": 2003,
+        "publication_status": "ACM IUI 2003, pp. 149–157, DOI 10.1145/604045.604070",
+        "primary_url": "https://turing.cs.washington.edu/papers/nli-iui03.pdf",
+        "code_url": null,
+        "dataset_url": null,
+        "category": "ambiguity",
+        "scope": "core",
+        "topics": [
+          "ambiguity",
+          "clarification",
+          "semantic-parsing",
+          "interaction"
+        ],
+        "summary": "PRECISE maps words to database elements under lexical and syntactic constraints. A unique interpretation yields SQL, multiple inequivalent interpretations prompt a choice, and no valid mapping prompts a paraphrase. Its guarantee is relative to the modeled lexicon and attachments. The paper reports precision among answered questions, without measuring whether users successfully resolved the others.",
+        "evidence": [
+          "https://turing.cs.washington.edu/papers/nli-iui03.pdf",
+          "https://api.crossref.org/works/10.1145/604045.604070",
+          "https://projectsweb.cs.washington.edu/research/nli/"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/precise-iui.md",
+        "added_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "artifact_status": "The authors describe an implemented system and their university project page identifies both PRECISE papers. A distribution or license for their original software was not verified. The independent Java implementation is cataloged with the 2015 report."
+      },
+      "work_id": "precise-iui"
+    },
+    {
+      "id": "precise-coling",
+      "name": "Modern Natural Language Interfaces to Databases: Composing Statistical Parsing with Semantic Tractability",
+      "kind": "paper",
+      "year": 2004,
+      "date": "2004",
+      "date_label": "Publication year",
+      "summary": "Extends PRECISE with a statistical parser, domain-specific tagger training and semantic rules that repair syntactic attachments. On 448 context-independent ATIS questions the combined method includes the correct SQL among its outputs for 94.0%. Choosing just one interpretation scores about 89%. The comparison evaluates automatic interpretation and does not measure a clarification conversation.",
+      "tags": [
+        "ambiguity",
+        "semantic-parsing",
+        "schema-linking",
+        "evaluation"
+      ],
+      "categories": [
+        "ambiguity"
+      ],
+      "evidence": "COLING 2004, pp. 141–147",
+      "status": "Uses the PRECISE system previously described at IUI. The project page lists both publications. Neither a separate system release nor a new ATIS benchmark was verified.",
+      "sources": [
+        "https://aclanthology.org/C04-1021/",
+        "https://aclanthology.org/C04-1021.pdf",
+        "https://projectsweb.cs.washington.edu/research/nli/"
+      ],
+      "checked": "2026-12-04",
+      "added_on": "2026-12-04",
+      "url": "https://aclanthology.org/C04-1021/",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#precise-coling",
+      "original": {
+        "id": "precise-coling",
+        "title": "Modern Natural Language Interfaces to Databases: Composing Statistical Parsing with Semantic Tractability",
+        "year": 2004,
+        "publication_status": "COLING 2004, pp. 141–147",
+        "primary_url": "https://aclanthology.org/C04-1021/",
+        "code_url": null,
+        "dataset_url": null,
+        "category": "ambiguity",
+        "scope": "core",
+        "topics": [
+          "ambiguity",
+          "semantic-parsing",
+          "schema-linking",
+          "evaluation"
+        ],
+        "summary": "Extends PRECISE with a statistical parser, domain-specific tagger training and semantic rules that repair syntactic attachments. On 448 context-independent ATIS questions the combined method includes the correct SQL among its outputs for 94.0%. Choosing just one interpretation scores about 89%. The comparison evaluates automatic interpretation and does not measure a clarification conversation.",
+        "evidence": [
+          "https://aclanthology.org/C04-1021/",
+          "https://aclanthology.org/C04-1021.pdf",
+          "https://projectsweb.cs.washington.edu/research/nli/"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/precise-coling.md",
+        "added_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "artifact_status": "Uses the PRECISE system previously described at IUI. The project page lists both publications. Neither a separate system release nor a new ATIS benchmark was verified."
+      },
+      "work_id": "precise-coling"
+    },
+    {
+      "id": "precise-replication",
+      "name": "Replication and Generalization of PRECISE",
+      "kind": "paper",
+      "year": 2015,
+      "date": "2015",
+      "date_label": "Publication year",
+      "summary": "An independent Java reimplementation returned a single, manually accepted SQL interpretation for 162 of 448 evaluated GeoQuery questions. Multiple distinct outputs counted as unanswered. The lexicon, supported grammar and scoring differ from the original evaluations. A later revision reports a repair to the implementation but gives no completed evaluation of that repair.",
+      "tags": [
+        "ambiguity",
+        "abstention",
+        "semantic-parsing",
+        "evaluation"
+      ],
+      "categories": [
+        "ambiguity"
+      ],
+      "evidence": "arXiv research report, v2",
+      "status": "The public Java v0.1 repository includes source and a GeoQuery lexicon; its public revision predates the revised report. The thesis provides fuller evaluation details for the same study. No software was run or later repaired version independently verified.",
+      "sources": [
+        "https://arxiv.org/abs/1508.01306",
+        "https://arxiv.org/pdf/1508.01306v2",
+        "https://github.com/everling/PRECISE/blob/658bf99d05dbb909143ef5c7039316bd6cec779a/README.md",
+        "https://www.diva-portal.org/smash/get/diva2%3A811351/FULLTEXT01.pdf"
+      ],
+      "checked": "2026-12-04",
+      "added_on": "2026-12-04",
+      "url": "https://arxiv.org/abs/1508.01306",
+      "code_links": [
+        "https://github.com/everling/PRECISE"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#precise-replication",
+      "original": {
+        "id": "precise-replication",
+        "title": "Replication and Generalization of PRECISE",
+        "year": 2015,
+        "publication_status": "arXiv research report, v2",
+        "primary_url": "https://arxiv.org/abs/1508.01306",
+        "code_url": "https://github.com/everling/PRECISE",
+        "dataset_url": null,
+        "category": "ambiguity",
+        "scope": "core",
+        "topics": [
+          "ambiguity",
+          "abstention",
+          "semantic-parsing",
+          "evaluation"
+        ],
+        "summary": "An independent Java reimplementation returned a single, manually accepted SQL interpretation for 162 of 448 evaluated GeoQuery questions. Multiple distinct outputs counted as unanswered. The lexicon, supported grammar and scoring differ from the original evaluations. A later revision reports a repair to the implementation but gives no completed evaluation of that repair.",
+        "evidence": [
+          "https://arxiv.org/abs/1508.01306",
+          "https://arxiv.org/pdf/1508.01306v2",
+          "https://github.com/everling/PRECISE/blob/658bf99d05dbb909143ef5c7039316bd6cec779a/README.md",
+          "https://www.diva-portal.org/smash/get/diva2%3A811351/FULLTEXT01.pdf"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/precise-replication.md",
+        "added_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "artifact_status": "The public Java v0.1 repository includes source and a GeoQuery lexicon; its public revision predates the revised report. The thesis provides fuller evaluation details for the same study. No software was run or later repaired version independently verified."
+      },
+      "work_id": "precise-replication"
+    },
+    {
       "id": "clarity-pipeline",
       "name": "CLARITY generation pipeline",
       "kind": "system",
@@ -13626,12 +13910,13 @@
         "ambiguity"
       ],
       "evidence": "resource",
-      "status": "Public source and usage instructions inspected; not executed or independently reproduced.",
+      "status": "The pinned repository lists model, training and inference source. NoisySP is distributed through a separate author-linked data archive. File contents and runtime behavior were not independently tested.",
       "sources": [
         "https://github.com/wbbeyourself/DTE",
-        "https://aclanthology.org/2023.findings-acl.352/"
+        "https://aclanthology.org/2023.findings-acl.352/",
+        "https://github.com/wbbeyourself/DTE/blob/60634e5b24a0b3722df1e8c300a46817643b1e6f/README.md"
       ],
-      "checked": "2026-10-22",
+      "checked": "2026-12-04",
       "added_on": null,
       "url": "https://github.com/wbbeyourself/DTE",
       "code_links": [
@@ -13648,13 +13933,14 @@
         "url": "https://github.com/wbbeyourself/DTE",
         "description": "Detects and localizes ambiguous or unanswerable question spans and produces explanations.",
         "protocol": "Weakly supervised detection and explanation with counterfactual examples; distinct from complete conversational intent repair.",
-        "availability": "Public source and usage instructions inspected; not executed or independently reproduced.",
+        "availability": "The pinned repository lists model, training and inference source. NoisySP is distributed through a separate author-linked data archive. File contents and runtime behavior were not independently tested.",
         "license_note": "License not verified; consult the resource and any upstream data terms before reuse.",
         "evidence": [
           "https://github.com/wbbeyourself/DTE",
-          "https://aclanthology.org/2023.findings-acl.352/"
+          "https://aclanthology.org/2023.findings-acl.352/",
+          "https://github.com/wbbeyourself/DTE/blob/60634e5b24a0b3722df1e8c300a46817643b1e6f/README.md"
         ],
-        "checked_on": "2026-10-22"
+        "checked_on": "2026-12-04"
       },
       "work_id": "dte-noisysp"
     },
@@ -18957,18 +19243,166 @@
         "checked_on": "2026-12-03"
       },
       "work_id": "careful-evaluator"
+    },
+    {
+      "id": "precise-java",
+      "name": "PRECISE Java reimplementation (Everling)",
+      "kind": "system",
+      "year": 2015,
+      "date": "2015",
+      "date_label": "Latest linked paper year",
+      "summary": "Independent Java implementation of lexical and syntactic mapping from natural-language questions to SQL, with a GeoQuery lexicon and test interface.",
+      "tags": [
+        "abstention",
+        "ambiguity",
+        "evaluation",
+        "semantic-parsing"
+      ],
+      "categories": [
+        "ambiguity"
+      ],
+      "evidence": "resource",
+      "status": "Pinned v0.1 source, GUI and lexicon are visible. The README lists external Stanford parser models and WordNet. The public revision predates the v2 report; no outcome for the later repair was verified.",
+      "sources": [
+        "https://github.com/everling/PRECISE/blob/658bf99d05dbb909143ef5c7039316bd6cec779a/README.md",
+        "https://github.com/everling/PRECISE/blob/658bf99d05dbb909143ef5c7039316bd6cec779a/LICENSE",
+        "https://arxiv.org/pdf/1508.01306v2"
+      ],
+      "checked": "2026-12-04",
+      "added_on": null,
+      "url": "https://github.com/everling/PRECISE/tree/658bf99d05dbb909143ef5c7039316bd6cec779a",
+      "code_links": [
+        "https://github.com/everling/PRECISE/tree/658bf99d05dbb909143ef5c7039316bd6cec779a"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#precise-java",
+      "original": {
+        "id": "precise-java",
+        "name": "PRECISE Java reimplementation (Everling)",
+        "kind": "system",
+        "paper_ids": [
+          "precise-replication"
+        ],
+        "url": "https://github.com/everling/PRECISE/tree/658bf99d05dbb909143ef5c7039316bd6cec779a",
+        "description": "Independent Java implementation of lexical and syntactic mapping from natural-language questions to SQL, with a GeoQuery lexicon and test interface.",
+        "protocol": "The reported initial evaluation counts multiple distinct SQL interpretations as unanswered. This artifact is associated with the independent replication, distinct from the original University of Washington implementation.",
+        "availability": "Pinned v0.1 source, GUI and lexicon are visible. The README lists external Stanford parser models and WordNet. The public revision predates the v2 report; no outcome for the later repair was verified.",
+        "license_note": "The repository lists GPL-2.0 for its software. Terms for the external dependencies are separate.",
+        "evidence": [
+          "https://github.com/everling/PRECISE/blob/658bf99d05dbb909143ef5c7039316bd6cec779a/README.md",
+          "https://github.com/everling/PRECISE/blob/658bf99d05dbb909143ef5c7039316bd6cec779a/LICENSE",
+          "https://arxiv.org/pdf/1508.01306v2"
+        ],
+        "checked_on": "2026-12-04"
+      },
+      "work_id": "precise-replication"
+    },
+    {
+      "id": "gym-text2sql-clarification",
+      "name": "Text-to-SQL Clarification Engine (MySQL gym prototype)",
+      "kind": "system",
+      "year": null,
+      "date": "Undated",
+      "date_label": "Latest linked paper year",
+      "summary": "An LLM checks a gym analytics request against the MySQL schema and domain notes, and can ask up to two multiple-choice questions before producing SQL.",
+      "tags": [],
+      "categories": [],
+      "evidence": "resource",
+      "status": "Public release includes engine source, a CLI, fixtures, evaluation code and author-reported results. The README reports 9/10 ambiguous cases correct in its latest run; it does not independently validate that each follow-up was useful. No execution was reproduced.",
+      "sources": [
+        "https://github.com/AbdulMuhaiminKhan/text2sql-clarification-engine/blob/244a86be20264c52e1b05c58120c976746ddb2bf/README.md",
+        "https://github.com/AbdulMuhaiminKhan/text2sql-clarification-engine/blob/244a86be20264c52e1b05c58120c976746ddb2bf/text2sql/engine.py",
+        "https://github.com/AbdulMuhaiminKhan/text2sql-clarification-engine/blob/244a86be20264c52e1b05c58120c976746ddb2bf/eval/run_eval.py",
+        "https://github.com/AbdulMuhaiminKhan/text2sql-clarification-engine/blob/244a86be20264c52e1b05c58120c976746ddb2bf/LICENSE"
+      ],
+      "checked": "2026-12-04",
+      "added_on": null,
+      "url": "https://github.com/AbdulMuhaiminKhan/text2sql-clarification-engine/tree/244a86be20264c52e1b05c58120c976746ddb2bf",
+      "code_links": [
+        "https://github.com/AbdulMuhaiminKhan/text2sql-clarification-engine/tree/244a86be20264c52e1b05c58120c976746ddb2bf"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#gym-text2sql-clarification",
+      "original": {
+        "id": "gym-text2sql-clarification",
+        "name": "Text-to-SQL Clarification Engine (MySQL gym prototype)",
+        "kind": "system",
+        "paper_ids": [],
+        "url": "https://github.com/AbdulMuhaiminKhan/text2sql-clarification-engine/tree/244a86be20264c52e1b05c58120c976746ddb2bf",
+        "description": "An LLM checks a gym analytics request against the MySQL schema and domain notes, and can ask up to two multiple-choice questions before producing SQL.",
+        "protocol": "The 20-case fixture contains ten clear and ten ambiguous requests. For a flagged ambiguous request the runner supplies the same scripted answer to each follow-up. Asking on a clear item counts as a miss. Scoring requires the same row count but permits extra output columns, so a pass establishes only the runner’s result criterion.",
+        "availability": "Public release includes engine source, a CLI, fixtures, evaluation code and author-reported results. The README reports 9/10 ambiguous cases correct in its latest run; it does not independently validate that each follow-up was useful. No execution was reproduced.",
+        "license_note": "The repository declares MIT for the software.",
+        "evidence": [
+          "https://github.com/AbdulMuhaiminKhan/text2sql-clarification-engine/blob/244a86be20264c52e1b05c58120c976746ddb2bf/README.md",
+          "https://github.com/AbdulMuhaiminKhan/text2sql-clarification-engine/blob/244a86be20264c52e1b05c58120c976746ddb2bf/text2sql/engine.py",
+          "https://github.com/AbdulMuhaiminKhan/text2sql-clarification-engine/blob/244a86be20264c52e1b05c58120c976746ddb2bf/eval/run_eval.py",
+          "https://github.com/AbdulMuhaiminKhan/text2sql-clarification-engine/blob/244a86be20264c52e1b05c58120c976746ddb2bf/LICENSE"
+        ],
+        "checked_on": "2026-12-04"
+      },
+      "work_id": "gym-text2sql-clarification"
+    },
+    {
+      "id": "noisysp-data",
+      "name": "NoisySP",
+      "kind": "benchmark",
+      "year": 2023,
+      "date": "2023",
+      "date_label": "Latest linked paper year",
+      "summary": "Counterfactual variants of WikiSQL and SQL-annotated WikiTableQuestions used to detect ambiguous and unanswerable spans before SQL generation.",
+      "tags": [
+        "ambiguity",
+        "benchmark",
+        "detection",
+        "explanation",
+        "unanswerability"
+      ],
+      "categories": [
+        "ambiguity"
+      ],
+      "evidence": "resource",
+      "status": "The pinned author README links a separate data.zip archive; the public Google Drive landing page was confirmed. The Git repository’s data directory contains only a placeholder. Archive contents and split counts were not independently inspected.",
+      "sources": [
+        "https://aclanthology.org/2023.findings-acl.352.pdf",
+        "https://github.com/wbbeyourself/DTE/blob/60634e5b24a0b3722df1e8c300a46817643b1e6f/README.md",
+        "https://drive.google.com/file/d/1iucIjvQ7K1X5hxHdtmWhOWORmAVhUVEV/view?usp=sharing"
+      ],
+      "checked": "2026-12-04",
+      "added_on": null,
+      "url": "https://github.com/wbbeyourself/DTE/blob/60634e5b24a0b3722df1e8c300a46817643b1e6f/README.md",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#noisysp-data",
+      "original": {
+        "id": "noisysp-data",
+        "name": "NoisySP",
+        "kind": "dataset",
+        "paper_ids": [
+          "dte-noisysp"
+        ],
+        "url": "https://github.com/wbbeyourself/DTE/blob/60634e5b24a0b3722df1e8c300a46817643b1e6f/README.md",
+        "description": "Counterfactual variants of WikiSQL and SQL-annotated WikiTableQuestions used to detect ambiguous and unanswerable spans before SQL generation.",
+        "protocol": "Changing a schema can leave several plausible column mappings or remove the column the request needs. The paper reports about 23,000 generated problematic examples. Its broader taxonomy also includes cases beyond these two main synthesis mechanisms.",
+        "availability": "The pinned author README links a separate data.zip archive; the public Google Drive landing page was confirmed. The Git repository’s data directory contains only a placeholder. Archive contents and split counts were not independently inspected.",
+        "license_note": "No licensing statement specific to the archive, or repository-level software license, was identified in the inspected release.",
+        "evidence": [
+          "https://aclanthology.org/2023.findings-acl.352.pdf",
+          "https://github.com/wbbeyourself/DTE/blob/60634e5b24a0b3722df1e8c300a46817643b1e6f/README.md",
+          "https://drive.google.com/file/d/1iucIjvQ7K1X5hxHdtmWhOWORmAVhUVEV/view?usp=sharing"
+        ],
+        "checked_on": "2026-12-04"
+      },
+      "work_id": "dte-noisysp"
     }
   ],
   "themes": [
     {
       "id": "evaluation",
       "label": "Evaluation",
-      "count": 61
+      "count": 63
     },
     {
       "id": "ambiguity",
       "label": "Ambiguity",
-      "count": 54
+      "count": 57
     },
     {
       "id": "verification",
@@ -18978,7 +19412,7 @@
     {
       "id": "clarification",
       "label": "Clarification",
-      "count": 39
+      "count": 40
     },
     {
       "id": "unanswerability",
@@ -18988,7 +19422,7 @@
     {
       "id": "abstention",
       "label": "Abstention",
-      "count": 25
+      "count": 26
     },
     {
       "id": "uncertainty",
@@ -19011,13 +19445,13 @@
       "count": 13
     },
     {
-      "id": "human-in-the-loop",
-      "label": "Human in the loop",
-      "count": 11
-    },
-    {
       "id": "schema-linking",
       "label": "Schema linking",
+      "count": 12
+    },
+    {
+      "id": "human-in-the-loop",
+      "label": "Human in the loop",
       "count": 11
     },
     {
@@ -19121,8 +19555,18 @@
       "count": 4
     },
     {
+      "id": "interaction",
+      "label": "Interaction",
+      "count": 4
+    },
+    {
       "id": "natural-language-feedback",
       "label": "Natural language feedback",
+      "count": 4
+    },
+    {
+      "id": "semantic-parsing",
+      "label": "Semantic parsing",
       "count": 4
     },
     {
@@ -19133,11 +19577,6 @@
     {
       "id": "detection",
       "label": "Detection",
-      "count": 3
-    },
-    {
-      "id": "interaction",
-      "label": "Interaction",
       "count": 3
     },
     {
@@ -19348,11 +19787,6 @@
     {
       "id": "semantic-drift",
       "label": "Semantic drift",
-      "count": 1
-    },
-    {
-      "id": "semantic-parsing",
-      "label": "Semantic parsing",
       "count": 1
     },
     {
@@ -21985,6 +22419,52 @@
         }
       ],
       "checked_on": "2026-12-03"
+    },
+    {
+      "resource_id": "noisysp-data",
+      "label": "NoisySP",
+      "relevance": "direct",
+      "ambiguity": {
+        "status": "yes",
+        "detail": "Counterfactual columns create competing schema mappings. Annotators checked candidate columns for test examples."
+      },
+      "unanswerability": {
+        "status": "yes",
+        "detail": "The synthesis creates missing-column cases relative to a modified schema. Other unanswerability categories in the paper’s taxonomy are not all generated this way."
+      },
+      "clarification": {
+        "mode": "not_targeted",
+        "detail": "The study detects, locates and explains problematic spans. It supplies no user-reply or repaired-SQL evaluation for this dataset."
+      },
+      "interaction": {
+        "mode": "static",
+        "detail": "Fixed question and table-schema variants are processed before parsing."
+      },
+      "domain": "WikiSQL and SQL-annotated WikiTableQuestions, with synthetic changes to table schemas.",
+      "evaluation": "Problematic-question detection, span localization and explanation. Ordinary-query SQL experiments and a sample of failed commercial requests are separate from the synthetic benchmark.",
+      "data_access": "author_download",
+      "evidence": [
+        {
+          "url": "https://aclanthology.org/2023.findings-acl.352.pdf",
+          "locator": "Sections 2–5, Tables 1–3 and Appendix C",
+          "supports": [
+            "ambiguity",
+            "unanswerability",
+            "clarification",
+            "interaction",
+            "domain",
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://github.com/wbbeyourself/DTE/blob/60634e5b24a0b3722df1e8c300a46817643b1e6f/README.md",
+          "locator": "Data Preparation; linked data.zip landing page",
+          "supports": [
+            "data_access"
+          ]
+        }
+      ],
+      "checked_on": "2026-12-04"
     }
   ]
 }

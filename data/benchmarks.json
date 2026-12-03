@@ -2539,5 +2539,51 @@
       }
     ],
     "checked_on": "2026-12-03"
+  },
+  {
+    "resource_id": "noisysp-data",
+    "label": "NoisySP",
+    "relevance": "direct",
+    "ambiguity": {
+      "status": "yes",
+      "detail": "Counterfactual columns create competing schema mappings. Annotators checked candidate columns for test examples."
+    },
+    "unanswerability": {
+      "status": "yes",
+      "detail": "The synthesis creates missing-column cases relative to a modified schema. Other unanswerability categories in the paper’s taxonomy are not all generated this way."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "The study detects, locates and explains problematic spans. It supplies no user-reply or repaired-SQL evaluation for this dataset."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "Fixed question and table-schema variants are processed before parsing."
+    },
+    "domain": "WikiSQL and SQL-annotated WikiTableQuestions, with synthetic changes to table schemas.",
+    "evaluation": "Problematic-question detection, span localization and explanation. Ordinary-query SQL experiments and a sample of failed commercial requests are separate from the synthetic benchmark.",
+    "data_access": "author_download",
+    "evidence": [
+      {
+        "url": "https://aclanthology.org/2023.findings-acl.352.pdf",
+        "locator": "Sections 2–5, Tables 1–3 and Appendix C",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/wbbeyourself/DTE/blob/60634e5b24a0b3722df1e8c300a46817643b1e6f/README.md",
+        "locator": "Data Preparation; linked data.zip landing page",
+        "supports": [
+          "data_access"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-04"
   }
 ]

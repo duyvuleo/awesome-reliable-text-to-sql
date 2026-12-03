@@ -1,5 +1,7 @@
 # Search records
 
+- [2026-12-04: PRECISE studies, clarification prototypes and NoisySP](2026-12-04.md)
+
 - [2026-12-03: real query logs, reference disagreements and simulated clarification](2026-12-03.md)
 
 - [2026-12-02: confidence gates, SQL proofs and underspecified requests](2026-12-02.md)

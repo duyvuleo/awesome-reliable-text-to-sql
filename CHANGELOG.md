@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-04
+
+- Added three full-paper readings on the original PRECISE system, its ATIS parser study, and an independent GeoQuery reimplementation. The notes distinguish coverage, inclusion of the correct SQL among candidates, and correctness when just one answer is returned.
+- Added two systems and the NoisySP benchmark. Updated the existing DTE paper and system with verified data-access details. The collection now contains 150 papers, 65 systems/tools and 50 dataset/benchmark entries.
+
 ## 2026-12-03
 
 - Added three complete readings on naturally underspecified Stack Exchange queries, human review of cross-domain benchmark disagreements and BIRD-Python’s reference-informed clarification protocol. The collection now includes 147 papers.
