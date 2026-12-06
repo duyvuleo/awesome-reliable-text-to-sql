@@ -5,27 +5,27 @@
     "relevance": "direct",
     "ambiguity": {
       "status": "yes",
-      "detail": "Structural, mapping, vagueness and knowledge-related categories."
+      "detail": "A retained ambiguous question has two hidden interpretations with different reference results on its source database."
     },
     "unanswerability": {
       "status": "yes",
-      "detail": "Schema, external-knowledge and improper-question cases retained after council attempts fail; not formal impossibility proofs."
+      "detail": "Cases include missing information and improper requests. Unanswerability is operationally screened by a model council."
     },
     "clarification": {
       "mode": "generated",
-      "detail": "Agent asks clarification questions during evaluation."
+      "detail": "The evaluated system generates its own clarifying question. There are separate immediate-response and advance-intent controls."
     },
     "interaction": {
       "mode": "simulated",
-      "detail": "Style-aware council users with hidden knowledge; no vague/incorrect replies or intent changes. On benchmark-unanswerable items, the user simulator refuses clarification requests, independently of the evaluated agent’s behavior."
+      "detail": "A style-conditioned simulated user may supply hidden information in response to a relevant question. An unanswerable scenario has a fixed refusal response to clarification attempts."
     },
-    "domain": "Cross-domain; BIRD and Spider",
-    "evaluation": "Recognition/classification, relaxed execution matching including column supersets, council-judged feedback, and AIR measuring termination rather than correctness.",
-    "data_access": "release_unverified",
+    "domain": "11 BIRD development databases and 11 Spider databases (nine train and two test). The main pools count each interpretation separately.",
+    "evaluation": "Recognition, category classification, SQL execution and council-graded feedback. Separate controls examine strict resolution of paired interpretations, generic refusals and extra-column matches. AIR measures whether the system stops after a relevant reply.",
+    "data_access": "public_artifacts",
     "evidence": [
       {
-        "url": "https://arxiv.org/html/2607.23340v1",
-        "locator": "Sections 3, 5.1-5.3 and 7.1; model-council labels do not prove unanswerability",
+        "url": "https://arxiv.org/pdf/2607.23340v2",
+        "locator": "Sections 3–6; Appendices C–F and J–K",
         "supports": [
           "ambiguity",
           "unanswerability",
@@ -36,30 +36,23 @@
         ]
       },
       {
-        "url": "https://arxiv.org/abs/2607.23340",
-        "locator": "Official artifact page and access instructions; files were not executed.",
+        "url": "https://huggingface.co/datasets/giosullutrone/ABISS-BIRD/blob/f3dcbe4221a30ecfb254877effbf988eaa07376d/README.md",
+        "locator": "Release contents and question/result inventory",
         "supports": [
+          "domain",
           "data_access"
         ]
       },
       {
-        "url": "https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction",
-        "locator": "Official repository release contents and README; distinguish generation code or placeholders from a benchmark data download.",
+        "url": "https://huggingface.co/datasets/giosullutrone/ABISS-Spider/blob/fe708582aad66808d764174e9f44b4160100aa79/README.md",
+        "locator": "Release contents, Spider splits and question/result inventory",
         "supports": [
+          "domain",
           "data_access"
-        ]
-      },
-      {
-        "url": "https://arxiv.org/pdf/2607.23340v1",
-        "locator": "All 17 PDF pages: Sections 1-7.1, Appendices A-D, Tables 1-10, figure captions and references; Figure 2 and Tables 4-6 visually checked.",
-        "supports": [
-          "unanswerability",
-          "interaction",
-          "evaluation"
         ]
       }
     ],
-    "checked_on": "2026-11-09"
+    "checked_on": "2026-12-07"
   },
   {
     "resource_id": "ambiqt-data",
@@ -2585,5 +2578,52 @@
       }
     ],
     "checked_on": "2026-12-04"
+  },
+  {
+    "resource_id": "spider-utran",
+    "label": "SpiderUTran",
+    "relevance": "direct",
+    "ambiguity": {
+      "status": "not_targeted",
+      "detail": "Ambiguity is one motivating failure type, but the evaluated confusion spans are generated through question and schema perturbations and do not enumerate multiple valid readings."
+    },
+    "unanswerability": {
+      "status": "yes",
+      "detail": "Schema-relative translatability and confusion spans are supervised using synthetic changes, including deletion of a referenced field."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "The paper describes clarification, but the released benchmark’s detector targets are class and span; no real-user outcome is scored."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "Fixed augmented Spider question/schema examples."
+    },
+    "domain": "Spider cross-domain schemas, with perturbed training and development examples.",
+    "evaluation": "Translatability classification accuracy, span accuracy and span F1. The separate original Spider SQL result is not a repair-success metric.",
+    "data_access": "author_download",
+    "evidence": [
+      {
+        "url": "https://aclanthology.org/2020.acl-demos.24.pdf",
+        "locator": "Section 3.2.1, Section 4 Tables 1–3 and Appendix A.1",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/salesforce/TabularSemanticParsing/blob/5392244bb993fc4956e7ae373a0408f5e719cce3/src/trans_checker/README.md",
+        "locator": "Download UTran-SQL (Spider) Dataset",
+        "supports": [
+          "data_access",
+          "domain"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-07"
   }
 ]

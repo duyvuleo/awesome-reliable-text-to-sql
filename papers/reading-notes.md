@@ -6,7 +6,7 @@
 
 Source-located reading notes and explicit full-text access gaps. Completed notes cover the paper body, methods, results and available appendices. These readings are not independent reproductions or guarantees that a paper's claims are correct.
 
-Coverage: **146 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
+Coverage: **148 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
 
 Each note identifies the exact version, material read, remaining access gaps and source locations. Missing access is not evidence that a scientific claim is false.
 
@@ -90,6 +90,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [Sports Agent: A Self-Evolving System for Conversational Data Analytics](notes/sports-agent.md) | Full paper read |
 | 2026 | [SpotIt+: Verification-based Text-to-SQL Evaluation with Database Constraints](notes/spotit-plus.md) | Full paper read |
 | 2026 | [SpotIt: Evaluating Text-to-SQL Evaluation with Formal Verification](notes/spotit.md) | Full paper read |
+| 2026 | [SQLConsensus: Confidence Estimation in Text-to-SQL from Structural and Execution Agreement](notes/sqlconsensus.md) | Full paper read |
 | 2026 | [SQLoom: Set-Contrastive Learning of Syntactic, Semantic, and Logical Dependencies for Text-to-SQL](notes/sqloom.md) | Full paper read |
 | 2026 | [SQLStructEval: Structural Evaluation of LLM Text-to-SQL Generation](notes/sqlstructeval.md) | Full paper read |
 | 2026 | [STRATOS: Bridging the Symbolic-to-Numeric Gap in Spatio-Temporal Text-to-SQL for Meteorological Data](notes/stratos.md) | Full paper read |
@@ -151,6 +152,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2021 | [NL-EDIT: Correcting Semantic Parse Errors through Natural Language Interaction](notes/nl-edit.md) | Full paper read |
 | 2021 | [Text-to-SQL in the Wild: A Naturally-Occurring Dataset Based on Stack Exchange Data](notes/sede.md) | Full paper read |
 | 2020 | [Did You Ask a Good Question? A Cross-Domain Question Intention Classification Benchmark for Text-to-SQL](notes/triagesql.md) | Full paper read |
+| 2020 | [Photon: A Robust Cross-Domain Text-to-SQL System](notes/photon.md) | Full paper read |
 | 2020 | [Semantic Evaluation for Text-to-SQL with Distilled Test Suites](notes/test-suites.md) | Full paper read |
 | 2020 | [Speak to your Parser: Interactive Text-to-SQL with Natural Language Feedback](notes/splash.md) | Full paper read |
 | 2020 | [“What Do You Mean by That?” A Parser-Independent Interactive Approach for Enhancing Text-to-SQL](notes/piia.md) | Full paper read |

@@ -446,22 +446,23 @@
   },
   {
     "id": "abiss-data",
-    "name": "ABISS benchmark design",
+    "name": "ABISS-BIRD and ABISS-Spider",
     "kind": "dataset",
     "paper_ids": [
       "abiss"
     ],
-    "url": "https://arxiv.org/abs/2607.23340",
-    "description": "Describes generation of ambiguous/unanswerable questions and a multi-turn environment with style-aware simulated users.",
-    "protocol": "Balanced category subsets with optional oracle/predicted labels, three clarification turns plus a final response, relaxed execution matching and council-judged feedback. AIR measures next-turn termination after relevant feedback, not SQL correctness.",
-    "availability": "Paper-described benchmark; linked author repository says COMING SOON and has no data or implementation visible.",
-    "license_note": "Dataset license unverified; placeholder repository's MIT file does not establish dataset terms.",
+    "url": "https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction/blob/d69d7f2db1ba9ebed0bc2e4e003acc1b96e72fcf/README.md#reproduce-the-paper",
+    "description": "Generated BIRD- and Spider-based questions for interactive evaluation of answerable, ambiguous and unanswerable requests. A hidden interpretation can define a different expected SQL result for the same wording.",
+    "protocol": "Ten systems were evaluated on balanced subsets of 988 BIRD and 1,066 Spider interpretation records. A system can ask a simulated user, answer with SQL or give feedback. AIR measures termination after a relevant reply. Individual execution matches, strict pair resolution and feedback accuracy are distinct outcomes.",
+    "availability": "Both author-owned Hugging Face releases are public and ungated, with question files, annotation materials and model-run results listed. The upstream databases and model weights are obtained separately. Archive contents and counts were not independently recomputed.",
+    "license_note": "The two dataset cards declare CC BY-SA 4.0 for the released data. The code is MIT. Separate conditions apply to upstream databases and model weights.",
     "evidence": [
-      "https://arxiv.org/abs/2607.23340",
-      "https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction",
-      "https://arxiv.org/pdf/2607.23340v1"
+      "https://arxiv.org/pdf/2607.23340v2",
+      "https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction/blob/d69d7f2db1ba9ebed0bc2e4e003acc1b96e72fcf/README.md",
+      "https://huggingface.co/datasets/giosullutrone/ABISS-BIRD/blob/f3dcbe4221a30ecfb254877effbf988eaa07376d/README.md",
+      "https://huggingface.co/datasets/giosullutrone/ABISS-Spider/blob/fe708582aad66808d764174e9f44b4160100aa79/README.md"
     ],
-    "checked_on": "2026-11-09"
+    "checked_on": "2026-12-07"
   },
   {
     "id": "ambiqt-data",
@@ -2226,5 +2227,89 @@
       "https://drive.google.com/file/d/1iucIjvQ7K1X5hxHdtmWhOWORmAVhUVEV/view?usp=sharing"
     ],
     "checked_on": "2026-12-04"
+  },
+  {
+    "id": "photon-trans-checker",
+    "name": "Photon translatability checker",
+    "kind": "tool",
+    "paper_ids": [
+      "photon"
+    ],
+    "url": "https://github.com/salesforce/TabularSemanticParsing/tree/5392244bb993fc4956e7ae373a0408f5e719cce3/src/trans_checker",
+    "description": "A schema-conditioned classifier and span detector for identifying questions the parser should ask the user to repair.",
+    "protocol": "The published detector code evaluates translatability and span boundaries. The broader paper describes candidate term replacement and user confirmation. The separate demo wrapper in this revision does not supply the replacement-span output.",
+    "availability": "Public detector, training/inference instructions and parser integration source are visible. The old live demo and a complete runnable correction flow were not verified.",
+    "license_note": "The repository and detector code identify BSD-3-Clause for the software. This does not determine terms for SpiderUTran data.",
+    "evidence": [
+      "https://github.com/salesforce/TabularSemanticParsing/blob/5392244bb993fc4956e7ae373a0408f5e719cce3/src/trans_checker/README.md",
+      "https://github.com/salesforce/TabularSemanticParsing/blob/5392244bb993fc4956e7ae373a0408f5e719cce3/src/trans_checker/trans_checker.py",
+      "https://github.com/salesforce/TabularSemanticParsing/blob/5392244bb993fc4956e7ae373a0408f5e719cce3/src/demos/demos.py",
+      "https://github.com/salesforce/TabularSemanticParsing/blob/5392244bb993fc4956e7ae373a0408f5e719cce3/LICENSE",
+      "https://aclanthology.org/2020.acl-demos.24.pdf"
+    ],
+    "checked_on": "2026-12-07"
+  },
+  {
+    "id": "spider-utran",
+    "name": "SpiderUTran (UTran-SQL Spider)",
+    "kind": "dataset",
+    "paper_ids": [
+      "photon"
+    ],
+    "url": "https://drive.google.com/file/d/1gKqaEqbegPRzFt2lDigJiKG7bPZU6uU7/view",
+    "description": "Spider training and development questions augmented with synthetic untranslatable inputs and confusion-span targets.",
+    "protocol": "The paper reports 13,392 training and 1,631 development examples after augmentation. Filtering and review improve synthetic examples, but the dataset does not measure whether users can repair their requests.",
+    "availability": "The authors’ detector README links spider_ut.zip. Archive metadata identifies train_ut.json, dev_ut.json and tables.json. Dataset records were not inspected or recounted. The paper does not report a SpiderUTran test split.",
+    "license_note": "Upstream Spider declares CC BY-SA 4.0. Separate licensing of the SpiderUTran additions was not verified.",
+    "evidence": [
+      "https://aclanthology.org/2020.acl-demos.24.pdf",
+      "https://github.com/salesforce/TabularSemanticParsing/blob/5392244bb993fc4956e7ae373a0408f5e719cce3/src/trans_checker/README.md",
+      "https://drive.google.com/file/d/1gKqaEqbegPRzFt2lDigJiKG7bPZU6uU7/view",
+      "https://yale-lily.github.io/spider"
+    ],
+    "checked_on": "2026-12-07"
+  },
+  {
+    "id": "sqlconsensus-tool",
+    "name": "SQLConsensus confidence scorer",
+    "kind": "tool",
+    "paper_ids": [
+      "sqlconsensus"
+    ],
+    "url": "https://github.com/ldi-kyunghee/SQLConsensus/tree/b3d0752c697242b633a3f030684bc250efffe285",
+    "description": "Combines SQL execution agreement, structural agreement and a model-based clause check into a confidence ranking.",
+    "protocol": "The primary prediction is fixed, and failed or empty results receive no execution-agreement evidence. Evaluation code uses row-set equality and treats absent reference SQL as incorrect.",
+    "availability": "Public source and a run script are visible. The CLI’s pipeline imports src.data.benchmarks, absent from the pinned tree. The normal entry point and paper results were not independently reproduced.",
+    "license_note": "The pinned repository contains an MIT license. Upstream databases, clinical records and model access have separate conditions.",
+    "evidence": [
+      "https://github.com/ldi-kyunghee/SQLConsensus/blob/b3d0752c697242b633a3f030684bc250efffe285/README.md",
+      "https://github.com/ldi-kyunghee/SQLConsensus/blob/b3d0752c697242b633a3f030684bc250efffe285/src/pipeline.py",
+      "https://github.com/ldi-kyunghee/SQLConsensus/blob/b3d0752c697242b633a3f030684bc250efffe285/src/evaluation/correctness.py",
+      "https://github.com/ldi-kyunghee/SQLConsensus/blob/b3d0752c697242b633a3f030684bc250efffe285/LICENSE",
+      "https://arxiv.org/pdf/2612.05176v1"
+    ],
+    "checked_on": "2026-12-07"
+  },
+  {
+    "id": "abiss-harness",
+    "name": "ABISS generation and interactive evaluation harness",
+    "kind": "tool",
+    "paper_ids": [
+      "abiss"
+    ],
+    "url": "https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction/tree/d69d7f2db1ba9ebed0bc2e4e003acc1b96e72fcf",
+    "description": "Public source for generating problem cases, simulating a user with hidden information, and grading an agent’s final SQL or feedback.",
+    "protocol": "A system can request clarifications, return SQL or provide feedback. Reference-informed simulated replies, execution comparison and council judgments score different aspects of the interaction.",
+    "availability": "The v1.0.0 software release and pinned repository list generation, benchmark, model-adapter, analysis and annotation components. Question and result files are released separately. Upstream databases and models are dependencies; the pipeline was not run.",
+    "license_note": "The authors declare MIT for the code and CC BY-SA 4.0 for released benchmark data and results. Upstream dependencies retain their own terms.",
+    "evidence": [
+      "https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction/releases/tag/v1.0.0",
+      "https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction/blob/d69d7f2db1ba9ebed0bc2e4e003acc1b96e72fcf/README.md",
+      "https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction/blob/d69d7f2db1ba9ebed0bc2e4e003acc1b96e72fcf/LICENSE",
+      "https://huggingface.co/datasets/giosullutrone/ABISS-BIRD/blob/f3dcbe4221a30ecfb254877effbf988eaa07376d/README.md",
+      "https://huggingface.co/datasets/giosullutrone/ABISS-Spider/blob/fe708582aad66808d764174e9f44b4160100aa79/README.md",
+      "https://arxiv.org/pdf/2607.23340v2"
+    ],
+    "checked_on": "2026-12-07"
   }
 ]

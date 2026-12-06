@@ -3,10 +3,10 @@
     "id": "abiss",
     "title": "ABISS: Evaluating Text-to-SQL Systems Through Agent Interaction",
     "year": 2026,
-    "publication_status": "arXiv preprint",
+    "publication_status": "arXiv v2; authors report acceptance to Findings of EACL 2027",
     "primary_url": "https://arxiv.org/abs/2607.23340",
-    "code_url": null,
-    "dataset_url": null,
+    "code_url": "https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction",
+    "dataset_url": "https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction/blob/d69d7f2db1ba9ebed0bc2e4e003acc1b96e72fcf/README.md#reproduce-the-paper",
     "topics": [
       "ambiguity",
       "unanswerability",
@@ -15,17 +15,19 @@
       "simulation"
     ],
     "scope": "core",
-    "summary": "Combines an eight-category taxonomy, council-filtered question generation and style-conditioned user simulation to separate diagnosis from final SQL/feedback quality. Oracle labels help, but clarification does not ensure correct SQL. Unanswerability is approximated by council failure, human auditing finds residual SQL-label errors, and simulated users remain cooperative. AIR counts termination after relevant feedback, not successful resolution.",
+    "summary": "ABISS tests whether an agent recognizes an ambiguous or unanswerable request, asks a simulated user for missing information, and returns SQL or feedback. In v2, ambiguous-question execution accuracy on BIRD rises from 20.3% with an immediate answer to 64.6% with dialogue when the correct category is supplied. Some SQL answers receive credit for covering both readings. A separate pair-level check tests whether the system distinguished the two users.",
     "evidence": [
       "https://arxiv.org/abs/2607.23340",
-      "https://arxiv.org/html/2607.23340v1",
-      "https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction",
-      "https://arxiv.org/pdf/2607.23340v1"
+      "https://arxiv.org/pdf/2607.23340v2",
+      "https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction/releases/tag/v1.0.0",
+      "https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction/blob/d69d7f2db1ba9ebed0bc2e4e003acc1b96e72fcf/README.md",
+      "https://huggingface.co/datasets/giosullutrone/ABISS-BIRD/blob/f3dcbe4221a30ecfb254877effbf988eaa07376d/README.md",
+      "https://huggingface.co/datasets/giosullutrone/ABISS-Spider/blob/fe708582aad66808d764174e9f44b4160100aa79/README.md"
     ],
-    "checked_on": "2026-11-09",
+    "checked_on": "2026-12-07",
     "category": "interaction",
     "source_depth": "full-text-reviewed",
-    "artifact_status": "Official project repository is a placeholder marked COMING SOON; runnable code and downloadable benchmark data were not verified released.",
+    "artifact_status": "Public code and both generated question/result releases are available. The authors’ v2 study changes the validation conditions, datasets and model panel from v1. Upstream databases and model dependencies are separate. Release manifests and documentation were inspected; no experiment was reproduced.",
     "added_on": "2026-10-22",
     "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/abiss.md"
   },
@@ -4275,5 +4277,62 @@
     "added_on": "2026-12-04",
     "checked_on": "2026-12-04",
     "artifact_status": "The public Java v0.1 repository includes source and a GeoQuery lexicon; its public revision predates the revised report. The thesis provides fuller evaluation details for the same study. No software was run or later repaired version independently verified."
+  },
+  {
+    "id": "photon",
+    "title": "Photon: A Robust Cross-Domain Text-to-SQL System",
+    "year": 2020,
+    "publication_status": "ACL 2020 System Demonstrations, pp. 204–214",
+    "primary_url": "https://aclanthology.org/2020.acl-demos.24/",
+    "code_url": "https://github.com/salesforce/TabularSemanticParsing/tree/5392244bb993fc4956e7ae373a0408f5e719cce3/src/trans_checker",
+    "dataset_url": "https://drive.google.com/file/d/1gKqaEqbegPRzFt2lDigJiKG7bPZU6uU7/view",
+    "category": "answerability",
+    "scope": "core",
+    "topics": [
+      "answerability",
+      "clarification",
+      "detection",
+      "schema-linking"
+    ],
+    "summary": "Photon checks whether a question can be translated against the current schema and highlights a confusing span. The paper describes proposing a schema term for confirmation or requesting a rephrase. Its SpiderUTran evaluation measures detection and span localization on synthetic cases. It does not establish how often a user accepts a correction and obtains the intended answer.",
+    "evidence": [
+      "https://aclanthology.org/2020.acl-demos.24/",
+      "https://aclanthology.org/2020.acl-demos.24.pdf",
+      "https://github.com/salesforce/TabularSemanticParsing/blob/5392244bb993fc4956e7ae373a0408f5e719cce3/src/trans_checker/README.md"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/photon.md",
+    "added_on": "2026-12-07",
+    "checked_on": "2026-12-07",
+    "artifact_status": "The author repository publishes the detector and links a SpiderUTran archive. The public demo wrapper lacks a returned replacement suggestion in the inspected revision. No live demo or runtime was verified."
+  },
+  {
+    "id": "sqlconsensus",
+    "title": "SQLConsensus: Confidence Estimation in Text-to-SQL from Structural and Execution Agreement",
+    "year": 2026,
+    "publication_status": "arXiv preprint",
+    "primary_url": "https://arxiv.org/abs/2612.05176",
+    "code_url": "https://github.com/ldi-kyunghee/SQLConsensus",
+    "dataset_url": null,
+    "category": "verification",
+    "scope": "adjacent",
+    "topics": [
+      "confidence",
+      "selective-prediction",
+      "uncertainty",
+      "evaluation"
+    ],
+    "summary": "Ranks a fixed SQL prediction using agreement with five sampled queries, consistency of their clause forms and a model check. The authors report improved AUROC across 16 settings, but high rank can still leave substantial error among retained clinical queries. The score has no validated deployment threshold. Agreement on one database does not ensure that the chosen interpretation is correct.",
+    "evidence": [
+      "https://arxiv.org/abs/2612.05176",
+      "https://arxiv.org/pdf/2612.05176v1",
+      "https://github.com/ldi-kyunghee/SQLConsensus/blob/b3d0752c697242b633a3f030684bc250efffe285/README.md",
+      "https://github.com/ldi-kyunghee/SQLConsensus/blob/b3d0752c697242b633a3f030684bc250efffe285/src/evaluation/correctness.py"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/sqlconsensus.md",
+    "added_on": "2026-12-07",
+    "checked_on": "2026-12-07",
+    "artifact_status": "The MIT repository contains scoring and evaluation source. Its pinned pipeline imports a dataset module absent from the public tree. Benchmarks are upstream dependencies. No complete run or result reproduction was verified."
   }
 ]

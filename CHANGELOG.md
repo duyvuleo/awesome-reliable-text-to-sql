@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07
+
+- Updated ABISS to v2 and replaced its benchmark-design placeholder with verified BIRD and Spider releases. Added the public evaluation harness. The new reading note distinguishes receiving a relevant reply from successfully resolving both interpretations.
+- Added full readings of Photon and SQLConsensus, their released detector and confidence scorer, and the SpiderUTran benchmark. The catalog now contains 152 papers, 68 systems/tools and 51 dataset/benchmark entries.
+
 ## 2026-12-04
 
 - Added three full-paper readings on the original PRECISE system, its ATIS parser study, and an independent GeoQuery reimplementation. The notes distinguish coverage, inclusion of the correct SQL among candidates, and correctness when just one answer is returned.

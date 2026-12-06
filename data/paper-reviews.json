@@ -2,35 +2,53 @@
   {
     "paper_id": "abiss",
     "status": "full-text-reviewed",
-    "reviewed_on": "2026-11-09",
-    "source_url": "https://arxiv.org/pdf/2607.23340v1",
-    "version": "arXiv:2607.23340v1, 25 July 2026",
-    "coverage": "All 17 PDF pages: Sections 1-7.1, Appendices A-D, Tables 1-10, figure captions and references; Figure 2 and Tables 4-6 visually checked.",
+    "reviewed_on": "2026-12-07",
+    "source_url": "https://arxiv.org/pdf/2607.23340v2",
+    "version": "arXiv:2607.23340v2, 3 December 2026, 44-page PDF. This reading updates the v1 record.",
+    "coverage": "Reviewed the revised article and Appendices A–N, including the new validation checks, immediate-answer and oracle controls, pair-level analysis, audit of feedback specificity and hedge cases. Compared with v1 and checked public software and data release records.",
     "unread": [],
-    "problem": "Separate problematic-question diagnosis from clarification-conditioned SQL generation and explanations of unsupported requests.",
-    "method": "Defines eight problem categories, generates paired interpretations or unsupported cases, filters them with a three-model council, and simulates style-conditioned dialogue. Ambiguity filtering removes dominant readings; unanswerability means no council-generated valid SQL was found.",
-    "evaluation": "Eight models, four category-information modes, balanced BIRD/Spider subsets, three clarification turns plus a final response. Execution matching tolerates extra columns; feedback is council-judged. Human audits cover 52 questions and 150 conversations, not the whole dataset.",
-    "findings": "Oracle categories improve ambiguous execution and refusal feedback, but final SQL remains difficult. Termination after relevant feedback can be high while execution accuracy stays low.",
-    "limitations": "Council membership overlaps generation, evaluation and tested models. The small human audit reports 75% SQL correctness. Simulated users do not give vague or incorrect clarifications or change intent. For benchmark-unanswerable items, the user simulator refuses clarification requests; this is not a guarantee that the evaluated SQL agent refuses.",
-    "relevance": "A controlled diagnostic benchmark, not proof of unanswerability or evidence of real-user dialogue reliability.",
+    "problem": "When an ambiguous question leads to wrong SQL, did the agent miss the ambiguity, ask an irrelevant question or fail to use the reply? When a request is unsupported, does its explanation identify why?",
+    "method": "A model council generates and filters cases using ten validation stages. Two retained readings must give distinguishable results, and another council member given the hidden intent must recover each result. The simulated user chooses replies using the scenario’s hidden information. The system may ask up to three clarifications before its final response.",
+    "evaluation": "The main BIRD and Spider pools contain 2,871 and 2,984 interpretation records. An ambiguous question contributes two records. Balanced subsets contain 988 and 1,066 records respectively. Ten prompted LLM systems are compared with an immediate-response condition and with advance disclosure of the intended reading. The authors separately audit references, grader decisions and simulated replies.",
+    "findings": "In ground-truth-category mode, mean ambiguous execution accuracy for immediate answer, dialogue and advance disclosure is 20.3%, 64.6% and 72.4% on BIRD; the corresponding Spider figures are 24.8%, 78.9% and 84.6%. On conversations receiving a relevant reply, the dialogue result comes within 1.8–2.8 percentage points of the oracle on the matched conversations.",
+    "limitations": "The matched-conversation comparison selects cases that reached a relevant reply. The council helps construct and evaluate cases and overlaps with some tested models. Its failure to produce SQL is an operational unanswerability criterion. Simulated users and generated references can be wrong. Extra-column credit can conceal a failure to distinguish interpretations.",
+    "relevance": "The immediate-answer, dialogue and oracle conditions help locate where an interactive parser loses accuracy. Pair resolution and feedback controls reveal failures that an individual execution match or an accepted refusal can miss.",
     "claims": [
       {
-        "claim": "Generated cases are validated.",
-        "evidence": "Ten automated filters are used, but the human subset gives 75% SQL correctness and 78.1% feedback accuracy.",
-        "locator": "Section 4.2; Section 4.3/Table 2",
-        "disposition": "Validation is fallible; do not treat all labels as independently human verified."
+        "claim": "When does the near-oracle result hold?",
+        "evidence": "Section 6.4 compares dialogue and oracle execution on the same subset of conversations that obtained a relevant reply. Dataset generation also screens for whether a council member can recover the reference from the hidden intent.",
+        "locator": "Sections 4.2 and 6.4; Appendices C and J",
+        "disposition": "This conditional comparison is evidence about using informative simulated replies. It does not establish near-oracle accuracy on every request or with real users."
       },
       {
-        "claim": "Answer Incorporation Rate measures use of clarification.",
-        "evidence": "AIR counts a terminal next response, whether SQL or feedback, rather than correctness.",
-        "locator": "Section 5.3; Section 6.5/Table 6",
-        "disposition": "A dialogue-control measure; keep separate from semantic resolution."
+        "claim": "Does an individual execution match prove the system chose the intended reading?",
+        "evidence": "The scorer permits extra columns. In the Lexical Overlap category 1,295 of 4,333 correct ambiguous outputs satisfied both readings. A separate paired metric requires each output to match its user’s reference while failing the other.",
+        "locator": "Appendices J.4 and K.2",
+        "disposition": "Report ordinary execution and strict pair resolution separately when testing whether clarification identified the requested interpretation."
       },
       {
-        "claim": "Unanswerable labels identify impossible requests.",
-        "evidence": "Stage 7 retains cases after the council fails to produce valid SQL; Section 7.1 explicitly acknowledges approximation.",
-        "locator": "Section 4.2 Stage 7 and Section 7.1",
-        "disposition": "Operationally unsolved, not formally impossible."
+        "claim": "Does approved feedback establish a specific explanation of unanswerability?",
+        "evidence": "A generic refusal passed on 97.4% of BIRD and 96.3% of Spider Improper Questions in the control experiment. The authors also report 83.1% reference SQL correctness for applicable items in the joint two-expert audit of 130 sampled questions.",
+        "locator": "Sections 4.3 and 6; Appendices D and K",
+        "disposition": "A grader can credit declining without a useful diagnosis. Reference validation reduces noise but does not guarantee that every label is correct."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Prior v1 paper for version comparison",
+        "url": "https://arxiv.org/pdf/2607.23340v1"
+      },
+      {
+        "label": "Author software release",
+        "url": "https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction/releases/tag/v1.0.0"
+      },
+      {
+        "label": "BIRD release card",
+        "url": "https://huggingface.co/datasets/giosullutrone/ABISS-BIRD/blob/f3dcbe4221a30ecfb254877effbf988eaa07376d/README.md"
+      },
+      {
+        "label": "Spider release card",
+        "url": "https://huggingface.co/datasets/giosullutrone/ABISS-Spider/blob/fe708582aad66808d764174e9f44b4160100aa79/README.md"
       }
     ]
   },
@@ -3218,6 +3236,35 @@
     ]
   },
   {
+    "paper_id": "photon",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-07",
+    "source_url": "https://aclanthology.org/2020.acl-demos.24.pdf",
+    "version": "ACL 2020 system demonstration, 11 pages, DOI 10.18653/v1/2020.acl-demos.24.",
+    "coverage": "Read the proceedings paper, all five figures and five tables, and Appendix A.1 on the perturbations. Checked the separate author detector and public dataset archive listing.",
+    "unread": [],
+    "problem": "A parser can return plausible SQL for a question whose words do not identify a usable schema element. The interface needs to locate what to ask the user about.",
+    "method": "A BERT classifier predicts translatability and a span predictor locates the problematic text. When a span is available the described interface ranks possible replacement table or column names and seeks confirmation. It requests a rephrase when it cannot localize the confusion.",
+    "evaluation": "SpiderUTran extends Spider with synthetic question and schema changes. The paper reports 4,733 additional training examples and 597 additional development examples. Experts reviewed the generated development items. The detector and the general SQL parser are evaluated separately.",
+    "findings": "Table 2 reports 79.7% translatability accuracy, 69.1% span accuracy and 72.9% span F1. Table 3’s 63.2% structural exact-match result concerns SQL on the original Spider development set.",
+    "limitations": "The perturbations cover a narrower range than the paper’s motivating taxonomy. A question generated by deleting words can have a whole-question span. The evaluator also represents no-span targets for translatable questions. The paper describes qualitative feedback without a quantitative user-resolution study.",
+    "relevance": "Separates detecting a schema-relative problem, locating the text and asking a useful correction question. Only the first two receive dedicated benchmark scores.",
+    "claims": [
+      {
+        "claim": "What is labeled untranslatable in the released benchmark?",
+        "evidence": "Appendix A distinguishes six motivating types from the generation operations. Question swaps, question deletions and schema deletions produce the additional cases used for supervised detection.",
+        "locator": "Section 3.2.1, Section 4 Table 1 and Appendix A.1",
+        "disposition": "An excellent detector on these perturbations would still need evaluation on naturally occurring vague requests and other reasons a question can be unsupported."
+      },
+      {
+        "claim": "Does the span score establish that a suggested correction resolves the request?",
+        "evidence": "Table 2 evaluates classification and confusion-span prediction. The interface narrative describes masked-term replacement and confirmation, but gives no success rate for the resulting conversation.",
+        "locator": "Sections 2–4, Tables 2–3",
+        "disposition": "Report detection and localization scores separately from interaction outcomes and SQL accuracy."
+      }
+    ]
+  },
+  {
     "paper_id": "piia",
     "status": "full-text-reviewed",
     "reviewed_on": "2026-11-09",
@@ -4869,6 +4916,45 @@
         "evidence": "Theorem 3.2 restricts branch search to the highest-probability path; Algorithm 1 selects one-step EIG and filters the fixed candidates.",
         "locator": "Sections 3.3-3.4, Theorem 3.2 and Algorithm 1",
         "disposition": "No general whole-dialogue or real-user optimality conclusion is established."
+      }
+    ]
+  },
+  {
+    "paper_id": "sqlconsensus",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-07",
+    "source_url": "https://arxiv.org/pdf/2612.05176v1",
+    "version": "arXiv:2612.05176v1, 3 December 2026.",
+    "coverage": "Read the full versioned PDF, including the formal definitions, Algorithm 1, detailed prompts, eight figures and fifteen tables. Checked the scoring pipeline and file inventory separately.",
+    "unread": [],
+    "problem": "Different generated queries can return the same rows by chance, while variation in surface SQL may exaggerate disagreement. How well can a system rank predictions for review?",
+    "method": "For each greedy prediction the model samples five alternatives. Only matching, nonempty execution results support the prediction. Clause agreement is evaluated within this evidence and combined with a same-model clause check. A shared execution-agreement weight of 0.60 was selected on labeled training questions.",
+    "evaluation": "Four language models are evaluated on BIRD, Spider and two EHRSQL databases. The authors compare AUROC and the fraction wrong among the most confident tenth. A human-in-the-loop policy is not evaluated.",
+    "findings": "The mean AUROC margin over the strongest baseline in each setting is 7.0 points. The method ranks first in 16/16 settings and has the lowest top-tenth error in 14/16. The reported Llama results at 10% coverage give 7.14% error on BIRD and 55.31% on MIMIC-III.",
+    "limitations": "No deployment threshold was calibrated. A legitimate empty answer receives no execution-agreement evidence, and row-set comparison drops multiplicity and order. The released label evaluator returns false for a missing reference SQL. Results are conditional on these labels and on each generator.",
+    "relevance": "Relevant to reviewing or withholding uncertain generated queries. The paper does not test clarification, intrinsic request answerability or an operational risk guarantee.",
+    "claims": [
+      {
+        "claim": "Is a highly ranked result safe to return without review?",
+        "evidence": "Tables 7–10 report errors at fixed retained fractions. More than half of the top tenth are wrong in one of the reported clinical settings, despite good relative ranking.",
+        "locator": "Sections 5.2–5.4 and 7, Tables 7–10",
+        "disposition": "Risk at a fixed coverage depends on the dataset and model. AUROC alone cannot supply an acceptable return threshold."
+      },
+      {
+        "claim": "What agreement does the method accept?",
+        "evidence": "Equation 5 compares sets of rows on a single database. A failed or empty primary execution has an empty agreement set. The pinned evaluation source compares returned row sets and treats a missing reference SQL as incorrect.",
+        "locator": "Sections 4.1 and 5.1, Algorithm 1; released src/evaluation/correctness.py",
+        "disposition": "Preserve the distinction between sample agreement, benchmark correctness labels, and fidelity to an intended request."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Pinned pipeline source",
+        "url": "https://github.com/ldi-kyunghee/SQLConsensus/blob/b3d0752c697242b633a3f030684bc250efffe285/src/pipeline.py"
+      },
+      {
+        "label": "Pinned correctness evaluator",
+        "url": "https://github.com/ldi-kyunghee/SQLConsensus/blob/b3d0752c697242b633a3f030684bc250efffe285/src/evaluation/correctness.py"
       }
     ]
   },

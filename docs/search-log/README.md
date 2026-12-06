@@ -1,5 +1,7 @@
 # Search records
 
+- [2026-12-07: ABISS release, Photon and SQL confidence](2026-12-07.md)
+
 - [2026-12-04: PRECISE studies, clarification prototypes and NoisySP](2026-12-04.md)
 
 - [2026-12-03: real query logs, reference disagreements and simulated clarification](2026-12-03.md)

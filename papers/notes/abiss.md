@@ -4,35 +4,37 @@
 
 [All reading notes](../reading-notes.md) · [Catalog entry](../README.md#abiss)
 
-**Full paper read · 2026-11-09**
+**Full paper read · 2026-12-07**
 
-[Original source](https://arxiv.org/pdf/2607.23340v1) · arXiv:2607.23340v1, 25 July 2026
+[Original source](https://arxiv.org/pdf/2607.23340v2) · arXiv:2607.23340v2, 3 December 2026, 44-page PDF. This reading updates the v1 record.
 
-**Reading coverage:** All 17 PDF pages: Sections 1-7.1, Appendices A-D, Tables 1-10, figure captions and references; Figure 2 and Tables 4-6 visually checked.
+**Reading coverage:** Reviewed the revised article and Appendices A–N, including the new validation checks, immediate-answer and oracle controls, pair-level analysis, audit of feedback specificity and hedge cases. Compared with v1 and checked public software and data release records.
+
+**Additional inspected sources:** [Prior v1 paper for version comparison](https://arxiv.org/pdf/2607.23340v1) · [Author software release](https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction/releases/tag/v1.0.0) · [BIRD release card](https://huggingface.co/datasets/giosullutrone/ABISS-BIRD/blob/f3dcbe4221a30ecfb254877effbf988eaa07376d/README.md) · [Spider release card](https://huggingface.co/datasets/giosullutrone/ABISS-Spider/blob/fe708582aad66808d764174e9f44b4160100aa79/README.md)
 
 ## Research question
 
-Separate problematic-question diagnosis from clarification-conditioned SQL generation and explanations of unsupported requests.
+When an ambiguous question leads to wrong SQL, did the agent miss the ambiguity, ask an irrelevant question or fail to use the reply? When a request is unsupported, does its explanation identify why?
 
 ## Method
 
-Defines eight problem categories, generates paired interpretations or unsupported cases, filters them with a three-model council, and simulates style-conditioned dialogue. Ambiguity filtering removes dominant readings; unanswerability means no council-generated valid SQL was found.
+A model council generates and filters cases using ten validation stages. Two retained readings must give distinguishable results, and another council member given the hidden intent must recover each result. The simulated user chooses replies using the scenario’s hidden information. The system may ask up to three clarifications before its final response.
 
 ## Evaluation
 
-Eight models, four category-information modes, balanced BIRD/Spider subsets, three clarification turns plus a final response. Execution matching tolerates extra columns; feedback is council-judged. Human audits cover 52 questions and 150 conversations, not the whole dataset.
+The main BIRD and Spider pools contain 2,871 and 2,984 interpretation records. An ambiguous question contributes two records. Balanced subsets contain 988 and 1,066 records respectively. Ten prompted LLM systems are compared with an immediate-response condition and with advance disclosure of the intended reading. The authors separately audit references, grader decisions and simulated replies.
 
 ## What the results support
 
-Oracle categories improve ambiguous execution and refusal feedback, but final SQL remains difficult. Termination after relevant feedback can be high while execution accuracy stays low.
+In ground-truth-category mode, mean ambiguous execution accuracy for immediate answer, dialogue and advance disclosure is 20.3%, 64.6% and 72.4% on BIRD; the corresponding Spider figures are 24.8%, 78.9% and 84.6%. On conversations receiving a relevant reply, the dialogue result comes within 1.8–2.8 percentage points of the oracle on the matched conversations.
 
 ## Limits and qualifications
 
-Council membership overlaps generation, evaluation and tested models. The small human audit reports 75% SQL correctness. Simulated users do not give vague or incorrect clarifications or change intent. For benchmark-unanswerable items, the user simulator refuses clarification requests; this is not a guarantee that the evaluated SQL agent refuses.
+The matched-conversation comparison selects cases that reached a relevant reply. The council helps construct and evaluate cases and overlaps with some tested models. Its failure to produce SQL is an operational unanswerability criterion. Simulated users and generated references can be wrong. Extra-column credit can conceal a failure to distinguish interpretations.
 
 ## Relevance to reliable Text-to-SQL
 
-A controlled diagnostic benchmark, not proof of unanswerability or evidence of real-user dialogue reliability.
+The immediate-answer, dialogue and oracle conditions help locate where an interactive parser loses accuracy. Pair resolution and feedback controls reveal failures that an individual execution match or an accepted refusal can miss.
 
 ## Checks against the paper
 
@@ -40,8 +42,8 @@ These are interpretations checked against the source, not verbatim quotations at
 
 | Claim or inference examined | Original evidence | Location | Assessment |
 | --- | --- | --- | --- |
-| Generated cases are validated. | Ten automated filters are used, but the human subset gives 75% SQL correctness and 78.1% feedback accuracy. | Section 4.2; Section 4.3/Table 2 | Validation is fallible; do not treat all labels as independently human verified. |
-| Answer Incorporation Rate measures use of clarification. | AIR counts a terminal next response, whether SQL or feedback, rather than correctness. | Section 5.3; Section 6.5/Table 6 | A dialogue-control measure; keep separate from semantic resolution. |
-| Unanswerable labels identify impossible requests. | Stage 7 retains cases after the council fails to produce valid SQL; Section 7.1 explicitly acknowledges approximation. | Section 4.2 Stage 7 and Section 7.1 | Operationally unsolved, not formally impossible. |
+| When does the near-oracle result hold? | Section 6.4 compares dialogue and oracle execution on the same subset of conversations that obtained a relevant reply. Dataset generation also screens for whether a council member can recover the reference from the hidden intent. | Sections 4.2 and 6.4; Appendices C and J | This conditional comparison is evidence about using informative simulated replies. It does not establish near-oracle accuracy on every request or with real users. |
+| Does an individual execution match prove the system chose the intended reading? | The scorer permits extra columns. In the Lexical Overlap category 1,295 of 4,333 correct ambiguous outputs satisfied both readings. A separate paired metric requires each output to match its user’s reference while failing the other. | Appendices J.4 and K.2 | Report ordinary execution and strict pair resolution separately when testing whether clarification identified the requested interpretation. |
+| Does approved feedback establish a specific explanation of unanswerability? | A generic refusal passed on 97.4% of BIRD and 96.3% of Spider Improper Questions in the control experiment. The authors also report 83.1% reference SQL correctness for applicable items in the joint two-expert audit of 130 sampled questions. | Sections 4.3 and 6; Appendices D and K | A grader can credit declining without a useful diagnosis. Reference validation reduces noise but does not guarantee that every label is correct. |
 
 Reading and source inspection do not establish independent reproduction. Artifact availability is recorded separately in the catalog.
