@@ -2311,5 +2311,44 @@
       "https://arxiv.org/pdf/2607.23340v2"
     ],
     "checked_on": "2026-12-07"
+  },
+  {
+    "id": "nl2sqlbench-tool",
+    "name": "NL2SQLBench module evaluator",
+    "kind": "tool",
+    "paper_ids": [
+      "nl2sqlbench"
+    ],
+    "url": "https://github.com/neurdb/NL2SQLBench/tree/989dca105e79651997ff90e73f53d0fc3d06d9f5",
+    "description": "Measures schema selection, candidate generation and revision separately, making gains and regressions during SQL repair visible.",
+    "protocol": "Compares intermediate and final outputs to benchmark references and records call and token counts. A faulty reference can affect scores at several stages.",
+    "availability": "The public tree includes a benchmarking script, postprocessing source, collection examples and a results archive. The archive was not inspected and the software was not run.",
+    "license_note": "No standalone license file was visible in the inspected revision. Reuse terms remain unverified.",
+    "evidence": [
+      "https://github.com/neurdb/NL2SQLBench/blob/989dca105e79651997ff90e73f53d0fc3d06d9f5/README.md",
+      "https://github.com/neurdb/NL2SQLBench/blob/989dca105e79651997ff90e73f53d0fc3d06d9f5/src/benchmarking.py",
+      "https://www.vldb.org/pvldb/vol19/p1001-hou.pdf"
+    ],
+    "checked_on": "2026-12-08"
+  },
+  {
+    "id": "text2sql-eval-tool",
+    "name": "Text2SQL-Eval",
+    "kind": "tool",
+    "paper_ids": [
+      "text2sql-eval-toolkit"
+    ],
+    "url": "https://github.com/IBM/text2sql-eval-toolkit/tree/85c61d989f42d3d02f008415c7afccbe66be0d24",
+    "description": "Lets reviewers inspect the same prediction under several execution rules, alternative reference queries and model judgments.",
+    "protocol": "Strict and relaxed comparisons expose differences in returned columns. The dashboard pairs judgments with query outputs for inspection.",
+    "availability": "Evaluation code, metric definitions and dashboard documentation are public. No pipeline or judge run was reproduced.",
+    "license_note": "The repository licenses the toolkit under Apache-2.0. Benchmark data have separate terms.",
+    "evidence": [
+      "https://github.com/IBM/text2sql-eval-toolkit/blob/85c61d989f42d3d02f008415c7afccbe66be0d24/src/text2sql_eval_toolkit/evaluation/metric_definitions.py",
+      "https://github.com/IBM/text2sql-eval-toolkit/blob/85c61d989f42d3d02f008415c7afccbe66be0d24/README.md",
+      "https://github.com/IBM/text2sql-eval-toolkit/blob/85c61d989f42d3d02f008415c7afccbe66be0d24/LICENSE",
+      "https://www.vldb.org/pvldb/vol19/p4582-hassanzadeh.pdf"
+    ],
+    "checked_on": "2026-12-08"
   }
 ]

@@ -6,7 +6,7 @@
 
 Source-located reading notes and explicit full-text access gaps. Completed notes cover the paper body, methods, results and available appendices. These readings are not independent reproductions or guarantees that a paper's claims are correct.
 
-Coverage: **148 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
+Coverage: **150 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
 
 Each note identifies the exact version, material read, remaining access gaps and source locations. Missing access is not evidence that a scientific claim is false.
 
@@ -62,6 +62,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [Mind the Trap As LLMs Guess the Data Model: Grain-Aware Guards Against Fan-out in Text-to-SQL and Its Benchmarks](notes/mind-the-trap.md) | Full paper read |
 | 2026 | [MTSQL-R1: Towards Long-Horizon Multi-Turn Text-to-SQL via Agentic Training](notes/mtsql-r1.md) | Full paper read |
 | 2026 | [Never the Number: Structural Abstention for AI Systems Whose Answers Are Consumed as Fact](notes/structural-abstention.md) | Full paper read |
+| 2026 | [NL2SQLBench: A Modular Benchmarking Framework for LLM-Enabled NL2SQL Solutions](notes/nl2sqlbench.md) | Full paper read |
 | 2026 | [Node-Level Uncertainty Estimation in LLM-Generated SQL](notes/node-level-uncertainty.md) | Full paper read |
 | 2026 | [ODUTQA-MDC: A Task for Open-Domain Underspecified Tabular QA with Multi-turn Dialogue-based Clarification](notes/odutqa-mdc.md) | Full paper read |
 | 2026 | [Optimizing Query Decomposition for Reliable Validation](notes/decoval.md) | Full paper read |
@@ -97,6 +98,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [TACO: A Benchmark for Open-Domain Text-to-SQL with Ambiguous and Cross-Database Queries](notes/taco.md) | Full paper read |
 | 2026 | [Text-to-(Single-or-Multi)-SQL: Bridging Real-World Needs with Spider𝕊](notes/spiders.md) | Full paper read |
 | 2026 | [Text-to-SQL Dataset Quality Assessment: A Multi-Dimensional Validation Framework](notes/text2sql-dataset-quality.md) | Full paper read |
+| 2026 | [Text-to-SQL Evaluation Toolkit](notes/text2sql-eval-toolkit.md) | Full paper read |
 | 2026 | [Text-to-SQL Models Make Choices Without Saying So](notes/specbridge.md) | Full paper read |
 | 2026 | [The Value Semantics Layer: Enabling Machine-Understandable Databases for Agentic AI](notes/value-semantics-layer.md) | Full paper read |
 | 2026 | [TraceSQL: Traceable Answerability Estimation for Reference-Free Text-to-SQL Verification](notes/tracesql.md) | Full paper read |

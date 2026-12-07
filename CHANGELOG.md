@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08
+
+- Added papers and tools for reviewing disagreements with reference SQL. NL2SQLBench traces errors through generation and revision. Text2SQL-Eval shows how the verdict changes when a question permits several outputs. The collection now contains 154 papers, 70 systems/tools and 51 dataset/benchmark entries.
+
 ## 2026-12-07
 
 - Updated ABISS to v2 and replaced its benchmark-design placeholder with verified BIRD and Spider releases. Added the public evaluation harness. The new reading note distinguishes receiving a relevant reply from successfully resolving both interpretations.

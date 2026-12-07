@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-07",
-  "updated": "2026-12-07",
+  "checked": "2026-12-08",
+  "updated": "2026-12-08",
   "repository": "https://github.com/duyvuleo/awesome-reliable-text-to-sql",
   "counts": {
-    "paper": 152,
+    "paper": 154,
     "system": 33,
-    "tool": 35,
+    "tool": 37,
     "benchmark": 51
   },
   "categories": {
@@ -1405,6 +1405,33 @@
       ]
     },
     {
+      "id": "nl2sqlbench",
+      "name": "NL2SQLBench: A Modular Benchmarking Framework for LLM-Enabled NL2SQL Solutions",
+      "date": "2026",
+      "year": 2026,
+      "kind": "paper",
+      "summary": "Tracks where SQL pipelines lose accuracy and how many model calls each stage uses. Human review of shared BIRD failures found both faulty references and questions with several plausible output columns. The reviewed cases were selected because all tested approaches missed them, so they cannot establish how common annotation errors are across BIRD.",
+      "entry_ids": [
+        "nl2sqlbench",
+        "nl2sqlbench-tool"
+      ],
+      "themes": [
+        "ambiguity",
+        "benchmark-quality",
+        "evaluation"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "kinds": [
+        "paper",
+        "tool"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
       "id": "node-level-uncertainty",
       "name": "Node-Level Uncertainty Estimation in LLM-Generated SQL",
       "date": "2026",
@@ -2405,6 +2432,33 @@
       ],
       "kinds": [
         "benchmark",
+        "paper",
+        "tool"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
+      "id": "text2sql-eval-toolkit",
+      "name": "Text-to-SQL Evaluation Toolkit",
+      "date": "2026",
+      "year": 2026,
+      "kind": "paper",
+      "summary": "Shows how an evaluator’s choice of reference SQL and output columns changes which answers receive credit. Researchers can compare strict result matching, relaxed column matching and a model judge on the same prediction. A match against any accepted reference leaves open which result a particular user wanted.",
+      "entry_ids": [
+        "text2sql-eval-toolkit",
+        "text2sql-eval-tool"
+      ],
+      "themes": [
+        "ambiguity",
+        "evaluation",
+        "verification"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "kinds": [
         "paper",
         "tool"
       ],
@@ -13631,6 +13685,126 @@
       "work_id": "sqlconsensus"
     },
     {
+      "id": "nl2sqlbench",
+      "name": "NL2SQLBench: A Modular Benchmarking Framework for LLM-Enabled NL2SQL Solutions",
+      "kind": "paper",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Publication year",
+      "summary": "Tracks where SQL pipelines lose accuracy and how many model calls each stage uses. Human review of shared BIRD failures found both faulty references and questions with several plausible output columns. The reviewed cases were selected because all tested approaches missed them, so they cannot establish how common annotation errors are across BIRD.",
+      "tags": [
+        "evaluation",
+        "benchmark-quality",
+        "ambiguity"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "Proceedings of the VLDB Endowment 19(5), 2026",
+      "status": "The authors provide evaluation source, example collectors and a results archive. BIRD and ScienceBenchmark are upstream workloads.",
+      "sources": [
+        "https://www.vldb.org/pvldb/vol19/p1001-hou.pdf",
+        "https://github.com/neurdb/NL2SQLBench/blob/989dca105e79651997ff90e73f53d0fc3d06d9f5/NL2SQLBench_Extended_Paper.pdf",
+        "https://arxiv.org/abs/2604.16493",
+        "https://github.com/neurdb/NL2SQLBench/blob/989dca105e79651997ff90e73f53d0fc3d06d9f5/README.md"
+      ],
+      "checked": "2026-12-08",
+      "added_on": "2026-12-08",
+      "url": "https://www.vldb.org/pvldb/vol19/p1001-hou.pdf",
+      "code_links": [
+        "https://github.com/neurdb/NL2SQLBench"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#nl2sqlbench",
+      "original": {
+        "id": "nl2sqlbench",
+        "title": "NL2SQLBench: A Modular Benchmarking Framework for LLM-Enabled NL2SQL Solutions",
+        "year": 2026,
+        "publication_status": "Proceedings of the VLDB Endowment 19(5), 2026",
+        "primary_url": "https://www.vldb.org/pvldb/vol19/p1001-hou.pdf",
+        "code_url": "https://github.com/neurdb/NL2SQLBench",
+        "dataset_url": null,
+        "category": "verification",
+        "topics": [
+          "evaluation",
+          "benchmark-quality",
+          "ambiguity"
+        ],
+        "scope": "adjacent",
+        "summary": "Tracks where SQL pipelines lose accuracy and how many model calls each stage uses. Human review of shared BIRD failures found both faulty references and questions with several plausible output columns. The reviewed cases were selected because all tested approaches missed them, so they cannot establish how common annotation errors are across BIRD.",
+        "evidence": [
+          "https://www.vldb.org/pvldb/vol19/p1001-hou.pdf",
+          "https://github.com/neurdb/NL2SQLBench/blob/989dca105e79651997ff90e73f53d0fc3d06d9f5/NL2SQLBench_Extended_Paper.pdf",
+          "https://arxiv.org/abs/2604.16493",
+          "https://github.com/neurdb/NL2SQLBench/blob/989dca105e79651997ff90e73f53d0fc3d06d9f5/README.md"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/nl2sqlbench.md",
+        "added_on": "2026-12-08",
+        "checked_on": "2026-12-08",
+        "artifact_status": "The authors provide evaluation source, example collectors and a results archive. BIRD and ScienceBenchmark are upstream workloads."
+      },
+      "work_id": "nl2sqlbench"
+    },
+    {
+      "id": "text2sql-eval-toolkit",
+      "name": "Text-to-SQL Evaluation Toolkit",
+      "kind": "paper",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Publication year",
+      "summary": "Shows how an evaluator’s choice of reference SQL and output columns changes which answers receive credit. Researchers can compare strict result matching, relaxed column matching and a model judge on the same prediction. A match against any accepted reference leaves open which result a particular user wanted.",
+      "tags": [
+        "evaluation",
+        "ambiguity",
+        "verification"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "Proceedings of the VLDB Endowment 19(12), 2026 (demonstration)",
+      "status": "Public evaluation code and benchmark configurations accompany the demonstration. The paper uses existing workloads.",
+      "sources": [
+        "https://www.vldb.org/pvldb/vol19/p4582-hassanzadeh.pdf",
+        "https://research.ibm.com/publications/text-to-sql-evaluation-toolkit",
+        "https://github.com/IBM/text2sql-eval-toolkit/blob/85c61d989f42d3d02f008415c7afccbe66be0d24/src/text2sql_eval_toolkit/evaluation/metric_definitions.py"
+      ],
+      "checked": "2026-12-08",
+      "added_on": "2026-12-08",
+      "url": "https://www.vldb.org/pvldb/vol19/p4582-hassanzadeh.pdf",
+      "code_links": [
+        "https://github.com/IBM/text2sql-eval-toolkit"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#text2sql-eval-toolkit",
+      "original": {
+        "id": "text2sql-eval-toolkit",
+        "title": "Text-to-SQL Evaluation Toolkit",
+        "year": 2026,
+        "publication_status": "Proceedings of the VLDB Endowment 19(12), 2026 (demonstration)",
+        "primary_url": "https://www.vldb.org/pvldb/vol19/p4582-hassanzadeh.pdf",
+        "code_url": "https://github.com/IBM/text2sql-eval-toolkit",
+        "dataset_url": null,
+        "category": "verification",
+        "topics": [
+          "evaluation",
+          "ambiguity",
+          "verification"
+        ],
+        "scope": "adjacent",
+        "summary": "Shows how an evaluator’s choice of reference SQL and output columns changes which answers receive credit. Researchers can compare strict result matching, relaxed column matching and a model judge on the same prediction. A match against any accepted reference leaves open which result a particular user wanted.",
+        "evidence": [
+          "https://www.vldb.org/pvldb/vol19/p4582-hassanzadeh.pdf",
+          "https://research.ibm.com/publications/text-to-sql-evaluation-toolkit",
+          "https://github.com/IBM/text2sql-eval-toolkit/blob/85c61d989f42d3d02f008415c7afccbe66be0d24/src/text2sql_eval_toolkit/evaluation/metric_definitions.py"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/text2sql-eval-toolkit.md",
+        "added_on": "2026-12-08",
+        "checked_on": "2026-12-08",
+        "artifact_status": "Public evaluation code and benchmark configurations accompany the demonstration. The paper uses existing workloads."
+      },
+      "work_id": "text2sql-eval-toolkit"
+    },
+    {
       "id": "clarity-pipeline",
       "name": "CLARITY generation pipeline",
       "kind": "system",
@@ -19806,23 +19980,127 @@
         "checked_on": "2026-12-07"
       },
       "work_id": "abiss"
+    },
+    {
+      "id": "nl2sqlbench-tool",
+      "name": "NL2SQLBench module evaluator",
+      "kind": "tool",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "Measures schema selection, candidate generation and revision separately, making gains and regressions during SQL repair visible.",
+      "tags": [
+        "ambiguity",
+        "benchmark-quality",
+        "evaluation"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "resource",
+      "status": "The public tree includes a benchmarking script, postprocessing source, collection examples and a results archive. The archive was not inspected and the software was not run.",
+      "sources": [
+        "https://github.com/neurdb/NL2SQLBench/blob/989dca105e79651997ff90e73f53d0fc3d06d9f5/README.md",
+        "https://github.com/neurdb/NL2SQLBench/blob/989dca105e79651997ff90e73f53d0fc3d06d9f5/src/benchmarking.py",
+        "https://www.vldb.org/pvldb/vol19/p1001-hou.pdf"
+      ],
+      "checked": "2026-12-08",
+      "added_on": null,
+      "url": "https://github.com/neurdb/NL2SQLBench/tree/989dca105e79651997ff90e73f53d0fc3d06d9f5",
+      "code_links": [
+        "https://github.com/neurdb/NL2SQLBench/tree/989dca105e79651997ff90e73f53d0fc3d06d9f5"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#nl2sqlbench-tool",
+      "original": {
+        "id": "nl2sqlbench-tool",
+        "name": "NL2SQLBench module evaluator",
+        "kind": "tool",
+        "paper_ids": [
+          "nl2sqlbench"
+        ],
+        "url": "https://github.com/neurdb/NL2SQLBench/tree/989dca105e79651997ff90e73f53d0fc3d06d9f5",
+        "description": "Measures schema selection, candidate generation and revision separately, making gains and regressions during SQL repair visible.",
+        "protocol": "Compares intermediate and final outputs to benchmark references and records call and token counts. A faulty reference can affect scores at several stages.",
+        "availability": "The public tree includes a benchmarking script, postprocessing source, collection examples and a results archive. The archive was not inspected and the software was not run.",
+        "license_note": "No standalone license file was visible in the inspected revision. Reuse terms remain unverified.",
+        "evidence": [
+          "https://github.com/neurdb/NL2SQLBench/blob/989dca105e79651997ff90e73f53d0fc3d06d9f5/README.md",
+          "https://github.com/neurdb/NL2SQLBench/blob/989dca105e79651997ff90e73f53d0fc3d06d9f5/src/benchmarking.py",
+          "https://www.vldb.org/pvldb/vol19/p1001-hou.pdf"
+        ],
+        "checked_on": "2026-12-08"
+      },
+      "work_id": "nl2sqlbench"
+    },
+    {
+      "id": "text2sql-eval-tool",
+      "name": "Text2SQL-Eval",
+      "kind": "tool",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "Lets reviewers inspect the same prediction under several execution rules, alternative reference queries and model judgments.",
+      "tags": [
+        "ambiguity",
+        "evaluation",
+        "verification"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "resource",
+      "status": "Evaluation code, metric definitions and dashboard documentation are public. No pipeline or judge run was reproduced.",
+      "sources": [
+        "https://github.com/IBM/text2sql-eval-toolkit/blob/85c61d989f42d3d02f008415c7afccbe66be0d24/src/text2sql_eval_toolkit/evaluation/metric_definitions.py",
+        "https://github.com/IBM/text2sql-eval-toolkit/blob/85c61d989f42d3d02f008415c7afccbe66be0d24/README.md",
+        "https://github.com/IBM/text2sql-eval-toolkit/blob/85c61d989f42d3d02f008415c7afccbe66be0d24/LICENSE",
+        "https://www.vldb.org/pvldb/vol19/p4582-hassanzadeh.pdf"
+      ],
+      "checked": "2026-12-08",
+      "added_on": null,
+      "url": "https://github.com/IBM/text2sql-eval-toolkit/tree/85c61d989f42d3d02f008415c7afccbe66be0d24",
+      "code_links": [
+        "https://github.com/IBM/text2sql-eval-toolkit/tree/85c61d989f42d3d02f008415c7afccbe66be0d24"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#text2sql-eval-tool",
+      "original": {
+        "id": "text2sql-eval-tool",
+        "name": "Text2SQL-Eval",
+        "kind": "tool",
+        "paper_ids": [
+          "text2sql-eval-toolkit"
+        ],
+        "url": "https://github.com/IBM/text2sql-eval-toolkit/tree/85c61d989f42d3d02f008415c7afccbe66be0d24",
+        "description": "Lets reviewers inspect the same prediction under several execution rules, alternative reference queries and model judgments.",
+        "protocol": "Strict and relaxed comparisons expose differences in returned columns. The dashboard pairs judgments with query outputs for inspection.",
+        "availability": "Evaluation code, metric definitions and dashboard documentation are public. No pipeline or judge run was reproduced.",
+        "license_note": "The repository licenses the toolkit under Apache-2.0. Benchmark data have separate terms.",
+        "evidence": [
+          "https://github.com/IBM/text2sql-eval-toolkit/blob/85c61d989f42d3d02f008415c7afccbe66be0d24/src/text2sql_eval_toolkit/evaluation/metric_definitions.py",
+          "https://github.com/IBM/text2sql-eval-toolkit/blob/85c61d989f42d3d02f008415c7afccbe66be0d24/README.md",
+          "https://github.com/IBM/text2sql-eval-toolkit/blob/85c61d989f42d3d02f008415c7afccbe66be0d24/LICENSE",
+          "https://www.vldb.org/pvldb/vol19/p4582-hassanzadeh.pdf"
+        ],
+        "checked_on": "2026-12-08"
+      },
+      "work_id": "text2sql-eval-toolkit"
     }
   ],
   "themes": [
     {
       "id": "evaluation",
       "label": "Evaluation",
-      "count": 64
+      "count": 66
     },
     {
       "id": "ambiguity",
       "label": "Ambiguity",
-      "count": 57
+      "count": 59
     },
     {
       "id": "verification",
       "label": "Verification",
-      "count": 43
+      "count": 44
     },
     {
       "id": "clarification",
@@ -19847,7 +20125,7 @@
     {
       "id": "benchmark-quality",
       "label": "Benchmark quality",
-      "count": 14
+      "count": 15
     },
     {
       "id": "clinical",

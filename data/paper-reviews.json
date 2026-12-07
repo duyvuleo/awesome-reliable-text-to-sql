@@ -2904,6 +2904,47 @@
     ]
   },
   {
+    "paper_id": "nl2sqlbench",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-08",
+    "source_url": "https://www.vldb.org/pvldb/vol19/p1001-hou.pdf",
+    "version": "PVLDB 19(5), pp. 1001–1015, DOI 10.14778/3796195.3796211.",
+    "coverage": "Read the published article through its conclusions, including Tables 1–11 and Figures 1–7. Also inspected the BIRD examples in Appendix A.6 of the separate repository edition.",
+    "unread": [],
+    "problem": "An end-to-end execution score can hide a missing schema element, a bad rewrite or an error in the reference used to grade the answer.",
+    "method": "The framework collects the chosen schema, candidate and revised SQL, and model usage. It distinguishes execution errors from queries that run but produce a different result and records when revision repairs or breaks an answer.",
+    "evaluation": "Ten approaches are studied on the BIRD and ScienceBenchmark development sets with two model backbones. A separate human review examines shared BIRD failures.",
+    "findings": "Under DeepSeek-V3, all tested approaches missed the reference result on 278 of 1,534 BIRD questions. The authors traced some disagreements to the reference itself. Candidate-generation rankings also changed with the backbone and workload.",
+    "limitations": "Review targeted shared failures. The paper supplies illustrative corrections and plausible outputs, without measuring their prevalence in a random sample or eliciting a user’s preferred output.",
+    "relevance": "A failed execution comparison can be evidence of a model error, an annotation error, or an unspecified choice about what the answer should contain.",
+    "claims": [
+      {
+        "claim": "What does the count of 278 measure?",
+        "evidence": "The first bar counts questions where no evaluated approach matched the BIRD answer under DeepSeek-V3. Human review then found inaccurate annotations among those questions.",
+        "locator": "§4.4.2, Figures 6–7",
+        "disposition": "278 is the size of the selected review set. The total number of faulty references remains unspecified."
+      },
+      {
+        "claim": "When do two output columns point to different evaluation problems?",
+        "evidence": "One request explicitly asks for card names but its reference returns identifiers. In a separate school lookup, the wording leaves open whether to identify the school by code or by name.",
+        "locator": "§4.6 and repository extended edition, Appendix A.6, p. 21",
+        "disposition": "The first example warrants a correction. The second warrants an explicit output convention, acceptable alternatives or clarification."
+      },
+      {
+        "claim": "How should cost comparisons be read?",
+        "evidence": "The pipeline records model calls and tokens. Its end-to-end monetary estimates assume half of prompt tokens hit the cache.",
+        "locator": "§3.1.4 and §4.5, Tables 9–10",
+        "disposition": "Those estimates depend on inference and pricing assumptions. They do not measure the database cost of the final SQL."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Authors’ extended edition, including worked examples",
+        "url": "https://github.com/neurdb/NL2SQLBench/blob/989dca105e79651997ff90e73f53d0fc3d06d9f5/NL2SQLBench_Extended_Paper.pdf"
+      }
+    ]
+  },
+  {
     "paper_id": "node-level-uncertainty",
     "status": "full-text-reviewed",
     "reviewed_on": "2026-11-10",
@@ -5545,6 +5586,41 @@
       {
         "label": "Tool documentation",
         "url": "https://github.com/vsabadosh/text2sql-dataset-analyzer/blob/f6ff1cc96905adf190efacf42c3319afcdb62300/README.md"
+      }
+    ]
+  },
+  {
+    "paper_id": "text2sql-eval-toolkit",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-08",
+    "source_url": "https://www.vldb.org/pvldb/vol19/p4582-hassanzadeh.pdf",
+    "version": "PVLDB 19(12), pp. 4582–4585, DOI 10.14778/3827998.3828071.",
+    "coverage": "Read the four-page demonstration paper, including Table 1, the architecture diagram, the dashboard screenshots and all four demonstration scenarios.",
+    "unread": [],
+    "problem": "When the requested output columns are underspecified, a query can retrieve the intended entities yet disagree with a single reference result.",
+    "method": "The toolkit executes predictions and available reference queries, then compares the results under several rules. Researchers can open individual disagreements and inspect the SQL, returned rows and model-judge explanation.",
+    "evaluation": "The demonstration uses stored predictions and an interactive dashboard. Its BIRD Mini-Dev walkthrough compares pipeline outputs and shows how changing the metric changes the verdict.",
+    "findings": "A prediction can fail strict matching and pass a relaxed comparison that tolerates extra or missing columns. Multiple acceptable references can also give an alternative output credit.",
+    "limitations": "The demonstration gives no independent user-intent labels or measured accuracy for the judge. Missing a required column can also produce a relaxed match.",
+    "relevance": "Comparing verdicts on one prediction lets a benchmark maintainer find cases in which deciding what to return matters as much as computing the right rows.",
+    "claims": [
+      {
+        "claim": "What does a multiple-reference match establish?",
+        "evidence": "The paper describes grading a prediction against the supplied references and reporting its best score.",
+        "locator": "§3.4, multiple ground truths",
+        "disposition": "Credit depends on the annotated alternatives. A passing score does not identify which interpretation the user intended."
+      },
+      {
+        "claim": "Why inspect examples where two metrics disagree?",
+        "evidence": "The third demonstration filters predictions that fail strict execution matching but pass a relaxed comparison or receive full credit from the judge.",
+        "locator": "Table 1 and §5, scenario 3",
+        "disposition": "These cases flag output requirements worth reviewing. The paper gives no independently adjudicated error rate for either verdict."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Public metric definitions",
+        "url": "https://github.com/IBM/text2sql-eval-toolkit/blob/85c61d989f42d3d02f008415c7afccbe66be0d24/src/text2sql_eval_toolkit/evaluation/metric_definitions.py"
       }
     ]
   },
