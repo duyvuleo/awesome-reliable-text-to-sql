@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-08",
-  "updated": "2026-12-08",
+  "checked": "2026-12-09",
+  "updated": "2026-12-09",
   "repository": "https://github.com/duyvuleo/awesome-reliable-text-to-sql",
   "counts": {
-    "paper": 154,
-    "system": 33,
+    "paper": 156,
+    "system": 34,
     "tool": 37,
-    "benchmark": 51
+    "benchmark": 52
   },
   "categories": {
     "ambiguity": "Ambiguity and multiple interpretations",
@@ -754,6 +754,32 @@
       ]
     },
     {
+      "id": "credit-without-context",
+      "name": "Credit Without Context: Rethinking Execution Accuracy in Retrieval-Augmented Text-to-SQL",
+      "date": "2026",
+      "year": 2026,
+      "kind": "paper",
+      "summary": "Tests whether a correct query used tables and identifiers available to the generator. On incomplete BIRD retrievals, checking the retrieved tables and remapping keys better predicted results on a renamed database copy than ordinary execution matching. A failed grounding check identifies a dependency worth investigating. It cannot determine whether the full database can answer the question.",
+      "entry_ids": [
+        "credit-without-context"
+      ],
+      "themes": [
+        "context",
+        "database-retrieval",
+        "evaluation",
+        "verification"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "kinds": [
+        "paper"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
       "id": "verification-algorithms",
       "name": "Developing and Benchmarking Verification Algorithms to Improve Text-to-SQL Generation",
       "date": "2026",
@@ -1458,6 +1484,34 @@
       ]
     },
     {
+      "id": "rlvr-annotation-noise",
+      "name": "Noisy Data is Destructive to Reinforcement Learning with Verifiable Rewards",
+      "date": "2026",
+      "year": 2026,
+      "kind": "paper",
+      "summary": "Trains five SQL generators on original and reviewed versions of the same 600 BIRD training items. All five performed better with reviewed examples on a corrected Mini-Dev evaluation. The released pairs include changes to questions and supplied evidence as well as SQL, so the gain cannot be attributed solely to repairing reference queries.",
+      "entry_ids": [
+        "rlvr-annotation-noise",
+        "bird-corrected-600"
+      ],
+      "themes": [
+        "annotation",
+        "benchmark-quality",
+        "evaluation",
+        "reinforcement-learning"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "kinds": [
+        "benchmark",
+        "paper"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
       "id": "odutqa-mdc",
       "name": "ODUTQA-MDC: A Task for Open-Domain Underspecified Tabular QA with Multi-turn Dialogue-based Clarification",
       "date": "2026",
@@ -1550,7 +1604,8 @@
       "kind": "paper",
       "summary": "Clusters a fixed pool of generated SQL by output similarity and ranks interpretable feature decisions for visual clarification. AMBROSIA tests assume gold-consistent feedback; a twelve-person study uses SQL-familiar participants and small databases. Candidate-pool omissions limit recovery, and reported task completion credits partial subtasks rather than measuring exact original-intent success.",
       "entry_ids": [
-        "pleasqlarify"
+        "pleasqlarify",
+        "pleasqlarify-system"
       ],
       "themes": [
         "ambiguity",
@@ -1562,7 +1617,8 @@
         "interaction"
       ],
       "kinds": [
-        "paper"
+        "paper",
+        "system"
       ],
       "years": [
         2026
@@ -6715,24 +6771,30 @@
       "categories": [
         "interaction"
       ],
-      "evidence": "CHI 2026 Main Track; acceptance stated on arXiv",
-      "status": "Artifact execution and independent reproduction were not assessed.",
+      "evidence": "CHI 2026 main proceedings, pp. 1–18",
+      "status": "The author project links a visual interface and public implementation. The released evaluation uses a saved candidate pool and separately acquired AMBROSIA databases.",
       "sources": [
         "https://arxiv.org/abs/2603.01795",
-        "https://arxiv.org/pdf/2603.01795v1"
+        "https://arxiv.org/pdf/2603.01795v1",
+        "https://api.crossref.org/works/10.1145/3772318.3791265",
+        "https://sql-ambiguity.ivia.ch/",
+        "https://github.com/chanr0/pleasqlarify/blob/835e026cce52a1613994d594c494ab323ca062cd/README.md",
+        "https://github.com/chanr0/pleasqlarify/blob/835e026cce52a1613994d594c494ab323ca062cd/LICENSE"
       ],
-      "checked": "2026-11-09",
+      "checked": "2026-12-09",
       "added_on": "2026-10-22",
-      "url": "https://arxiv.org/abs/2603.01795",
-      "code_links": [],
+      "url": "https://doi.org/10.1145/3772318.3791265",
+      "code_links": [
+        "https://github.com/chanr0/pleasqlarify"
+      ],
       "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#pleasqlarify",
       "original": {
         "id": "pleasqlarify",
         "title": "PleaSQLarify: Visual Pragmatic Repair for Natural Language Database Querying",
         "year": 2026,
-        "publication_status": "CHI 2026 Main Track; acceptance stated on arXiv",
-        "primary_url": "https://arxiv.org/abs/2603.01795",
-        "code_url": null,
+        "publication_status": "CHI 2026 main proceedings, pp. 1–18",
+        "primary_url": "https://doi.org/10.1145/3772318.3791265",
+        "code_url": "https://github.com/chanr0/pleasqlarify",
         "dataset_url": null,
         "topics": [
           "ambiguity",
@@ -6744,12 +6806,16 @@
         "summary": "Clusters a fixed pool of generated SQL by output similarity and ranks interpretable feature decisions for visual clarification. AMBROSIA tests assume gold-consistent feedback; a twelve-person study uses SQL-familiar participants and small databases. Candidate-pool omissions limit recovery, and reported task completion credits partial subtasks rather than measuring exact original-intent success.",
         "evidence": [
           "https://arxiv.org/abs/2603.01795",
-          "https://arxiv.org/pdf/2603.01795v1"
+          "https://arxiv.org/pdf/2603.01795v1",
+          "https://api.crossref.org/works/10.1145/3772318.3791265",
+          "https://sql-ambiguity.ivia.ch/",
+          "https://github.com/chanr0/pleasqlarify/blob/835e026cce52a1613994d594c494ab323ca062cd/README.md",
+          "https://github.com/chanr0/pleasqlarify/blob/835e026cce52a1613994d594c494ab323ca062cd/LICENSE"
         ],
-        "checked_on": "2026-11-09",
+        "checked_on": "2026-12-09",
         "category": "interaction",
         "source_depth": "full-text-reviewed",
-        "artifact_status": "Artifact execution and independent reproduction were not assessed.",
+        "artifact_status": "The author project links a visual interface and public implementation. The released evaluation uses a saved candidate pool and separately acquired AMBROSIA databases.",
         "added_on": "2026-10-22",
         "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/pleasqlarify.md"
       },
@@ -13805,6 +13871,128 @@
       "work_id": "text2sql-eval-toolkit"
     },
     {
+      "id": "credit-without-context",
+      "name": "Credit Without Context: Rethinking Execution Accuracy in Retrieval-Augmented Text-to-SQL",
+      "kind": "paper",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Publication year",
+      "summary": "Tests whether a correct query used tables and identifiers available to the generator. On incomplete BIRD retrievals, checking the retrieved tables and remapping keys better predicted results on a renamed database copy than ordinary execution matching. A failed grounding check identifies a dependency worth investigating. It cannot determine whether the full database can answer the question.",
+      "tags": [
+        "evaluation",
+        "database-retrieval",
+        "verification",
+        "context"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "arXiv preprint",
+      "status": "The preprint describes a SQLite scorer and a transformed BIRD copy. Public release of those artifacts was not verified.",
+      "sources": [
+        "https://arxiv.org/abs/2612.11688",
+        "https://arxiv.org/pdf/2612.11688v1"
+      ],
+      "checked": "2026-12-09",
+      "added_on": "2026-12-09",
+      "url": "https://arxiv.org/abs/2612.11688",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#credit-without-context",
+      "original": {
+        "id": "credit-without-context",
+        "title": "Credit Without Context: Rethinking Execution Accuracy in Retrieval-Augmented Text-to-SQL",
+        "year": 2026,
+        "publication_status": "arXiv preprint",
+        "primary_url": "https://arxiv.org/abs/2612.11688",
+        "code_url": null,
+        "dataset_url": null,
+        "category": "verification",
+        "topics": [
+          "evaluation",
+          "database-retrieval",
+          "verification",
+          "context"
+        ],
+        "scope": "adjacent",
+        "summary": "Tests whether a correct query used tables and identifiers available to the generator. On incomplete BIRD retrievals, checking the retrieved tables and remapping keys better predicted results on a renamed database copy than ordinary execution matching. A failed grounding check identifies a dependency worth investigating. It cannot determine whether the full database can answer the question.",
+        "evidence": [
+          "https://arxiv.org/abs/2612.11688",
+          "https://arxiv.org/pdf/2612.11688v1"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/credit-without-context.md",
+        "added_on": "2026-12-09",
+        "checked_on": "2026-12-09",
+        "artifact_status": "The preprint describes a SQLite scorer and a transformed BIRD copy. Public release of those artifacts was not verified."
+      },
+      "work_id": "credit-without-context"
+    },
+    {
+      "id": "rlvr-annotation-noise",
+      "name": "Noisy Data is Destructive to Reinforcement Learning with Verifiable Rewards",
+      "kind": "paper",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Publication year",
+      "summary": "Trains five SQL generators on original and reviewed versions of the same 600 BIRD training items. All five performed better with reviewed examples on a corrected Mini-Dev evaluation. The released pairs include changes to questions and supplied evidence as well as SQL, so the gain cannot be attributed solely to repairing reference queries.",
+      "tags": [
+        "evaluation",
+        "annotation",
+        "benchmark-quality",
+        "reinforcement-learning"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "NeurIPS 2026",
+      "status": "SQL training and evaluation scripts and the paired annotations are public. The paper and the repository describe different evaluation-set sizes.",
+      "sources": [
+        "https://neurips.cc/virtual/2026/poster/152238",
+        "https://arxiv.org/pdf/2603.16140v3",
+        "https://github.com/uiuc-kang-lab/rlvr-noisy-data/blob/804d2c6446a4ca778ff8df59e443a911fe19061a/README.md",
+        "https://huggingface.co/datasets/uiuc-kang-lab/bird-corrected-600/blob/4895bbfd5280f7833a57ee107c0e178d13b50e30/README.md",
+        "https://github.com/uiuc-kang-lab/rlvr-noisy-data/tree/804d2c6446a4ca778ff8df59e443a911fe19061a/data"
+      ],
+      "checked": "2026-12-09",
+      "added_on": "2026-12-09",
+      "url": "https://neurips.cc/virtual/2026/poster/152238",
+      "code_links": [
+        "https://github.com/uiuc-kang-lab/rlvr-noisy-data"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#rlvr-annotation-noise",
+      "original": {
+        "id": "rlvr-annotation-noise",
+        "title": "Noisy Data is Destructive to Reinforcement Learning with Verifiable Rewards",
+        "year": 2026,
+        "publication_status": "NeurIPS 2026",
+        "primary_url": "https://neurips.cc/virtual/2026/poster/152238",
+        "code_url": "https://github.com/uiuc-kang-lab/rlvr-noisy-data",
+        "dataset_url": "https://huggingface.co/datasets/uiuc-kang-lab/bird-corrected-600",
+        "category": "verification",
+        "topics": [
+          "evaluation",
+          "annotation",
+          "benchmark-quality",
+          "reinforcement-learning"
+        ],
+        "scope": "adjacent",
+        "summary": "Trains five SQL generators on original and reviewed versions of the same 600 BIRD training items. All five performed better with reviewed examples on a corrected Mini-Dev evaluation. The released pairs include changes to questions and supplied evidence as well as SQL, so the gain cannot be attributed solely to repairing reference queries.",
+        "evidence": [
+          "https://neurips.cc/virtual/2026/poster/152238",
+          "https://arxiv.org/pdf/2603.16140v3",
+          "https://github.com/uiuc-kang-lab/rlvr-noisy-data/blob/804d2c6446a4ca778ff8df59e443a911fe19061a/README.md",
+          "https://huggingface.co/datasets/uiuc-kang-lab/bird-corrected-600/blob/4895bbfd5280f7833a57ee107c0e178d13b50e30/README.md",
+          "https://github.com/uiuc-kang-lab/rlvr-noisy-data/tree/804d2c6446a4ca778ff8df59e443a911fe19061a/data"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/rlvr-annotation-noise.md",
+        "added_on": "2026-12-09",
+        "checked_on": "2026-12-09",
+        "artifact_status": "SQL training and evaluation scripts and the paired annotations are public. The paper and the repository describe different evaluation-set sizes."
+      },
+      "work_id": "rlvr-annotation-noise"
+    },
+    {
       "id": "clarity-pipeline",
       "name": "CLARITY generation pipeline",
       "kind": "system",
@@ -20084,13 +20272,119 @@
         "checked_on": "2026-12-08"
       },
       "work_id": "text2sql-eval-toolkit"
+    },
+    {
+      "id": "pleasqlarify-system",
+      "name": "PleaSQLarify",
+      "kind": "system",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "Visual interface for narrowing a pool of SQL interpretations. Users choose among explicit decisions and inspect the resulting alternatives.",
+      "tags": [
+        "ambiguity",
+        "clarification",
+        "interactive-system",
+        "visual-interface"
+      ],
+      "categories": [
+        "interaction"
+      ],
+      "evidence": "resource",
+      "status": "The authors’ repository includes frontend and backend source, a fixed set of SQL candidates and an offline evaluator. The AMBROSIA databases are a separate dependency. The plotting notebook has saved output, while its input results file is omitted.",
+      "sources": [
+        "https://sql-ambiguity.ivia.ch/",
+        "https://github.com/chanr0/pleasqlarify/blob/835e026cce52a1613994d594c494ab323ca062cd/README.md",
+        "https://github.com/chanr0/pleasqlarify/blob/835e026cce52a1613994d594c494ab323ca062cd/LICENSE",
+        "https://github.com/chanr0/pleasqlarify/blob/835e026cce52a1613994d594c494ab323ca062cd/backend/eval/run_eval.py"
+      ],
+      "checked": "2026-12-09",
+      "added_on": null,
+      "url": "https://github.com/chanr0/pleasqlarify",
+      "code_links": [
+        "https://github.com/chanr0/pleasqlarify"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#pleasqlarify-system",
+      "original": {
+        "id": "pleasqlarify-system",
+        "name": "PleaSQLarify",
+        "kind": "system",
+        "paper_ids": [
+          "pleasqlarify"
+        ],
+        "url": "https://github.com/chanr0/pleasqlarify",
+        "description": "Visual interface for narrowing a pool of SQL interpretations. Users choose among explicit decisions and inspect the resulting alternatives.",
+        "protocol": "The offline AMBROSIA evaluation simulates choices consistent with a reference. The separate human study recruited participants familiar with SQL. The interface can narrow only the candidates generated for a request.",
+        "availability": "The authors’ repository includes frontend and backend source, a fixed set of SQL candidates and an offline evaluator. The AMBROSIA databases are a separate dependency. The plotting notebook has saved output, while its input results file is omitted.",
+        "license_note": "The top-level license specifies MIT. The adapted Spider parser has a separate Apache-2.0 notice.",
+        "evidence": [
+          "https://sql-ambiguity.ivia.ch/",
+          "https://github.com/chanr0/pleasqlarify/blob/835e026cce52a1613994d594c494ab323ca062cd/README.md",
+          "https://github.com/chanr0/pleasqlarify/blob/835e026cce52a1613994d594c494ab323ca062cd/LICENSE",
+          "https://github.com/chanr0/pleasqlarify/blob/835e026cce52a1613994d594c494ab323ca062cd/backend/eval/run_eval.py"
+        ],
+        "checked_on": "2026-12-09"
+      },
+      "work_id": "pleasqlarify"
+    },
+    {
+      "id": "bird-corrected-600",
+      "name": "BIRD-Original-600 and BIRD-Corrected-600",
+      "kind": "benchmark",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "Paired original and reviewed BIRD training examples for studying how annotation changes affect execution-based reinforcement learning.",
+      "tags": [
+        "annotation",
+        "benchmark-quality",
+        "evaluation",
+        "reinforcement-learning"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "resource",
+      "status": "The official Hugging Face release lists 600 examples per split in Parquet. Paired JSON files are available on GitHub. Running SQL requires the upstream databases.",
+      "sources": [
+        "https://huggingface.co/datasets/uiuc-kang-lab/bird-corrected-600/blob/4895bbfd5280f7833a57ee107c0e178d13b50e30/README.md",
+        "https://github.com/uiuc-kang-lab/rlvr-noisy-data/tree/804d2c6446a4ca778ff8df59e443a911fe19061a/data",
+        "https://github.com/uiuc-kang-lab/rlvr-noisy-data/blob/804d2c6446a4ca778ff8df59e443a911fe19061a/README.md",
+        "https://arxiv.org/pdf/2603.16140v3"
+      ],
+      "checked": "2026-12-09",
+      "added_on": null,
+      "url": "https://huggingface.co/datasets/uiuc-kang-lab/bird-corrected-600",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#bird-corrected-600",
+      "original": {
+        "id": "bird-corrected-600",
+        "name": "BIRD-Original-600 and BIRD-Corrected-600",
+        "kind": "dataset",
+        "paper_ids": [
+          "rlvr-annotation-noise"
+        ],
+        "url": "https://huggingface.co/datasets/uiuc-kang-lab/bird-corrected-600",
+        "description": "Paired original and reviewed BIRD training examples for studying how annotation changes affect execution-based reinforcement learning.",
+        "protocol": "Both splits contain the same 600 database/question IDs. Exact field comparison found edits to SQL alone in 156 pairs and edits involving question text or evidence in 216 others. These are counts of textual changes.",
+        "availability": "The official Hugging Face release lists 600 examples per split in Parquet. Paired JSON files are available on GitHub. Running SQL requires the upstream databases.",
+        "license_note": "The inspected dataset card does not state a dataset license. Software licenses elsewhere in the repository do not establish annotation reuse terms.",
+        "evidence": [
+          "https://huggingface.co/datasets/uiuc-kang-lab/bird-corrected-600/blob/4895bbfd5280f7833a57ee107c0e178d13b50e30/README.md",
+          "https://github.com/uiuc-kang-lab/rlvr-noisy-data/tree/804d2c6446a4ca778ff8df59e443a911fe19061a/data",
+          "https://github.com/uiuc-kang-lab/rlvr-noisy-data/blob/804d2c6446a4ca778ff8df59e443a911fe19061a/README.md",
+          "https://arxiv.org/pdf/2603.16140v3"
+        ],
+        "checked_on": "2026-12-09"
+      },
+      "work_id": "rlvr-annotation-noise"
     }
   ],
   "themes": [
     {
       "id": "evaluation",
       "label": "Evaluation",
-      "count": 66
+      "count": 68
     },
     {
       "id": "ambiguity",
@@ -20100,7 +20394,7 @@
     {
       "id": "verification",
       "label": "Verification",
-      "count": 44
+      "count": 45
     },
     {
       "id": "clarification",
@@ -20125,7 +20419,7 @@
     {
       "id": "benchmark-quality",
       "label": "Benchmark quality",
-      "count": 15
+      "count": 16
     },
     {
       "id": "clinical",
@@ -20135,7 +20429,7 @@
     {
       "id": "context",
       "label": "Context",
-      "count": 13
+      "count": 14
     },
     {
       "id": "schema-linking",
@@ -20163,6 +20457,11 @@
       "count": 10
     },
     {
+      "id": "reinforcement-learning",
+      "label": "Reinforcement learning",
+      "count": 9
+    },
+    {
       "id": "confidence",
       "label": "Confidence",
       "count": 8
@@ -20175,11 +20474,6 @@
     {
       "id": "interpretation-coverage",
       "label": "Interpretation coverage",
-      "count": 8
-    },
-    {
-      "id": "reinforcement-learning",
-      "label": "Reinforcement learning",
       "count": 8
     },
     {
@@ -20203,14 +20497,14 @@
       "count": 6
     },
     {
-      "id": "selective-prediction",
-      "label": "Selective prediction",
+      "id": "annotation",
+      "label": "Annotation",
       "count": 6
     },
     {
-      "id": "annotation",
-      "label": "Annotation",
-      "count": 5
+      "id": "selective-prediction",
+      "label": "Selective prediction",
+      "count": 6
     },
     {
       "id": "constraints",
@@ -20223,6 +20517,11 @@
       "count": 5
     },
     {
+      "id": "database-retrieval",
+      "label": "Database retrieval",
+      "count": 5
+    },
+    {
       "id": "explanation",
       "label": "Explanation",
       "count": 5
@@ -20230,11 +20529,6 @@
     {
       "id": "business-semantics",
       "label": "Business semantics",
-      "count": 4
-    },
-    {
-      "id": "database-retrieval",
-      "label": "Database retrieval",
       "count": 4
     },
     {
@@ -23198,6 +23492,53 @@
         }
       ],
       "checked_on": "2026-12-07"
+    },
+    {
+      "resource_id": "bird-corrected-600",
+      "label": "BIRD paired training annotations (600 questions)",
+      "relevance": "adjacent",
+      "ambiguity": {
+        "status": "not_targeted",
+        "detail": "Review can revise the question, evidence or SQL. The released schema does not enumerate multiple acceptable interpretations per question."
+      },
+      "unanswerability": {
+        "status": "not_targeted",
+        "detail": "The splits provide reference SQL for training. No answerability decision is scored."
+      },
+      "clarification": {
+        "mode": "not_targeted",
+        "detail": "Human review occurs during dataset construction. Models receive fixed inputs."
+      },
+      "interaction": {
+        "mode": "static",
+        "detail": "Paired records contain a question, supplied evidence and SQL. Iterative query refinement is part of training."
+      },
+      "domain": "Cross-domain BIRD training databases.",
+      "evaluation": "Train on either version and compare downstream execution agreement on a separate reviewed Mini-Dev evaluation.",
+      "data_access": "public_artifacts",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/pdf/2603.16140v3",
+          "locator": "Sections 3.3 and 6 describe construction, SQL rewards and evaluation.",
+          "supports": [
+            "ambiguity",
+            "unanswerability",
+            "clarification",
+            "interaction",
+            "domain",
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://huggingface.co/datasets/uiuc-kang-lab/bird-corrected-600/blob/4895bbfd5280f7833a57ee107c0e178d13b50e30/README.md",
+          "locator": "Dataset card schema and original/corrected split inventories.",
+          "supports": [
+            "data_access",
+            "interaction"
+          ]
+        }
+      ],
+      "checked_on": "2026-12-09"
     }
   ]
 }

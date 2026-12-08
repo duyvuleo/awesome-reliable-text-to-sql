@@ -1,5 +1,7 @@
 # Search records
 
+- [2026-12-09: grounding under incomplete retrieval, paired BIRD corrections and visual clarification](2026-12-09.md)
+
 - [2026-12-08: reference errors and alternative output columns](2026-12-08.md)
 
 - [2026-12-07: ABISS release, Photon and SQL confidence](2026-12-07.md)

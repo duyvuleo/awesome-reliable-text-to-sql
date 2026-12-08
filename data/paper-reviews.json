@@ -1253,6 +1253,36 @@
     ]
   },
   {
+    "paper_id": "credit-without-context",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-09",
+    "source_url": "https://arxiv.org/pdf/2612.11688v1",
+    "version": "arXiv:2612.11688v1, 7 December 2026, 23 pages.",
+    "coverage": "Read Sections 1–9 and Appendices A–D, including the three figures, eight tables, audit protocol and scorer checks.",
+    "unread": [],
+    "problem": "A generator can return the reference rows by naming a table the retriever omitted or by supplying an identifier absent from the prompt. Ordinary execution scoring credits the retrieval pipeline for either result.",
+    "method": "Grounded execution match (GEX) checks table visibility, stability across four identifier remappings, and selected numeric literals. For the transfer comparison, the authors hold each retrieved table set fixed and generate SQL afresh with opaque database and table names and remapped identifier keys.",
+    "evaluation": "The common BIRD cohort has 343 questions across five retrieval conditions. Five generators were scored on the public schema and two regenerated queries on the transformed copy. The authors also ran a separate check on BEAVER and audited a stratified sample with model judges.",
+    "findings": "For one model on 408 incomplete top-five retrieval cases, 49.0% matched on BIRD, 7.8% passed GEX and 9.1% matched after regeneration on the copy. Checking table visibility accounted for most of the improvement in agreement.",
+    "limitations": "The comparison changes naming clues and key values together, and its design evolved with the metric. The models used different reasoning settings. String identifiers are outside the remapping check. The separate BEAVER analysis did not repeat the transfer test.",
+    "relevance": "Separates a retrieval failure from database-level unanswerability. A missing reference table can be named in the supplied evidence, or another valid query may avoid it.",
+    "claims": [
+      {
+        "claim": "Does a matching result show retrieval supplied the needed context?",
+        "evidence": "Table 1 pairs scores for the same incomplete retrievals. For Sonnet the original execution score was 49.0%, while it was 9.1% when the model saw the transformed table names and regenerated SQL.",
+        "locator": "§§4–5.2, Table 1 and Figures 1–2",
+        "disposition": "The result measures sensitivity to altered names and keys. Correct guesses and prior familiarity can both contribute."
+      },
+      {
+        "claim": "How strong is the evidence for the more permissive grounded data match (GDM)?",
+        "evidence": "GDM missed its first audit precision criterion. A subsequently declared test judged 37 of 39 decided cases grounded in a fresh sample drawn specifically from predictions newly credited by GDM.",
+        "locator": "§7, Table 7 and Appendix A",
+        "disposition": "The second round speaks to the additional credits sampled. It does not estimate overall precision or a production failure rate."
+      }
+    ],
+    "additional_sources": []
+  },
+  {
     "paper_id": "cross-domain-evaluation",
     "status": "full-text-reviewed",
     "reviewed_on": "2026-12-03",
@@ -3998,6 +4028,45 @@
       {
         "label": "Paired evaluation configurations",
         "url": "https://huggingface.co/datasets/uiuc-kang-lab/arcwise-plat/blob/8e6eb6e18487a9dabaf761bb9e62b1234e340301/README.md"
+      }
+    ]
+  },
+  {
+    "paper_id": "rlvr-annotation-noise",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-09",
+    "source_url": "https://arxiv.org/pdf/2603.16140v3",
+    "version": "arXiv:2603.16140v3, 7 December 2026. NeurIPS 2026 poster.",
+    "coverage": "Read the main paper, figures and tables, supplementary experiments and training specifications in Appendices A–D. Examined the SQL contrasts in Figure 9 and Figure 18 against the official release.",
+    "unread": [],
+    "problem": "A reward based on a reference answer can penalize a reasonable prediction when the reference or the request is defective.",
+    "method": "The authors recheck purportedly incorrect math labels and separately review 600 BIRD training items. Their SQL comparison trains with a reward based on formatting and execution agreement, using either the original or corrected items.",
+    "evaluation": "Five open-weight SQL models were trained for ten epochs and evaluated with greedy decoding. The paper specifies 498 Arcwise-reviewed BIRD Mini-Dev questions. The math experiments examine several types and rates of reward noise.",
+    "findings": "Figure 9 reports a 5.7–12.1 percentage-point advantage for training with reviewed BIRD items under the authors’ GRPO setting. The tested noise-correction algorithm did not consistently recover it.",
+    "limitations": "The SQL experiment does not isolate which field corrections produced the gain. The public repository describes a 598-item evaluation file, while the paper reports 498 evaluated items. Membership of the evaluated subset was not independently verified.",
+    "relevance": "Documents how annotation choices can affect what a SQL generator learns from execution rewards, including cases where a reviewer revises the request itself.",
+    "claims": [
+      {
+        "claim": "Did the released training comparison change only the SQL?",
+        "evidence": "An exact-text comparison of the two public GitHub JSON files, joined on database and question ID, found 600 matched pairs. Of the 372 edited pairs, 156 changed SQL alone and 216 changed the question or supplied evidence, sometimes alongside SQL.",
+        "locator": "§3.3 and the pinned repository data directory",
+        "disposition": "This comparison establishes which strings changed. It does not establish which edits were semantically necessary."
+      },
+      {
+        "claim": "What does the reported accuracy difference cover?",
+        "evidence": "The comparison in Figure 9 uses the same five backbones and compares original and corrected training conditions. The separate intervention for noisy rewards is PGFC.",
+        "locator": "§6.1–6.2, Figure 9 and Appendix D.2",
+        "disposition": "These are execution scores on the specified evaluation set. The study does not test clarification or abstention."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Public original and corrected annotations",
+        "url": "https://github.com/uiuc-kang-lab/rlvr-noisy-data/tree/804d2c6446a4ca778ff8df59e443a911fe19061a/data"
+      },
+      {
+        "label": "Conference record",
+        "url": "https://neurips.cc/virtual/2026/poster/152238"
       }
     ]
   },

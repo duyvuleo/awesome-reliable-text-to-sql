@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-09
+
+- Added two paper readings on execution-based evaluation and training. One tests whether retrieved tables support a correct-looking answer. The other compares original and corrected BIRD training examples. The new paired dataset entry records which fields actually changed.
+- Updated PleaSQLarify with its CHI proceedings record and added its public visual clarification system. The catalog now contains 156 papers, 71 systems/tools and 52 dataset/benchmark entries.
+
 ## 2026-12-08
 
 - Added papers and tools for reviewing disagreements with reference SQL. NL2SQLBench traces errors through generation and revision. Text2SQL-Eval shows how the verdict changes when a question permits several outputs. The collection now contains 154 papers, 70 systems/tools and 51 dataset/benchmark entries.

@@ -1077,9 +1077,9 @@
     "id": "pleasqlarify",
     "title": "PleaSQLarify: Visual Pragmatic Repair for Natural Language Database Querying",
     "year": 2026,
-    "publication_status": "CHI 2026 Main Track; acceptance stated on arXiv",
-    "primary_url": "https://arxiv.org/abs/2603.01795",
-    "code_url": null,
+    "publication_status": "CHI 2026 main proceedings, pp. 1–18",
+    "primary_url": "https://doi.org/10.1145/3772318.3791265",
+    "code_url": "https://github.com/chanr0/pleasqlarify",
     "dataset_url": null,
     "topics": [
       "ambiguity",
@@ -1091,12 +1091,16 @@
     "summary": "Clusters a fixed pool of generated SQL by output similarity and ranks interpretable feature decisions for visual clarification. AMBROSIA tests assume gold-consistent feedback; a twelve-person study uses SQL-familiar participants and small databases. Candidate-pool omissions limit recovery, and reported task completion credits partial subtasks rather than measuring exact original-intent success.",
     "evidence": [
       "https://arxiv.org/abs/2603.01795",
-      "https://arxiv.org/pdf/2603.01795v1"
+      "https://arxiv.org/pdf/2603.01795v1",
+      "https://api.crossref.org/works/10.1145/3772318.3791265",
+      "https://sql-ambiguity.ivia.ch/",
+      "https://github.com/chanr0/pleasqlarify/blob/835e026cce52a1613994d594c494ab323ca062cd/README.md",
+      "https://github.com/chanr0/pleasqlarify/blob/835e026cce52a1613994d594c494ab323ca062cd/LICENSE"
     ],
-    "checked_on": "2026-11-09",
+    "checked_on": "2026-12-09",
     "category": "interaction",
     "source_depth": "full-text-reviewed",
-    "artifact_status": "Artifact execution and independent reproduction were not assessed.",
+    "artifact_status": "The author project links a visual interface and public implementation. The released evaluation uses a saved candidate pool and separately acquired AMBROSIA databases.",
     "added_on": "2026-10-22",
     "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/pleasqlarify.md"
   },
@@ -4389,5 +4393,62 @@
     "added_on": "2026-12-08",
     "checked_on": "2026-12-08",
     "artifact_status": "Public evaluation code and benchmark configurations accompany the demonstration. The paper uses existing workloads."
+  },
+  {
+    "id": "credit-without-context",
+    "title": "Credit Without Context: Rethinking Execution Accuracy in Retrieval-Augmented Text-to-SQL",
+    "year": 2026,
+    "publication_status": "arXiv preprint",
+    "primary_url": "https://arxiv.org/abs/2612.11688",
+    "code_url": null,
+    "dataset_url": null,
+    "category": "verification",
+    "topics": [
+      "evaluation",
+      "database-retrieval",
+      "verification",
+      "context"
+    ],
+    "scope": "adjacent",
+    "summary": "Tests whether a correct query used tables and identifiers available to the generator. On incomplete BIRD retrievals, checking the retrieved tables and remapping keys better predicted results on a renamed database copy than ordinary execution matching. A failed grounding check identifies a dependency worth investigating. It cannot determine whether the full database can answer the question.",
+    "evidence": [
+      "https://arxiv.org/abs/2612.11688",
+      "https://arxiv.org/pdf/2612.11688v1"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/credit-without-context.md",
+    "added_on": "2026-12-09",
+    "checked_on": "2026-12-09",
+    "artifact_status": "The preprint describes a SQLite scorer and a transformed BIRD copy. Public release of those artifacts was not verified."
+  },
+  {
+    "id": "rlvr-annotation-noise",
+    "title": "Noisy Data is Destructive to Reinforcement Learning with Verifiable Rewards",
+    "year": 2026,
+    "publication_status": "NeurIPS 2026",
+    "primary_url": "https://neurips.cc/virtual/2026/poster/152238",
+    "code_url": "https://github.com/uiuc-kang-lab/rlvr-noisy-data",
+    "dataset_url": "https://huggingface.co/datasets/uiuc-kang-lab/bird-corrected-600",
+    "category": "verification",
+    "topics": [
+      "evaluation",
+      "annotation",
+      "benchmark-quality",
+      "reinforcement-learning"
+    ],
+    "scope": "adjacent",
+    "summary": "Trains five SQL generators on original and reviewed versions of the same 600 BIRD training items. All five performed better with reviewed examples on a corrected Mini-Dev evaluation. The released pairs include changes to questions and supplied evidence as well as SQL, so the gain cannot be attributed solely to repairing reference queries.",
+    "evidence": [
+      "https://neurips.cc/virtual/2026/poster/152238",
+      "https://arxiv.org/pdf/2603.16140v3",
+      "https://github.com/uiuc-kang-lab/rlvr-noisy-data/blob/804d2c6446a4ca778ff8df59e443a911fe19061a/README.md",
+      "https://huggingface.co/datasets/uiuc-kang-lab/bird-corrected-600/blob/4895bbfd5280f7833a57ee107c0e178d13b50e30/README.md",
+      "https://github.com/uiuc-kang-lab/rlvr-noisy-data/tree/804d2c6446a4ca778ff8df59e443a911fe19061a/data"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/rlvr-annotation-noise.md",
+    "added_on": "2026-12-09",
+    "checked_on": "2026-12-09",
+    "artifact_status": "SQL training and evaluation scripts and the paired annotations are public. The paper and the repository describe different evaluation-set sizes."
   }
 ]

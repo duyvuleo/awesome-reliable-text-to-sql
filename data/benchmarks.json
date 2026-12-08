@@ -2625,5 +2625,52 @@
       }
     ],
     "checked_on": "2026-12-07"
+  },
+  {
+    "resource_id": "bird-corrected-600",
+    "label": "BIRD paired training annotations (600 questions)",
+    "relevance": "adjacent",
+    "ambiguity": {
+      "status": "not_targeted",
+      "detail": "Review can revise the question, evidence or SQL. The released schema does not enumerate multiple acceptable interpretations per question."
+    },
+    "unanswerability": {
+      "status": "not_targeted",
+      "detail": "The splits provide reference SQL for training. No answerability decision is scored."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "Human review occurs during dataset construction. Models receive fixed inputs."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "Paired records contain a question, supplied evidence and SQL. Iterative query refinement is part of training."
+    },
+    "domain": "Cross-domain BIRD training databases.",
+    "evaluation": "Train on either version and compare downstream execution agreement on a separate reviewed Mini-Dev evaluation.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/pdf/2603.16140v3",
+        "locator": "Sections 3.3 and 6 describe construction, SQL rewards and evaluation.",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://huggingface.co/datasets/uiuc-kang-lab/bird-corrected-600/blob/4895bbfd5280f7833a57ee107c0e178d13b50e30/README.md",
+        "locator": "Dataset card schema and original/corrected split inventories.",
+        "supports": [
+          "data_access",
+          "interaction"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-09"
   }
 ]

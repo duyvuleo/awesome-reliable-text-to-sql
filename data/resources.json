@@ -2350,5 +2350,45 @@
       "https://www.vldb.org/pvldb/vol19/p4582-hassanzadeh.pdf"
     ],
     "checked_on": "2026-12-08"
+  },
+  {
+    "id": "pleasqlarify-system",
+    "name": "PleaSQLarify",
+    "kind": "system",
+    "paper_ids": [
+      "pleasqlarify"
+    ],
+    "url": "https://github.com/chanr0/pleasqlarify",
+    "description": "Visual interface for narrowing a pool of SQL interpretations. Users choose among explicit decisions and inspect the resulting alternatives.",
+    "protocol": "The offline AMBROSIA evaluation simulates choices consistent with a reference. The separate human study recruited participants familiar with SQL. The interface can narrow only the candidates generated for a request.",
+    "availability": "The authors’ repository includes frontend and backend source, a fixed set of SQL candidates and an offline evaluator. The AMBROSIA databases are a separate dependency. The plotting notebook has saved output, while its input results file is omitted.",
+    "license_note": "The top-level license specifies MIT. The adapted Spider parser has a separate Apache-2.0 notice.",
+    "evidence": [
+      "https://sql-ambiguity.ivia.ch/",
+      "https://github.com/chanr0/pleasqlarify/blob/835e026cce52a1613994d594c494ab323ca062cd/README.md",
+      "https://github.com/chanr0/pleasqlarify/blob/835e026cce52a1613994d594c494ab323ca062cd/LICENSE",
+      "https://github.com/chanr0/pleasqlarify/blob/835e026cce52a1613994d594c494ab323ca062cd/backend/eval/run_eval.py"
+    ],
+    "checked_on": "2026-12-09"
+  },
+  {
+    "id": "bird-corrected-600",
+    "name": "BIRD-Original-600 and BIRD-Corrected-600",
+    "kind": "dataset",
+    "paper_ids": [
+      "rlvr-annotation-noise"
+    ],
+    "url": "https://huggingface.co/datasets/uiuc-kang-lab/bird-corrected-600",
+    "description": "Paired original and reviewed BIRD training examples for studying how annotation changes affect execution-based reinforcement learning.",
+    "protocol": "Both splits contain the same 600 database/question IDs. Exact field comparison found edits to SQL alone in 156 pairs and edits involving question text or evidence in 216 others. These are counts of textual changes.",
+    "availability": "The official Hugging Face release lists 600 examples per split in Parquet. Paired JSON files are available on GitHub. Running SQL requires the upstream databases.",
+    "license_note": "The inspected dataset card does not state a dataset license. Software licenses elsewhere in the repository do not establish annotation reuse terms.",
+    "evidence": [
+      "https://huggingface.co/datasets/uiuc-kang-lab/bird-corrected-600/blob/4895bbfd5280f7833a57ee107c0e178d13b50e30/README.md",
+      "https://github.com/uiuc-kang-lab/rlvr-noisy-data/tree/804d2c6446a4ca778ff8df59e443a911fe19061a/data",
+      "https://github.com/uiuc-kang-lab/rlvr-noisy-data/blob/804d2c6446a4ca778ff8df59e443a911fe19061a/README.md",
+      "https://arxiv.org/pdf/2603.16140v3"
+    ],
+    "checked_on": "2026-12-09"
   }
 ]

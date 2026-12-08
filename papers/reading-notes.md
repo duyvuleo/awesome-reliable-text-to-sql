@@ -6,7 +6,7 @@
 
 Source-located reading notes and explicit full-text access gaps. Completed notes cover the paper body, methods, results and available appendices. These readings are not independent reproductions or guarantees that a paper's claims are correct.
 
-Coverage: **150 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
+Coverage: **152 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
 
 Each note identifies the exact version, material read, remaining access gaps and source locations. Missing access is not evidence that a scientific claim is false.
 
@@ -38,6 +38,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [Concept based Ambiguity Resolution in LLMs](notes/concept-ambiguity-resolution.md) | Full paper read |
 | 2026 | [Confidence Estimation for Text-to-SQL in Large Language Models](notes/confidence-llms.md) | Full paper read |
 | 2026 | [Conversational Interaction for LLM-Based Clinical Text-to-SQL: A User Study with Healthcare Professionals](notes/clinical-conversational-user-study.md) | Full paper read |
+| 2026 | [Credit Without Context: Rethinking Execution Accuracy in Retrieval-Augmented Text-to-SQL](notes/credit-without-context.md) | Full paper read |
 | 2026 | [Developing and Benchmarking Verification Algorithms to Improve Text-to-SQL Generation](notes/verification-algorithms.md) | Full paper read |
 | 2026 | [Disentangling Ambiguity from Instability in Large Language Models: A Clinical Text-to-SQL Case Study](notes/clues.md) | Full paper read |
 | 2026 | [Does a Governed Confidence Score Know When a Text-to-SQL Answer Is Right? An Exploratory Study on BIRD and a Pre-registered Confirmation on Spider](notes/governed-confidence.md) | Full paper read |
@@ -64,6 +65,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [Never the Number: Structural Abstention for AI Systems Whose Answers Are Consumed as Fact](notes/structural-abstention.md) | Full paper read |
 | 2026 | [NL2SQLBench: A Modular Benchmarking Framework for LLM-Enabled NL2SQL Solutions](notes/nl2sqlbench.md) | Full paper read |
 | 2026 | [Node-Level Uncertainty Estimation in LLM-Generated SQL](notes/node-level-uncertainty.md) | Full paper read |
+| 2026 | [Noisy Data is Destructive to Reinforcement Learning with Verifiable Rewards](notes/rlvr-annotation-noise.md) | Full paper read |
 | 2026 | [ODUTQA-MDC: A Task for Open-Domain Underspecified Tabular QA with Multi-turn Dialogue-based Clarification](notes/odutqa-mdc.md) | Full paper read |
 | 2026 | [Optimizing Query Decomposition for Reliable Validation](notes/decoval.md) | Full paper read |
 | 2026 | [Pervasive Annotation Errors Break Text-to-SQL Benchmarks and Leaderboards](notes/annotation-errors.md) | Full paper read |
