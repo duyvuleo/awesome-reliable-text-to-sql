@@ -6,7 +6,7 @@
 
 Source-located reading notes and explicit full-text access gaps. Completed notes cover the paper body, methods, results and available appendices. These readings are not independent reproductions or guarantees that a paper's claims are correct.
 
-Coverage: **152 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
+Coverage: **154 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
 
 Each note identifies the exact version, material read, remaining access gaps and source locations. Missing access is not evidence that a scientific claim is false.
 
@@ -31,6 +31,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [Boundary-Aware NL2SQL: Integrating Reliability through Hybrid Reward and Data Synthesis](notes/bar-sql.md) | Full paper read |
 | 2026 | [Bounded Semantic Planning and Deterministic Compilation for Reliable Enterprise Text-to-SQL](notes/semantic-path-compilation.md) | Full paper read |
 | 2026 | [Bridge: Database-Grounded Interactive Disambiguation for Text-to-SQL](notes/bridge-disambiguation.md) | Full paper read |
+| 2026 | [BudgetSchemaBench: A Budget-Swept Diagnostic for Schema Context in Text-to-SQL](notes/budgetschemabench.md) | Full paper read |
 | 2026 | [Building SQL Equivalence Proofs from Query Rewrite Rules](notes/equitrace.md) | Full paper read |
 | 2026 | [Can LLM Agents Be Forward-Deployed Engineers? Requirement Discovery and Delivery for Enterprise Text-to-SQL](notes/fde-requirement-discovery.md) | Full paper read |
 | 2026 | [Certified Against Which Oracle? Execution Labels Set the Reported Risk of Conformal Abstention for Text-to-SQL](notes/oracle-abstention.md) | Full paper read |
@@ -52,6 +53,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [FlinkEval: A Synthetic Corpus for Evaluating Natural Language Interfaces to Streaming SQL](notes/flinkeval.md) | Full paper read |
 | 2026 | [From Textual Columns to Query Plans: A Unified Relational-Semantic Execution Framework for Hybrid Query Processing](notes/omnitqa.md) | Full paper read |
 | 2026 | [Human-Level Text-to-SQL via Reinforcement Learning on Verified Data, Without Pipeline Engineering](notes/revisql.md) | Full paper read |
+| 2026 | [ISEE: Interactive Semantic Enrichment for Database Fields](notes/isee.md) | Full paper read |
 | 2026 | [Know When to Abstain: Conformal Confidence Estimation for Text-to-SQL](notes/conformal-confidence-abstention.md) | Full paper read |
 | 2026 | [Know Your Context Bank: Repairing Inconsistency and Measuring Generalization in Context-Aware Text-to-SQL](notes/context-bank.md) | Full paper read |
 | 2026 | [KODE: Mining Implicit Domain Knowledge from Historical Experience for Text-to-SQL](notes/kode.md) | Full paper read |

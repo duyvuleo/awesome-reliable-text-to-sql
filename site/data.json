@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-09",
-  "updated": "2026-12-09",
+  "checked": "2026-12-10",
+  "updated": "2026-12-10",
   "repository": "https://github.com/duyvuleo/awesome-reliable-text-to-sql",
   "counts": {
-    "paper": 156,
+    "paper": 158,
     "system": 34,
     "tool": 37,
-    "benchmark": 52
+    "benchmark": 53
   },
   "categories": {
     "ambiguity": "Ambiguity and multiple interpretations",
@@ -571,6 +571,33 @@
       ]
     },
     {
+      "id": "budgetschemabench",
+      "name": "BudgetSchemaBench: A Budget-Swept Diagnostic for Schema Context in Text-to-SQL",
+      "date": "2026",
+      "year": 2026,
+      "kind": "paper",
+      "summary": "Tests how much schema a generator needs by varying the prompt budget and by guaranteeing or withholding the tables used by the reference query. When those tables were hidden, one solver still named a hidden table in 1,169 of 1,236 successful predictions. A matching result alone therefore gives limited evidence that retrieval supplied the necessary schema.",
+      "entry_ids": [
+        "budgetschemabench",
+        "budgetschemabench-design"
+      ],
+      "themes": [
+        "database-retrieval",
+        "evaluation",
+        "schema-linking"
+      ],
+      "categories": [
+        "context"
+      ],
+      "kinds": [
+        "benchmark",
+        "paper"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
       "id": "equitrace",
       "name": "Building SQL Equivalence Proofs from Query Rewrite Rules",
       "date": "2026",
@@ -1119,6 +1146,33 @@
         "benchmark",
         "paper",
         "system"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
+      "id": "isee",
+      "name": "ISEE: Interactive Semantic Enrichment for Database Fields",
+      "date": "2026",
+      "year": 2026,
+      "kind": "paper",
+      "summary": "Asks a domain expert to clarify a database field and judge example questions that might use it. The resulting description becomes reusable context for later SQL generation. In the full BIRD development-set experiment the simulated expert had access to information from the evaluation questions and their reference SQL. Performance on unseen questions remains open.",
+      "entry_ids": [
+        "isee"
+      ],
+      "themes": [
+        "ambiguity",
+        "clarification",
+        "evaluation",
+        "human-in-the-loop",
+        "schema-linking"
+      ],
+      "categories": [
+        "context"
+      ],
+      "kinds": [
+        "paper"
       ],
       "years": [
         2026
@@ -13993,6 +14047,128 @@
       "work_id": "rlvr-annotation-noise"
     },
     {
+      "id": "budgetschemabench",
+      "name": "BudgetSchemaBench: A Budget-Swept Diagnostic for Schema Context in Text-to-SQL",
+      "kind": "paper",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Publication year",
+      "summary": "Tests how much schema a generator needs by varying the prompt budget and by guaranteeing or withholding the tables used by the reference query. When those tables were hidden, one solver still named a hidden table in 1,169 of 1,236 successful predictions. A matching result alone therefore gives limited evidence that retrieval supplied the necessary schema.",
+      "tags": [
+        "database-retrieval",
+        "schema-linking",
+        "evaluation",
+        "benchmark"
+      ],
+      "categories": [
+        "context"
+      ],
+      "evidence": "COLM 2026 Workshop on Context Beyond the Window (non-archival)",
+      "status": "The paper describes released code and data. The linked official repository contained only a README announcing a future code release at the checked revision.",
+      "sources": [
+        "https://arxiv.org/abs/2610.00092",
+        "https://arxiv.org/pdf/2610.00092v1",
+        "https://github.com/megagonlabs/budget-schema/blob/95c68ea1b30f0b6d6081bbf8c4ecbb1a9a71f55f/README.MD",
+        "https://github.com/megagonlabs/budget-schema/tree/95c68ea1b30f0b6d6081bbf8c4ecbb1a9a71f55f"
+      ],
+      "checked": "2026-12-10",
+      "added_on": "2026-12-10",
+      "url": "https://arxiv.org/abs/2610.00092",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#budgetschemabench",
+      "original": {
+        "id": "budgetschemabench",
+        "title": "BudgetSchemaBench: A Budget-Swept Diagnostic for Schema Context in Text-to-SQL",
+        "year": 2026,
+        "publication_status": "COLM 2026 Workshop on Context Beyond the Window (non-archival)",
+        "primary_url": "https://arxiv.org/abs/2610.00092",
+        "code_url": null,
+        "dataset_url": null,
+        "category": "context",
+        "topics": [
+          "database-retrieval",
+          "schema-linking",
+          "evaluation",
+          "benchmark"
+        ],
+        "scope": "adjacent",
+        "summary": "Tests how much schema a generator needs by varying the prompt budget and by guaranteeing or withholding the tables used by the reference query. When those tables were hidden, one solver still named a hidden table in 1,169 of 1,236 successful predictions. A matching result alone therefore gives limited evidence that retrieval supplied the necessary schema.",
+        "evidence": [
+          "https://arxiv.org/abs/2610.00092",
+          "https://arxiv.org/pdf/2610.00092v1",
+          "https://github.com/megagonlabs/budget-schema/blob/95c68ea1b30f0b6d6081bbf8c4ecbb1a9a71f55f/README.MD",
+          "https://github.com/megagonlabs/budget-schema/tree/95c68ea1b30f0b6d6081bbf8c4ecbb1a9a71f55f"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/budgetschemabench.md",
+        "added_on": "2026-12-10",
+        "checked_on": "2026-12-10",
+        "artifact_status": "The paper describes released code and data. The linked official repository contained only a README announcing a future code release at the checked revision."
+      },
+      "work_id": "budgetschemabench"
+    },
+    {
+      "id": "isee",
+      "name": "ISEE: Interactive Semantic Enrichment for Database Fields",
+      "kind": "paper",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Publication year",
+      "summary": "Asks a domain expert to clarify a database field and judge example questions that might use it. The resulting description becomes reusable context for later SQL generation. In the full BIRD development-set experiment the simulated expert had access to information from the evaluation questions and their reference SQL. Performance on unseen questions remains open.",
+      "tags": [
+        "clarification",
+        "ambiguity",
+        "schema-linking",
+        "human-in-the-loop",
+        "evaluation"
+      ],
+      "categories": [
+        "context"
+      ],
+      "evidence": "arXiv preprint, v2",
+      "status": "The paper documents the prototype, interface, prompts and study. The first author's listing links the preprint. A public implementation was not verified.",
+      "sources": [
+        "https://arxiv.org/abs/2608.02604",
+        "https://arxiv.org/pdf/2608.02604v2",
+        "https://yuan-tian.com/"
+      ],
+      "checked": "2026-12-10",
+      "added_on": "2026-12-10",
+      "url": "https://arxiv.org/abs/2608.02604",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#isee",
+      "original": {
+        "id": "isee",
+        "title": "ISEE: Interactive Semantic Enrichment for Database Fields",
+        "year": 2026,
+        "publication_status": "arXiv preprint, v2",
+        "primary_url": "https://arxiv.org/abs/2608.02604",
+        "code_url": null,
+        "dataset_url": null,
+        "category": "context",
+        "topics": [
+          "clarification",
+          "ambiguity",
+          "schema-linking",
+          "human-in-the-loop",
+          "evaluation"
+        ],
+        "scope": "adjacent",
+        "summary": "Asks a domain expert to clarify a database field and judge example questions that might use it. The resulting description becomes reusable context for later SQL generation. In the full BIRD development-set experiment the simulated expert had access to information from the evaluation questions and their reference SQL. Performance on unseen questions remains open.",
+        "evidence": [
+          "https://arxiv.org/abs/2608.02604",
+          "https://arxiv.org/pdf/2608.02604v2",
+          "https://yuan-tian.com/"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/isee.md",
+        "added_on": "2026-12-10",
+        "checked_on": "2026-12-10",
+        "artifact_status": "The paper documents the prototype, interface, prompts and study. The first author's listing links the preprint. A public implementation was not verified."
+      },
+      "work_id": "isee"
+    },
+    {
       "id": "clarity-pipeline",
       "name": "CLARITY generation pipeline",
       "kind": "system",
@@ -20378,18 +20554,68 @@
         "checked_on": "2026-12-09"
       },
       "work_id": "rlvr-annotation-noise"
+    },
+    {
+      "id": "budgetschemabench-design",
+      "name": "BudgetSchemaBench (paper-described benchmark)",
+      "kind": "benchmark",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "BIRD-based evaluation design for varying the amount of schema shown to a SQL generator and testing what happens when reference tables are omitted.",
+      "tags": [
+        "benchmark",
+        "database-retrieval",
+        "evaluation",
+        "schema-linking"
+      ],
+      "categories": [
+        "context"
+      ],
+      "evidence": "resource",
+      "status": "The linked repository’s checked revision contains only README.MD, which says code release is pending review. No benchmark files, scorer, tags or published releases were verified there.",
+      "sources": [
+        "https://arxiv.org/pdf/2610.00092v1",
+        "https://github.com/megagonlabs/budget-schema/tree/95c68ea1b30f0b6d6081bbf8c4ecbb1a9a71f55f",
+        "https://github.com/megagonlabs/budget-schema/blob/95c68ea1b30f0b6d6081bbf8c4ecbb1a9a71f55f/README.MD"
+      ],
+      "checked": "2026-12-10",
+      "added_on": null,
+      "url": "https://github.com/megagonlabs/budget-schema/tree/95c68ea1b30f0b6d6081bbf8c4ecbb1a9a71f55f",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#budgetschemabench-design",
+      "original": {
+        "id": "budgetschemabench-design",
+        "name": "BudgetSchemaBench (paper-described benchmark)",
+        "kind": "dataset",
+        "paper_ids": [
+          "budgetschemabench"
+        ],
+        "url": "https://github.com/megagonlabs/budget-schema/tree/95c68ea1b30f0b6d6081bbf8c4ecbb1a9a71f55f",
+        "description": "BIRD-based evaluation design for varying the amount of schema shown to a SQL generator and testing what happens when reference tables are omitted.",
+        "protocol": "Compares four schema-token caps under lexical and dense retrieval. Guaranteed-table and removed-table controls test how generation changes with available schema. Execution scoring also checks that the query reads from the correct source database.",
+        "availability": "The linked repository’s checked revision contains only README.MD, which says code release is pending review. No benchmark files, scorer, tags or published releases were verified there.",
+        "license_note": "The paper names BSD 3-Clause for the diagnostic. The inspected revision contains no license file. Terms for the upstream BIRD data are separate.",
+        "evidence": [
+          "https://arxiv.org/pdf/2610.00092v1",
+          "https://github.com/megagonlabs/budget-schema/tree/95c68ea1b30f0b6d6081bbf8c4ecbb1a9a71f55f",
+          "https://github.com/megagonlabs/budget-schema/blob/95c68ea1b30f0b6d6081bbf8c4ecbb1a9a71f55f/README.MD"
+        ],
+        "checked_on": "2026-12-10"
+      },
+      "work_id": "budgetschemabench"
     }
   ],
   "themes": [
     {
       "id": "evaluation",
       "label": "Evaluation",
-      "count": 68
+      "count": 70
     },
     {
       "id": "ambiguity",
       "label": "Ambiguity",
-      "count": 59
+      "count": 60
     },
     {
       "id": "verification",
@@ -20399,7 +20625,7 @@
     {
       "id": "clarification",
       "label": "Clarification",
-      "count": 41
+      "count": 42
     },
     {
       "id": "unanswerability",
@@ -20422,6 +20648,11 @@
       "count": 16
     },
     {
+      "id": "schema-linking",
+      "label": "Schema linking",
+      "count": 15
+    },
+    {
       "id": "clinical",
       "label": "Clinical",
       "count": 14
@@ -20432,14 +20663,9 @@
       "count": 14
     },
     {
-      "id": "schema-linking",
-      "label": "Schema linking",
-      "count": 13
-    },
-    {
       "id": "human-in-the-loop",
       "label": "Human in the loop",
-      "count": 11
+      "count": 12
     },
     {
       "id": "sql-equivalence",
@@ -20502,6 +20728,11 @@
       "count": 6
     },
     {
+      "id": "database-retrieval",
+      "label": "Database retrieval",
+      "count": 6
+    },
+    {
       "id": "selective-prediction",
       "label": "Selective prediction",
       "count": 6
@@ -20514,11 +20745,6 @@
     {
       "id": "conversation",
       "label": "Conversation",
-      "count": 5
-    },
-    {
-      "id": "database-retrieval",
-      "label": "Database retrieval",
       "count": 5
     },
     {
@@ -23539,6 +23765,59 @@
         }
       ],
       "checked_on": "2026-12-09"
+    },
+    {
+      "resource_id": "budgetschemabench-design",
+      "label": "BudgetSchemaBench",
+      "relevance": "adjacent",
+      "ambiguity": {
+        "status": "not_targeted",
+        "detail": "Database names and table-name collisions complicate retrieval. The task uses one reference SQL and does not label competing user intents."
+      },
+      "unanswerability": {
+        "status": "not_targeted",
+        "detail": "The removal probe withholds reference tables from the prompt. They still exist in the execution database, and the scorer assesses generated SQL."
+      },
+      "clarification": {
+        "mode": "not_targeted",
+        "detail": "No clarification or follow-up action is scored."
+      },
+      "interaction": {
+        "mode": "static",
+        "detail": "A generator receives the selected schema, the question and evidence under each condition."
+      },
+      "domain": "BIRD questions from 11 development databases in a catalog pooled from 80 databases.",
+      "evaluation": "Result matching with a source-database check, reference-table recall, and sensitivity to the schema token cap and table removal.",
+      "data_access": "release_unverified",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/pdf/2610.00092v1",
+          "locator": "Sections 3–5, Tables 2–5 and Appendix A",
+          "supports": [
+            "ambiguity",
+            "unanswerability",
+            "clarification",
+            "interaction",
+            "domain",
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://github.com/megagonlabs/budget-schema/blob/95c68ea1b30f0b6d6081bbf8c4ecbb1a9a71f55f/README.MD",
+          "locator": "Official repository release notice at the inspected commit",
+          "supports": [
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://github.com/megagonlabs/budget-schema/tree/95c68ea1b30f0b6d6081bbf8c4ecbb1a9a71f55f",
+          "locator": "Repository file inventory at the inspected commit",
+          "supports": [
+            "data_access"
+          ]
+        }
+      ],
+      "checked_on": "2026-12-10"
     }
   ]
 }

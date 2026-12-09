@@ -2672,5 +2672,58 @@
       }
     ],
     "checked_on": "2026-12-09"
+  },
+  {
+    "resource_id": "budgetschemabench-design",
+    "label": "BudgetSchemaBench",
+    "relevance": "adjacent",
+    "ambiguity": {
+      "status": "not_targeted",
+      "detail": "Database names and table-name collisions complicate retrieval. The task uses one reference SQL and does not label competing user intents."
+    },
+    "unanswerability": {
+      "status": "not_targeted",
+      "detail": "The removal probe withholds reference tables from the prompt. They still exist in the execution database, and the scorer assesses generated SQL."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "No clarification or follow-up action is scored."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "A generator receives the selected schema, the question and evidence under each condition."
+    },
+    "domain": "BIRD questions from 11 development databases in a catalog pooled from 80 databases.",
+    "evaluation": "Result matching with a source-database check, reference-table recall, and sensitivity to the schema token cap and table removal.",
+    "data_access": "release_unverified",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/pdf/2610.00092v1",
+        "locator": "Sections 3–5, Tables 2–5 and Appendix A",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/megagonlabs/budget-schema/blob/95c68ea1b30f0b6d6081bbf8c4ecbb1a9a71f55f/README.MD",
+        "locator": "Official repository release notice at the inspected commit",
+        "supports": [
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/megagonlabs/budget-schema/tree/95c68ea1b30f0b6d6081bbf8c4ecbb1a9a71f55f",
+        "locator": "Repository file inventory at the inspected commit",
+        "supports": [
+          "data_access"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-10"
   }
 ]

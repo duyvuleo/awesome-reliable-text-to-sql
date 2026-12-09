@@ -4450,5 +4450,63 @@
     "added_on": "2026-12-09",
     "checked_on": "2026-12-09",
     "artifact_status": "SQL training and evaluation scripts and the paired annotations are public. The paper and the repository describe different evaluation-set sizes."
+  },
+  {
+    "id": "budgetschemabench",
+    "title": "BudgetSchemaBench: A Budget-Swept Diagnostic for Schema Context in Text-to-SQL",
+    "year": 2026,
+    "publication_status": "COLM 2026 Workshop on Context Beyond the Window (non-archival)",
+    "primary_url": "https://arxiv.org/abs/2610.00092",
+    "code_url": null,
+    "dataset_url": null,
+    "category": "context",
+    "topics": [
+      "database-retrieval",
+      "schema-linking",
+      "evaluation",
+      "benchmark"
+    ],
+    "scope": "adjacent",
+    "summary": "Tests how much schema a generator needs by varying the prompt budget and by guaranteeing or withholding the tables used by the reference query. When those tables were hidden, one solver still named a hidden table in 1,169 of 1,236 successful predictions. A matching result alone therefore gives limited evidence that retrieval supplied the necessary schema.",
+    "evidence": [
+      "https://arxiv.org/abs/2610.00092",
+      "https://arxiv.org/pdf/2610.00092v1",
+      "https://github.com/megagonlabs/budget-schema/blob/95c68ea1b30f0b6d6081bbf8c4ecbb1a9a71f55f/README.MD",
+      "https://github.com/megagonlabs/budget-schema/tree/95c68ea1b30f0b6d6081bbf8c4ecbb1a9a71f55f"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/budgetschemabench.md",
+    "added_on": "2026-12-10",
+    "checked_on": "2026-12-10",
+    "artifact_status": "The paper describes released code and data. The linked official repository contained only a README announcing a future code release at the checked revision."
+  },
+  {
+    "id": "isee",
+    "title": "ISEE: Interactive Semantic Enrichment for Database Fields",
+    "year": 2026,
+    "publication_status": "arXiv preprint, v2",
+    "primary_url": "https://arxiv.org/abs/2608.02604",
+    "code_url": null,
+    "dataset_url": null,
+    "category": "context",
+    "topics": [
+      "clarification",
+      "ambiguity",
+      "schema-linking",
+      "human-in-the-loop",
+      "evaluation"
+    ],
+    "scope": "adjacent",
+    "summary": "Asks a domain expert to clarify a database field and judge example questions that might use it. The resulting description becomes reusable context for later SQL generation. In the full BIRD development-set experiment the simulated expert had access to information from the evaluation questions and their reference SQL. Performance on unseen questions remains open.",
+    "evidence": [
+      "https://arxiv.org/abs/2608.02604",
+      "https://arxiv.org/pdf/2608.02604v2",
+      "https://yuan-tian.com/"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/isee.md",
+    "added_on": "2026-12-10",
+    "checked_on": "2026-12-10",
+    "artifact_status": "The paper documents the prototype, interface, prompts and study. The first author's listing links the preprint. A public implementation was not verified."
   }
 ]

@@ -2390,5 +2390,24 @@
       "https://arxiv.org/pdf/2603.16140v3"
     ],
     "checked_on": "2026-12-09"
+  },
+  {
+    "id": "budgetschemabench-design",
+    "name": "BudgetSchemaBench (paper-described benchmark)",
+    "kind": "dataset",
+    "paper_ids": [
+      "budgetschemabench"
+    ],
+    "url": "https://github.com/megagonlabs/budget-schema/tree/95c68ea1b30f0b6d6081bbf8c4ecbb1a9a71f55f",
+    "description": "BIRD-based evaluation design for varying the amount of schema shown to a SQL generator and testing what happens when reference tables are omitted.",
+    "protocol": "Compares four schema-token caps under lexical and dense retrieval. Guaranteed-table and removed-table controls test how generation changes with available schema. Execution scoring also checks that the query reads from the correct source database.",
+    "availability": "The linked repository’s checked revision contains only README.MD, which says code release is pending review. No benchmark files, scorer, tags or published releases were verified there.",
+    "license_note": "The paper names BSD 3-Clause for the diagnostic. The inspected revision contains no license file. Terms for the upstream BIRD data are separate.",
+    "evidence": [
+      "https://arxiv.org/pdf/2610.00092v1",
+      "https://github.com/megagonlabs/budget-schema/tree/95c68ea1b30f0b6d6081bbf8c4ecbb1a9a71f55f",
+      "https://github.com/megagonlabs/budget-schema/blob/95c68ea1b30f0b6d6081bbf8c4ecbb1a9a71f55f/README.MD"
+    ],
+    "checked_on": "2026-12-10"
   }
 ]

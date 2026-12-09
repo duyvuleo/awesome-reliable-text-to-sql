@@ -719,6 +719,45 @@
     ]
   },
   {
+    "paper_id": "budgetschemabench",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-10",
+    "source_url": "https://arxiv.org/pdf/2610.00092v1",
+    "version": "arXiv:2610.00092v1, 8 September 2026, 11 pages.",
+    "coverage": "Read Sections 1–6 and Appendix A, including all six tables and Figure 1. Checked the repository named in Section 3.",
+    "unread": [],
+    "problem": "A query can match the reference result despite missing evidence in the prompt. That makes it difficult to assign credit to schema retrieval.",
+    "method": "The author pools 597 tables from 80 BIRD databases. Fixed lexical or dense rankings are packed under four token caps. One control guarantees the reference tables and another removes them from the supplied schema. Scoring requires result agreement and reads confined to the reference database.",
+    "evaluation": "The main budget and representation comparisons use 1,279 held-out questions. The removal analysis pools correct predictions across budget and retriever settings. Appendix A repeats the budget sweep for the primary solver after stripping database-identifying prefixes from displayed names.",
+    "findings": "With raw schema for the primary solver, increasing the cap from 2.5% to 50% of the catalog raised execution accuracy by 18 percentage points with lexical retrieval and 3 points with dense retrieval. With reference tables guaranteed, the largest representation difference for the two main solvers was 2 points.",
+    "limitations": "The rankings use names alone, so enriched descriptions cannot improve retrieval rank in this experiment. Under the same cap, longer descriptions can displace distractor tables. The paper reports that the widest confidence interval exceeded its intended equivalence margin.",
+    "relevance": "A query can name a table that exists in the database but was absent from the prompt. The removal probe tests sensitivity to missing context without asking the model to classify answerability.",
+    "claims": [
+      {
+        "claim": "What is the denominator of the 94.6% figure?",
+        "evidence": "Of 1,236 correct predictions across repeated conditions on 365 distinct questions, 1,169 used an exact name of a removed reference table.",
+        "locator": "Section 4, removal probe",
+        "disposition": "The percentage is conditional on successful predictions. Exact naming alone cannot distinguish memorization from inference."
+      },
+      {
+        "claim": "What does the source check verify?",
+        "evidence": "All base tables read by the prediction must belong to the reference database, and a query that reads no source table fails. The check can pass when a table from the correct database was omitted from the prompt.",
+        "locator": "Section 3, source-namespace execution",
+        "disposition": "Database provenance and visibility to the generator are distinct checks."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Public repository at inspection",
+        "url": "https://github.com/megagonlabs/budget-schema/tree/95c68ea1b30f0b6d6081bbf8c4ecbb1a9a71f55f"
+      },
+      {
+        "label": "Release notice",
+        "url": "https://github.com/megagonlabs/budget-schema/blob/95c68ea1b30f0b6d6081bbf8c4ecbb1a9a71f55f/README.MD"
+      }
+    ]
+  },
+  {
     "paper_id": "calibrated-interpretation",
     "status": "full-text-reviewed",
     "reviewed_on": "2026-11-12",
@@ -2171,6 +2210,41 @@
         "evidence": "Answer-only IntentRL is competitive; removing ambiguity oversampling sharply reduces coverage.",
         "locator": "Tables 9, 14; Appendices G, H.1",
         "disposition": "Attribute gains to training objective and sampling, not format alone."
+      }
+    ]
+  },
+  {
+    "paper_id": "isee",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-10",
+    "source_url": "https://arxiv.org/pdf/2608.02604v2",
+    "version": "arXiv:2608.02604v2, 5 December 2026, 14 pages.",
+    "coverage": "Read Sections 1–5, the limitations and ethics discussion, Tables 1–7, Figures 1–3 and Appendices A–F. The results below refer to v2.",
+    "unread": [],
+    "problem": "Schema documentation can omit the unit, scope or business meaning needed to choose a column. An expert who maintains the field may know details that a query author lacks.",
+    "method": "ISEE scores the current description, generates clarification questions and proposes example requests for the expert to accept or reject. It uses this feedback to draft documentation that the expert can edit. Later generators receive the revised field descriptions.",
+    "evaluation": "Eight practitioners tried four editing methods after memorizing reference descriptions. Sixteen reviewers rated the outputs blind. Separately, the paper evaluates a simulated expert on 1,534 BIRD questions and one author using the tool on 135 columns for a 100-question subset.",
+    "findings": "Under the simulated expert, GPT-4o execution accuracy rose from 54.95% with automatic enrichment to 61.40% with ISEE. On the separate 100-question experiment, automatic enrichment and author-assisted ISEE reached 57% and 64% respectively.",
+    "limitations": "The simulation gave the expert information derived from the evaluated questions and reference SQL. The one-author experiment used a different sample. The short practitioner study measured documentation quality and perceived workload. Transfer to unseen requests and the effect of clarification alone remain unmeasured.",
+    "relevance": "Clarifying a field once can supply evidence for many later requests. The study measures this documentation workflow, with no query-time decision about asking the user or abstaining.",
+    "claims": [
+      {
+        "claim": "Who sees the reference information in the BIRD simulation?",
+        "evidence": "The simulated expert receives field metadata, example values and evidence from evaluation questions and their reference SQL. It can answer clarification questions and endorse or reject example requests. ISEE receives those responses.",
+        "locator": "Section 4.2 and Appendix B.1",
+        "disposition": "The measured gain demonstrates elicitation from an informed expert. Whether the descriptions help on a disjoint question set remains open."
+      },
+      {
+        "claim": "What changed in the purchase example?",
+        "evidence": "The expert distinguished a completed transaction amount from an order total. The transaction field moved from third to first in the illustrated ranking.",
+        "locator": "Appendix D",
+        "disposition": "This traces a change in field selection. It is a single example, not an estimate of error reduction across schemas."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "First author’s publication listing",
+        "url": "https://yuan-tian.com/"
       }
     ]
   },

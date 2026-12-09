@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-10
+
+- Added full-paper readings of BudgetSchemaBench and ISEE. One tests whether a generator can name tables omitted from its prompt. The other asks domain experts to clarify field meanings before later SQL generation.
+- Added BudgetSchemaBench to the comparison matrix as a paper-described benchmark. Its linked repository currently contains a release notice. The catalog contains 158 papers, 71 systems/tools and 53 dataset/benchmark entries.
+
 ## 2026-12-09
 
 - Added two paper readings on execution-based evaluation and training. One tests whether retrieved tables support a correct-looking answer. The other compares original and corrected BIRD training examples. The new paired dataset entry records which fields actually changed.
