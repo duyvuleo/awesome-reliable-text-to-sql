@@ -4508,5 +4508,35 @@
     "added_on": "2026-12-10",
     "checked_on": "2026-12-10",
     "artifact_status": "The paper documents the prototype, interface, prompts and study. The first author's listing links the preprint. A public implementation was not verified."
+  },
+  {
+    "id": "finch-2",
+    "title": "FINCH 2.0: Knowing When Not to Answer in Conversational Financial Text-to-SQL",
+    "year": 2026,
+    "publication_status": "arXiv preprint, v1",
+    "primary_url": "https://arxiv.org/abs/2612.14463",
+    "code_url": null,
+    "dataset_url": null,
+    "category": "answerability",
+    "topics": [
+      "ambiguity",
+      "unanswerability",
+      "clarification",
+      "abstention",
+      "conversation",
+      "benchmark",
+      "evaluation"
+    ],
+    "scope": "core",
+    "summary": "Tests whether a financial SQL assistant answers, asks for clarification or refuses when required information is missing. Across three models, refusal recall reached 89.5–95.3%, while clarification recall was 34.9–57.7%. The benchmark replays scripted conversations, so it measures the decision to ask. Whether a particular follow-up question helps the user resolve the ambiguity remains open.",
+    "evidence": [
+      "https://arxiv.org/abs/2612.14463",
+      "https://arxiv.org/pdf/2612.14463v1"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/finch-2.md",
+    "added_on": "2026-12-11",
+    "checked_on": "2026-12-11",
+    "artifact_status": "The authors plan to release the 2.0 conversations, databases and evaluation code upon acceptance. The verified FINCH downloads describe the earlier single-turn benchmark."
   }
 ]

@@ -2409,5 +2409,24 @@
       "https://github.com/megagonlabs/budget-schema/blob/95c68ea1b30f0b6d6081bbf8c4ecbb1a9a71f55f/README.MD"
     ],
     "checked_on": "2026-12-10"
+  },
+  {
+    "id": "finch-2-benchmark",
+    "name": "FINCH 2.0 (paper-described benchmark)",
+    "kind": "dataset",
+    "paper_ids": [
+      "finch-2"
+    ],
+    "url": "https://arxiv.org/abs/2612.14463",
+    "description": "English financial dialogues covering ambiguous requests, schema-unanswerable questions and compound SQL tasks across 16 synthetic SQLite databases.",
+    "protocol": "The agent chooses ANSWER, ASK or REFUSE on each scripted turn. Per-action recall and macro-F1 assess this decision. A separate result-cell score evaluates SQL. Test conversations share their topics and databases with the training conversations.",
+    "availability": "Appendix H announces release upon acceptance. The public files verified for the earlier FINCH benchmark describe 33 databases and 75,725 single-turn examples. A version 2.0 download or evaluation harness was not verified.",
+    "license_note": "Version 2.0 dataset and code terms were not verified.",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.14463v1",
+      "https://github.com/finreflectkg/finch/blob/fd9c4f4dc4b7072b3302434dc177c1fe7b6e4d6e/README.md",
+      "https://huggingface.co/datasets/domyn/FINCH/blob/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/README.md"
+    ],
+    "checked_on": "2026-12-11"
   }
 ]

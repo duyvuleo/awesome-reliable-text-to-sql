@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-11
+
+- Added FINCH 2.0 to the paper catalog and benchmark matrix. Its financial dialogues distinguish requests that need clarification from requests the schema cannot answer. The test replays fixed user messages, so it can score the choice to ask but cannot measure how the ensuing dialogue would change.
+- The benchmark is listed as paper-described. The public FINCH download covers the earlier single-turn edition. The collection now contains 159 papers, 71 systems/tools and 54 dataset/benchmark entries.
+
 ## 2026-12-10
 
 - Added full-paper readings of BudgetSchemaBench and ISEE. One tests whether a generator can name tables omitted from its prompt. The other asks domain experts to clarify field meanings before later SQL generation.

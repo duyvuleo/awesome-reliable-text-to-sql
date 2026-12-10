@@ -2725,5 +2725,45 @@
       }
     ],
     "checked_on": "2026-12-10"
+  },
+  {
+    "resource_id": "finch-2-benchmark",
+    "label": "FINCH 2.0",
+    "relevance": "direct",
+    "ambiguity": {
+      "status": "yes",
+      "detail": "Database, linguistic, reasoning and financial ambiguities are tagged. When several plausible readings remain, the expected action is ASK. Some ambiguities are resolved within the user’s turn."
+    },
+    "unanswerability": {
+      "status": "yes",
+      "detail": "REFUSE labels requests that the schema cannot support. In the reported corpus, 11,352 turns carry this label."
+    },
+    "clarification": {
+      "mode": "generated",
+      "detail": "The model is prompted to ask a specific question. The action is scored against the turn label. Later user messages are fixed independently of the wording it generates."
+    },
+    "interaction": {
+      "mode": "recorded",
+      "detail": "Offline replay of synthetic conversations. Each prompt includes earlier user utterances in the same topic block and omits earlier assistant responses."
+    },
+    "domain": "16 synthetic financial databases across seven domains, including banking, capital markets and insurance.",
+    "evaluation": "Action accuracy, macro-F1 and per-action recall. SQL is assessed by result-cell agreement on answerable turns with complete references. Conversation success requires all scored turns and associated variants to pass.",
+    "data_access": "release_unverified",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/pdf/2612.14463v1",
+        "locator": "Sections 2–6, Table 5, Appendices A.4, D, F and H",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation",
+          "data_access"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-11"
   }
 ]
