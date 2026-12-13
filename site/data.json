@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-11",
-  "updated": "2026-12-11",
+  "checked": "2026-12-14",
+  "updated": "2026-12-14",
   "repository": "https://github.com/duyvuleo/awesome-reliable-text-to-sql",
   "counts": {
-    "paper": 159,
+    "paper": 160,
     "system": 34,
-    "tool": 37,
+    "tool": 38,
     "benchmark": 54
   },
   "categories": {
@@ -3535,6 +3535,34 @@
       "kinds": [
         "benchmark",
         "paper"
+      ],
+      "years": [
+        2024
+      ]
+    },
+    {
+      "id": "nl2sql-user-repair",
+      "name": "Insights into Natural Language Database Query Errors: From Attention Misalignment to User Handling Strategies",
+      "date": "2024",
+      "year": 2024,
+      "kind": "paper",
+      "summary": "Compares direct SQL editing with step-by-step explanations, query diagrams and conversational repair on incorrect Spider outputs. Half of the 26 participants preferred the step-by-step aid, but the study found no significant overall difference in repair accuracy. Participants could bypass the aids, and the analysis counted unused aids as manual editing.",
+      "entry_ids": [
+        "nl2sql-user-repair",
+        "sqlvis"
+      ],
+      "themes": [
+        "error-correction",
+        "evaluation",
+        "explanation",
+        "human-in-the-loop"
+      ],
+      "categories": [
+        "interaction"
+      ],
+      "kinds": [
+        "paper",
+        "tool"
       ],
       "years": [
         2024
@@ -14262,6 +14290,67 @@
       "work_id": "finch-2"
     },
     {
+      "id": "nl2sql-user-repair",
+      "name": "Insights into Natural Language Database Query Errors: From Attention Misalignment to User Handling Strategies",
+      "kind": "paper",
+      "year": 2024,
+      "date": "2024",
+      "date_label": "Publication year",
+      "summary": "Compares direct SQL editing with step-by-step explanations, query diagrams and conversational repair on incorrect Spider outputs. Half of the 26 participants preferred the step-by-step aid, but the study found no significant overall difference in repair accuracy. Participants could bypass the aids, and the analysis counted unused aids as manual editing.",
+      "tags": [
+        "human-in-the-loop",
+        "error-correction",
+        "explanation",
+        "evaluation"
+      ],
+      "categories": [
+        "interaction"
+      ],
+      "evidence": "ACM Transactions on Interactive Intelligent Systems 14(4), 2024. Extended from IUI 2023.",
+      "status": "Section 5.1 identifies SQLVis as an existing tool used in the study. A separate release of the complete study application, annotations or participant logs was not verified.",
+      "sources": [
+        "https://api.crossref.org/works/10.1145/3650114",
+        "https://toby.li/files/tiis24-ning-nlqueryerrors.pdf",
+        "https://arxiv.org/abs/2402.07304",
+        "https://toby.li/files/iui23-ning-nl2sql.pdf"
+      ],
+      "checked": "2026-12-14",
+      "added_on": "2026-12-14",
+      "url": "https://doi.org/10.1145/3650114",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#nl2sql-user-repair",
+      "original": {
+        "id": "nl2sql-user-repair",
+        "title": "Insights into Natural Language Database Query Errors: From Attention Misalignment to User Handling Strategies",
+        "year": 2024,
+        "publication_status": "ACM Transactions on Interactive Intelligent Systems 14(4), 2024. Extended from IUI 2023.",
+        "primary_url": "https://doi.org/10.1145/3650114",
+        "code_url": null,
+        "dataset_url": null,
+        "category": "interaction",
+        "topics": [
+          "human-in-the-loop",
+          "error-correction",
+          "explanation",
+          "evaluation"
+        ],
+        "scope": "adjacent",
+        "summary": "Compares direct SQL editing with step-by-step explanations, query diagrams and conversational repair on incorrect Spider outputs. Half of the 26 participants preferred the step-by-step aid, but the study found no significant overall difference in repair accuracy. Participants could bypass the aids, and the analysis counted unused aids as manual editing.",
+        "evidence": [
+          "https://api.crossref.org/works/10.1145/3650114",
+          "https://toby.li/files/tiis24-ning-nlqueryerrors.pdf",
+          "https://arxiv.org/abs/2402.07304",
+          "https://toby.li/files/iui23-ning-nl2sql.pdf"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/nl2sql-user-repair.md",
+        "added_on": "2026-12-14",
+        "checked_on": "2026-12-14",
+        "artifact_status": "Section 5.1 identifies SQLVis as an existing tool used in the study. A separate release of the complete study application, annotations or participant logs was not verified."
+      },
+      "work_id": "nl2sql-user-repair"
+    },
+    {
       "id": "clarity-pipeline",
       "name": "CLARITY generation pipeline",
       "kind": "system",
@@ -20506,14 +20595,16 @@
         "verification"
       ],
       "evidence": "resource",
-      "status": "Evaluation code, metric definitions and dashboard documentation are public. No pipeline or judge run was reproduced.",
+      "status": "The public results archive includes prediction and per-record evaluation files for five benchmark configurations, including both BIRD Mini-Dev database engines. BEAVER has aggregate summaries only. The released file inventory was checked without rerunning inference or recomputing scores.",
       "sources": [
         "https://github.com/IBM/text2sql-eval-toolkit/blob/85c61d989f42d3d02f008415c7afccbe66be0d24/src/text2sql_eval_toolkit/evaluation/metric_definitions.py",
         "https://github.com/IBM/text2sql-eval-toolkit/blob/85c61d989f42d3d02f008415c7afccbe66be0d24/README.md",
         "https://github.com/IBM/text2sql-eval-toolkit/blob/85c61d989f42d3d02f008415c7afccbe66be0d24/LICENSE",
-        "https://www.vldb.org/pvldb/vol19/p4582-hassanzadeh.pdf"
+        "https://www.vldb.org/pvldb/vol19/p4582-hassanzadeh.pdf",
+        "https://huggingface.co/datasets/text2sql-eval-toolkit/text2sql-eval-results/blob/39b80c16e8fe2d70fa21b0a816a525acae835650/README.md",
+        "https://huggingface.co/datasets/text2sql-eval-toolkit/text2sql-eval-results/tree/39b80c16e8fe2d70fa21b0a816a525acae835650/results"
       ],
-      "checked": "2026-12-08",
+      "checked": "2026-12-14",
       "added_on": null,
       "url": "https://github.com/IBM/text2sql-eval-toolkit/tree/85c61d989f42d3d02f008415c7afccbe66be0d24",
       "code_links": [
@@ -20530,15 +20621,17 @@
         "url": "https://github.com/IBM/text2sql-eval-toolkit/tree/85c61d989f42d3d02f008415c7afccbe66be0d24",
         "description": "Lets reviewers inspect the same prediction under several execution rules, alternative reference queries and model judgments.",
         "protocol": "Strict and relaxed comparisons expose differences in returned columns. The dashboard pairs judgments with query outputs for inspection.",
-        "availability": "Evaluation code, metric definitions and dashboard documentation are public. No pipeline or judge run was reproduced.",
-        "license_note": "The repository licenses the toolkit under Apache-2.0. Benchmark data have separate terms.",
+        "availability": "The public results archive includes prediction and per-record evaluation files for five benchmark configurations, including both BIRD Mini-Dev database engines. BEAVER has aggregate summaries only. The released file inventory was checked without rerunning inference or recomputing scores.",
+        "license_note": "The software repository declares Apache-2.0. The results archive’s dataset card declares CC BY-SA 4.0. Upstream benchmarks have separate terms.",
         "evidence": [
           "https://github.com/IBM/text2sql-eval-toolkit/blob/85c61d989f42d3d02f008415c7afccbe66be0d24/src/text2sql_eval_toolkit/evaluation/metric_definitions.py",
           "https://github.com/IBM/text2sql-eval-toolkit/blob/85c61d989f42d3d02f008415c7afccbe66be0d24/README.md",
           "https://github.com/IBM/text2sql-eval-toolkit/blob/85c61d989f42d3d02f008415c7afccbe66be0d24/LICENSE",
-          "https://www.vldb.org/pvldb/vol19/p4582-hassanzadeh.pdf"
+          "https://www.vldb.org/pvldb/vol19/p4582-hassanzadeh.pdf",
+          "https://huggingface.co/datasets/text2sql-eval-toolkit/text2sql-eval-results/blob/39b80c16e8fe2d70fa21b0a816a525acae835650/README.md",
+          "https://huggingface.co/datasets/text2sql-eval-toolkit/text2sql-eval-results/tree/39b80c16e8fe2d70fa21b0a816a525acae835650/results"
         ],
-        "checked_on": "2026-12-08"
+        "checked_on": "2026-12-14"
       },
       "work_id": "text2sql-eval-toolkit"
     },
@@ -20750,13 +20843,65 @@
         "checked_on": "2026-12-11"
       },
       "work_id": "finch-2"
+    },
+    {
+      "id": "sqlvis",
+      "name": "SQLVis",
+      "kind": "tool",
+      "year": 2024,
+      "date": "2024",
+      "date_label": "Latest linked paper year",
+      "summary": "Daphne Miedema and George Fletcher’s SQL visualization tool draws a query and its schema relationships as a graph in a Jupyter notebook.",
+      "tags": [
+        "error-correction",
+        "evaluation",
+        "explanation",
+        "human-in-the-loop"
+      ],
+      "categories": [
+        "interaction"
+      ],
+      "evidence": "resource",
+      "status": "The pinned repository contains Python and JavaScript source, notebook usage examples in the README, and a sample SQLite database. The exact revision used by the participants was not reported.",
+      "sources": [
+        "https://github.com/Giraphne/sqlvis/blob/3bf22397492edbc324d2f7dd7977fcd6cb7bac87/README.md",
+        "https://github.com/Giraphne/sqlvis/blob/3bf22397492edbc324d2f7dd7977fcd6cb7bac87/LICENSE",
+        "https://toby.li/files/tiis24-ning-nlqueryerrors.pdf"
+      ],
+      "checked": "2026-12-14",
+      "added_on": null,
+      "url": "https://github.com/Giraphne/sqlvis/tree/3bf22397492edbc324d2f7dd7977fcd6cb7bac87",
+      "code_links": [
+        "https://github.com/Giraphne/sqlvis/tree/3bf22397492edbc324d2f7dd7977fcd6cb7bac87"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#sqlvis",
+      "original": {
+        "id": "sqlvis",
+        "name": "SQLVis",
+        "kind": "tool",
+        "paper_ids": [
+          "nl2sql-user-repair"
+        ],
+        "url": "https://github.com/Giraphne/sqlvis/tree/3bf22397492edbc324d2f7dd7977fcd6cb7bac87",
+        "description": "Daphne Miedema and George Fletcher’s SQL visualization tool draws a query and its schema relationships as a graph in a Jupyter notebook.",
+        "protocol": "Ning and colleagues used the existing SQLVis implementation as the diagram condition in their repair study. Participants could inspect the graph and edit the query manually.",
+        "availability": "The pinned repository contains Python and JavaScript source, notebook usage examples in the README, and a sample SQLite database. The exact revision used by the participants was not reported.",
+        "license_note": "The repository includes an MIT license for SQLVis.",
+        "evidence": [
+          "https://github.com/Giraphne/sqlvis/blob/3bf22397492edbc324d2f7dd7977fcd6cb7bac87/README.md",
+          "https://github.com/Giraphne/sqlvis/blob/3bf22397492edbc324d2f7dd7977fcd6cb7bac87/LICENSE",
+          "https://toby.li/files/tiis24-ning-nlqueryerrors.pdf"
+        ],
+        "checked_on": "2026-12-14"
+      },
+      "work_id": "nl2sql-user-repair"
     }
   ],
   "themes": [
     {
       "id": "evaluation",
       "label": "Evaluation",
-      "count": 71
+      "count": 72
     },
     {
       "id": "ambiguity",
@@ -20811,7 +20956,7 @@
     {
       "id": "human-in-the-loop",
       "label": "Human in the loop",
-      "count": 12
+      "count": 13
     },
     {
       "id": "sql-equivalence",
@@ -20829,6 +20974,11 @@
       "count": 10
     },
     {
+      "id": "error-correction",
+      "label": "Error correction",
+      "count": 9
+    },
+    {
       "id": "reinforcement-learning",
       "label": "Reinforcement learning",
       "count": 9
@@ -20836,11 +20986,6 @@
     {
       "id": "confidence",
       "label": "Confidence",
-      "count": 8
-    },
-    {
-      "id": "error-correction",
-      "label": "Error correction",
       "count": 8
     },
     {
@@ -20884,6 +21029,11 @@
       "count": 6
     },
     {
+      "id": "explanation",
+      "label": "Explanation",
+      "count": 6
+    },
+    {
       "id": "selective-prediction",
       "label": "Selective prediction",
       "count": 6
@@ -20891,11 +21041,6 @@
     {
       "id": "constraints",
       "label": "Constraints",
-      "count": 5
-    },
-    {
-      "id": "explanation",
-      "label": "Explanation",
       "count": 5
     },
     {

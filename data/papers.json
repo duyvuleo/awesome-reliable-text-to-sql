@@ -4538,5 +4538,34 @@
     "added_on": "2026-12-11",
     "checked_on": "2026-12-11",
     "artifact_status": "The authors plan to release the 2.0 conversations, databases and evaluation code upon acceptance. The verified FINCH downloads describe the earlier single-turn benchmark."
+  },
+  {
+    "id": "nl2sql-user-repair",
+    "title": "Insights into Natural Language Database Query Errors: From Attention Misalignment to User Handling Strategies",
+    "year": 2024,
+    "publication_status": "ACM Transactions on Interactive Intelligent Systems 14(4), 2024. Extended from IUI 2023.",
+    "primary_url": "https://doi.org/10.1145/3650114",
+    "code_url": null,
+    "dataset_url": null,
+    "category": "interaction",
+    "topics": [
+      "human-in-the-loop",
+      "error-correction",
+      "explanation",
+      "evaluation"
+    ],
+    "scope": "adjacent",
+    "summary": "Compares direct SQL editing with step-by-step explanations, query diagrams and conversational repair on incorrect Spider outputs. Half of the 26 participants preferred the step-by-step aid, but the study found no significant overall difference in repair accuracy. Participants could bypass the aids, and the analysis counted unused aids as manual editing.",
+    "evidence": [
+      "https://api.crossref.org/works/10.1145/3650114",
+      "https://toby.li/files/tiis24-ning-nlqueryerrors.pdf",
+      "https://arxiv.org/abs/2402.07304",
+      "https://toby.li/files/iui23-ning-nl2sql.pdf"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/nl2sql-user-repair.md",
+    "added_on": "2026-12-14",
+    "checked_on": "2026-12-14",
+    "artifact_status": "Section 5.1 identifies SQLVis as an existing tool used in the study. A separate release of the complete study application, annotations or participant logs was not verified."
   }
 ]

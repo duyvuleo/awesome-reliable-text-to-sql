@@ -2341,15 +2341,17 @@
     "url": "https://github.com/IBM/text2sql-eval-toolkit/tree/85c61d989f42d3d02f008415c7afccbe66be0d24",
     "description": "Lets reviewers inspect the same prediction under several execution rules, alternative reference queries and model judgments.",
     "protocol": "Strict and relaxed comparisons expose differences in returned columns. The dashboard pairs judgments with query outputs for inspection.",
-    "availability": "Evaluation code, metric definitions and dashboard documentation are public. No pipeline or judge run was reproduced.",
-    "license_note": "The repository licenses the toolkit under Apache-2.0. Benchmark data have separate terms.",
+    "availability": "The public results archive includes prediction and per-record evaluation files for five benchmark configurations, including both BIRD Mini-Dev database engines. BEAVER has aggregate summaries only. The released file inventory was checked without rerunning inference or recomputing scores.",
+    "license_note": "The software repository declares Apache-2.0. The results archive’s dataset card declares CC BY-SA 4.0. Upstream benchmarks have separate terms.",
     "evidence": [
       "https://github.com/IBM/text2sql-eval-toolkit/blob/85c61d989f42d3d02f008415c7afccbe66be0d24/src/text2sql_eval_toolkit/evaluation/metric_definitions.py",
       "https://github.com/IBM/text2sql-eval-toolkit/blob/85c61d989f42d3d02f008415c7afccbe66be0d24/README.md",
       "https://github.com/IBM/text2sql-eval-toolkit/blob/85c61d989f42d3d02f008415c7afccbe66be0d24/LICENSE",
-      "https://www.vldb.org/pvldb/vol19/p4582-hassanzadeh.pdf"
+      "https://www.vldb.org/pvldb/vol19/p4582-hassanzadeh.pdf",
+      "https://huggingface.co/datasets/text2sql-eval-toolkit/text2sql-eval-results/blob/39b80c16e8fe2d70fa21b0a816a525acae835650/README.md",
+      "https://huggingface.co/datasets/text2sql-eval-toolkit/text2sql-eval-results/tree/39b80c16e8fe2d70fa21b0a816a525acae835650/results"
     ],
-    "checked_on": "2026-12-08"
+    "checked_on": "2026-12-14"
   },
   {
     "id": "pleasqlarify-system",
@@ -2428,5 +2430,24 @@
       "https://huggingface.co/datasets/domyn/FINCH/blob/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/README.md"
     ],
     "checked_on": "2026-12-11"
+  },
+  {
+    "id": "sqlvis",
+    "name": "SQLVis",
+    "kind": "tool",
+    "paper_ids": [
+      "nl2sql-user-repair"
+    ],
+    "url": "https://github.com/Giraphne/sqlvis/tree/3bf22397492edbc324d2f7dd7977fcd6cb7bac87",
+    "description": "Daphne Miedema and George Fletcher’s SQL visualization tool draws a query and its schema relationships as a graph in a Jupyter notebook.",
+    "protocol": "Ning and colleagues used the existing SQLVis implementation as the diagram condition in their repair study. Participants could inspect the graph and edit the query manually.",
+    "availability": "The pinned repository contains Python and JavaScript source, notebook usage examples in the README, and a sample SQLite database. The exact revision used by the participants was not reported.",
+    "license_note": "The repository includes an MIT license for SQLVis.",
+    "evidence": [
+      "https://github.com/Giraphne/sqlvis/blob/3bf22397492edbc324d2f7dd7977fcd6cb7bac87/README.md",
+      "https://github.com/Giraphne/sqlvis/blob/3bf22397492edbc324d2f7dd7977fcd6cb7bac87/LICENSE",
+      "https://toby.li/files/tiis24-ning-nlqueryerrors.pdf"
+    ],
+    "checked_on": "2026-12-14"
   }
 ]

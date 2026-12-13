@@ -3053,6 +3053,45 @@
     ]
   },
   {
+    "paper_id": "nl2sql-user-repair",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-14",
+    "source_url": "https://toby.li/files/tiis24-ning-nlqueryerrors.pdf",
+    "version": "Author-hosted 32-page copy marked arXiv:2402.07304v1, 11 February 2024. The journal metadata identifies the December 2024 issue.",
+    "coverage": "Read Sections 1–8, tables, figure captions, limitations and end matter. Inspected the figures on the annotation interface, model error overlap, edit distances, word importance and participant ratings.",
+    "unread": [],
+    "problem": "Even when a generated query runs, its filters, joins or selected fields can implement a different calculation from the request. The authors ask which errors people can recognize and repair with an interface.",
+    "method": "The authors classify execution disagreements on a database-disjoint Spider split by SQL clause and semantic error. They separately compare SmBoP word importance, estimated by perturbing the input, with keywords selected by two SQL experts who see the reference query.",
+    "evaluation": "In a 45-minute within-participant study, 26 people of varying SQL experience worked on erroneous model outputs. Tasks and conditions were assigned randomly. The four conditions offered manual editing, intermediate results and explanations, a query diagram, or conversational repair.",
+    "findings": "Thirteen participants ranked the explanation and intermediate-results interface first. Repair accuracy averaged 0.55 for manual editing, 0.56 for explanations, 0.60 for diagrams and 0.53 for dialogue. The reported overall tests found no significant difference in accuracy or completion time.",
+    "limitations": "Skipped tasks were filtered out. An assisted task was reassigned to the baseline if the participant did not use the available aid. Completion times were compared for successful repairs. These choices limit what the comparisons establish about assigning an interface. The tasks began with incorrect queries and excluded Spider’s extra-hard category.",
+    "relevance": "The study separates preferences for an explanation from success in repairing a wrong query. It examines interaction after SQL generation and provides no benchmark for deciding whether to ask about ambiguous intent or abstain before generation.",
+    "claims": [
+      {
+        "claim": "Did the most popular interface improve repairs?",
+        "evidence": "Thirteen of 26 ranked step-by-step explanations first. The overall accuracy test reports p = 0.82. Tasks on which an offered aid went unused counted toward the manual baseline.",
+        "locator": "Sections 5.3–5.5, Tables 13 and 19",
+        "disposition": "Preferences and observed repair outcomes support different conclusions. The study neither establishes a repair advantage nor demonstrates that the interfaces are equivalent."
+      },
+      {
+        "claim": "Does low overlap with human keywords explain a model error?",
+        "evidence": "For 200 questions, two authors selected important words with reference SQL available. SmBoP’s perturbation-derived rankings overlapped more with those words on correctly answered questions.",
+        "locator": "Sections 4.1–4.4, Figures 4–5 and Table 10",
+        "disposition": "This is an association for one parser. It gives no causal test that changing attention or asking about a particular word would repair the SQL."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Publisher-deposited journal record",
+        "url": "https://api.crossref.org/works/10.1145/3650114"
+      },
+      {
+        "label": "Earlier IUI study",
+        "url": "https://toby.li/files/iui23-ning-nl2sql.pdf"
+      }
+    ]
+  },
+  {
     "paper_id": "nl2sqlbench",
     "status": "full-text-reviewed",
     "reviewed_on": "2026-12-08",

@@ -6,7 +6,7 @@
 
 Source-located reading notes and explicit full-text access gaps. Completed notes cover the paper body, methods, results and available appendices. These readings are not independent reproductions or guarantees that a paper's claims are correct.
 
-Coverage: **155 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
+Coverage: **156 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
 
 Each note identifies the exact version, material read, remaining access gaps and source locations. Missing access is not evidence that a scientific claim is false.
 
@@ -139,6 +139,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2025 | [The Consistency Hypothesis in Uncertainty Quantification for Large Language Models](notes/consistency-hypothesis.md) | Full paper read |
 | 2024 | [AIRI NLP Team at EHRSQL 2024 Shared Task: T5 and Logistic Regression to the Rescue](notes/airi-ehrsql-2024.md) | Full paper read |
 | 2024 | [AMBROSIA: A Benchmark for Parsing Ambiguous Questions into Database Queries](notes/ambrosia.md) | Full paper read |
+| 2024 | [Insights into Natural Language Database Query Errors: From Attention Misalignment to User Handling Strategies](notes/nl2sql-user-repair.md) | Full paper read |
 | 2024 | [LG AI Research &amp; KAIST at EHRSQL 2024: Self-Training Large Language Models with Pseudo-Labeled Unanswerable Questions for a Reliable Text-to-SQL System on EHRs](notes/pluq.md) | Full paper read |
 | 2024 | [LTRC-IIITH at EHRSQL 2024: Enhancing Reliability of Text-to-SQL Systems through Abstention and Confidence Thresholding](notes/ltrc-iiith-ehrsql-2024.md) | Full paper read |
 | 2024 | [MultiSQL: A Schema-Integrated Context-Dependent Text2SQL Dataset with Diverse SQL Operations](notes/multisql.md) | Full paper read |

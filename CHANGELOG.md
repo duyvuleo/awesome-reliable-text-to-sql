@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-14
+
+- Added a full reading of Ning and colleagues’ study of SQL error repair and the SQLVis tool used in its diagram condition. Thirteen of 26 participants preferred step-by-step explanations, while the study found no significant overall difference in repair accuracy across the four interfaces.
+- Updated Text2SQL-Eval with its precomputed results archive. Five benchmark configurations have prediction-level files. BEAVER has aggregate summaries only. The catalog contains 160 papers, 72 systems/tools and 54 dataset/benchmark entries.
+
 ## 2026-12-11
 
 - Added FINCH 2.0 to the paper catalog and benchmark matrix. Its financial dialogues distinguish requests that need clarification from requests the schema cannot answer. The test replays fixed user messages, so it can score the choice to ask but cannot measure how the ensuing dialogue would change.
