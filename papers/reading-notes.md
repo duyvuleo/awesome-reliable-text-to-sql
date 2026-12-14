@@ -6,7 +6,7 @@
 
 Source-located reading notes and explicit full-text access gaps. Completed notes cover the paper body, methods, results and available appendices. These readings are not independent reproductions or guarantees that a paper's claims are correct.
 
-Coverage: **156 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
+Coverage: **158 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
 
 Each note identifies the exact version, material read, remaining access gaps and source locations. Missing access is not evidence that a scientific claim is false.
 
@@ -23,6 +23,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [AtomSQL: Interactive Disambiguation of NL-to-SQL via User-Guided Atom-Level Alignment](notes/atomsql.md) | Full paper read |
 | 2026 | [Auditing and Repairing LLM-as-Judge Failures in a Production Text-to-SQL Pipeline](notes/synca-audit.md) | Full paper read |
 | 2026 | [BASIL-W: Scope-Aware Evidence for Text-to-SQL Selection](notes/basil-w.md) | Full paper read |
+| 2026 | [Benchmarking Chinese Database Question Answering from Source Discovery to Final Answers](notes/cdbflow.md) | Full paper read |
 | 2026 | [Benchmarking Text-to-Python against Text-to-SQL: The Impact of Explicit Logic and Ambiguity](notes/bird-python.md) | Full paper read |
 | 2026 | [Beyond Correctness: Resolving Underspecification in Agentic Text-to-SQL](notes/planpool.md) | Full paper read |
 | 2026 | [BIRD-INTERACT: Re-imagining Text-to-SQL Evaluation for Large Language Models via Lens of Dynamic Interactions](notes/bird-interact.md) | Full paper read |
@@ -63,6 +64,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [Leveraging Query Optimizers to Verify the Soundness of LLM-based Query Rewrites for Real-World Workloads, and More!](notes/qo-verify.md) | Full paper read |
 | 2026 | [Living Context Graphs: Continual Semantic Learning for Enterprise Data Reasoning](notes/living-context-graphs.md) | Full paper read |
 | 2026 | [LuthorSQL: A One-Pass Text-to-SQL Model as System 1 for a Slower LLM Agent](notes/luthorsql.md) | Full paper read |
+| 2026 | [M3: Conversational LLMs simplify secure clinical data access, understanding, and analysis](notes/m3-clinical.md) | Full paper read |
 | 2026 | [Mind the Trap As LLMs Guess the Data Model: Grain-Aware Guards Against Fan-out in Text-to-SQL and Its Benchmarks](notes/mind-the-trap.md) | Full paper read |
 | 2026 | [MTSQL-R1: Towards Long-Horizon Multi-Turn Text-to-SQL via Agentic Training](notes/mtsql-r1.md) | Full paper read |
 | 2026 | [Never the Number: Structural Abstention for AI Systems Whose Answers Are Consumed as Fact](notes/structural-abstention.md) | Full paper read |

@@ -1,5 +1,7 @@
 # Search records
 
+- [2026-12-15: missing links across databases and clinical abstention](2026-12-15.md)
+
 - [2026-12-14: user repair of incorrect SQL and public evaluation outputs](2026-12-14.md)
 
 - [2026-12-11: asking for clarification and refusing unsupported financial queries](2026-12-11.md)

@@ -4567,5 +4567,65 @@
     "added_on": "2026-12-14",
     "checked_on": "2026-12-14",
     "artifact_status": "Section 5.1 identifies SQLVis as an existing tool used in the study. A separate release of the complete study application, annotations or participant logs was not verified."
+  },
+  {
+    "id": "cdbflow",
+    "title": "Benchmarking Chinese Database Question Answering from Source Discovery to Final Answers",
+    "year": 2026,
+    "publication_status": "arXiv preprint, v1",
+    "primary_url": "https://arxiv.org/abs/2612.17886",
+    "code_url": null,
+    "dataset_url": "https://huggingface.co/collections/WisdomShell/cdbflow",
+    "category": "answerability",
+    "topics": [
+      "unanswerability",
+      "database-retrieval",
+      "benchmark",
+      "evaluation"
+    ],
+    "scope": "core",
+    "summary": "CDBFlow asks systems to search 14 databases and explain when the available evidence cannot support a Chinese-language request. Among 52 unanswerable test questions, the authors distinguish missing data from records that lack a usable link. A query can return rows from the right subject area while leaving the requested relationship unresolved.",
+    "evidence": [
+      "https://arxiv.org/abs/2612.17886",
+      "https://arxiv.org/pdf/2612.17886v1",
+      "https://github.com/WisdomShell/CDBFlow/blob/b8dab9123f3e79789ebc026a77e9ee196f7dd8f3/README.md",
+      "https://huggingface.co/datasets/WisdomShell/cdbflow-Test/tree/f1c84fcc1ecd81c16a681eb465a43ec54daa7a29",
+      "https://huggingface.co/datasets/WisdomShell/cdbflow-databases/tree/1043b3586d688d2e44103e75bfe231dd6b8642a3/databases"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/cdbflow.md",
+    "added_on": "2026-12-15",
+    "checked_on": "2026-12-15",
+    "artifact_status": "Public training files, a 1,000-question test split and 14 SQLite files were verified on Hugging Face. The linked GitHub revision contains documentation and figures."
+  },
+  {
+    "id": "m3-clinical",
+    "title": "M3: Conversational LLMs simplify secure clinical data access, understanding, and analysis",
+    "year": 2026,
+    "publication_status": "PLOS Digital Health 5(9), e0001671",
+    "primary_url": "https://doi.org/10.1371/journal.pdig.0001671",
+    "code_url": "https://github.com/rafiattrach/m3",
+    "dataset_url": null,
+    "category": "answerability",
+    "topics": [
+      "unanswerability",
+      "abstention",
+      "clinical",
+      "evaluation",
+      "agent"
+    ],
+    "scope": "core",
+    "summary": "M3 connects language models to MIMIC-IV. On 100 unanswerable EHRSQL questions, the local gpt-oss-20B setup abstained 69 times. In 12 cases it returned SQL results under the wrong meaning, such as treating an event identifier as an invoice number. Only the local model was tested for abstention.",
+    "evidence": [
+      "https://doi.org/10.1371/journal.pdig.0001671",
+      "https://journals.plos.org/digitalhealth/article/file?id=10.1371/journal.pdig.0001671&type=printable",
+      "https://github.com/rafiattrach/m3/blob/72b107576bee38544848bab58200222951e8cece/benchmarks/ehrsql-naacl2024/README.md",
+      "https://github.com/rafiattrach/m3/blob/72b107576bee38544848bab58200222951e8cece/benchmarks/ehrsql-naacl2024/gpt-oss-20B/EHRSQL_benchmark_unanswerable.csv"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/m3-clinical.md",
+    "added_on": "2026-12-15",
+    "checked_on": "2026-12-15",
+    "artifact_status": "Public source and scored CSVs are available. The study evaluates the MIMIC-IV demo database. Access to full MIMIC-IV is governed separately by PhysioNet."
   }
 ]

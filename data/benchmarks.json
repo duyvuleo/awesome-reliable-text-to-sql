@@ -2765,5 +2765,60 @@
       }
     ],
     "checked_on": "2026-12-11"
+  },
+  {
+    "resource_id": "cdbflow-data",
+    "label": "CDBFlow",
+    "relevance": "direct",
+    "ambiguity": {
+      "status": "not_targeted",
+      "detail": "The task annotates whether evidence supports the requested analysis. Multiple plausible interpretations of the same question are not a scored target."
+    },
+    "unanswerability": {
+      "status": "yes",
+      "detail": "52 of 1,000 test questions are marked unanswerable across the catalog. Missing topics, measures, time coverage and links between sources can prevent an answer."
+    },
+    "clarification": {
+      "mode": "generated",
+      "detail": "A system may ask for the missing information in its final response. The rubric credits a clarification that explains why the available evidence is insufficient. No subsequent user reply is evaluated."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "Each item supplies one question. Systems may use database feedback across SQL steps before returning a final Chinese answer."
+    },
+    "domain": "Chinese database QA across corporate disclosures, markets, cloud workloads and other structured public data.",
+    "evaluation": "Graded final-answer quality against a Chinese reference, with separate source-selection and intermediate-result analyses. Successful SQL execution alone does not establish answerability.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/pdf/2612.17886v1",
+        "locator": "Sections 2–4, Table 4 and Appendix A scoring rubric",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://huggingface.co/datasets/WisdomShell/cdbflow-Test/tree/f1c84fcc1ecd81c16a681eb465a43ec54daa7a29",
+        "locator": "Test_1000.jsonl at the checked release",
+        "supports": [
+          "data_access",
+          "unanswerability"
+        ]
+      },
+      {
+        "url": "https://huggingface.co/datasets/WisdomShell/cdbflow-databases/tree/1043b3586d688d2e44103e75bfe231dd6b8642a3/databases",
+        "locator": "SQLite snapshot file inventory",
+        "supports": [
+          "data_access",
+          "domain"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-15"
   }
 ]

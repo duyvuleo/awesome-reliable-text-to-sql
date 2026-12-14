@@ -2449,5 +2449,46 @@
       "https://toby.li/files/tiis24-ning-nlqueryerrors.pdf"
     ],
     "checked_on": "2026-12-14"
+  },
+  {
+    "id": "cdbflow-data",
+    "name": "CDBFlow",
+    "kind": "dataset",
+    "paper_ids": [
+      "cdbflow"
+    ],
+    "url": "https://huggingface.co/collections/WisdomShell/cdbflow",
+    "description": "Chinese questions over a shared catalog of 14 databases. Test records include answerability labels, reference sources, analysis plans, query trajectories and final answers.",
+    "protocol": "Systems choose tables and databases, execute queries, then give an answer or explain the specific evidence gap. A model judge scores the final response. Step-level annotations support separate checks of retrieval and intermediate values.",
+    "availability": "The authors’ collection lists training files for individual stages, a 1,000-record test JSONL and 14 SQLite snapshots. The released test file contains 52 unanswerable labels. Database contents and reported model results were not independently validated.",
+    "license_note": "No explicit dataset license was verified in the three inspected cards or file inventories. The underlying data sources may have separate terms.",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.17886v1",
+      "https://github.com/WisdomShell/CDBFlow/blob/b8dab9123f3e79789ebc026a77e9ee196f7dd8f3/README.md",
+      "https://huggingface.co/datasets/WisdomShell/cdbflow-Test/tree/f1c84fcc1ecd81c16a681eb465a43ec54daa7a29",
+      "https://huggingface.co/datasets/WisdomShell/cdbflow-Train/tree/9fabd3ae1b5ffca76646cacc1116d127700562ce",
+      "https://huggingface.co/datasets/WisdomShell/cdbflow-databases/tree/1043b3586d688d2e44103e75bfe231dd6b8642a3/databases"
+    ],
+    "checked_on": "2026-12-15"
+  },
+  {
+    "id": "m3-system",
+    "name": "M3 clinical database assistant",
+    "kind": "system",
+    "paper_ids": [
+      "m3-clinical"
+    ],
+    "url": "https://github.com/rafiattrach/m3/tree/72b107576bee38544848bab58200222951e8cece",
+    "description": "Model Context Protocol server that lets a language-model client inspect the MIMIC-IV schema and query clinical research data. The study tests when a local configuration declines unsupported requests.",
+    "protocol": "The paper scores final answers and SQL with human review. Its abstention test covers 100 unanswerable EHRSQL requests with gpt-oss-20B. It uses EHRSQL 2024, already indexed as a benchmark.",
+    "availability": "The pinned public repository includes server source, documentation and scored benchmark outputs. The paper evaluated SQLite on the MIMIC-IV demo. The repository currently documents DuckDB for local use and BigQuery for cloud access.",
+    "license_note": "The source repository declares MIT. PhysioNet access and data-use terms apply separately to the clinical data.",
+    "evidence": [
+      "https://doi.org/10.1371/journal.pdig.0001671",
+      "https://github.com/rafiattrach/m3/blob/72b107576bee38544848bab58200222951e8cece/README.md",
+      "https://github.com/rafiattrach/m3/blob/72b107576bee38544848bab58200222951e8cece/LICENSE",
+      "https://github.com/rafiattrach/m3/tree/72b107576bee38544848bab58200222951e8cece/benchmarks/ehrsql-naacl2024"
+    ],
+    "checked_on": "2026-12-15"
   }
 ]

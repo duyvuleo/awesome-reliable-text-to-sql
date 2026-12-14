@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-15
+
+- Added CDBFlow and its released Chinese database-QA benchmark. For unanswerable cross-database requests, the study compares missing subject data with a missing relationship between otherwise relevant records.
+- Added the M3 clinical database assistant and its published EHRSQL evaluation. Its local model abstained on 69 of 100 unsupported requests. Twelve failures used real SQL results to answer a different question. The catalog contains 162 papers, 73 systems/tools and 55 dataset/benchmark entries.
+
 ## 2026-12-14
 
 - Added a full reading of Ning and colleagues’ study of SQL error repair and the SQLVis tool used in its diagram condition. Thirteen of 26 participants preferred step-by-step explanations, while the study found no significant overall difference in repair accuracy across the four interfaces.
