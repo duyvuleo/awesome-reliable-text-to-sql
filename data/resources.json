@@ -2490,5 +2490,82 @@
       "https://github.com/rafiattrach/m3/tree/72b107576bee38544848bab58200222951e8cece/benchmarks/ehrsql-naacl2024"
     ],
     "checked_on": "2026-12-15"
+  },
+  {
+    "id": "tableqa-data",
+    "name": "TableQA (Chinese NL2SQL)",
+    "kind": "dataset",
+    "paper_ids": [
+      "tableqa"
+    ],
+    "url": "https://github.com/ZhuiyiTechnology/TableQA/tree/46aff3e65ff5db1f90a4094a3c4c411f673b3a5c",
+    "description": "Single-table Chinese questions designed to test whether a requested fact is present and whether a user’s wording maps to the values stored in the table.",
+    "protocol": "The paper separates answerability F1 from SQL-component and execution metrics. Annotators wrote paraphrases of valid questions and related requests that could not be answered from the same table.",
+    "availability": "The competition release includes questions, table descriptions, SQLite databases and SQL annotations. The paper reports more than 5,500 table-unanswerable questions. The inspected competition files contained SQL annotations or separate SQL answer keys, with no explicit answerability field. Availability of the paper’s negative examples remains unverified.",
+    "license_note": "The top-level LICENSE contains GPL-3.0. The README separately restricts the data to academic use and prohibits commercial use and unauthorized public redistribution.",
+    "evidence": [
+      "https://arxiv.org/pdf/2006.06434v1",
+      "https://github.com/ZhuiyiTechnology/TableQA/blob/46aff3e65ff5db1f90a4094a3c4c411f673b3a5c/README.md",
+      "https://github.com/ZhuiyiTechnology/TableQA/blob/46aff3e65ff5db1f90a4094a3c4c411f673b3a5c/LICENSE",
+      "https://github.com/ZhuiyiTechnology/TableQA/tree/46aff3e65ff5db1f90a4094a3c4c411f673b3a5c"
+    ],
+    "checked_on": "2026-12-16"
+  },
+  {
+    "id": "specdb-checker",
+    "name": "SpecDB write verifier",
+    "kind": "tool",
+    "paper_ids": [
+      "specdb"
+    ],
+    "url": "https://github.com/yestinchen/specdb/tree/958af8d4304de623c404c9c08b5ad728e3c54f62",
+    "description": "Checks whether a proposed SQLite write produces the changes described in a contract extracted from the natural-language request.",
+    "protocol": "The checker can approve or block a candidate. Optional agreement and alignment checks defer a decision when the extracted contract is questionable. Bounded or execution-based comparisons cover cases outside the proof fragment.",
+    "availability": "The public repository contains checker source, experiment scripts and recorded results. The pinned implementation was inspected without executing it.",
+    "license_note": "No reuse license was verified for this artifact in the inspected repository.",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.21642v1",
+      "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/README.md",
+      "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/specdb/check.py"
+    ],
+    "checked_on": "2026-12-16"
+  },
+  {
+    "id": "specbench-writes",
+    "name": "SpecBench (single SQL writes)",
+    "kind": "dataset",
+    "paper_ids": [
+      "specdb"
+    ],
+    "url": "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/data/benchmarks/specbench.jsonl",
+    "description": "Request–candidate pairs for individual inserts, updates and deletes, labeled by whether the resulting changes match an intended write.",
+    "protocol": "Compares missed incorrect writes and false alarms. The abstention experiment reports errors among decided pairs alongside coverage.",
+    "availability": "The pinned Git LFS file contains 9,850 JSONL records. The repository documents separate Spider and BIRD database dependencies.",
+    "license_note": "No reuse license was verified for this artifact in the inspected repository.",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.21642v1",
+      "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/data/benchmarks/specbench.jsonl",
+      "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/README.md"
+    ],
+    "checked_on": "2026-12-16"
+  },
+  {
+    "id": "specprogram-writes",
+    "name": "SpecProgram (ordered SQL writes)",
+    "kind": "dataset",
+    "paper_ids": [
+      "specdb"
+    ],
+    "url": "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/data/benchmarks/specprogram.jsonl",
+    "description": "Request–candidate pairs for sequences of two to four writes, including operations whose intended outcome depends on statement order.",
+    "protocol": "Verification compares the final database states of complete programs. The benchmark records reference and candidate steps. The paper also measures coverage when a verifier defers.",
+    "availability": "The pinned Git LFS file contains 5,164 JSONL records. Running the checks requires the corresponding upstream databases.",
+    "license_note": "No reuse license was verified for this artifact in the inspected repository.",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.21642v1",
+      "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/data/benchmarks/specprogram.jsonl",
+      "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/README.md"
+    ],
+    "checked_on": "2026-12-16"
   }
 ]

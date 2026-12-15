@@ -4939,6 +4939,41 @@
     ]
   },
   {
+    "paper_id": "specdb",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-16",
+    "source_url": "https://arxiv.org/pdf/2612.21642v1",
+    "version": "arXiv:2612.21642v1, 14 December 2026, 22 pages.",
+    "coverage": "Read Sections 1–6 and Appendices A–E, including the proof assumptions, benchmark construction, decision procedure, request formats and abstention experiments. Inspected the architecture and decision breakdown figures.",
+    "unread": [],
+    "problem": "A generated write can have the intended effect on the current database while changing the wrong records on another valid instance.",
+    "method": "A separate model extracts a description of the requested state change. SpecDB compares it with the candidate using structural and symbolic checks, then uses execution or a model judge for unresolved cases. Optional tests compare two extractions or assess whether the description includes all and only the changes requested.",
+    "evaluation": "The authors compare single writes and ordered programs over Spider and BIRD schemas. They distinguish checking against a supplied reference contract from checking against the model’s interpretation. Misses are incorrect candidates approved; false alarms are correct candidates blocked.",
+    "findings": "With Qwen3.5-9B on SpecBench, the checker without deferral made 11 misses and 155 false alarms. Enabling both abstention tests left one miss and nine false alarms among the 81.9% of pairs still decided. The disposition of the deferred cases after human review was not measured.",
+    "limitations": "The formal result assumes the extracted contract is correct and the write falls within the modeled fragment. A fallback that agrees on sampled instances gives weaker evidence. The benchmark screens requests for recoverable intent and uses the evaluated checker to propose some label-confirming witnesses.",
+    "relevance": "Useful for studying when a model should withhold a verification decision and how much coverage that costs. The benchmarks do not test whether a user’s request lacks a well-defined answer.",
+    "claims": [
+      {
+        "claim": "What does the zero-error reference-contract result cover?",
+        "evidence": "Table 4 supplies the intended contract on the two main benchmark sets. Table 5 traces all 11 Qwen single-write misses to cases where the extracted contract differed or was unavailable. Appendix C.3 reports errors even with the reference contract on an additional single-write candidate set.",
+        "locator": "Section 4.2.2, Tables 4–5 and Appendix C.3",
+        "disposition": "Checking a formal interpretation leaves errors in deriving that interpretation as a separate source of risk."
+      },
+      {
+        "claim": "What is the denominator of the abstention result?",
+        "evidence": "Table 10 reports errors on decided request–candidate pairs. Both tests together retain 81.9% of single-write pairs and 85.6% of program pairs for Qwen3.5-9B. Each request can have several candidates.",
+        "locator": "Section 4.2.5 and Table 10",
+        "disposition": "A smaller miss count comes with reduced coverage. The comparison gives no accuracy or cost for human review."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Authors’ checker and benchmarks",
+        "url": "https://github.com/yestinchen/specdb/tree/958af8d4304de623c404c9c08b5ad728e3c54f62"
+      }
+    ]
+  },
+  {
     "paper_id": "sphinteract",
     "status": "full-text-reviewed",
     "reviewed_on": "2026-11-09",
@@ -5747,6 +5782,41 @@
         "evidence": "Appendix N prints 84.3+3.6+1.2≈90.6, but the sum is 89.1; Section 8 reports 1,241 after excluding 10 from 1,248, whose difference is 1,238.",
         "locator": "Section 8; Appendix N",
         "disposition": "Do not repeat exact reweighted totals or denominators without corrected provenance."
+      }
+    ]
+  },
+  {
+    "paper_id": "tableqa",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-16",
+    "source_url": "https://arxiv.org/pdf/2006.06434v1",
+    "version": "arXiv:2006.06434v1, 10 June 2020, 9 pages.",
+    "coverage": "Read Sections 1–6, the annotation examples, model diagrams, comparison tables and error analysis. Checked the repository’s four public competition question splits and their SQL fields or answer keys.",
+    "unread": [],
+    "problem": "A user may refer to a stored entity by a nickname or ask for a measure absent from a table. The former needs grounding and the latter needs rejection.",
+    "method": "Annotators selected a single table, built a SQL program, paraphrased the corresponding question and wrote topically related questions the table could not answer. The models predict rejection as well as SQL components. Two value-linking approaches use table contents to resolve mismatches between the question and stored values.",
+    "evaluation": "The paper reports 64,891 questions on 6,029 tables, with evaluation tables held out from training. It compares SQLNet and SQLova on answerability and assesses the table-aware methods on value prediction and logical form.",
+    "findings": "Table 5 reports answerability F1 of 0.54 for SQLNet and 0.63 for SQLova. The gaming example illustrates the distinction: a publisher nickname can be grounded in the table, but a question about player counts requires information outside it.",
+    "limitations": "F1 averaging and the positive class are not specified in Table 5. Evidence for better value linking alone does not establish better rejection. The public challenge release and the larger paper corpus have different counts.",
+    "relevance": "A useful contrast with CDBFlow: the table is supplied, and reviewers can ask whether it contains the measurement at all before judging how the system interprets the words.",
+    "claims": [
+      {
+        "claim": "Can a reader reconstruct the paper’s answerability split from the cited public files?",
+        "evidence": "The four competition question files contain 41,522, 4,396, 4,086 and 4,055 rows respectively. All training and validation rows and both test answer keys have populated selection, aggregation and condition lists. No explicit answerability field appeared in these files.",
+        "locator": "Sections 3.3–3.5 and 5.1, pinned repository train/val/test/final splits",
+        "disposition": "The 54,059 public question rows do not establish access to the 64,891-question paper corpus or its labeled unanswerable subset."
+      },
+      {
+        "claim": "Which result measures rejection?",
+        "evidence": "Table 5 gives answerability F1 for the two baseline models. Tables 3 and 4 report parsing and clause-level scores, including value prediction.",
+        "locator": "Section 5.2, Tables 3–5",
+        "disposition": "Keep the rejection comparison separate from improvements in condition-value grounding."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Public competition release",
+        "url": "https://github.com/ZhuiyiTechnology/TableQA/tree/46aff3e65ff5db1f90a4094a3c4c411f673b3a5c"
       }
     ]
   },

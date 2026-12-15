@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-16
+
+- Added TableQA’s Chinese single-table answerability study and its public competition dataset. The four public question files contain 54,059 rows. Their labels do not identify the unanswerable subset used to report the paper’s answerability scores.
+- Added SpecDB, its SQLite write verifier, and the SpecBench and SpecProgram benchmarks. The reading note explains which errors remain when the checker infers the requested change, and how many candidate pairs it defers for review. The catalog contains 164 papers, 74 systems/tools and 58 dataset/benchmark entries.
+
 ## 2026-12-15
 
 - Added CDBFlow and its released Chinese database-QA benchmark. For unanswerable cross-database requests, the study compares missing subject data with a missing relationship between otherwise relevant records.

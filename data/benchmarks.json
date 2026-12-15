@@ -2820,5 +2820,144 @@
       }
     ],
     "checked_on": "2026-12-15"
+  },
+  {
+    "resource_id": "tableqa-data",
+    "label": "TableQA",
+    "relevance": "direct",
+    "ambiguity": {
+      "status": "not_targeted",
+      "detail": "Aliases, units and omitted column cues test value and schema grounding. Paraphrases retain one intended calculation."
+    },
+    "unanswerability": {
+      "status": "yes",
+      "detail": "Annotators wrote on-topic requests whose answers cannot be obtained from the supplied table. A separately identifiable negative split was not verified in the competition release."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "The task predicts answerability and SQL in a single turn."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "Each question is paired with a supplied table."
+    },
+    "domain": "Chinese financial reports and cross-domain spreadsheets.",
+    "evaluation": "Answerability F1, SQL logical-form and execution accuracy, and SQL-component accuracy. The paper’s benchmark and the public competition splits differ in size.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/pdf/2006.06434v1",
+        "locator": "Sections 3–5, Figures 1–2 and Table 5",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/ZhuiyiTechnology/TableQA/tree/46aff3e65ff5db1f90a4094a3c4c411f673b3a5c",
+        "locator": "Competition train, val, test and final file inventories and annotations",
+        "supports": [
+          "data_access",
+          "unanswerability"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-16"
+  },
+  {
+    "resource_id": "specbench-writes",
+    "label": "SpecBench (single SQL writes)",
+    "relevance": "adjacent",
+    "ambiguity": {
+      "status": "not_targeted",
+      "detail": "Requests are constructed from a specified reference change. The study evaluates uncertainty in recovering that change."
+    },
+    "unanswerability": {
+      "status": "not_targeted",
+      "detail": "Deferral flags an unreliable interpretation of the request. The dataset labels candidate faithfulness."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "A verifier can defer for human review. The evaluation does not score a follow-up dialogue."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "Fixed requests and labeled SQL candidates."
+    },
+    "domain": "Single SQLite data modifications over Spider and BIRD schemas.",
+    "evaluation": "Measures missed unfaithful writes, false alarms and coverage under optional verifier abstention.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/pdf/2612.21642v1",
+        "locator": "Sections 3.5, 4.1 and 4.2.5, Tables 1 and 10, Appendix C",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/data/benchmarks/specbench.jsonl",
+        "locator": "Pinned benchmark file in the authors’ public release",
+        "supports": [
+          "data_access"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-16"
+  },
+  {
+    "resource_id": "specprogram-writes",
+    "label": "SpecProgram (ordered SQL writes)",
+    "relevance": "adjacent",
+    "ambiguity": {
+      "status": "not_targeted",
+      "detail": "Requests are constructed from a specified reference change. The study evaluates uncertainty in recovering that change."
+    },
+    "unanswerability": {
+      "status": "not_targeted",
+      "detail": "Deferral flags an unreliable interpretation of the request. The dataset labels candidate faithfulness."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "A verifier can defer for human review. The evaluation does not score a follow-up dialogue."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "Fixed requests and labeled SQL candidates."
+    },
+    "domain": "Ordered SQLite write programs over Spider and BIRD schemas.",
+    "evaluation": "Compares final database states across ordered writes. Reports missed unfaithful programs, false alarms and coverage.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/pdf/2612.21642v1",
+        "locator": "Sections 3.5, 4.1 and 4.2.5, Tables 1 and 10, Appendix C",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/data/benchmarks/specprogram.jsonl",
+        "locator": "Pinned benchmark file in the authors’ public release",
+        "supports": [
+          "data_access"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-16"
   }
 ]

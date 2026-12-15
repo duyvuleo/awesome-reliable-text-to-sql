@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-15",
-  "updated": "2026-12-15",
+  "checked": "2026-12-16",
+  "updated": "2026-12-16",
   "repository": "https://github.com/duyvuleo/awesome-reliable-text-to-sql",
   "counts": {
-    "paper": 162,
+    "paper": 164,
     "system": 35,
-    "tool": 38,
-    "benchmark": 55
+    "tool": 39,
+    "benchmark": 58
   },
   "categories": {
     "ambiguity": "Ambiguity and multiple interpretations",
@@ -2340,6 +2340,37 @@
       ]
     },
     {
+      "id": "specdb",
+      "name": "SpecDB: Assessing the Faithfulness of Database Writes",
+      "date": "2026",
+      "year": 2026,
+      "kind": "paper",
+      "summary": "Compares the intended database change inferred from a request with the effect of a proposed SQL write. If the inferred specification is suspect, SpecDB can defer to a reviewer. Its experiments quantify the trade-off between missed errors, false alarms and coverage on requests designed to have a definite meaning.",
+      "entry_ids": [
+        "specdb",
+        "specdb-checker",
+        "specbench-writes",
+        "specprogram-writes"
+      ],
+      "themes": [
+        "abstention",
+        "evaluation",
+        "sql-equivalence",
+        "verification"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "kinds": [
+        "benchmark",
+        "paper",
+        "tool"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
       "id": "sports-agent",
       "name": "Sports Agent: A Self-Evolving System for Conversational Data Analytics",
       "date": "2026",
@@ -4249,6 +4280,33 @@
       ],
       "categories": [
         "interaction"
+      ],
+      "kinds": [
+        "benchmark",
+        "paper"
+      ],
+      "years": [
+        2020
+      ]
+    },
+    {
+      "id": "tableqa",
+      "name": "TableQA: a Large-Scale Chinese Text-to-SQL Dataset for Table-Aware SQL Generation",
+      "date": "2020",
+      "year": 2020,
+      "kind": "paper",
+      "summary": "Asks whether a supplied table can answer a Chinese question, including requests about the right subject that require an absent measurement. The paper reports answerability F1 of 0.54 for SQLNet and 0.63 for SQLova. The public competition files provide SQL examples, while the negative labels needed to repeat this comparison remain unverified.",
+      "entry_ids": [
+        "tableqa",
+        "tableqa-data"
+      ],
+      "themes": [
+        "answerability",
+        "schema-linking",
+        "unanswerability"
+      ],
+      "categories": [
+        "answerability"
       ],
       "kinds": [
         "benchmark",
@@ -14535,6 +14593,130 @@
       "work_id": "m3-clinical"
     },
     {
+      "id": "tableqa",
+      "name": "TableQA: a Large-Scale Chinese Text-to-SQL Dataset for Table-Aware SQL Generation",
+      "kind": "paper",
+      "year": 2020,
+      "date": "2020",
+      "date_label": "Publication year",
+      "summary": "Asks whether a supplied table can answer a Chinese question, including requests about the right subject that require an absent measurement. The paper reports answerability F1 of 0.54 for SQLNet and 0.63 for SQLova. The public competition files provide SQL examples, while the negative labels needed to repeat this comparison remain unverified.",
+      "tags": [
+        "unanswerability",
+        "answerability",
+        "benchmark",
+        "schema-linking"
+      ],
+      "categories": [
+        "answerability"
+      ],
+      "evidence": "arXiv preprint, v1",
+      "status": "The paper reports more than 5,500 table-unanswerable questions. The inspected competition files contained SQL annotations or separate SQL answer keys, with no explicit answerability field. Availability of the paper’s negative examples remains unverified.",
+      "sources": [
+        "https://arxiv.org/abs/2006.06434",
+        "https://arxiv.org/pdf/2006.06434v1",
+        "https://github.com/ZhuiyiTechnology/TableQA/blob/46aff3e65ff5db1f90a4094a3c4c411f673b3a5c/README.md",
+        "https://github.com/ZhuiyiTechnology/TableQA/tree/46aff3e65ff5db1f90a4094a3c4c411f673b3a5c"
+      ],
+      "checked": "2026-12-16",
+      "added_on": "2026-12-16",
+      "url": "https://arxiv.org/abs/2006.06434",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#tableqa",
+      "original": {
+        "id": "tableqa",
+        "title": "TableQA: a Large-Scale Chinese Text-to-SQL Dataset for Table-Aware SQL Generation",
+        "year": 2020,
+        "publication_status": "arXiv preprint, v1",
+        "primary_url": "https://arxiv.org/abs/2006.06434",
+        "code_url": null,
+        "dataset_url": "https://github.com/ZhuiyiTechnology/TableQA/tree/46aff3e65ff5db1f90a4094a3c4c411f673b3a5c",
+        "category": "answerability",
+        "scope": "core",
+        "topics": [
+          "unanswerability",
+          "answerability",
+          "benchmark",
+          "schema-linking"
+        ],
+        "summary": "Asks whether a supplied table can answer a Chinese question, including requests about the right subject that require an absent measurement. The paper reports answerability F1 of 0.54 for SQLNet and 0.63 for SQLova. The public competition files provide SQL examples, while the negative labels needed to repeat this comparison remain unverified.",
+        "evidence": [
+          "https://arxiv.org/abs/2006.06434",
+          "https://arxiv.org/pdf/2006.06434v1",
+          "https://github.com/ZhuiyiTechnology/TableQA/blob/46aff3e65ff5db1f90a4094a3c4c411f673b3a5c/README.md",
+          "https://github.com/ZhuiyiTechnology/TableQA/tree/46aff3e65ff5db1f90a4094a3c4c411f673b3a5c"
+        ],
+        "artifact_status": "The paper reports more than 5,500 table-unanswerable questions. The inspected competition files contained SQL annotations or separate SQL answer keys, with no explicit answerability field. Availability of the paper’s negative examples remains unverified.",
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/tableqa.md",
+        "checked_on": "2026-12-16",
+        "added_on": "2026-12-16"
+      },
+      "work_id": "tableqa"
+    },
+    {
+      "id": "specdb",
+      "name": "SpecDB: Assessing the Faithfulness of Database Writes",
+      "kind": "paper",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Publication year",
+      "summary": "Compares the intended database change inferred from a request with the effect of a proposed SQL write. If the inferred specification is suspect, SpecDB can defer to a reviewer. Its experiments quantify the trade-off between missed errors, false alarms and coverage on requests designed to have a definite meaning.",
+      "tags": [
+        "verification",
+        "abstention",
+        "sql-equivalence",
+        "evaluation"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "arXiv preprint, v1",
+      "status": "The authors provide checker source, single-write and program benchmarks, and stored verdicts. The evaluation depends on upstream databases.",
+      "sources": [
+        "https://arxiv.org/abs/2612.21642",
+        "https://arxiv.org/pdf/2612.21642v1",
+        "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/README.md",
+        "https://github.com/yestinchen/specdb/tree/958af8d4304de623c404c9c08b5ad728e3c54f62/data/benchmarks"
+      ],
+      "checked": "2026-12-16",
+      "added_on": "2026-12-16",
+      "url": "https://arxiv.org/abs/2612.21642",
+      "code_links": [
+        "https://github.com/yestinchen/specdb"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#specdb",
+      "original": {
+        "id": "specdb",
+        "title": "SpecDB: Assessing the Faithfulness of Database Writes",
+        "year": 2026,
+        "publication_status": "arXiv preprint, v1",
+        "primary_url": "https://arxiv.org/abs/2612.21642",
+        "code_url": "https://github.com/yestinchen/specdb",
+        "dataset_url": "https://github.com/yestinchen/specdb/tree/958af8d4304de623c404c9c08b5ad728e3c54f62/data/benchmarks",
+        "category": "verification",
+        "scope": "adjacent",
+        "topics": [
+          "verification",
+          "abstention",
+          "sql-equivalence",
+          "evaluation"
+        ],
+        "summary": "Compares the intended database change inferred from a request with the effect of a proposed SQL write. If the inferred specification is suspect, SpecDB can defer to a reviewer. Its experiments quantify the trade-off between missed errors, false alarms and coverage on requests designed to have a definite meaning.",
+        "evidence": [
+          "https://arxiv.org/abs/2612.21642",
+          "https://arxiv.org/pdf/2612.21642v1",
+          "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/README.md",
+          "https://github.com/yestinchen/specdb/tree/958af8d4304de623c404c9c08b5ad728e3c54f62/data/benchmarks"
+        ],
+        "artifact_status": "The authors provide checker source, single-write and program benchmarks, and stored verdicts. The evaluation depends on upstream databases.",
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/specdb.md",
+        "checked_on": "2026-12-16",
+        "added_on": "2026-12-16"
+      },
+      "work_id": "specdb"
+    },
+    {
       "id": "clarity-pipeline",
       "name": "CLARITY generation pipeline",
       "kind": "system",
@@ -21188,13 +21370,217 @@
         "checked_on": "2026-12-15"
       },
       "work_id": "m3-clinical"
+    },
+    {
+      "id": "tableqa-data",
+      "name": "TableQA (Chinese NL2SQL)",
+      "kind": "benchmark",
+      "year": 2020,
+      "date": "2020",
+      "date_label": "Latest linked paper year",
+      "summary": "Single-table Chinese questions designed to test whether a requested fact is present and whether a user’s wording maps to the values stored in the table.",
+      "tags": [
+        "answerability",
+        "benchmark",
+        "schema-linking",
+        "unanswerability"
+      ],
+      "categories": [
+        "answerability"
+      ],
+      "evidence": "resource",
+      "status": "The competition release includes questions, table descriptions, SQLite databases and SQL annotations. The paper reports more than 5,500 table-unanswerable questions. The inspected competition files contained SQL annotations or separate SQL answer keys, with no explicit answerability field. Availability of the paper’s negative examples remains unverified.",
+      "sources": [
+        "https://arxiv.org/pdf/2006.06434v1",
+        "https://github.com/ZhuiyiTechnology/TableQA/blob/46aff3e65ff5db1f90a4094a3c4c411f673b3a5c/README.md",
+        "https://github.com/ZhuiyiTechnology/TableQA/blob/46aff3e65ff5db1f90a4094a3c4c411f673b3a5c/LICENSE",
+        "https://github.com/ZhuiyiTechnology/TableQA/tree/46aff3e65ff5db1f90a4094a3c4c411f673b3a5c"
+      ],
+      "checked": "2026-12-16",
+      "added_on": null,
+      "url": "https://github.com/ZhuiyiTechnology/TableQA/tree/46aff3e65ff5db1f90a4094a3c4c411f673b3a5c",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#tableqa-data",
+      "original": {
+        "id": "tableqa-data",
+        "name": "TableQA (Chinese NL2SQL)",
+        "kind": "dataset",
+        "paper_ids": [
+          "tableqa"
+        ],
+        "url": "https://github.com/ZhuiyiTechnology/TableQA/tree/46aff3e65ff5db1f90a4094a3c4c411f673b3a5c",
+        "description": "Single-table Chinese questions designed to test whether a requested fact is present and whether a user’s wording maps to the values stored in the table.",
+        "protocol": "The paper separates answerability F1 from SQL-component and execution metrics. Annotators wrote paraphrases of valid questions and related requests that could not be answered from the same table.",
+        "availability": "The competition release includes questions, table descriptions, SQLite databases and SQL annotations. The paper reports more than 5,500 table-unanswerable questions. The inspected competition files contained SQL annotations or separate SQL answer keys, with no explicit answerability field. Availability of the paper’s negative examples remains unverified.",
+        "license_note": "The top-level LICENSE contains GPL-3.0. The README separately restricts the data to academic use and prohibits commercial use and unauthorized public redistribution.",
+        "evidence": [
+          "https://arxiv.org/pdf/2006.06434v1",
+          "https://github.com/ZhuiyiTechnology/TableQA/blob/46aff3e65ff5db1f90a4094a3c4c411f673b3a5c/README.md",
+          "https://github.com/ZhuiyiTechnology/TableQA/blob/46aff3e65ff5db1f90a4094a3c4c411f673b3a5c/LICENSE",
+          "https://github.com/ZhuiyiTechnology/TableQA/tree/46aff3e65ff5db1f90a4094a3c4c411f673b3a5c"
+        ],
+        "checked_on": "2026-12-16"
+      },
+      "work_id": "tableqa"
+    },
+    {
+      "id": "specdb-checker",
+      "name": "SpecDB write verifier",
+      "kind": "tool",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "Checks whether a proposed SQLite write produces the changes described in a contract extracted from the natural-language request.",
+      "tags": [
+        "abstention",
+        "evaluation",
+        "sql-equivalence",
+        "verification"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "resource",
+      "status": "The public repository contains checker source, experiment scripts and recorded results. The pinned implementation was inspected without executing it.",
+      "sources": [
+        "https://arxiv.org/pdf/2612.21642v1",
+        "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/README.md",
+        "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/specdb/check.py"
+      ],
+      "checked": "2026-12-16",
+      "added_on": null,
+      "url": "https://github.com/yestinchen/specdb/tree/958af8d4304de623c404c9c08b5ad728e3c54f62",
+      "code_links": [
+        "https://github.com/yestinchen/specdb/tree/958af8d4304de623c404c9c08b5ad728e3c54f62"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#specdb-checker",
+      "original": {
+        "id": "specdb-checker",
+        "name": "SpecDB write verifier",
+        "kind": "tool",
+        "paper_ids": [
+          "specdb"
+        ],
+        "url": "https://github.com/yestinchen/specdb/tree/958af8d4304de623c404c9c08b5ad728e3c54f62",
+        "description": "Checks whether a proposed SQLite write produces the changes described in a contract extracted from the natural-language request.",
+        "protocol": "The checker can approve or block a candidate. Optional agreement and alignment checks defer a decision when the extracted contract is questionable. Bounded or execution-based comparisons cover cases outside the proof fragment.",
+        "availability": "The public repository contains checker source, experiment scripts and recorded results. The pinned implementation was inspected without executing it.",
+        "license_note": "No reuse license was verified for this artifact in the inspected repository.",
+        "evidence": [
+          "https://arxiv.org/pdf/2612.21642v1",
+          "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/README.md",
+          "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/specdb/check.py"
+        ],
+        "checked_on": "2026-12-16"
+      },
+      "work_id": "specdb"
+    },
+    {
+      "id": "specbench-writes",
+      "name": "SpecBench (single SQL writes)",
+      "kind": "benchmark",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "Request–candidate pairs for individual inserts, updates and deletes, labeled by whether the resulting changes match an intended write.",
+      "tags": [
+        "abstention",
+        "evaluation",
+        "sql-equivalence",
+        "verification"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "resource",
+      "status": "The pinned Git LFS file contains 9,850 JSONL records. The repository documents separate Spider and BIRD database dependencies.",
+      "sources": [
+        "https://arxiv.org/pdf/2612.21642v1",
+        "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/data/benchmarks/specbench.jsonl",
+        "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/README.md"
+      ],
+      "checked": "2026-12-16",
+      "added_on": null,
+      "url": "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/data/benchmarks/specbench.jsonl",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#specbench-writes",
+      "original": {
+        "id": "specbench-writes",
+        "name": "SpecBench (single SQL writes)",
+        "kind": "dataset",
+        "paper_ids": [
+          "specdb"
+        ],
+        "url": "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/data/benchmarks/specbench.jsonl",
+        "description": "Request–candidate pairs for individual inserts, updates and deletes, labeled by whether the resulting changes match an intended write.",
+        "protocol": "Compares missed incorrect writes and false alarms. The abstention experiment reports errors among decided pairs alongside coverage.",
+        "availability": "The pinned Git LFS file contains 9,850 JSONL records. The repository documents separate Spider and BIRD database dependencies.",
+        "license_note": "No reuse license was verified for this artifact in the inspected repository.",
+        "evidence": [
+          "https://arxiv.org/pdf/2612.21642v1",
+          "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/data/benchmarks/specbench.jsonl",
+          "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/README.md"
+        ],
+        "checked_on": "2026-12-16"
+      },
+      "work_id": "specdb"
+    },
+    {
+      "id": "specprogram-writes",
+      "name": "SpecProgram (ordered SQL writes)",
+      "kind": "benchmark",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "Request–candidate pairs for sequences of two to four writes, including operations whose intended outcome depends on statement order.",
+      "tags": [
+        "abstention",
+        "evaluation",
+        "sql-equivalence",
+        "verification"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "resource",
+      "status": "The pinned Git LFS file contains 5,164 JSONL records. Running the checks requires the corresponding upstream databases.",
+      "sources": [
+        "https://arxiv.org/pdf/2612.21642v1",
+        "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/data/benchmarks/specprogram.jsonl",
+        "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/README.md"
+      ],
+      "checked": "2026-12-16",
+      "added_on": null,
+      "url": "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/data/benchmarks/specprogram.jsonl",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#specprogram-writes",
+      "original": {
+        "id": "specprogram-writes",
+        "name": "SpecProgram (ordered SQL writes)",
+        "kind": "dataset",
+        "paper_ids": [
+          "specdb"
+        ],
+        "url": "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/data/benchmarks/specprogram.jsonl",
+        "description": "Request–candidate pairs for sequences of two to four writes, including operations whose intended outcome depends on statement order.",
+        "protocol": "Verification compares the final database states of complete programs. The benchmark records reference and candidate steps. The paper also measures coverage when a verifier defers.",
+        "availability": "The pinned Git LFS file contains 5,164 JSONL records. Running the checks requires the corresponding upstream databases.",
+        "license_note": "No reuse license was verified for this artifact in the inspected repository.",
+        "evidence": [
+          "https://arxiv.org/pdf/2612.21642v1",
+          "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/data/benchmarks/specprogram.jsonl",
+          "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/README.md"
+        ],
+        "checked_on": "2026-12-16"
+      },
+      "work_id": "specdb"
     }
   ],
   "themes": [
     {
       "id": "evaluation",
       "label": "Evaluation",
-      "count": 74
+      "count": 75
     },
     {
       "id": "ambiguity",
@@ -21204,7 +21590,7 @@
     {
       "id": "verification",
       "label": "Verification",
-      "count": 45
+      "count": 46
     },
     {
       "id": "clarification",
@@ -21214,12 +21600,12 @@
     {
       "id": "unanswerability",
       "label": "Unanswerability",
-      "count": 30
+      "count": 31
     },
     {
       "id": "abstention",
       "label": "Abstention",
-      "count": 28
+      "count": 29
     },
     {
       "id": "uncertainty",
@@ -21232,13 +21618,13 @@
       "count": 16
     },
     {
-      "id": "clinical",
-      "label": "Clinical",
-      "count": 15
-    },
-    {
       "id": "schema-linking",
       "label": "Schema linking",
+      "count": 16
+    },
+    {
+      "id": "clinical",
+      "label": "Clinical",
       "count": 15
     },
     {
@@ -21254,7 +21640,7 @@
     {
       "id": "sql-equivalence",
       "label": "SQL equivalence",
-      "count": 11
+      "count": 12
     },
     {
       "id": "interactive-system",
@@ -21277,6 +21663,11 @@
       "count": 9
     },
     {
+      "id": "answerability",
+      "label": "Answerability",
+      "count": 8
+    },
+    {
       "id": "confidence",
       "label": "Confidence",
       "count": 8
@@ -21289,11 +21680,6 @@
     {
       "id": "agent",
       "label": "Agent",
-      "count": 7
-    },
-    {
-      "id": "answerability",
-      "label": "Answerability",
       "count": 7
     },
     {
@@ -24497,6 +24883,145 @@
         }
       ],
       "checked_on": "2026-12-15"
+    },
+    {
+      "resource_id": "tableqa-data",
+      "label": "TableQA",
+      "relevance": "direct",
+      "ambiguity": {
+        "status": "not_targeted",
+        "detail": "Aliases, units and omitted column cues test value and schema grounding. Paraphrases retain one intended calculation."
+      },
+      "unanswerability": {
+        "status": "yes",
+        "detail": "Annotators wrote on-topic requests whose answers cannot be obtained from the supplied table. A separately identifiable negative split was not verified in the competition release."
+      },
+      "clarification": {
+        "mode": "not_targeted",
+        "detail": "The task predicts answerability and SQL in a single turn."
+      },
+      "interaction": {
+        "mode": "static",
+        "detail": "Each question is paired with a supplied table."
+      },
+      "domain": "Chinese financial reports and cross-domain spreadsheets.",
+      "evaluation": "Answerability F1, SQL logical-form and execution accuracy, and SQL-component accuracy. The paper’s benchmark and the public competition splits differ in size.",
+      "data_access": "public_artifacts",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/pdf/2006.06434v1",
+          "locator": "Sections 3–5, Figures 1–2 and Table 5",
+          "supports": [
+            "ambiguity",
+            "unanswerability",
+            "clarification",
+            "interaction",
+            "domain",
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://github.com/ZhuiyiTechnology/TableQA/tree/46aff3e65ff5db1f90a4094a3c4c411f673b3a5c",
+          "locator": "Competition train, val, test and final file inventories and annotations",
+          "supports": [
+            "data_access",
+            "unanswerability"
+          ]
+        }
+      ],
+      "checked_on": "2026-12-16"
+    },
+    {
+      "resource_id": "specbench-writes",
+      "label": "SpecBench (single SQL writes)",
+      "relevance": "adjacent",
+      "ambiguity": {
+        "status": "not_targeted",
+        "detail": "Requests are constructed from a specified reference change. The study evaluates uncertainty in recovering that change."
+      },
+      "unanswerability": {
+        "status": "not_targeted",
+        "detail": "Deferral flags an unreliable interpretation of the request. The dataset labels candidate faithfulness."
+      },
+      "clarification": {
+        "mode": "not_targeted",
+        "detail": "A verifier can defer for human review. The evaluation does not score a follow-up dialogue."
+      },
+      "interaction": {
+        "mode": "static",
+        "detail": "Fixed requests and labeled SQL candidates."
+      },
+      "domain": "Single SQLite data modifications over Spider and BIRD schemas.",
+      "evaluation": "Measures missed unfaithful writes, false alarms and coverage under optional verifier abstention.",
+      "data_access": "public_artifacts",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/pdf/2612.21642v1",
+          "locator": "Sections 3.5, 4.1 and 4.2.5, Tables 1 and 10, Appendix C",
+          "supports": [
+            "ambiguity",
+            "unanswerability",
+            "clarification",
+            "interaction",
+            "domain",
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/data/benchmarks/specbench.jsonl",
+          "locator": "Pinned benchmark file in the authors’ public release",
+          "supports": [
+            "data_access"
+          ]
+        }
+      ],
+      "checked_on": "2026-12-16"
+    },
+    {
+      "resource_id": "specprogram-writes",
+      "label": "SpecProgram (ordered SQL writes)",
+      "relevance": "adjacent",
+      "ambiguity": {
+        "status": "not_targeted",
+        "detail": "Requests are constructed from a specified reference change. The study evaluates uncertainty in recovering that change."
+      },
+      "unanswerability": {
+        "status": "not_targeted",
+        "detail": "Deferral flags an unreliable interpretation of the request. The dataset labels candidate faithfulness."
+      },
+      "clarification": {
+        "mode": "not_targeted",
+        "detail": "A verifier can defer for human review. The evaluation does not score a follow-up dialogue."
+      },
+      "interaction": {
+        "mode": "static",
+        "detail": "Fixed requests and labeled SQL candidates."
+      },
+      "domain": "Ordered SQLite write programs over Spider and BIRD schemas.",
+      "evaluation": "Compares final database states across ordered writes. Reports missed unfaithful programs, false alarms and coverage.",
+      "data_access": "public_artifacts",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/pdf/2612.21642v1",
+          "locator": "Sections 3.5, 4.1 and 4.2.5, Tables 1 and 10, Appendix C",
+          "supports": [
+            "ambiguity",
+            "unanswerability",
+            "clarification",
+            "interaction",
+            "domain",
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/data/benchmarks/specprogram.jsonl",
+          "locator": "Pinned benchmark file in the authors’ public release",
+          "supports": [
+            "data_access"
+          ]
+        }
+      ],
+      "checked_on": "2026-12-16"
     }
   ]
 }

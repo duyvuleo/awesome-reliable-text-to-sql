@@ -4627,5 +4627,63 @@
     "added_on": "2026-12-15",
     "checked_on": "2026-12-15",
     "artifact_status": "Public source and scored CSVs are available. The study evaluates the MIMIC-IV demo database. Access to full MIMIC-IV is governed separately by PhysioNet."
+  },
+  {
+    "id": "tableqa",
+    "title": "TableQA: a Large-Scale Chinese Text-to-SQL Dataset for Table-Aware SQL Generation",
+    "year": 2020,
+    "publication_status": "arXiv preprint, v1",
+    "primary_url": "https://arxiv.org/abs/2006.06434",
+    "code_url": null,
+    "dataset_url": "https://github.com/ZhuiyiTechnology/TableQA/tree/46aff3e65ff5db1f90a4094a3c4c411f673b3a5c",
+    "category": "answerability",
+    "scope": "core",
+    "topics": [
+      "unanswerability",
+      "answerability",
+      "benchmark",
+      "schema-linking"
+    ],
+    "summary": "Asks whether a supplied table can answer a Chinese question, including requests about the right subject that require an absent measurement. The paper reports answerability F1 of 0.54 for SQLNet and 0.63 for SQLova. The public competition files provide SQL examples, while the negative labels needed to repeat this comparison remain unverified.",
+    "evidence": [
+      "https://arxiv.org/abs/2006.06434",
+      "https://arxiv.org/pdf/2006.06434v1",
+      "https://github.com/ZhuiyiTechnology/TableQA/blob/46aff3e65ff5db1f90a4094a3c4c411f673b3a5c/README.md",
+      "https://github.com/ZhuiyiTechnology/TableQA/tree/46aff3e65ff5db1f90a4094a3c4c411f673b3a5c"
+    ],
+    "artifact_status": "The paper reports more than 5,500 table-unanswerable questions. The inspected competition files contained SQL annotations or separate SQL answer keys, with no explicit answerability field. Availability of the paper’s negative examples remains unverified.",
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/tableqa.md",
+    "checked_on": "2026-12-16",
+    "added_on": "2026-12-16"
+  },
+  {
+    "id": "specdb",
+    "title": "SpecDB: Assessing the Faithfulness of Database Writes",
+    "year": 2026,
+    "publication_status": "arXiv preprint, v1",
+    "primary_url": "https://arxiv.org/abs/2612.21642",
+    "code_url": "https://github.com/yestinchen/specdb",
+    "dataset_url": "https://github.com/yestinchen/specdb/tree/958af8d4304de623c404c9c08b5ad728e3c54f62/data/benchmarks",
+    "category": "verification",
+    "scope": "adjacent",
+    "topics": [
+      "verification",
+      "abstention",
+      "sql-equivalence",
+      "evaluation"
+    ],
+    "summary": "Compares the intended database change inferred from a request with the effect of a proposed SQL write. If the inferred specification is suspect, SpecDB can defer to a reviewer. Its experiments quantify the trade-off between missed errors, false alarms and coverage on requests designed to have a definite meaning.",
+    "evidence": [
+      "https://arxiv.org/abs/2612.21642",
+      "https://arxiv.org/pdf/2612.21642v1",
+      "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/README.md",
+      "https://github.com/yestinchen/specdb/tree/958af8d4304de623c404c9c08b5ad728e3c54f62/data/benchmarks"
+    ],
+    "artifact_status": "The authors provide checker source, single-write and program benchmarks, and stored verdicts. The evaluation depends on upstream databases.",
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/specdb.md",
+    "checked_on": "2026-12-16",
+    "added_on": "2026-12-16"
   }
 ]

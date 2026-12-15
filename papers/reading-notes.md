@@ -6,7 +6,7 @@
 
 Source-located reading notes and explicit full-text access gaps. Completed notes cover the paper body, methods, results and available appendices. These readings are not independent reproductions or guarantees that a paper's claims are correct.
 
-Coverage: **158 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
+Coverage: **160 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
 
 Each note identifies the exact version, material read, remaining access gaps and source locations. Missing access is not evidence that a scientific claim is false.
 
@@ -95,6 +95,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [SeQLean: Verifying SQL queries using Lean](notes/seqlean.md) | Full paper read |
 | 2026 | [Single-Database Rewards Are Hackable: Counterfactual Execution for Trustworthy Text-to-SQL RL](notes/counterfactual-sql-rewards.md) | Full paper read |
 | 2026 | [SOMA-SQL: Resolving Multi-Source Ambiguity in NL-to-SQL via Synthetic Log and Execution Probing](notes/soma-sql.md) | Full paper read |
+| 2026 | [SpecDB: Assessing the Faithfulness of Database Writes](notes/specdb.md) | Full paper read |
 | 2026 | [Sports Agent: A Self-Evolving System for Conversational Data Analytics](notes/sports-agent.md) | Full paper read |
 | 2026 | [SpotIt+: Verification-based Text-to-SQL Evaluation with Database Constraints](notes/spotit-plus.md) | Full paper read |
 | 2026 | [SpotIt: Evaluating Text-to-SQL Evaluation with Formal Verification](notes/spotit.md) | Full paper read |
@@ -165,6 +166,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2020 | [Photon: A Robust Cross-Domain Text-to-SQL System](notes/photon.md) | Full paper read |
 | 2020 | [Semantic Evaluation for Text-to-SQL with Distilled Test Suites](notes/test-suites.md) | Full paper read |
 | 2020 | [Speak to your Parser: Interactive Text-to-SQL with Natural Language Feedback](notes/splash.md) | Full paper read |
+| 2020 | [TableQA: a Large-Scale Chinese Text-to-SQL Dataset for Table-Aware SQL Generation](notes/tableqa.md) | Full paper read |
 | 2020 | [“What Do You Mean by That?” A Parser-Independent Interactive Approach for Enhancing Text-to-SQL](notes/piia.md) | Full paper read |
 | 2019 | [CoSQL: A Conversational Text-to-SQL Challenge Towards Cross-Domain Natural Language Interfaces to Databases](notes/cosql.md) | Full paper read |
 | 2019 | [Model-based Interactive Semantic Parsing: A Unified Framework and A Text-to-SQL Case Study](notes/misp.md) | Full paper read |
