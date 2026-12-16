@@ -1,5 +1,7 @@
 # Search records
 
+- [2026-12-17: three ways to withhold unreliable clinical SQL](2026-12-17.md)
+
 - [2026-12-16: table-level answerability and abstention when verifying writes](2026-12-16.md)
 
 - [2026-12-15: missing links across databases and clinical abstention](2026-12-15.md)

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17
+
+- Added full readings of three EHRSQL 2024 submissions. PromptMind compares execution results across models, ProbGate filters low-confidence generations, and KU-DMIS rewrites questions toward familiar templates before checking the SQL. The notes explain how the benchmark’s error penalty affects comparisons.
+- Added the public ProbGate filter and KU-DMIS pipeline. All three papers use the existing EHRSQL benchmark. The catalog now contains 167 papers, 76 systems/tools and 58 dataset/benchmark entries.
+
 ## 2026-12-16
 
 - Added TableQA’s Chinese single-table answerability study and its public competition dataset. The four public question files contain 54,059 rows. Their labels do not identify the unanswerable subset used to report the paper’s answerability scores.

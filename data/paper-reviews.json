@@ -2368,6 +2368,45 @@
     ]
   },
   {
+    "paper_id": "ku-dmis-ehrsql",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-17",
+    "source_url": "https://aclanthology.org/2024.clinicalnlp-1.64v2.pdf",
+    "version": "ACL Anthology version 2 of the ClinicalNLP 2024 paper, 15 pages.",
+    "coverage": "Read the revised paper, including Sections 1–6, Tables 1–10, Figures 1–2 and Appendices A–E. Inspected the prompt illustrations in Appendices B and C.",
+    "unread": [],
+    "problem": "Training templates and real question wording can differ. A rigid parser can make an incorrect attempt or withhold an answer the database could provide.",
+    "method": "GPT-4-turbo uses similar masked training questions to rewrite the input. A fine-tuned GPT-3.5 model drafts SQL and produces another candidate with details about the tables used in the first pass. The paper describes execution checks, an intent check and voting over predictions.",
+    "evaluation": "The team studies train, development and test differences on EHRSQL 2024. Its test ablation compares a single fine-tuned model, schema-informed regeneration, rewriting toward templates and the final ensemble. It also categorizes the 450 unanswerable training questions.",
+    "findings": "Table 5 reports RS(10) of 13.80 for the single model and 40.27 for the rewriting condition. The final ensemble scored 59.21 on test, fourth in the organizer results. In the team’s training analysis, 252 of 450 unanswerable questions were categorized as incorrect patient identifiers.",
+    "limitations": "The invalid-identifier cue is specific to the benchmark. The aggregate score does not show whether rewriting preserved each user’s meaning, nor does execution failure establish that the original question was impossible. The study does not evaluate clarification with a user.",
+    "relevance": "Illustrates a way to handle unfamiliar wording while exposing the risk of treating similarity to known templates as evidence of answerability.",
+    "claims": [
+      {
+        "claim": "What does the 26.47-point difference measure?",
+        "evidence": "Table 5 compares the single model’s 13.80 and the question-templatization condition’s 40.27 using the shared-task penalty of ten.",
+        "locator": "Section 4.7 and Table 5",
+        "disposition": "It is a difference in reliability-score points. The table does not directly measure intent preservation or rejection recall."
+      },
+      {
+        "claim": "Do all training abstentions correspond to information missing in the schema?",
+        "evidence": "The authors distinguish invalid identifiers (252), requests requiring external knowledge (83), and questions outside the EHR knowledge base (115).",
+        "locator": "Section 5.2 and Appendix A, Table 6",
+        "disposition": "The mix matters when transferring an abstention rule. A format cue that works for an identifier does not test whether external information exists."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Organizers’ scoring rule and official results",
+        "url": "https://aclanthology.org/2024.clinicalnlp-1.62.pdf"
+      },
+      {
+        "label": "Author’s public voting source",
+        "url": "https://github.com/Chanwhistle/NACCL-EHRSQL/blob/7f2af7bbc57c0b9f6c9b754869bdb6f2eb1e0fc0/processing/ensemble.py"
+      }
+    ]
+  },
+  {
     "paper_id": "lasso",
     "status": "full-text-reviewed",
     "reviewed_on": "2026-11-09",
@@ -3943,6 +3982,84 @@
         "evidence": "Strict consensus and context recovery select 27,573 eligible failures; 8,000 are sampled with fixed model/dataset quotas and no reweighting.",
         "locator": "Appendix C.2-C.5",
         "disposition": "Describe the selected failure sample, not unconditional prevalence or causal effects."
+      }
+    ]
+  },
+  {
+    "paper_id": "probgate",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-17",
+    "source_url": "https://aclanthology.org/2024.clinicalnlp-1.65.pdf",
+    "version": "ACL Anthology workshop paper, 21 June 2024, 10 pages.",
+    "coverage": "Read Sections 1–5, limitations, Appendices A–B, the filtering algorithm, Figures 1–3 and Tables 1–2. Checked the source of the published filters.",
+    "unread": [],
+    "problem": "A model trained to produce SQL can still emit a plausible query for a question that needs information missing from the database. Can the model’s own token scores help it withhold those outputs?",
+    "method": "The generator is fine-tuned on 4,674 answerable training pairs. For each output the filter removes listed reserved tokens and averages up to ten of the lowest remaining log probabilities. It withholds low-ranked outputs across the test batch, then applies execution checks.",
+    "evaluation": "The test contains 1,167 questions. The authors used scores from all-abstain and always-attempt submissions to reason about test prevalence and choose a rank cutoff. Table 2 compares the generator, rank filtering and execution checks.",
+    "findings": "At rank setting 450, adding the execution filter raised RS(10) from 66.58 to 72.06. The final setting of 425 with both filters scored 74.21. The public script also treats certain empty result representations as grounds for withholding an output.",
+    "limitations": "The cutoff depends on other predictions in the same batch and on test feedback. A low-scoring or empty result can also arise on an answerable question. The experiment does not establish a calibrated probability of answerability for an individual future request.",
+    "relevance": "Useful for examining both model uncertainty and abstention triggered by execution behavior under a fixed penalty.",
+    "claims": [
+      {
+        "claim": "Is 425 a per-question confidence threshold?",
+        "evidence": "The notebook sorts scores, reads the value at zero-based index 425 and withholds outputs at or below it. The ten-token average is a separate parameter.",
+        "locator": "Section 3.4, Algorithm 1 and the pinned filtering notebook",
+        "disposition": "The rank setting selects a batch-dependent score and includes ties. It does not specify a probability boundary that can be applied directly to another dataset."
+      },
+      {
+        "claim": "Does an execution-based rejection establish that an answer is unavailable?",
+        "evidence": "Section 3.5 explicitly allows withholding SQL for an answerable input after an execution error. The published script also checks for several empty result forms.",
+        "locator": "Section 3.5 and run_sql_check.py",
+        "disposition": "These checks can avoid a penalized wrong answer without identifying why a user request is unanswerable."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Organizers’ scoring rule and official results",
+        "url": "https://aclanthology.org/2024.clinicalnlp-1.62.pdf"
+      },
+      {
+        "label": "Pinned filter notebook",
+        "url": "https://github.com/venzino-han/probgate_ehrsql/blob/2dcc2230ea049e7fb87160df922933b4ae2645b9/src/filter_log_probability.ipynb"
+      },
+      {
+        "label": "Execution filter",
+        "url": "https://github.com/venzino-han/probgate_ehrsql/blob/2dcc2230ea049e7fb87160df922933b4ae2645b9/src/run_sql_check.py"
+      }
+    ]
+  },
+  {
+    "paper_id": "promptmind-ehrsql",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-17",
+    "source_url": "https://aclanthology.org/2024.clinicalnlp-1.34.pdf",
+    "version": "ACL Anthology workshop paper, 21 June 2024, 7 pages.",
+    "coverage": "Read Sections 1–8, Algorithm 1, Figures 1–2 and Tables 1–4. Compared the scoring description with the organizers’ metric and test leaderboard.",
+    "unread": [],
+    "problem": "Can agreement between independently generated SQL results reduce incorrect answers when a benchmark penalizes guessing much more than abstaining?",
+    "method": "The system combines general and biomedical embeddings to retrieve question–SQL examples and supplies schema and sample column values. GPT-4, Claude 3 Opus and a fine-tuned GPT-3.5 generate SQL or abstain. The ensemble accepts a query when the member results agree on the benchmark database.",
+    "evaluation": "The EHRSQL 2024 test set contains 1,167 questions over the MIMIC-IV demo schema. The shared-task score rewards a correct answer or correct abstention, gives zero for withholding an answerable question, and penalizes an incorrect attempt by a configurable cost.",
+    "findings": "In Tables 2–3, GPT-4 alone scored 40.53 with the error penalty set to ten, and the three-model ensemble scored 74.89. With the penalty set to zero their scores were 88.51 and 82.60. The organizer leaderboard confirms the ensemble’s second-place test result.",
+    "limitations": "The agreement rule observes one database. A common result can come from different queries or a shared misinterpretation. The ablation on prompt components uses GPT-3.5, whereas the submitted ensemble spans three models.",
+    "relevance": "Shows how the choice of an error penalty can reverse a comparison between answering more often and requiring stronger evidence before answering.",
+    "claims": [
+      {
+        "claim": "Which outcome improved with unanimity?",
+        "evidence": "Compared with GPT-4 alone, the three-model result has a higher RS(10) and a lower RS(0). The organizer’s equation assigns zero for abstaining on an answerable case.",
+        "locator": "Team Tables 2–3 and Figure 2; overview Section 4.1 and Table 3",
+        "disposition": "The improvement is specific to the penalty-weighted decision. Neither number is an unanswerable-question recall rate."
+      },
+      {
+        "claim": "What does the ensemble validate?",
+        "evidence": "Section 4.2 compares the results of executing candidates and requires all results to match.",
+        "locator": "Section 4.2",
+        "disposition": "Agreement can filter inconsistent predictions without identifying the intended interpretation of every accepted query."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Organizers’ scoring rule and official results",
+        "url": "https://aclanthology.org/2024.clinicalnlp-1.62.pdf"
       }
     ]
   },

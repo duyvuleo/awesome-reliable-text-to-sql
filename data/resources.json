@@ -2567,5 +2567,45 @@
       "https://github.com/yestinchen/specdb/blob/958af8d4304de623c404c9c08b5ad728e3c54f62/README.md"
     ],
     "checked_on": "2026-12-16"
+  },
+  {
+    "id": "probgate-filter",
+    "name": "ProbGate EHRSQL filter",
+    "kind": "tool",
+    "paper_ids": [
+      "probgate"
+    ],
+    "url": "https://github.com/venzino-han/probgate_ehrsql/tree/2dcc2230ea049e7fb87160df922933b4ae2645b9",
+    "description": "Ranks SQL generations by token confidence and can replace low-ranked or execution-rejected predictions with the shared task’s abstention marker.",
+    "protocol": "The notebook averages the ten lowest eligible token log probabilities and ranks outputs together. A second script filters execution errors and selected empty result forms. The authors report a rank setting of 425 on the 1,167-question test set.",
+    "availability": "The repository contains training, inference and filtering notebooks, an execution-check script and saved inference artifacts. The published run was not repeated.",
+    "license_note": "No standalone license was verified for the team’s implementation. Upstream EHRSQL and clinical data have separate terms.",
+    "evidence": [
+      "https://github.com/venzino-han/probgate_ehrsql/blob/2dcc2230ea049e7fb87160df922933b4ae2645b9/README.md",
+      "https://github.com/venzino-han/probgate_ehrsql/blob/2dcc2230ea049e7fb87160df922933b4ae2645b9/src/filter_log_probability.ipynb",
+      "https://github.com/venzino-han/probgate_ehrsql/blob/2dcc2230ea049e7fb87160df922933b4ae2645b9/src/run_sql_check.py",
+      "https://aclanthology.org/2024.clinicalnlp-1.65.pdf"
+    ],
+    "checked_on": "2026-12-17"
+  },
+  {
+    "id": "ku-dmis-ehrsql-system",
+    "name": "KU-DMIS EHRSQL pipeline",
+    "kind": "system",
+    "paper_ids": [
+      "ku-dmis-ehrsql"
+    ],
+    "url": "https://github.com/Chanwhistle/NACCL-EHRSQL/tree/7f2af7bbc57c0b9f6c9b754869bdb6f2eb1e0fc0",
+    "description": "Rephrases clinical questions, generates and checks SQL, and combines candidate predictions to return SQL or abstain.",
+    "protocol": "Scripts cover retrieval of examples, SQL generation and verification, and voting on model outputs. The evaluation uses the existing EHRSQL 2024 benchmark.",
+    "availability": "The coauthor’s public NACCL-EHRSQL repository contains generation, verification and voting source plus processed question files. The inspected revision does not establish availability of the fine-tuned model or a reproduced run.",
+    "license_note": "No standalone license was verified for this implementation. The underlying task data have separate access and use terms.",
+    "evidence": [
+      "https://github.com/Chanwhistle/NACCL-EHRSQL/blob/7f2af7bbc57c0b9f6c9b754869bdb6f2eb1e0fc0/README.md",
+      "https://github.com/Chanwhistle/NACCL-EHRSQL/blob/7f2af7bbc57c0b9f6c9b754869bdb6f2eb1e0fc0/run_gpt_verification.py",
+      "https://github.com/Chanwhistle/NACCL-EHRSQL/blob/7f2af7bbc57c0b9f6c9b754869bdb6f2eb1e0fc0/processing/ensemble.py",
+      "https://aclanthology.org/2024.clinicalnlp-1.64v2.pdf"
+    ],
+    "checked_on": "2026-12-17"
   }
 ]

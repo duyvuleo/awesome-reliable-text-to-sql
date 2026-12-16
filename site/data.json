@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-16",
-  "updated": "2026-12-16",
+  "checked": "2026-12-17",
+  "updated": "2026-12-17",
   "repository": "https://github.com/duyvuleo/awesome-reliable-text-to-sql",
   "counts": {
-    "paper": 164,
-    "system": 35,
-    "tool": 39,
+    "paper": 167,
+    "system": 36,
+    "tool": 40,
     "benchmark": 58
   },
   "categories": {
@@ -3656,6 +3656,34 @@
       ]
     },
     {
+      "id": "ku-dmis-ehrsql",
+      "name": "KU-DMIS at EHRSQL 2024: Generating SQL query via question templatization in EHR",
+      "date": "2024",
+      "year": 2024,
+      "kind": "paper",
+      "summary": "Rewrites a question toward similar training templates, identifies tables and regenerates SQL with their detailed schema. Verification and voting can withhold an unreliable candidate. The reported test reliability score improved with rewriting, but the study did not ask users whether a rewrite preserved their intended meaning.",
+      "entry_ids": [
+        "ku-dmis-ehrsql",
+        "ku-dmis-ehrsql-system"
+      ],
+      "themes": [
+        "abstention",
+        "clinical",
+        "context",
+        "unanswerability"
+      ],
+      "categories": [
+        "answerability"
+      ],
+      "kinds": [
+        "paper",
+        "system"
+      ],
+      "years": [
+        2024
+      ]
+    },
+    {
       "id": "pluq",
       "name": "LG AI Research & KAIST at EHRSQL 2024: Self-Training Large Language Models with Pseudo-Labeled Unanswerable Questions for a Reliable Text-to-SQL System on EHRs",
       "date": "2024",
@@ -3785,6 +3813,60 @@
       ],
       "kinds": [
         "benchmark",
+        "paper"
+      ],
+      "years": [
+        2024
+      ]
+    },
+    {
+      "id": "probgate",
+      "name": "ProbGate at EHRSQL 2024: Enhancing SQL Query Generation Accuracy through Probabilistic Threshold Filtering and Error Handling",
+      "date": "2024",
+      "year": 2024,
+      "kind": "paper",
+      "summary": "Fine-tunes a SQL generator on answerable questions, ranks its outputs by their least confident non-keyword tokens, and withholds low-ranked or failed predictions. The test cutoff was chosen using feedback about the evaluation batch. It measures selective answering under that benchmark’s penalty and class mix.",
+      "entry_ids": [
+        "probgate",
+        "probgate-filter"
+      ],
+      "themes": [
+        "abstention",
+        "clinical",
+        "confidence",
+        "unanswerability"
+      ],
+      "categories": [
+        "answerability"
+      ],
+      "kinds": [
+        "paper",
+        "tool"
+      ],
+      "years": [
+        2024
+      ]
+    },
+    {
+      "id": "promptmind-ehrsql",
+      "name": "PromptMind Team at EHRSQL-2024: Improving Reliability of SQL Generation using Ensemble LLMs",
+      "date": "2024",
+      "year": 2024,
+      "kind": "paper",
+      "summary": "Retrieves similar clinical questions, generates candidate SQL with different models, and withholds predictions when their execution results disagree. Requiring all three models to agree improved the heavily penalized reliability score while lowering the score with no error penalty. Matching rows on one database can still reflect a shared mistake.",
+      "entry_ids": [
+        "promptmind-ehrsql"
+      ],
+      "themes": [
+        "abstention",
+        "clinical",
+        "unanswerability",
+        "verification"
+      ],
+      "categories": [
+        "answerability"
+      ],
+      "kinds": [
         "paper"
       ],
       "years": [
@@ -14717,6 +14799,195 @@
       "work_id": "specdb"
     },
     {
+      "id": "promptmind-ehrsql",
+      "name": "PromptMind Team at EHRSQL-2024: Improving Reliability of SQL Generation using Ensemble LLMs",
+      "kind": "paper",
+      "year": 2024,
+      "date": "2024",
+      "date_label": "Publication year",
+      "summary": "Retrieves similar clinical questions, generates candidate SQL with different models, and withholds predictions when their execution results disagree. Requiring all three models to agree improved the heavily penalized reliability score while lowering the score with no error penalty. Matching rows on one database can still reflect a shared mistake.",
+      "tags": [
+        "clinical",
+        "abstention",
+        "unanswerability",
+        "verification"
+      ],
+      "categories": [
+        "answerability"
+      ],
+      "evidence": "ClinicalNLP 2024, pp. 360–366",
+      "status": "The paper describes the submitted system. A public team implementation was not verified.",
+      "sources": [
+        "https://aclanthology.org/2024.clinicalnlp-1.34/",
+        "https://aclanthology.org/2024.clinicalnlp-1.34.pdf",
+        "https://aclanthology.org/2024.clinicalnlp-1.62.pdf"
+      ],
+      "checked": "2026-12-17",
+      "added_on": "2026-12-17",
+      "url": "https://aclanthology.org/2024.clinicalnlp-1.34/",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#promptmind-ehrsql",
+      "original": {
+        "id": "promptmind-ehrsql",
+        "title": "PromptMind Team at EHRSQL-2024: Improving Reliability of SQL Generation using Ensemble LLMs",
+        "year": 2024,
+        "publication_status": "ClinicalNLP 2024, pp. 360–366",
+        "primary_url": "https://aclanthology.org/2024.clinicalnlp-1.34/",
+        "code_url": null,
+        "dataset_url": null,
+        "category": "answerability",
+        "topics": [
+          "clinical",
+          "abstention",
+          "unanswerability",
+          "verification"
+        ],
+        "scope": "core",
+        "summary": "Retrieves similar clinical questions, generates candidate SQL with different models, and withholds predictions when their execution results disagree. Requiring all three models to agree improved the heavily penalized reliability score while lowering the score with no error penalty. Matching rows on one database can still reflect a shared mistake.",
+        "evidence": [
+          "https://aclanthology.org/2024.clinicalnlp-1.34/",
+          "https://aclanthology.org/2024.clinicalnlp-1.34.pdf",
+          "https://aclanthology.org/2024.clinicalnlp-1.62.pdf"
+        ],
+        "artifact_status": "The paper describes the submitted system. A public team implementation was not verified.",
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/promptmind-ehrsql.md",
+        "added_on": "2026-12-17",
+        "checked_on": "2026-12-17"
+      },
+      "work_id": "promptmind-ehrsql"
+    },
+    {
+      "id": "probgate",
+      "name": "ProbGate at EHRSQL 2024: Enhancing SQL Query Generation Accuracy through Probabilistic Threshold Filtering and Error Handling",
+      "kind": "paper",
+      "year": 2024,
+      "date": "2024",
+      "date_label": "Publication year",
+      "summary": "Fine-tunes a SQL generator on answerable questions, ranks its outputs by their least confident non-keyword tokens, and withholds low-ranked or failed predictions. The test cutoff was chosen using feedback about the evaluation batch. It measures selective answering under that benchmark’s penalty and class mix.",
+      "tags": [
+        "clinical",
+        "abstention",
+        "unanswerability",
+        "confidence"
+      ],
+      "categories": [
+        "answerability"
+      ],
+      "evidence": "ClinicalNLP 2024, pp. 687–696",
+      "status": "The public repository includes fine-tuning and inference notebooks, the ranking filter, an execution check and saved outputs. New inference depends on an external model service.",
+      "sources": [
+        "https://aclanthology.org/2024.clinicalnlp-1.65/",
+        "https://aclanthology.org/2024.clinicalnlp-1.65.pdf",
+        "https://aclanthology.org/2024.clinicalnlp-1.62.pdf",
+        "https://github.com/venzino-han/probgate_ehrsql/blob/2dcc2230ea049e7fb87160df922933b4ae2645b9/src/filter_log_probability.ipynb",
+        "https://github.com/venzino-han/probgate_ehrsql/blob/2dcc2230ea049e7fb87160df922933b4ae2645b9/src/run_sql_check.py"
+      ],
+      "checked": "2026-12-17",
+      "added_on": "2026-12-17",
+      "url": "https://aclanthology.org/2024.clinicalnlp-1.65/",
+      "code_links": [
+        "https://github.com/venzino-han/probgate_ehrsql"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#probgate",
+      "original": {
+        "id": "probgate",
+        "title": "ProbGate at EHRSQL 2024: Enhancing SQL Query Generation Accuracy through Probabilistic Threshold Filtering and Error Handling",
+        "year": 2024,
+        "publication_status": "ClinicalNLP 2024, pp. 687–696",
+        "primary_url": "https://aclanthology.org/2024.clinicalnlp-1.65/",
+        "code_url": "https://github.com/venzino-han/probgate_ehrsql",
+        "dataset_url": null,
+        "category": "answerability",
+        "topics": [
+          "clinical",
+          "abstention",
+          "unanswerability",
+          "confidence"
+        ],
+        "scope": "core",
+        "summary": "Fine-tunes a SQL generator on answerable questions, ranks its outputs by their least confident non-keyword tokens, and withholds low-ranked or failed predictions. The test cutoff was chosen using feedback about the evaluation batch. It measures selective answering under that benchmark’s penalty and class mix.",
+        "evidence": [
+          "https://aclanthology.org/2024.clinicalnlp-1.65/",
+          "https://aclanthology.org/2024.clinicalnlp-1.65.pdf",
+          "https://aclanthology.org/2024.clinicalnlp-1.62.pdf",
+          "https://github.com/venzino-han/probgate_ehrsql/blob/2dcc2230ea049e7fb87160df922933b4ae2645b9/src/filter_log_probability.ipynb",
+          "https://github.com/venzino-han/probgate_ehrsql/blob/2dcc2230ea049e7fb87160df922933b4ae2645b9/src/run_sql_check.py"
+        ],
+        "artifact_status": "The public repository includes fine-tuning and inference notebooks, the ranking filter, an execution check and saved outputs. New inference depends on an external model service.",
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/probgate.md",
+        "added_on": "2026-12-17",
+        "checked_on": "2026-12-17"
+      },
+      "work_id": "probgate"
+    },
+    {
+      "id": "ku-dmis-ehrsql",
+      "name": "KU-DMIS at EHRSQL 2024: Generating SQL query via question templatization in EHR",
+      "kind": "paper",
+      "year": 2024,
+      "date": "2024",
+      "date_label": "Publication year",
+      "summary": "Rewrites a question toward similar training templates, identifies tables and regenerates SQL with their detailed schema. Verification and voting can withhold an unreliable candidate. The reported test reliability score improved with rewriting, but the study did not ask users whether a rewrite preserved their intended meaning.",
+      "tags": [
+        "clinical",
+        "abstention",
+        "unanswerability",
+        "context"
+      ],
+      "categories": [
+        "answerability"
+      ],
+      "evidence": "ClinicalNLP 2024, pp. 672–686",
+      "status": "The coauthor’s public repository contains rewriting inputs, generation and verification scripts, and voting code. Public fine-tuned weights were not verified.",
+      "sources": [
+        "https://aclanthology.org/2024.clinicalnlp-1.64/",
+        "https://aclanthology.org/2024.clinicalnlp-1.64v2.pdf",
+        "https://aclanthology.org/2024.clinicalnlp-1.62.pdf",
+        "https://github.com/Chanwhistle/NACCL-EHRSQL/blob/7f2af7bbc57c0b9f6c9b754869bdb6f2eb1e0fc0/README.md",
+        "https://github.com/Chanwhistle/NACCL-EHRSQL/blob/7f2af7bbc57c0b9f6c9b754869bdb6f2eb1e0fc0/processing/ensemble.py"
+      ],
+      "checked": "2026-12-17",
+      "added_on": "2026-12-17",
+      "url": "https://aclanthology.org/2024.clinicalnlp-1.64/",
+      "code_links": [
+        "https://github.com/Chanwhistle/NACCL-EHRSQL"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#ku-dmis-ehrsql",
+      "original": {
+        "id": "ku-dmis-ehrsql",
+        "title": "KU-DMIS at EHRSQL 2024: Generating SQL query via question templatization in EHR",
+        "year": 2024,
+        "publication_status": "ClinicalNLP 2024, pp. 672–686",
+        "primary_url": "https://aclanthology.org/2024.clinicalnlp-1.64/",
+        "code_url": "https://github.com/Chanwhistle/NACCL-EHRSQL",
+        "dataset_url": null,
+        "category": "answerability",
+        "topics": [
+          "clinical",
+          "abstention",
+          "unanswerability",
+          "context"
+        ],
+        "scope": "core",
+        "summary": "Rewrites a question toward similar training templates, identifies tables and regenerates SQL with their detailed schema. Verification and voting can withhold an unreliable candidate. The reported test reliability score improved with rewriting, but the study did not ask users whether a rewrite preserved their intended meaning.",
+        "evidence": [
+          "https://aclanthology.org/2024.clinicalnlp-1.64/",
+          "https://aclanthology.org/2024.clinicalnlp-1.64v2.pdf",
+          "https://aclanthology.org/2024.clinicalnlp-1.62.pdf",
+          "https://github.com/Chanwhistle/NACCL-EHRSQL/blob/7f2af7bbc57c0b9f6c9b754869bdb6f2eb1e0fc0/README.md",
+          "https://github.com/Chanwhistle/NACCL-EHRSQL/blob/7f2af7bbc57c0b9f6c9b754869bdb6f2eb1e0fc0/processing/ensemble.py"
+        ],
+        "artifact_status": "The coauthor’s public repository contains rewriting inputs, generation and verification scripts, and voting code. Public fine-tuned weights were not verified.",
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/ku-dmis-ehrsql.md",
+        "added_on": "2026-12-17",
+        "checked_on": "2026-12-17"
+      },
+      "work_id": "ku-dmis-ehrsql"
+    },
+    {
       "id": "clarity-pipeline",
       "name": "CLARITY generation pipeline",
       "kind": "system",
@@ -21574,6 +21845,114 @@
         "checked_on": "2026-12-16"
       },
       "work_id": "specdb"
+    },
+    {
+      "id": "probgate-filter",
+      "name": "ProbGate EHRSQL filter",
+      "kind": "tool",
+      "year": 2024,
+      "date": "2024",
+      "date_label": "Latest linked paper year",
+      "summary": "Ranks SQL generations by token confidence and can replace low-ranked or execution-rejected predictions with the shared task’s abstention marker.",
+      "tags": [
+        "abstention",
+        "clinical",
+        "confidence",
+        "unanswerability"
+      ],
+      "categories": [
+        "answerability"
+      ],
+      "evidence": "resource",
+      "status": "The repository contains training, inference and filtering notebooks, an execution-check script and saved inference artifacts. The published run was not repeated.",
+      "sources": [
+        "https://github.com/venzino-han/probgate_ehrsql/blob/2dcc2230ea049e7fb87160df922933b4ae2645b9/README.md",
+        "https://github.com/venzino-han/probgate_ehrsql/blob/2dcc2230ea049e7fb87160df922933b4ae2645b9/src/filter_log_probability.ipynb",
+        "https://github.com/venzino-han/probgate_ehrsql/blob/2dcc2230ea049e7fb87160df922933b4ae2645b9/src/run_sql_check.py",
+        "https://aclanthology.org/2024.clinicalnlp-1.65.pdf"
+      ],
+      "checked": "2026-12-17",
+      "added_on": null,
+      "url": "https://github.com/venzino-han/probgate_ehrsql/tree/2dcc2230ea049e7fb87160df922933b4ae2645b9",
+      "code_links": [
+        "https://github.com/venzino-han/probgate_ehrsql/tree/2dcc2230ea049e7fb87160df922933b4ae2645b9"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#probgate-filter",
+      "original": {
+        "id": "probgate-filter",
+        "name": "ProbGate EHRSQL filter",
+        "kind": "tool",
+        "paper_ids": [
+          "probgate"
+        ],
+        "url": "https://github.com/venzino-han/probgate_ehrsql/tree/2dcc2230ea049e7fb87160df922933b4ae2645b9",
+        "description": "Ranks SQL generations by token confidence and can replace low-ranked or execution-rejected predictions with the shared task’s abstention marker.",
+        "protocol": "The notebook averages the ten lowest eligible token log probabilities and ranks outputs together. A second script filters execution errors and selected empty result forms. The authors report a rank setting of 425 on the 1,167-question test set.",
+        "availability": "The repository contains training, inference and filtering notebooks, an execution-check script and saved inference artifacts. The published run was not repeated.",
+        "license_note": "No standalone license was verified for the team’s implementation. Upstream EHRSQL and clinical data have separate terms.",
+        "evidence": [
+          "https://github.com/venzino-han/probgate_ehrsql/blob/2dcc2230ea049e7fb87160df922933b4ae2645b9/README.md",
+          "https://github.com/venzino-han/probgate_ehrsql/blob/2dcc2230ea049e7fb87160df922933b4ae2645b9/src/filter_log_probability.ipynb",
+          "https://github.com/venzino-han/probgate_ehrsql/blob/2dcc2230ea049e7fb87160df922933b4ae2645b9/src/run_sql_check.py",
+          "https://aclanthology.org/2024.clinicalnlp-1.65.pdf"
+        ],
+        "checked_on": "2026-12-17"
+      },
+      "work_id": "probgate"
+    },
+    {
+      "id": "ku-dmis-ehrsql-system",
+      "name": "KU-DMIS EHRSQL pipeline",
+      "kind": "system",
+      "year": 2024,
+      "date": "2024",
+      "date_label": "Latest linked paper year",
+      "summary": "Rephrases clinical questions, generates and checks SQL, and combines candidate predictions to return SQL or abstain.",
+      "tags": [
+        "abstention",
+        "clinical",
+        "context",
+        "unanswerability"
+      ],
+      "categories": [
+        "answerability"
+      ],
+      "evidence": "resource",
+      "status": "The coauthor’s public NACCL-EHRSQL repository contains generation, verification and voting source plus processed question files. The inspected revision does not establish availability of the fine-tuned model or a reproduced run.",
+      "sources": [
+        "https://github.com/Chanwhistle/NACCL-EHRSQL/blob/7f2af7bbc57c0b9f6c9b754869bdb6f2eb1e0fc0/README.md",
+        "https://github.com/Chanwhistle/NACCL-EHRSQL/blob/7f2af7bbc57c0b9f6c9b754869bdb6f2eb1e0fc0/run_gpt_verification.py",
+        "https://github.com/Chanwhistle/NACCL-EHRSQL/blob/7f2af7bbc57c0b9f6c9b754869bdb6f2eb1e0fc0/processing/ensemble.py",
+        "https://aclanthology.org/2024.clinicalnlp-1.64v2.pdf"
+      ],
+      "checked": "2026-12-17",
+      "added_on": null,
+      "url": "https://github.com/Chanwhistle/NACCL-EHRSQL/tree/7f2af7bbc57c0b9f6c9b754869bdb6f2eb1e0fc0",
+      "code_links": [
+        "https://github.com/Chanwhistle/NACCL-EHRSQL/tree/7f2af7bbc57c0b9f6c9b754869bdb6f2eb1e0fc0"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#ku-dmis-ehrsql-system",
+      "original": {
+        "id": "ku-dmis-ehrsql-system",
+        "name": "KU-DMIS EHRSQL pipeline",
+        "kind": "system",
+        "paper_ids": [
+          "ku-dmis-ehrsql"
+        ],
+        "url": "https://github.com/Chanwhistle/NACCL-EHRSQL/tree/7f2af7bbc57c0b9f6c9b754869bdb6f2eb1e0fc0",
+        "description": "Rephrases clinical questions, generates and checks SQL, and combines candidate predictions to return SQL or abstain.",
+        "protocol": "Scripts cover retrieval of examples, SQL generation and verification, and voting on model outputs. The evaluation uses the existing EHRSQL 2024 benchmark.",
+        "availability": "The coauthor’s public NACCL-EHRSQL repository contains generation, verification and voting source plus processed question files. The inspected revision does not establish availability of the fine-tuned model or a reproduced run.",
+        "license_note": "No standalone license was verified for this implementation. The underlying task data have separate access and use terms.",
+        "evidence": [
+          "https://github.com/Chanwhistle/NACCL-EHRSQL/blob/7f2af7bbc57c0b9f6c9b754869bdb6f2eb1e0fc0/README.md",
+          "https://github.com/Chanwhistle/NACCL-EHRSQL/blob/7f2af7bbc57c0b9f6c9b754869bdb6f2eb1e0fc0/run_gpt_verification.py",
+          "https://github.com/Chanwhistle/NACCL-EHRSQL/blob/7f2af7bbc57c0b9f6c9b754869bdb6f2eb1e0fc0/processing/ensemble.py",
+          "https://aclanthology.org/2024.clinicalnlp-1.64v2.pdf"
+        ],
+        "checked_on": "2026-12-17"
+      },
+      "work_id": "ku-dmis-ehrsql"
     }
   ],
   "themes": [
@@ -21590,7 +21969,7 @@
     {
       "id": "verification",
       "label": "Verification",
-      "count": 46
+      "count": 47
     },
     {
       "id": "clarification",
@@ -21600,17 +21979,22 @@
     {
       "id": "unanswerability",
       "label": "Unanswerability",
-      "count": 31
+      "count": 34
     },
     {
       "id": "abstention",
       "label": "Abstention",
-      "count": 29
+      "count": 32
     },
     {
       "id": "uncertainty",
       "label": "Uncertainty",
       "count": 23
+    },
+    {
+      "id": "clinical",
+      "label": "Clinical",
+      "count": 18
     },
     {
       "id": "benchmark-quality",
@@ -21623,14 +22007,9 @@
       "count": 16
     },
     {
-      "id": "clinical",
-      "label": "Clinical",
-      "count": 15
-    },
-    {
       "id": "context",
       "label": "Context",
-      "count": 14
+      "count": 15
     },
     {
       "id": "human-in-the-loop",
@@ -21653,6 +22032,11 @@
       "count": 10
     },
     {
+      "id": "confidence",
+      "label": "Confidence",
+      "count": 9
+    },
+    {
       "id": "error-correction",
       "label": "Error correction",
       "count": 9
@@ -21665,11 +22049,6 @@
     {
       "id": "answerability",
       "label": "Answerability",
-      "count": 8
-    },
-    {
-      "id": "confidence",
-      "label": "Confidence",
       "count": 8
     },
     {
