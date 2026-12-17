@@ -1,5 +1,7 @@
 # Search records
 
+- [2026-12-18: clarifying SQL with example result rows](2026-12-18.md)
+
 - [2026-12-17: three ways to withhold unreliable clinical SQL](2026-12-17.md)
 
 - [2026-12-16: table-level answerability and abstention when verifying writes](2026-12-16.md)

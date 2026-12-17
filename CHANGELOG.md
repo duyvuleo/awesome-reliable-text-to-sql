@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-18
+
+- Added [Duoquest](papers/notes/duoquest.md) and its public implementation. The reading note compares clarification with user-supplied result examples against simulations that draw examples from the reference SQL. See the [search record](docs/search-log/2026-12-18.md).
+
 ## 2026-12-17
 
 - Added full readings of three EHRSQL 2024 submissions. PromptMind compares execution results across models, ProbGate filters low-confidence generations, and KU-DMIS rewrites questions toward familiar templates before checking the SQL. The notes explain how the benchmark’s error penalty affects comparisons.

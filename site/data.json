@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-17",
-  "updated": "2026-12-17",
+  "checked": "2026-12-18",
+  "updated": "2026-12-18",
   "repository": "https://github.com/duyvuleo/awesome-reliable-text-to-sql",
   "counts": {
-    "paper": 167,
-    "system": 36,
+    "paper": 168,
+    "system": 37,
     "tool": 40,
     "benchmark": 58
   },
@@ -4283,6 +4283,34 @@
       "kinds": [
         "benchmark",
         "paper"
+      ],
+      "years": [
+        2020
+      ]
+    },
+    {
+      "id": "duoquest",
+      "name": "Duoquest: A Dual-Specification System for Expressive SQL Queries",
+      "date": "2020",
+      "year": 2020,
+      "kind": "paper",
+      "summary": "Users can clarify a question by sketching a few rows they expect to see. Duoquest uses the wording to rank possible SQL queries and the sketch to discard candidates that contradict those examples. In a study with a bank of correct facts, participants selected the intended query in 55 of 64 trials with Duoquest and 15 of 64 with the language-only interface. Incorrect examples were outside the evaluation.",
+      "entry_ids": [
+        "duoquest",
+        "duoquest-system"
+      ],
+      "themes": [
+        "ambiguity",
+        "human-in-the-loop",
+        "interactive-system",
+        "verification"
+      ],
+      "categories": [
+        "interaction"
+      ],
+      "kinds": [
+        "paper",
+        "system"
       ],
       "years": [
         2020
@@ -14988,6 +15016,71 @@
       "work_id": "ku-dmis-ehrsql"
     },
     {
+      "id": "duoquest",
+      "name": "Duoquest: A Dual-Specification System for Expressive SQL Queries",
+      "kind": "paper",
+      "year": 2020,
+      "date": "2020",
+      "date_label": "Publication year",
+      "summary": "Users can clarify a question by sketching a few rows they expect to see. Duoquest uses the wording to rank possible SQL queries and the sketch to discard candidates that contradict those examples. In a study with a bank of correct facts, participants selected the intended query in 55 of 64 trials with Duoquest and 15 of 64 with the language-only interface. Incorrect examples were outside the evaluation.",
+      "tags": [
+        "ambiguity",
+        "interactive-system",
+        "human-in-the-loop",
+        "verification"
+      ],
+      "categories": [
+        "interaction"
+      ],
+      "evidence": "ACM SIGMOD 2020",
+      "status": "The Michigan database group links its implementation. The repository documents a Docker and NVIDIA GPU setup for the interface and Spider simulations. The code and documentation were inspected without running the services.",
+      "sources": [
+        "https://arxiv.org/abs/2003.07438",
+        "https://arxiv.org/pdf/2003.07438v1",
+        "https://sigmod2020.sigmodconf.hosting.acm.org/sigmod_research_list.shtml",
+        "https://dbgroup.eecs.umich.edu/projects",
+        "https://github.com/umich-dbgroup/duoquest/blob/92c88d90f73b2b5712af6dc024cd32493fc7c8e6/duoquest/verifier.py"
+      ],
+      "checked": "2026-12-18",
+      "added_on": "2026-12-18",
+      "url": "https://arxiv.org/abs/2003.07438",
+      "code_links": [
+        "https://github.com/umich-dbgroup/duoquest"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#duoquest",
+      "original": {
+        "id": "duoquest",
+        "title": "Duoquest: A Dual-Specification System for Expressive SQL Queries",
+        "year": 2020,
+        "publication_status": "ACM SIGMOD 2020",
+        "primary_url": "https://arxiv.org/abs/2003.07438",
+        "code_url": "https://github.com/umich-dbgroup/duoquest",
+        "dataset_url": null,
+        "category": "interaction",
+        "topics": [
+          "ambiguity",
+          "interactive-system",
+          "human-in-the-loop",
+          "verification"
+        ],
+        "scope": "core",
+        "summary": "Users can clarify a question by sketching a few rows they expect to see. Duoquest uses the wording to rank possible SQL queries and the sketch to discard candidates that contradict those examples. In a study with a bank of correct facts, participants selected the intended query in 55 of 64 trials with Duoquest and 15 of 64 with the language-only interface. Incorrect examples were outside the evaluation.",
+        "evidence": [
+          "https://arxiv.org/abs/2003.07438",
+          "https://arxiv.org/pdf/2003.07438v1",
+          "https://sigmod2020.sigmodconf.hosting.acm.org/sigmod_research_list.shtml",
+          "https://dbgroup.eecs.umich.edu/projects",
+          "https://github.com/umich-dbgroup/duoquest/blob/92c88d90f73b2b5712af6dc024cd32493fc7c8e6/duoquest/verifier.py"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/duoquest.md",
+        "artifact_status": "The Michigan database group links its implementation. The repository documents a Docker and NVIDIA GPU setup for the interface and Spider simulations. The code and documentation were inspected without running the services.",
+        "added_on": "2026-12-18",
+        "checked_on": "2026-12-18"
+      },
+      "work_id": "duoquest"
+    },
+    {
       "id": "clarity-pipeline",
       "name": "CLARITY generation pipeline",
       "kind": "system",
@@ -21953,6 +22046,62 @@
         "checked_on": "2026-12-17"
       },
       "work_id": "ku-dmis-ehrsql"
+    },
+    {
+      "id": "duoquest-system",
+      "name": "Duoquest",
+      "kind": "system",
+      "year": 2020,
+      "date": "2020",
+      "date_label": "Latest linked paper year",
+      "summary": "Lets a user refine natural language with partially filled example result rows, then inspect previews of SQL candidates that satisfy the sketch.",
+      "tags": [
+        "ambiguity",
+        "human-in-the-loop",
+        "interactive-system",
+        "verification"
+      ],
+      "categories": [
+        "interaction"
+      ],
+      "evidence": "resource",
+      "status": "The pinned repository contains the verifier and setup and evaluation instructions. The documented setup uses Docker services and an NVIDIA GPU. Container availability and end-to-end operation were not tested.",
+      "sources": [
+        "https://github.com/umich-dbgroup/duoquest/tree/92c88d90f73b2b5712af6dc024cd32493fc7c8e6",
+        "https://github.com/umich-dbgroup/duoquest/blob/92c88d90f73b2b5712af6dc024cd32493fc7c8e6/README.md",
+        "https://github.com/umich-dbgroup/duoquest/blob/92c88d90f73b2b5712af6dc024cd32493fc7c8e6/duoquest/verifier.py",
+        "https://github.com/umich-dbgroup/duoquest/blob/92c88d90f73b2b5712af6dc024cd32493fc7c8e6/LICENSE",
+        "https://dbgroup.eecs.umich.edu/projects"
+      ],
+      "checked": "2026-12-18",
+      "added_on": null,
+      "url": "https://github.com/umich-dbgroup/duoquest",
+      "code_links": [
+        "https://github.com/umich-dbgroup/duoquest"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#duoquest-system",
+      "original": {
+        "id": "duoquest-system",
+        "name": "Duoquest",
+        "kind": "system",
+        "paper_ids": [
+          "duoquest"
+        ],
+        "url": "https://github.com/umich-dbgroup/duoquest",
+        "description": "Lets a user refine natural language with partially filled example result rows, then inspect previews of SQL candidates that satisfy the sketch.",
+        "protocol": "A ranked search expands partial queries and checks them against the sketch before presenting candidates. The repository documents Spider simulations with full, partial or minimal sketches and language-only or sketch-only inputs.",
+        "availability": "The pinned repository contains the verifier and setup and evaluation instructions. The documented setup uses Docker services and an NVIDIA GPU. Container availability and end-to-end operation were not tested.",
+        "license_note": "The repository includes an MIT license for the software.",
+        "evidence": [
+          "https://github.com/umich-dbgroup/duoquest/tree/92c88d90f73b2b5712af6dc024cd32493fc7c8e6",
+          "https://github.com/umich-dbgroup/duoquest/blob/92c88d90f73b2b5712af6dc024cd32493fc7c8e6/README.md",
+          "https://github.com/umich-dbgroup/duoquest/blob/92c88d90f73b2b5712af6dc024cd32493fc7c8e6/duoquest/verifier.py",
+          "https://github.com/umich-dbgroup/duoquest/blob/92c88d90f73b2b5712af6dc024cd32493fc7c8e6/LICENSE",
+          "https://dbgroup.eecs.umich.edu/projects"
+        ],
+        "checked_on": "2026-12-18"
+      },
+      "work_id": "duoquest"
     }
   ],
   "themes": [
@@ -21964,12 +22113,12 @@
     {
       "id": "ambiguity",
       "label": "Ambiguity",
-      "count": 61
+      "count": 62
     },
     {
       "id": "verification",
       "label": "Verification",
-      "count": 47
+      "count": 48
     },
     {
       "id": "clarification",
@@ -22014,7 +22163,7 @@
     {
       "id": "human-in-the-loop",
       "label": "Human in the loop",
-      "count": 13
+      "count": 14
     },
     {
       "id": "sql-equivalence",
@@ -22024,7 +22173,7 @@
     {
       "id": "interactive-system",
       "label": "Interactive system",
-      "count": 10
+      "count": 11
     },
     {
       "id": "underspecification",

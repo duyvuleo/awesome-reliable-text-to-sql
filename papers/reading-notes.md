@@ -6,7 +6,7 @@
 
 Source-located reading notes and explicit full-text access gaps. Completed notes cover the paper body, methods, results and available appendices. These readings are not independent reproductions or guarantees that a paper's claims are correct.
 
-Coverage: **163 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
+Coverage: **164 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
 
 Each note identifies the exact version, material read, remaining access gaps and source locations. Missing access is not evidence that a scientific claim is false.
 
@@ -166,6 +166,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2021 | [NL-EDIT: Correcting Semantic Parse Errors through Natural Language Interaction](notes/nl-edit.md) | Full paper read |
 | 2021 | [Text-to-SQL in the Wild: A Naturally-Occurring Dataset Based on Stack Exchange Data](notes/sede.md) | Full paper read |
 | 2020 | [Did You Ask a Good Question? A Cross-Domain Question Intention Classification Benchmark for Text-to-SQL](notes/triagesql.md) | Full paper read |
+| 2020 | [Duoquest: A Dual-Specification System for Expressive SQL Queries](notes/duoquest.md) | Full paper read |
 | 2020 | [Photon: A Robust Cross-Domain Text-to-SQL System](notes/photon.md) | Full paper read |
 | 2020 | [Semantic Evaluation for Text-to-SQL with Distilled Test Suites](notes/test-suites.md) | Full paper read |
 | 2020 | [Speak to your Parser: Interactive Text-to-SQL with Natural Language Feedback](notes/splash.md) | Full paper read |

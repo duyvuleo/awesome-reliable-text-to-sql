@@ -4773,5 +4773,35 @@
     "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/ku-dmis-ehrsql.md",
     "added_on": "2026-12-17",
     "checked_on": "2026-12-17"
+  },
+  {
+    "id": "duoquest",
+    "title": "Duoquest: A Dual-Specification System for Expressive SQL Queries",
+    "year": 2020,
+    "publication_status": "ACM SIGMOD 2020",
+    "primary_url": "https://arxiv.org/abs/2003.07438",
+    "code_url": "https://github.com/umich-dbgroup/duoquest",
+    "dataset_url": null,
+    "category": "interaction",
+    "topics": [
+      "ambiguity",
+      "interactive-system",
+      "human-in-the-loop",
+      "verification"
+    ],
+    "scope": "core",
+    "summary": "Users can clarify a question by sketching a few rows they expect to see. Duoquest uses the wording to rank possible SQL queries and the sketch to discard candidates that contradict those examples. In a study with a bank of correct facts, participants selected the intended query in 55 of 64 trials with Duoquest and 15 of 64 with the language-only interface. Incorrect examples were outside the evaluation.",
+    "evidence": [
+      "https://arxiv.org/abs/2003.07438",
+      "https://arxiv.org/pdf/2003.07438v1",
+      "https://sigmod2020.sigmodconf.hosting.acm.org/sigmod_research_list.shtml",
+      "https://dbgroup.eecs.umich.edu/projects",
+      "https://github.com/umich-dbgroup/duoquest/blob/92c88d90f73b2b5712af6dc024cd32493fc7c8e6/duoquest/verifier.py"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/duoquest.md",
+    "artifact_status": "The Michigan database group links its implementation. The repository documents a Docker and NVIDIA GPU setup for the interface and Spider simulations. The code and documentation were inspected without running the services.",
+    "added_on": "2026-12-18",
+    "checked_on": "2026-12-18"
   }
 ]

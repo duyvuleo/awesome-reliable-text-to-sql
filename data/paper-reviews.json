@@ -1792,6 +1792,59 @@
     ]
   },
   {
+    "paper_id": "duoquest",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-18",
+    "source_url": "https://arxiv.org/pdf/2003.07438v1",
+    "version": "arXiv:2003.07438v1, 16 March 2020, 16 pages. SIGMOD 2020 lists the work as an accepted research paper.",
+    "coverage": "Read the problem definition, search and verification algorithms, interface, human studies, Spider simulations, related work and limitations. Checked the evaluation figures, the specification-detail table, and the task descriptions and SQL in Appendix A.",
+    "unread": [],
+    "problem": "When several queries fit the wording of a question, how much can a user narrow the search by supplying a few facts about the expected result?",
+    "method": "A user can enter partial rows, numeric ranges, column types and ordering or row-count constraints. The parser expands likely partial queries first. Cheap checks on clauses and types precede database probes for individual values and rows. Users can inspect candidate results, rephrase the question or add examples to the sketch.",
+    "evaluation": "Sixteen bilingual participants used an academic publications database. Each five-minute trial included ten correct facts that could help participants construct examples or check a result preview. The separate Spider simulation supplied examples and literals from reference queries, excluded empty results and unsupported cases, and allowed 60 seconds of search.",
+    "findings": "Participants succeeded in 55/64 trials with Duoquest and 15/64 with SyntaxSQLNet on the eight-task comparison. On the six tasks supported by SQuID, accuracy was comparable and SQuID was faster on simpler tasks. On 1,247 retained Spider test questions, top-1 exact match reached 63.5% with a full sketch and 41.1% with a minimal sketch, versus 31.2% for the language-only baseline.",
+    "limitations": "Participants could draw on a correct fact bank. A mistaken example can rule out the desired query. The simulation assumes reference-derived hints, and its exact-match measure targets a single annotated SQL query. The prototype restricts joins and disables set operations and nested subqueries.",
+    "relevance": "A partially filled result row offers another way to clarify intent. For example, giving a movie, its actor and a range for its release year can distinguish release year from birth year without the user knowing the schema. Several queries can still satisfy the same sketch.",
+    "claims": [
+      {
+        "claim": "How much of the user-study gain depends on the information participants had?",
+        "evidence": "Both interfaces allowed result inspection. Duoquest also let participants turn facts into constraints during search. The study supplied ten correct facts per task and allowed five minutes to select a query.",
+        "locator": "Sections 5.1.3–5.2, Figures 5–6, Appendix A Table 7",
+        "disposition": "The 55/64 and 15/64 counts are successful trials on one database. The study leaves performance with incorrect user examples open."
+      },
+      {
+        "claim": "What did a full sketch contribute to the Spider result?",
+        "evidence": "The simulation used reference literals and sampled example rows. Removing tuple examples reduced test top-1 exact match from 63.5% to 41.1%. Empty reference outputs had been excluded.",
+        "locator": "Sections 5.4.1 and 5.4.4, Figure 10(b), Table 6",
+        "disposition": "The result measures recovery of the reference under controlled hints. It supplies no estimate of how often a real user knows a correct example or how accurately the system detects unanswerable questions."
+      },
+      {
+        "claim": "What does the reported speed comparison measure?",
+        "evidence": "Figure 12 compares time to synthesize the reference with and without guided search or early pruning. Figure 6 reports mean user time only for successful trials.",
+        "locator": "Sections 3.4, 5.2 and 5.4.3, Figures 6 and 12",
+        "disposition": "These timings concern finding and selecting SQL. The study did not compare the execution cost of alternative SQL queries with equivalent results."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "SIGMOD 2020 research program",
+        "url": "https://sigmod2020.sigmodconf.hosting.acm.org/sigmod_research_list.shtml"
+      },
+      {
+        "label": "Preliminary CIDR 2020 paper",
+        "url": "https://vldb.org/cidrdb/2020/constructing-expressive-relational-queries-with-dual-specification-synthesis.html"
+      },
+      {
+        "label": "University of Michigan database group project listing",
+        "url": "https://dbgroup.eecs.umich.edu/projects"
+      },
+      {
+        "label": "Pinned verifier implementation",
+        "url": "https://github.com/umich-dbgroup/duoquest/blob/92c88d90f73b2b5712af6dc024cd32493fc7c8e6/duoquest/verifier.py"
+      }
+    ]
+  },
+  {
     "paper_id": "dysql-bench",
     "status": "full-text-reviewed",
     "reviewed_on": "2026-11-09",

@@ -2607,5 +2607,26 @@
       "https://aclanthology.org/2024.clinicalnlp-1.64v2.pdf"
     ],
     "checked_on": "2026-12-17"
+  },
+  {
+    "id": "duoquest-system",
+    "name": "Duoquest",
+    "kind": "system",
+    "paper_ids": [
+      "duoquest"
+    ],
+    "url": "https://github.com/umich-dbgroup/duoquest",
+    "description": "Lets a user refine natural language with partially filled example result rows, then inspect previews of SQL candidates that satisfy the sketch.",
+    "protocol": "A ranked search expands partial queries and checks them against the sketch before presenting candidates. The repository documents Spider simulations with full, partial or minimal sketches and language-only or sketch-only inputs.",
+    "availability": "The pinned repository contains the verifier and setup and evaluation instructions. The documented setup uses Docker services and an NVIDIA GPU. Container availability and end-to-end operation were not tested.",
+    "license_note": "The repository includes an MIT license for the software.",
+    "evidence": [
+      "https://github.com/umich-dbgroup/duoquest/tree/92c88d90f73b2b5712af6dc024cd32493fc7c8e6",
+      "https://github.com/umich-dbgroup/duoquest/blob/92c88d90f73b2b5712af6dc024cd32493fc7c8e6/README.md",
+      "https://github.com/umich-dbgroup/duoquest/blob/92c88d90f73b2b5712af6dc024cd32493fc7c8e6/duoquest/verifier.py",
+      "https://github.com/umich-dbgroup/duoquest/blob/92c88d90f73b2b5712af6dc024cd32493fc7c8e6/LICENSE",
+      "https://dbgroup.eecs.umich.edu/projects"
+    ],
+    "checked_on": "2026-12-18"
   }
 ]
