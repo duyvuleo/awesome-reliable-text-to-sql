@@ -2628,5 +2628,46 @@
       "https://dbgroup.eecs.umich.edu/projects"
     ],
     "checked_on": "2026-12-18"
+  },
+  {
+    "id": "bif-sif-system",
+    "name": "BIF-SIF clarification pipeline",
+    "kind": "system",
+    "paper_ids": [
+      "bif-sif"
+    ],
+    "url": "https://github.com/HeeyongEun1982/UIAinText2SQL",
+    "description": "Asks about the user’s business goal and how to express it against a database. The package also contains the two single-stage systems, an evaluator and paired outcomes for BIRD development questions.",
+    "protocol": "The simulated respondent can consult reference SQL. Published results compare three different prompts and interaction procedures with different model-call counts. The paper and README differ on the use of question-specific evidence.",
+    "availability": "The public repository contains source, log archives and evaluation tables. The three outcome columns were tallied across 1,534 distinct question IDs. Model calls and SQL execution were not repeated.",
+    "license_note": "A license for this implementation and its logs was not verified.",
+    "evidence": [
+      "https://github.com/HeeyongEun1982/UIAinText2SQL/tree/94067159d552424017715a95da81c8bbe4373876",
+      "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/README.md",
+      "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/01_Implementation/BIF/intent_sql_agent/src/intent_sql_agent/services/benchmark_semantic_e2.py",
+      "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/03_Evaluation/evaluation_source/recompute_bird_official_ex.py",
+      "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/03_Evaluation/evaluation_results/official_bird_ex_paired_wide.csv",
+      "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/04_Statistical_Analysis/analysis_results/overall_summary.csv",
+      "https://arxiv.org/pdf/2612.27249v1"
+    ],
+    "checked_on": "2026-12-19"
+  },
+  {
+    "id": "keel-retail-design",
+    "name": "Keel synthetic retail tasks (paper-described benchmark)",
+    "kind": "dataset",
+    "paper_ids": [
+      "keel"
+    ],
+    "url": "https://arxiv.org/abs/2612.27703",
+    "description": "A synthetic retail warehouse supports 118 questions in seven groups. The 20 coverage questions mix valid invoice lookups with requests outside the available stores or dates.",
+    "protocol": "The system should withhold an answer when the requested detail falls outside source coverage. Scoring distinguishes an incorrect assertion from withholding an answer that the data support.",
+    "availability": "The paper describes the warehouse, question types and scoring rules. A public download of the generator, questions and reference answers was not verified.",
+    "license_note": "Terms for reuse of the synthetic tasks were not verified.",
+    "evidence": [
+      "https://arxiv.org/abs/2612.27703",
+      "https://arxiv.org/pdf/2612.27703v1"
+    ],
+    "checked_on": "2026-12-19"
   }
 ]

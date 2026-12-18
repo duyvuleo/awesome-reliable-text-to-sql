@@ -4803,5 +4803,123 @@
     "artifact_status": "The Michigan database group links its implementation. The repository documents a Docker and NVIDIA GPU setup for the interface and Spider simulations. The code and documentation were inspected without running the services.",
     "added_on": "2026-12-18",
     "checked_on": "2026-12-18"
+  },
+  {
+    "id": "bif-sif",
+    "title": "User-Intent Alignment in Text-to-SQL: Comparing Business-Intent and SQL-Realisation Clarification",
+    "year": 2026,
+    "publication_status": "arXiv preprint, v1",
+    "primary_url": "https://arxiv.org/abs/2612.27249",
+    "code_url": "https://github.com/HeeyongEun1982/UIAinText2SQL",
+    "dataset_url": null,
+    "category": "interaction",
+    "topics": [
+      "ambiguity",
+      "underspecification",
+      "clarification",
+      "business-semantics",
+      "schema-linking",
+      "simulation"
+    ],
+    "scope": "core",
+    "summary": "Compares asking what a user means, asking how the database represents it, and asking both. On 1,534 BIRD development questions, the combined approach succeeded on 150 that both individual approaches missed and failed on 57 that both solved. The simulated user could consult reference SQL, and the combined approach used more model calls.",
+    "evidence": [
+      "https://arxiv.org/abs/2612.27249",
+      "https://arxiv.org/pdf/2612.27249v1",
+      "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/README.md",
+      "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/03_Evaluation/evaluation_results/official_bird_ex_paired_wide.csv",
+      "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/04_Statistical_Analysis/analysis_results/overall_summary.csv"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/bif-sif.md",
+    "artifact_status": "The paper links a public repository containing three implementations, an evaluator and paired results. Its README and the paper differ on the use of BIRD evidence. The published outcome counts were checked from the CSV files without rerunning the models or SQL.",
+    "added_on": "2026-12-19",
+    "checked_on": "2026-12-19"
+  },
+  {
+    "id": "keel",
+    "title": "Harness engineering as a capacity substitute for small language models on commodity hardware",
+    "year": 2026,
+    "publication_status": "arXiv preprint, v1",
+    "primary_url": "https://arxiv.org/abs/2612.27703",
+    "code_url": null,
+    "dataset_url": null,
+    "category": "answerability",
+    "topics": [
+      "unanswerability",
+      "abstention",
+      "verification",
+      "context",
+      "benchmark"
+    ],
+    "scope": "core",
+    "summary": "Keel checks whether a data source covers the requested entity, date and level of detail before running a query. In a synthetic retail study, a small model also refused requests it could answer. Checking the final answer against tool output recovered some answers, but a tool can still return a valid value for the wrong intent.",
+    "evidence": [
+      "https://arxiv.org/abs/2612.27703",
+      "https://arxiv.org/pdf/2612.27703v1"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/keel.md",
+    "artifact_status": "The paper describes a synthetic DuckDB warehouse and 118 evaluation questions. A public download of the generator, questions, traces or Keel implementation was not verified.",
+    "added_on": "2026-12-19",
+    "checked_on": "2026-12-19"
+  },
+  {
+    "id": "bap-sql",
+    "title": "BAP-SQL: Budget-Aware Planning for Agentic Text-to-SQL",
+    "year": 2026,
+    "publication_status": "arXiv v2, authors report acceptance at AAAI 2027",
+    "primary_url": "https://arxiv.org/abs/2608.02876",
+    "code_url": null,
+    "dataset_url": null,
+    "category": "context",
+    "topics": [
+      "agent",
+      "query-planning",
+      "query-rewriting",
+      "reinforcement-learning",
+      "abstention",
+      "evaluation"
+    ],
+    "scope": "adjacent",
+    "summary": "An agent estimates how much evidence a query will return, then can rewrite it, run it or abstain. Under the two tightest budgets the general 4B model answered more questions correctly than its supervised counterpart while using fewer tokens. Pooled database work rose slightly. The study tests resource limits on answerable tasks and gives no separate score for detecting missing information.",
+    "evidence": [
+      "https://arxiv.org/abs/2608.02876",
+      "https://arxiv.org/pdf/2608.02876v2",
+      "https://arxiv.org/abs/2608.02876v1"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/bap-sql.md",
+    "artifact_status": "The paper describes an execution environment and training procedure. A public release of the authors’ implementation, trained adapters or evaluation traces was not verified.",
+    "added_on": "2026-12-19",
+    "checked_on": "2026-12-19"
+  },
+  {
+    "id": "erp-vocabulary",
+    "title": "AI-Powered Text-to-SQL System for Large Databases",
+    "year": 2026,
+    "publication_status": "arXiv preprint, v1",
+    "primary_url": "https://arxiv.org/abs/2612.28376",
+    "code_url": null,
+    "dataset_url": null,
+    "category": "context",
+    "topics": [
+      "ambiguity",
+      "business-semantics",
+      "schema-linking",
+      "clarification",
+      "enterprise"
+    ],
+    "scope": "adjacent",
+    "summary": "An enterprise system records competing meanings in a reviewed vocabulary, such as an order’s current versus originally planned resource. It uses wording and defaults to choose an interpretation and includes a clarification step for unresolved cases. Its 50-question evaluation checks tables and filters. How often the system asks appropriately remains open.",
+    "evidence": [
+      "https://arxiv.org/abs/2612.28376",
+      "https://arxiv.org/pdf/2612.28376v1"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/erp-vocabulary.md",
+    "artifact_status": "The paper uses generalized identifiers for a single enterprise schema. A public implementation, checkpoint and evaluation set were not verified.",
+    "added_on": "2026-12-19",
+    "checked_on": "2026-12-19"
   }
 ]

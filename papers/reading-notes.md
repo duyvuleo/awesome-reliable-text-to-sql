@@ -6,7 +6,7 @@
 
 Source-located reading notes and explicit full-text access gaps. Completed notes cover the paper body, methods, results and available appendices. These readings are not independent reproductions or guarantees that a paper's claims are correct.
 
-Coverage: **164 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
+Coverage: **168 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
 
 Each note identifies the exact version, material read, remaining access gaps and source locations. Missing access is not evidence that a scientific claim is false.
 
@@ -15,6 +15,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [A Model of Diverse Sampling from Language Models](notes/pooldpp.md) | Full paper read |
 | 2026 | [A Text-to-SQL Benchmark for Official Statistics](notes/locust.md) | Full paper read |
 | 2026 | [ABISS: Evaluating Text-to-SQL Systems Through Agent Interaction](notes/abiss.md) | Full paper read |
+| 2026 | [AI-Powered Text-to-SQL System for Large Databases](notes/erp-vocabulary.md) | Full paper read |
 | 2026 | [AmbiSQL: Interactive Ambiguity Detection and Resolution for Text-to-SQL](notes/ambisql.md) | Full paper read |
 | 2026 | [An OMOP-Based Open-Source Text-to-SQL Benchmark Dataset](notes/text-to-omop.md) | Full paper read |
 | 2026 | [ARCS: Towards Precise Text-to-SQL via Structured Disambiguation](notes/arcs.md) | Full paper read |
@@ -22,6 +23,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [AskWise: Execution-Guided Clarification of Intent and Data in Text-to-SQL](notes/askwise.md) | Full paper read |
 | 2026 | [AtomSQL: Interactive Disambiguation of NL-to-SQL via User-Guided Atom-Level Alignment](notes/atomsql.md) | Full paper read |
 | 2026 | [Auditing and Repairing LLM-as-Judge Failures in a Production Text-to-SQL Pipeline](notes/synca-audit.md) | Full paper read |
+| 2026 | [BAP-SQL: Budget-Aware Planning for Agentic Text-to-SQL](notes/bap-sql.md) | Full paper read |
 | 2026 | [BASIL-W: Scope-Aware Evidence for Text-to-SQL Selection](notes/basil-w.md) | Full paper read |
 | 2026 | [Benchmarking Chinese Database Question Answering from Source Discovery to Final Answers](notes/cdbflow.md) | Full paper read |
 | 2026 | [Benchmarking Text-to-Python against Text-to-SQL: The Impact of Explicit Logic and Ambiguity](notes/bird-python.md) | Full paper read |
@@ -54,6 +56,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [FINCH 2.0: Knowing When Not to Answer in Conversational Financial Text-to-SQL](notes/finch-2.md) | Full paper read |
 | 2026 | [FlinkEval: A Synthetic Corpus for Evaluating Natural Language Interfaces to Streaming SQL](notes/flinkeval.md) | Full paper read |
 | 2026 | [From Textual Columns to Query Plans: A Unified Relational-Semantic Execution Framework for Hybrid Query Processing](notes/omnitqa.md) | Full paper read |
+| 2026 | [Harness engineering as a capacity substitute for small language models on commodity hardware](notes/keel.md) | Full paper read |
 | 2026 | [Human-Level Text-to-SQL via Reinforcement Learning on Verified Data, Without Pipeline Engineering](notes/revisql.md) | Full paper read |
 | 2026 | [ISEE: Interactive Semantic Enrichment for Database Fields](notes/isee.md) | Full paper read |
 | 2026 | [Know When to Abstain: Conformal Confidence Estimation for Text-to-SQL](notes/conformal-confidence-abstention.md) | Full paper read |
@@ -113,6 +116,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [Tracing Recurrent and Emergent Hallucination Patterns in Decomposed Text-to-SQL Generation](notes/drilldown-hallucinations.md) | Full paper read |
 | 2026 | [Trajectory-Derived Confidence for Reliable, Resource-Aware Clinical Text-to-SQL Agents](notes/sentinel.md) | Full paper read |
 | 2026 | [Two Surfaces of Ambiguity: Complementary Detection for Text-to-SQL](notes/two-surfaces.md) | Full paper read |
+| 2026 | [User-Intent Alignment in Text-to-SQL: Comparing Business-Intent and SQL-Realisation Clarification](notes/bif-sif.md) | Full paper read |
 | 2026 | [Value-grounded schema-graph reasoning for auditable Text-to-SQL in electronic medical records](notes/vgsg-cot.md) | Full paper read |
 | 2026 | [Verifying Text-to-SQL Queries under Changing Business Semantics](notes/changing-business-semantics.md) | Full paper read |
 | 2026 | [What Is a Clarification? Estimating Model-Dependent Input Ambiguity](notes/circleclar.md) | Full paper read |

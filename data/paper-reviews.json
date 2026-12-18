@@ -487,6 +487,47 @@
     ]
   },
   {
+    "paper_id": "bap-sql",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-19",
+    "source_url": "https://arxiv.org/pdf/2608.02876v2",
+    "version": "arXiv:2608.02876v2, revised 16 December 2026, nine pages. The arXiv comments report AAAI 2027 acceptance.",
+    "coverage": "Read the budget accounting, pre-execution estimates, runtime limits, reward design, training and matched controls, Tables 1–4, Figures 1–3, transfer results, failure analysis and limitations. Checked the earlier title against v1.",
+    "unread": [],
+    "problem": "Can an agent avoid spending its remaining budget on an unhelpful result set by changing the SQL it plans to execute?",
+    "method": "The agent sees estimates of rows, tokens and SQLite work and can change a proposed query before running it. For example, a grouped aggregate can replace a broad join that would return too many rows. A separate runtime component caps resource use. Training rewards efficient trajectories only when the answer is correct and within budget.",
+    "evaluation": "Four budget levels vary live context, query count, cumulative result tokens, SQLite virtual-machine steps and the turn limit. The primary comparison uses 1,523 executable BIRD-derived development tasks over 11 databases and three adapter seeds. The unbudgeted BIRD comparison uses all 1,534 records.",
+    "findings": "At the two tightest limits, the general 4B model gained 3.4 and 3.6 percentage points in budgeted success over matched supervised fine-tuning and used 4.5% and 5.0% fewer total tokens. Pooled database work increased by about 0.8%. At the largest budget, correctness-only reinforcement learning led by 1.4 points.",
+    "limitations": "The training comparison bundles estimation with rewriting. Resource limits vary together, and the difference in normalized reward on BIRD-INTERACT-LITE has an interval spanning zero. A separate specialist model used more tokens than its one-shot baseline.",
+    "relevance": "An agent may stop when further evidence costs too much. The experiments distinguish this budget decision from the separate question of whether the database supports the request at all.",
+    "claims": [
+      {
+        "claim": "Must the rewrite preserve the original query’s result?",
+        "evidence": "The policy may replace a proposed query with a different evidence-gathering operation. The primary endpoint checks a normalized final answer and budget compliance.",
+        "locator": "Problem Formulation and BAP-SQL, pages 2–3",
+        "disposition": "The gain concerns choosing evidence under a budget. The experiment leaves the cost of semantically equivalent alternative SQL queries open."
+      },
+      {
+        "claim": "Do the results establish reliable abstention on unsupported questions?",
+        "evidence": "Removing the abstention action lowered success by 0.3 percentage points at both tight limits in a fixed-policy diagnostic. The error analysis combines unjustified abstention with terminal rejection.",
+        "locator": "Table 4B and the boundary conditions analysis on page 7",
+        "disposition": "This measures a change in task success. There is no separate estimate of detection accuracy for ambiguous or unanswerable requests."
+      },
+      {
+        "claim": "How much work does the method save?",
+        "evidence": "The general model uses fewer total tokens at XS and S, but pooled database work rises. With FINER-SQL the policy spends about 4% more tokens than the frozen one-shot model at these budgets.",
+        "locator": "Table 3, Figure 3 and Results RQ2 and RQ4",
+        "disposition": "Report the baseline, model and resource being measured. Token savings alone give no evidence of a cheaper database execution."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Earlier version under the title Budget-Aware Observation Planning",
+        "url": "https://arxiv.org/abs/2608.02876v1"
+      }
+    ]
+  },
+  {
     "paper_id": "bar-sql",
     "status": "full-text-reviewed",
     "reviewed_on": "2026-11-09",
@@ -553,6 +594,77 @@
         "evidence": "Candidates and probes were fixed across the four primary arms. The observed WikiSQL margin over execution-majority selection was only 0.15 percentage points; paired uncertainty for that comparison was not reported.",
         "locator": "Sections 3–4, Table 6 and Limitations",
         "disposition": "The gain over raw evidence has a different baseline from the gain over a matched selection policy. Candidate-generation performance was not tested by this intervention."
+      }
+    ]
+  },
+  {
+    "paper_id": "bif-sif",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-19",
+    "source_url": "https://arxiv.org/pdf/2612.27249v1",
+    "version": "arXiv:2612.27249v1, submitted 26 October 2026, announced on the 18 December cs.DB list, 11 pages.",
+    "coverage": "Read Sections I–VIII, including the three prompting procedures, simulator inputs, statistical tests, Figures 1–6, Tables I–III and the validity discussion. Checked the public evaluation source, per-question scores, summary statistics and comparison with the archived scores.",
+    "unread": [],
+    "problem": "Does a question about the meaning of a request resolve the same decisions as a question about its implementation in a particular database?",
+    "method": "The Business Intent Frame (BIF) asks about choices such as which population belongs in a denominator. The SQL Intent Frame (SIF) asks about joins, groupings or which identifier to display. In the combined system, a confirmed BIF informs a new SIF draft. The model then checks four aspects of that draft, including duplicate handling and the requested output.",
+    "evaluation": "GPT-5-mini processed the same 1,534 BIRD development questions across 11 databases. A simulated respondent had access to reference SQL. The final generator received the responses, including reference-informed reasoning in the SIF-only condition. A common evaluator compared sets of rows, preserving column order and counting failed queries as incorrect.",
+    "findings": "The published outcome file contains 916 correct BIF-only results, 861 SIF-only results and 1,008 combined results. Of the 486 questions with different outcomes, the combined system alone succeeded on 150 and alone failed on 57. Among 168 executable regressions against at least one single-stage system, 38 involved output representation and 37 extra columns.",
+    "limitations": "The combined system used different prompts and a different SIF procedure. The public summary reports a mean of 15.47 model calls for the combined system, compared with 2.57 and 2.75 for the individual systems. The comparison lacks a no-clarification condition and real respondents. The exact use of question-specific hints is unresolved.",
+    "relevance": "A confirmed choice can still disagree with the reference. In question 194, the combined system counted completed birthdays, while the reference subtracted birth year from the current year. Auditing the interpretation helps explain why a plausible answer loses execution credit.",
+    "claims": [
+      {
+        "claim": "Can the paired gains and regressions be checked independently of the aggregate score?",
+        "evidence": "Tallying the three binary outcome columns for 1,534 distinct question IDs gives 692 successes and 356 failures shared by all three systems. The remaining patterns include 150 combined-only successes and 57 combined-only failures.",
+        "locator": "Section V.C, Figure 4 and official_bird_ex_paired_wide.csv",
+        "disposition": "These counts match the reported comparison. The tally checks the released labels without generating new SQL or executing the queries."
+      },
+      {
+        "claim": "Why do the archived and recomputed scores differ?",
+        "evidence": "The author’s crosswalk marks 404 combined outputs as changing from incorrect to correct and 14 in the other direction. This accounts for the change from 618 to 1,008. The original evaluation commands and error records were unavailable.",
+        "locator": "Section IV.A and the archived versus recomputed crosswalk",
+        "disposition": "Use the common re-evaluation for all three arms. The crosswalk documents the difference but leaves its cause unresolved."
+      },
+      {
+        "claim": "What information reached the models?",
+        "evidence": "Sections III–IV describe BIRD evidence as input. The repository README says prompts excluded question-specific evidence. The BIF runner accepts an optional evidence field, and the simulator wrapper takes gold SQL.",
+        "locator": "Sections III.C–F and IV.A–B, repository README, full_case_runner.py and benchmark_semantic_e2.py",
+        "disposition": "The simulated responses can carry information from reference SQL. The published descriptions leave uncertainty about which evidence fields were populated in each run."
+      },
+      {
+        "claim": "Does the experiment isolate the benefit of a second clarification stage?",
+        "evidence": "SIF-only asks about up to two conflicts. The combined version inspects four perspectives and uses a different plan. The call-count means cover 1,534 BIF-only and combined records and 1,533 SIF-only records.",
+        "locator": "Sections III.D–E and VII.A, overall_summary.csv",
+        "disposition": "The comparison covers three complete implementations with different interaction and inference costs. The effect under equal call budgets remains open."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Author’s repository guide",
+        "url": "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/README.md"
+      },
+      {
+        "label": "Paired outcomes for each question",
+        "url": "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/03_Evaluation/evaluation_results/official_bird_ex_paired_wide.csv"
+      },
+      {
+        "label": "Aggregate results and model calls",
+        "url": "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/04_Statistical_Analysis/analysis_results/overall_summary.csv"
+      },
+      {
+        "label": "Archived and recomputed outcomes",
+        "url": "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/03_Evaluation/evaluation_results/combined_archived_vs_recomputed_official_ex_crosswalk.csv"
+      },
+      {
+        "label": "BIF case runner",
+        "url": "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/01_Implementation/BIF/intent_sql_agent/src/intent_sql_agent/pipeline/full_case_runner.py"
+      },
+      {
+        "label": "Simulated respondent",
+        "url": "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/01_Implementation/BIF/intent_sql_agent/src/intent_sql_agent/services/benchmark_semantic_e2.py"
+      },
+      {
+        "label": "Execution comparison code",
+        "url": "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/03_Evaluation/evaluation_source/recompute_bird_official_ex.py"
       }
     ]
   },
@@ -2008,6 +2120,41 @@
     ]
   },
   {
+    "paper_id": "erp-vocabulary",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-19",
+    "source_url": "https://arxiv.org/pdf/2612.28376v1",
+    "version": "arXiv:2612.28376v1, 17 December 2026, 20 pages.",
+    "coverage": "Read the system and training design, worked retrieval and ambiguity examples, control-flow diagrams, training figures, evaluation tables, limitations and Appendix A on rank fusion.",
+    "unread": [],
+    "problem": "How should a database interface handle a term that maps to different business roles when the schema alone cannot reveal the intended default?",
+    "method": "Domain reviewers approve vocabulary entries with aliases, joins, flags for competing meanings and words that can override a default. The system retrieves five entries and checks the leading one. It can request clarification when a choice remains unresolved. A model predicts a structured intent, then a compiler adds prescribed filters and validates the SQL.",
+    "evaluation": "The study covers two modules of one enterprise resource planning database with 68 tables, 1,078 columns and 49 approved vocabulary entries. A 50-question test compares a hosted model with two checkpoints of a locally trained 3B model.",
+    "findings": "The reported table selection rate was 92% and the revision-filter accuracy was 98% for the hosted model and both local checkpoints. The worked example selects an order’s current resource over its originally planned resource before generating SQL.",
+    "limitations": "The test covers the same modules used for training. The evaluation provides no rate for detecting ambiguity, requesting useful clarification or returning the correct result. The later training run continues from the earlier checkpoint.",
+    "relevance": "The system illustrates two decisions that can be confused in evaluation. An organization can require a filter for the active revision even when the user still needs to specify which resource the question concerns.",
+    "claims": [
+      {
+        "claim": "Can the worked example establish that the fallback resolved the ambiguity?",
+        "evidence": "Figure 6 includes “current” among the override signals. The example question contains that word, yet Section 4.3 and Figure 8 report no literal match and describe a fallback based on keyword overlap.",
+        "locator": "Figures 6 and 8, Sections 3.4 and 4.3",
+        "disposition": "The selected resource is clear. The description leaves the exact decision path uncertain."
+      },
+      {
+        "claim": "What does the 98% result measure?",
+        "evidence": "Table 7 separates the revision filter from all default filters. It gives the local checkpoints 98% for the revision filter and 96% for default filters. It also reports that the pipeline returned SQL for every test question.",
+        "locator": "Section 4.4, Table 7 and Section 5.2",
+        "disposition": "The score applies to one rule. The table cannot establish that the system knew when to ask a follow-up or that the returned SQL satisfied the user."
+      },
+      {
+        "claim": "Are the two reported runs independent replications?",
+        "evidence": "The training account says Run 3 starts from the best checkpoint of Run 2 and uses additional examples. Both are evaluated on the same 50 questions.",
+        "locator": "Sections 4.4 and 4.7, Table 7",
+        "disposition": "The repeated table and filter scores describe two related checkpoints. They provide limited evidence about variability across independent training runs."
+      }
+    ]
+  },
+  {
     "paper_id": "evaluation-challenges",
     "status": "full-text-reviewed",
     "reviewed_on": "2026-11-09",
@@ -2382,6 +2529,41 @@
       {
         "label": "First author’s publication listing",
         "url": "https://yuan-tian.com/"
+      }
+    ]
+  },
+  {
+    "paper_id": "keel",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-19",
+    "source_url": "https://arxiv.org/pdf/2612.27703v1",
+    "version": "arXiv:2612.27703v1, 15 December 2026, 11 PDF pages.",
+    "coverage": "Read the architecture, failure taxonomy, evaluation design, all six tables, Figure 1, follow-up prompt repair, qualitative deployment account and limitations.",
+    "unread": [],
+    "problem": "How can a small database assistant tell whether a source actually covers the requested facts, and what happens if a user asks for detail beyond that coverage?",
+    "method": "Keel maps requests to a fixed set of typed intents. Software grounds entities and dates, compiles queries and checks source-specific coverage. If a store lacks invoice-level records for a date, the tool can report that gap explicitly. A final verifier checks the answer against the tool result.",
+    "evaluation": "Five quantized models from 0.8B to 4B were tested on a synthetic DuckDB retail warehouse. The 118 questions include 20 invoice tasks mixing answerable and unsupported requests. Six cumulative configurations produced 3,540 scored outcomes. The last configuration applied a verifier to existing traces.",
+    "findings": "For Llama 3.2 1B, adding coverage checks reduced the rate of incorrect assertions from 14.4% to 0.8%, while reported over-abstention rose from 10.2% to 34.7%. Applying the verifier raised accuracy from 64.4% to 82.2%, with incorrect assertions back up to 7.6%.",
+    "limitations": "The model selects from intents designed with knowledge of the question types. The synthetic questions follow regular templates. The deployment account is qualitative and the study holds the call budget fixed across conditions. A follow-up prompt change was tested only on the ranking questions.",
+    "relevance": "The coverage of a source and the correctness of the selected intent require separate checks. A verifier can restore a value that the model withheld, even when that value answers a different question.",
+    "claims": [
+      {
+        "claim": "Does a reduction in wrong assertions imply more useful answers?",
+        "evidence": "With coverage checks, the 1B Llama model withheld more valid answers. The verifier then recovered answers while increasing incorrect assertions. Across the five models the coverage subset scored 84%, 82% and 79% in H3, H4 and H5.",
+        "locator": "Sections 6–7, Tables 3–5 and the abstention analysis",
+        "disposition": "Read the error and abstention rates together. The coverage subset combines supported and unsupported questions, so its accuracy cannot be read as refusal recall."
+      },
+      {
+        "claim": "How independent are the final evaluation conditions?",
+        "evidence": "H5 applies a deterministic verifier to H4 output. The study did not vary the budget-control layer separately. After a prompt fix researchers repeated the twelve ranking questions only.",
+        "locator": "Section 6, Section 7 follow-up and Section 9",
+        "disposition": "The 3,540 scores include replayed decisions. The follow-up cannot establish a revised overall score for all 118 questions."
+      },
+      {
+        "claim": "Does the verifier always reduce incorrect assertions?",
+        "evidence": "Table 4 reports increases from 0.8% to 7.6% for Llama 1B and from 13.6% to 16.9% for Llama 3B between H4 and H5. For Qwen 4B the rate falls from 6.8% to 5.9%, despite the broader wording about the two larger models.",
+        "locator": "Section 7 and Table 4",
+        "disposition": "The direction varies by model. Use the model-specific table entries when comparing error rates."
       }
     ]
   },

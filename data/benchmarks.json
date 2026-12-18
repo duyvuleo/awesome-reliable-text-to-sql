@@ -2959,5 +2959,45 @@
       }
     ],
     "checked_on": "2026-12-16"
+  },
+  {
+    "resource_id": "keel-retail-design",
+    "label": "Keel retail coverage tasks",
+    "relevance": "direct",
+    "ambiguity": {
+      "status": "not_targeted",
+      "detail": "Store aliases and relative dates test how the system grounds a single intended request. The study does not score alternative interpretations."
+    },
+    "unanswerability": {
+      "status": "yes",
+      "detail": "Invoice records cover one country and an eleven-day window. The coverage group includes both supported and unsupported requests. It contains 20 questions in total."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "An explicit abstention is required when the requested information falls outside coverage."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "Each evaluation question has a fixed target. Internal query execution and repair receive no further user input."
+    },
+    "domain": "Synthetic retail data in DuckDB covering sales, inventory, invoices and campaign results with different refresh dates.",
+    "evaluation": "Answer accuracy, incorrect assertions, over-abstention and latency. Pooled accuracy for the invoice group includes answerable requests, so it cannot measure refusal recall alone.",
+    "data_access": "release_unverified",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/pdf/2612.27703v1",
+        "locator": "Sections 3–4, 6–7 and 9, Tables 2–6",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation",
+          "data_access"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-19"
   }
 ]

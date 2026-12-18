@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-18",
-  "updated": "2026-12-18",
+  "checked": "2026-12-19",
+  "updated": "2026-12-19",
   "repository": "https://github.com/duyvuleo/awesome-reliable-text-to-sql",
   "counts": {
-    "paper": 168,
-    "system": 37,
+    "paper": 172,
+    "system": 38,
     "tool": 40,
-    "benchmark": 58
+    "benchmark": 59
   },
   "categories": {
     "ambiguity": "Ambiguity and multiple interpretations",
@@ -100,6 +100,33 @@
         "benchmark",
         "paper",
         "tool"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
+      "id": "erp-vocabulary",
+      "name": "AI-Powered Text-to-SQL System for Large Databases",
+      "date": "2026",
+      "year": 2026,
+      "kind": "paper",
+      "summary": "An enterprise system records competing meanings in a reviewed vocabulary, such as an order’s current versus originally planned resource. It uses wording and defaults to choose an interpretation and includes a clarification step for unresolved cases. Its 50-question evaluation checks tables and filters. How often the system asks appropriately remains open.",
+      "entry_ids": [
+        "erp-vocabulary"
+      ],
+      "themes": [
+        "ambiguity",
+        "business-semantics",
+        "clarification",
+        "enterprise",
+        "schema-linking"
+      ],
+      "categories": [
+        "context"
+      ],
+      "kinds": [
+        "paper"
       ],
       "years": [
         2026
@@ -320,6 +347,34 @@
       "kinds": [
         "paper",
         "tool"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
+      "id": "bap-sql",
+      "name": "BAP-SQL: Budget-Aware Planning for Agentic Text-to-SQL",
+      "date": "2026",
+      "year": 2026,
+      "kind": "paper",
+      "summary": "An agent estimates how much evidence a query will return, then can rewrite it, run it or abstain. Under the two tightest budgets the general 4B model answered more questions correctly than its supervised counterpart while using fewer tokens. Pooled database work rose slightly. The study tests resource limits on answerable tasks and gives no separate score for detecting missing information.",
+      "entry_ids": [
+        "bap-sql"
+      ],
+      "themes": [
+        "abstention",
+        "agent",
+        "evaluation",
+        "query-planning",
+        "query-rewriting",
+        "reinforcement-learning"
+      ],
+      "categories": [
+        "context"
+      ],
+      "kinds": [
+        "paper"
       ],
       "years": [
         2026
@@ -1172,6 +1227,34 @@
         "context"
       ],
       "kinds": [
+        "paper"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
+      "id": "keel",
+      "name": "Harness engineering as a capacity substitute for small language models on commodity hardware",
+      "date": "2026",
+      "year": 2026,
+      "kind": "paper",
+      "summary": "Keel checks whether a data source covers the requested entity, date and level of detail before running a query. In a synthetic retail study, a small model also refused requests it could answer. Checking the final answer against tool output recovered some answers, but a tool can still return a valid value for the wrong intent.",
+      "entry_ids": [
+        "keel",
+        "keel-retail-design"
+      ],
+      "themes": [
+        "abstention",
+        "context",
+        "unanswerability",
+        "verification"
+      ],
+      "categories": [
+        "answerability"
+      ],
+      "kinds": [
+        "benchmark",
         "paper"
       ],
       "years": [
@@ -2853,6 +2936,36 @@
       "kinds": [
         "paper",
         "tool"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
+      "id": "bif-sif",
+      "name": "User-Intent Alignment in Text-to-SQL: Comparing Business-Intent and SQL-Realisation Clarification",
+      "date": "2026",
+      "year": 2026,
+      "kind": "paper",
+      "summary": "Compares asking what a user means, asking how the database represents it, and asking both. On 1,534 BIRD development questions, the combined approach succeeded on 150 that both individual approaches missed and failed on 57 that both solved. The simulated user could consult reference SQL, and the combined approach used more model calls.",
+      "entry_ids": [
+        "bif-sif",
+        "bif-sif-system"
+      ],
+      "themes": [
+        "ambiguity",
+        "business-semantics",
+        "clarification",
+        "schema-linking",
+        "simulation",
+        "underspecification"
+      ],
+      "categories": [
+        "interaction"
+      ],
+      "kinds": [
+        "paper",
+        "system"
       ],
       "years": [
         2026
@@ -15081,6 +15194,256 @@
       "work_id": "duoquest"
     },
     {
+      "id": "bif-sif",
+      "name": "User-Intent Alignment in Text-to-SQL: Comparing Business-Intent and SQL-Realisation Clarification",
+      "kind": "paper",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Publication year",
+      "summary": "Compares asking what a user means, asking how the database represents it, and asking both. On 1,534 BIRD development questions, the combined approach succeeded on 150 that both individual approaches missed and failed on 57 that both solved. The simulated user could consult reference SQL, and the combined approach used more model calls.",
+      "tags": [
+        "ambiguity",
+        "underspecification",
+        "clarification",
+        "business-semantics",
+        "schema-linking",
+        "simulation"
+      ],
+      "categories": [
+        "interaction"
+      ],
+      "evidence": "arXiv preprint, v1",
+      "status": "The paper links a public repository containing three implementations, an evaluator and paired results. Its README and the paper differ on the use of BIRD evidence. The published outcome counts were checked from the CSV files without rerunning the models or SQL.",
+      "sources": [
+        "https://arxiv.org/abs/2612.27249",
+        "https://arxiv.org/pdf/2612.27249v1",
+        "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/README.md",
+        "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/03_Evaluation/evaluation_results/official_bird_ex_paired_wide.csv",
+        "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/04_Statistical_Analysis/analysis_results/overall_summary.csv"
+      ],
+      "checked": "2026-12-19",
+      "added_on": "2026-12-19",
+      "url": "https://arxiv.org/abs/2612.27249",
+      "code_links": [
+        "https://github.com/HeeyongEun1982/UIAinText2SQL"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#bif-sif",
+      "original": {
+        "id": "bif-sif",
+        "title": "User-Intent Alignment in Text-to-SQL: Comparing Business-Intent and SQL-Realisation Clarification",
+        "year": 2026,
+        "publication_status": "arXiv preprint, v1",
+        "primary_url": "https://arxiv.org/abs/2612.27249",
+        "code_url": "https://github.com/HeeyongEun1982/UIAinText2SQL",
+        "dataset_url": null,
+        "category": "interaction",
+        "topics": [
+          "ambiguity",
+          "underspecification",
+          "clarification",
+          "business-semantics",
+          "schema-linking",
+          "simulation"
+        ],
+        "scope": "core",
+        "summary": "Compares asking what a user means, asking how the database represents it, and asking both. On 1,534 BIRD development questions, the combined approach succeeded on 150 that both individual approaches missed and failed on 57 that both solved. The simulated user could consult reference SQL, and the combined approach used more model calls.",
+        "evidence": [
+          "https://arxiv.org/abs/2612.27249",
+          "https://arxiv.org/pdf/2612.27249v1",
+          "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/README.md",
+          "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/03_Evaluation/evaluation_results/official_bird_ex_paired_wide.csv",
+          "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/04_Statistical_Analysis/analysis_results/overall_summary.csv"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/bif-sif.md",
+        "artifact_status": "The paper links a public repository containing three implementations, an evaluator and paired results. Its README and the paper differ on the use of BIRD evidence. The published outcome counts were checked from the CSV files without rerunning the models or SQL.",
+        "added_on": "2026-12-19",
+        "checked_on": "2026-12-19"
+      },
+      "work_id": "bif-sif"
+    },
+    {
+      "id": "keel",
+      "name": "Harness engineering as a capacity substitute for small language models on commodity hardware",
+      "kind": "paper",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Publication year",
+      "summary": "Keel checks whether a data source covers the requested entity, date and level of detail before running a query. In a synthetic retail study, a small model also refused requests it could answer. Checking the final answer against tool output recovered some answers, but a tool can still return a valid value for the wrong intent.",
+      "tags": [
+        "unanswerability",
+        "abstention",
+        "verification",
+        "context",
+        "benchmark"
+      ],
+      "categories": [
+        "answerability"
+      ],
+      "evidence": "arXiv preprint, v1",
+      "status": "The paper describes a synthetic DuckDB warehouse and 118 evaluation questions. A public download of the generator, questions, traces or Keel implementation was not verified.",
+      "sources": [
+        "https://arxiv.org/abs/2612.27703",
+        "https://arxiv.org/pdf/2612.27703v1"
+      ],
+      "checked": "2026-12-19",
+      "added_on": "2026-12-19",
+      "url": "https://arxiv.org/abs/2612.27703",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#keel",
+      "original": {
+        "id": "keel",
+        "title": "Harness engineering as a capacity substitute for small language models on commodity hardware",
+        "year": 2026,
+        "publication_status": "arXiv preprint, v1",
+        "primary_url": "https://arxiv.org/abs/2612.27703",
+        "code_url": null,
+        "dataset_url": null,
+        "category": "answerability",
+        "topics": [
+          "unanswerability",
+          "abstention",
+          "verification",
+          "context",
+          "benchmark"
+        ],
+        "scope": "core",
+        "summary": "Keel checks whether a data source covers the requested entity, date and level of detail before running a query. In a synthetic retail study, a small model also refused requests it could answer. Checking the final answer against tool output recovered some answers, but a tool can still return a valid value for the wrong intent.",
+        "evidence": [
+          "https://arxiv.org/abs/2612.27703",
+          "https://arxiv.org/pdf/2612.27703v1"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/keel.md",
+        "artifact_status": "The paper describes a synthetic DuckDB warehouse and 118 evaluation questions. A public download of the generator, questions, traces or Keel implementation was not verified.",
+        "added_on": "2026-12-19",
+        "checked_on": "2026-12-19"
+      },
+      "work_id": "keel"
+    },
+    {
+      "id": "bap-sql",
+      "name": "BAP-SQL: Budget-Aware Planning for Agentic Text-to-SQL",
+      "kind": "paper",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Publication year",
+      "summary": "An agent estimates how much evidence a query will return, then can rewrite it, run it or abstain. Under the two tightest budgets the general 4B model answered more questions correctly than its supervised counterpart while using fewer tokens. Pooled database work rose slightly. The study tests resource limits on answerable tasks and gives no separate score for detecting missing information.",
+      "tags": [
+        "agent",
+        "query-planning",
+        "query-rewriting",
+        "reinforcement-learning",
+        "abstention",
+        "evaluation"
+      ],
+      "categories": [
+        "context"
+      ],
+      "evidence": "arXiv v2, authors report acceptance at AAAI 2027",
+      "status": "The paper describes an execution environment and training procedure. A public release of the authors’ implementation, trained adapters or evaluation traces was not verified.",
+      "sources": [
+        "https://arxiv.org/abs/2608.02876",
+        "https://arxiv.org/pdf/2608.02876v2",
+        "https://arxiv.org/abs/2608.02876v1"
+      ],
+      "checked": "2026-12-19",
+      "added_on": "2026-12-19",
+      "url": "https://arxiv.org/abs/2608.02876",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#bap-sql",
+      "original": {
+        "id": "bap-sql",
+        "title": "BAP-SQL: Budget-Aware Planning for Agentic Text-to-SQL",
+        "year": 2026,
+        "publication_status": "arXiv v2, authors report acceptance at AAAI 2027",
+        "primary_url": "https://arxiv.org/abs/2608.02876",
+        "code_url": null,
+        "dataset_url": null,
+        "category": "context",
+        "topics": [
+          "agent",
+          "query-planning",
+          "query-rewriting",
+          "reinforcement-learning",
+          "abstention",
+          "evaluation"
+        ],
+        "scope": "adjacent",
+        "summary": "An agent estimates how much evidence a query will return, then can rewrite it, run it or abstain. Under the two tightest budgets the general 4B model answered more questions correctly than its supervised counterpart while using fewer tokens. Pooled database work rose slightly. The study tests resource limits on answerable tasks and gives no separate score for detecting missing information.",
+        "evidence": [
+          "https://arxiv.org/abs/2608.02876",
+          "https://arxiv.org/pdf/2608.02876v2",
+          "https://arxiv.org/abs/2608.02876v1"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/bap-sql.md",
+        "artifact_status": "The paper describes an execution environment and training procedure. A public release of the authors’ implementation, trained adapters or evaluation traces was not verified.",
+        "added_on": "2026-12-19",
+        "checked_on": "2026-12-19"
+      },
+      "work_id": "bap-sql"
+    },
+    {
+      "id": "erp-vocabulary",
+      "name": "AI-Powered Text-to-SQL System for Large Databases",
+      "kind": "paper",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Publication year",
+      "summary": "An enterprise system records competing meanings in a reviewed vocabulary, such as an order’s current versus originally planned resource. It uses wording and defaults to choose an interpretation and includes a clarification step for unresolved cases. Its 50-question evaluation checks tables and filters. How often the system asks appropriately remains open.",
+      "tags": [
+        "ambiguity",
+        "business-semantics",
+        "schema-linking",
+        "clarification",
+        "enterprise"
+      ],
+      "categories": [
+        "context"
+      ],
+      "evidence": "arXiv preprint, v1",
+      "status": "The paper uses generalized identifiers for a single enterprise schema. A public implementation, checkpoint and evaluation set were not verified.",
+      "sources": [
+        "https://arxiv.org/abs/2612.28376",
+        "https://arxiv.org/pdf/2612.28376v1"
+      ],
+      "checked": "2026-12-19",
+      "added_on": "2026-12-19",
+      "url": "https://arxiv.org/abs/2612.28376",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#erp-vocabulary",
+      "original": {
+        "id": "erp-vocabulary",
+        "title": "AI-Powered Text-to-SQL System for Large Databases",
+        "year": 2026,
+        "publication_status": "arXiv preprint, v1",
+        "primary_url": "https://arxiv.org/abs/2612.28376",
+        "code_url": null,
+        "dataset_url": null,
+        "category": "context",
+        "topics": [
+          "ambiguity",
+          "business-semantics",
+          "schema-linking",
+          "clarification",
+          "enterprise"
+        ],
+        "scope": "adjacent",
+        "summary": "An enterprise system records competing meanings in a reviewed vocabulary, such as an order’s current versus originally planned resource. It uses wording and defaults to choose an interpretation and includes a clarification step for unresolved cases. Its 50-question evaluation checks tables and filters. How often the system asks appropriately remains open.",
+        "evidence": [
+          "https://arxiv.org/abs/2612.28376",
+          "https://arxiv.org/pdf/2612.28376v1"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/erp-vocabulary.md",
+        "artifact_status": "The paper uses generalized identifiers for a single enterprise schema. A public implementation, checkpoint and evaluation set were not verified.",
+        "added_on": "2026-12-19",
+        "checked_on": "2026-12-19"
+      },
+      "work_id": "erp-vocabulary"
+    },
+    {
       "id": "clarity-pipeline",
       "name": "CLARITY generation pipeline",
       "kind": "system",
@@ -22102,38 +22465,149 @@
         "checked_on": "2026-12-18"
       },
       "work_id": "duoquest"
+    },
+    {
+      "id": "bif-sif-system",
+      "name": "BIF-SIF clarification pipeline",
+      "kind": "system",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "Asks about the user’s business goal and how to express it against a database. The package also contains the two single-stage systems, an evaluator and paired outcomes for BIRD development questions.",
+      "tags": [
+        "ambiguity",
+        "business-semantics",
+        "clarification",
+        "schema-linking",
+        "simulation",
+        "underspecification"
+      ],
+      "categories": [
+        "interaction"
+      ],
+      "evidence": "resource",
+      "status": "The public repository contains source, log archives and evaluation tables. The three outcome columns were tallied across 1,534 distinct question IDs. Model calls and SQL execution were not repeated.",
+      "sources": [
+        "https://github.com/HeeyongEun1982/UIAinText2SQL/tree/94067159d552424017715a95da81c8bbe4373876",
+        "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/README.md",
+        "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/01_Implementation/BIF/intent_sql_agent/src/intent_sql_agent/services/benchmark_semantic_e2.py",
+        "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/03_Evaluation/evaluation_source/recompute_bird_official_ex.py",
+        "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/03_Evaluation/evaluation_results/official_bird_ex_paired_wide.csv",
+        "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/04_Statistical_Analysis/analysis_results/overall_summary.csv",
+        "https://arxiv.org/pdf/2612.27249v1"
+      ],
+      "checked": "2026-12-19",
+      "added_on": null,
+      "url": "https://github.com/HeeyongEun1982/UIAinText2SQL",
+      "code_links": [
+        "https://github.com/HeeyongEun1982/UIAinText2SQL"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#bif-sif-system",
+      "original": {
+        "id": "bif-sif-system",
+        "name": "BIF-SIF clarification pipeline",
+        "kind": "system",
+        "paper_ids": [
+          "bif-sif"
+        ],
+        "url": "https://github.com/HeeyongEun1982/UIAinText2SQL",
+        "description": "Asks about the user’s business goal and how to express it against a database. The package also contains the two single-stage systems, an evaluator and paired outcomes for BIRD development questions.",
+        "protocol": "The simulated respondent can consult reference SQL. Published results compare three different prompts and interaction procedures with different model-call counts. The paper and README differ on the use of question-specific evidence.",
+        "availability": "The public repository contains source, log archives and evaluation tables. The three outcome columns were tallied across 1,534 distinct question IDs. Model calls and SQL execution were not repeated.",
+        "license_note": "A license for this implementation and its logs was not verified.",
+        "evidence": [
+          "https://github.com/HeeyongEun1982/UIAinText2SQL/tree/94067159d552424017715a95da81c8bbe4373876",
+          "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/README.md",
+          "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/01_Implementation/BIF/intent_sql_agent/src/intent_sql_agent/services/benchmark_semantic_e2.py",
+          "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/03_Evaluation/evaluation_source/recompute_bird_official_ex.py",
+          "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/03_Evaluation/evaluation_results/official_bird_ex_paired_wide.csv",
+          "https://github.com/HeeyongEun1982/UIAinText2SQL/blob/94067159d552424017715a95da81c8bbe4373876/04_Statistical_Analysis/analysis_results/overall_summary.csv",
+          "https://arxiv.org/pdf/2612.27249v1"
+        ],
+        "checked_on": "2026-12-19"
+      },
+      "work_id": "bif-sif"
+    },
+    {
+      "id": "keel-retail-design",
+      "name": "Keel synthetic retail tasks (paper-described benchmark)",
+      "kind": "benchmark",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "A synthetic retail warehouse supports 118 questions in seven groups. The 20 coverage questions mix valid invoice lookups with requests outside the available stores or dates.",
+      "tags": [
+        "abstention",
+        "benchmark",
+        "context",
+        "unanswerability",
+        "verification"
+      ],
+      "categories": [
+        "answerability"
+      ],
+      "evidence": "resource",
+      "status": "The paper describes the warehouse, question types and scoring rules. A public download of the generator, questions and reference answers was not verified.",
+      "sources": [
+        "https://arxiv.org/abs/2612.27703",
+        "https://arxiv.org/pdf/2612.27703v1"
+      ],
+      "checked": "2026-12-19",
+      "added_on": null,
+      "url": "https://arxiv.org/abs/2612.27703",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#keel-retail-design",
+      "original": {
+        "id": "keel-retail-design",
+        "name": "Keel synthetic retail tasks (paper-described benchmark)",
+        "kind": "dataset",
+        "paper_ids": [
+          "keel"
+        ],
+        "url": "https://arxiv.org/abs/2612.27703",
+        "description": "A synthetic retail warehouse supports 118 questions in seven groups. The 20 coverage questions mix valid invoice lookups with requests outside the available stores or dates.",
+        "protocol": "The system should withhold an answer when the requested detail falls outside source coverage. Scoring distinguishes an incorrect assertion from withholding an answer that the data support.",
+        "availability": "The paper describes the warehouse, question types and scoring rules. A public download of the generator, questions and reference answers was not verified.",
+        "license_note": "Terms for reuse of the synthetic tasks were not verified.",
+        "evidence": [
+          "https://arxiv.org/abs/2612.27703",
+          "https://arxiv.org/pdf/2612.27703v1"
+        ],
+        "checked_on": "2026-12-19"
+      },
+      "work_id": "keel"
     }
   ],
   "themes": [
     {
       "id": "evaluation",
       "label": "Evaluation",
-      "count": 75
+      "count": 76
     },
     {
       "id": "ambiguity",
       "label": "Ambiguity",
-      "count": 62
+      "count": 64
     },
     {
       "id": "verification",
       "label": "Verification",
-      "count": 48
+      "count": 49
     },
     {
       "id": "clarification",
       "label": "Clarification",
-      "count": 43
+      "count": 45
     },
     {
       "id": "unanswerability",
       "label": "Unanswerability",
-      "count": 34
+      "count": 35
     },
     {
       "id": "abstention",
       "label": "Abstention",
-      "count": 32
+      "count": 34
     },
     {
       "id": "uncertainty",
@@ -22146,19 +22620,19 @@
       "count": 18
     },
     {
+      "id": "schema-linking",
+      "label": "Schema linking",
+      "count": 18
+    },
+    {
       "id": "benchmark-quality",
       "label": "Benchmark quality",
       "count": 16
     },
     {
-      "id": "schema-linking",
-      "label": "Schema linking",
-      "count": 16
-    },
-    {
       "id": "context",
       "label": "Context",
-      "count": 15
+      "count": 16
     },
     {
       "id": "human-in-the-loop",
@@ -22178,6 +22652,11 @@
     {
       "id": "underspecification",
       "label": "Underspecification",
+      "count": 11
+    },
+    {
+      "id": "reinforcement-learning",
+      "label": "Reinforcement learning",
       "count": 10
     },
     {
@@ -22191,9 +22670,9 @@
       "count": 9
     },
     {
-      "id": "reinforcement-learning",
-      "label": "Reinforcement learning",
-      "count": 9
+      "id": "agent",
+      "label": "Agent",
+      "count": 8
     },
     {
       "id": "answerability",
@@ -22204,11 +22683,6 @@
       "id": "interpretation-coverage",
       "label": "Interpretation coverage",
       "count": 8
-    },
-    {
-      "id": "agent",
-      "label": "Agent",
-      "count": 7
     },
     {
       "id": "calibration",
@@ -22231,6 +22705,11 @@
       "count": 6
     },
     {
+      "id": "business-semantics",
+      "label": "Business semantics",
+      "count": 6
+    },
+    {
       "id": "conversation",
       "label": "Conversation",
       "count": 6
@@ -22249,11 +22728,6 @@
       "id": "constraints",
       "label": "Constraints",
       "count": 5
-    },
-    {
-      "id": "business-semantics",
-      "label": "Business semantics",
-      "count": 4
     },
     {
       "id": "database-state",
@@ -22278,6 +22752,16 @@
     {
       "id": "natural-language-feedback",
       "label": "Natural language feedback",
+      "count": 4
+    },
+    {
+      "id": "query-planning",
+      "label": "Query planning",
+      "count": 4
+    },
+    {
+      "id": "query-rewriting",
+      "label": "Query rewriting",
       "count": 4
     },
     {
@@ -22311,18 +22795,13 @@
       "count": 3
     },
     {
-      "id": "query-planning",
-      "label": "Query planning",
-      "count": 3
-    },
-    {
-      "id": "query-rewriting",
-      "label": "Query rewriting",
-      "count": 3
-    },
-    {
       "id": "routing",
       "label": "Routing",
+      "count": 3
+    },
+    {
+      "id": "simulation",
+      "label": "Simulation",
       "count": 3
     },
     {
@@ -22351,6 +22830,11 @@
       "count": 2
     },
     {
+      "id": "enterprise",
+      "label": "Enterprise",
+      "count": 2
+    },
+    {
       "id": "execution-probing",
       "label": "Execution probing",
       "count": 2
@@ -22363,11 +22847,6 @@
     {
       "id": "multilingual",
       "label": "Multilingual",
-      "count": 2
-    },
-    {
-      "id": "simulation",
-      "label": "Simulation",
       "count": 2
     },
     {
@@ -22423,11 +22902,6 @@
     {
       "id": "documentation",
       "label": "Documentation",
-      "count": 1
-    },
-    {
-      "id": "enterprise",
-      "label": "Enterprise",
       "count": 1
     },
     {
@@ -25550,6 +26024,46 @@
         }
       ],
       "checked_on": "2026-12-16"
+    },
+    {
+      "resource_id": "keel-retail-design",
+      "label": "Keel retail coverage tasks",
+      "relevance": "direct",
+      "ambiguity": {
+        "status": "not_targeted",
+        "detail": "Store aliases and relative dates test how the system grounds a single intended request. The study does not score alternative interpretations."
+      },
+      "unanswerability": {
+        "status": "yes",
+        "detail": "Invoice records cover one country and an eleven-day window. The coverage group includes both supported and unsupported requests. It contains 20 questions in total."
+      },
+      "clarification": {
+        "mode": "not_targeted",
+        "detail": "An explicit abstention is required when the requested information falls outside coverage."
+      },
+      "interaction": {
+        "mode": "static",
+        "detail": "Each evaluation question has a fixed target. Internal query execution and repair receive no further user input."
+      },
+      "domain": "Synthetic retail data in DuckDB covering sales, inventory, invoices and campaign results with different refresh dates.",
+      "evaluation": "Answer accuracy, incorrect assertions, over-abstention and latency. Pooled accuracy for the invoice group includes answerable requests, so it cannot measure refusal recall alone.",
+      "data_access": "release_unverified",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/pdf/2612.27703v1",
+          "locator": "Sections 3–4, 6–7 and 9, Tables 2–6",
+          "supports": [
+            "ambiguity",
+            "unanswerability",
+            "clarification",
+            "interaction",
+            "domain",
+            "evaluation",
+            "data_access"
+          ]
+        }
+      ],
+      "checked_on": "2026-12-19"
     }
   ]
 }

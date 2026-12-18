@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-19
+
+- Added [BIF-SIF](papers/notes/bif-sif.md) and its public implementation. The two-stage system answered 150 BIRD questions that both individual stages missed and failed on 57 that both solved. The note checks the published scores and documents the extra model calls and simulated feedback.
+- Added [Keel](papers/notes/keel.md) and its synthetic retail benchmark design, [BAP-SQL](papers/notes/bap-sql.md) on execution budgets and [an enterprise study](papers/notes/erp-vocabulary.md) on business vocabulary defaults. The collection now covers 172 papers, 78 systems and tools and 59 benchmark entries.
+
 ## 2026-12-18
 
 - Added [Duoquest](papers/notes/duoquest.md) and its public implementation. The reading note compares clarification with user-supplied result examples against simulations that draw examples from the reference SQL. See the [search record](docs/search-log/2026-12-18.md).
