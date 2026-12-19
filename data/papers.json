@@ -2597,11 +2597,13 @@
     "evidence": [
       "https://aclanthology.org/2020.acl-main.187/",
       "https://aclanthology.org/2020.acl-main.187.pdf",
-      "https://github.com/MSR-LIT/Splash"
+      "https://github.com/MSR-LIT/Splash",
+      "https://github.com/MSR-LIT/Splash/blob/ce6f552b426f973a313d71604fdc06eb23f98069/README.md",
+      "https://github.com/MSR-LIT/Splash/tree/ce6f552b426f973a313d71604fdc06eb23f98069/data"
     ],
-    "artifact_status": "Official repository lists train, dev, test and EditSQL feedback JSON files and declares CC BY-SA 4.0. It is a dataset release, not a verified release of the baseline models. Data were not downloaded or executed.",
+    "artifact_status": "The public release has 7,481 training, 871 development and 962 test feedback records, plus 179 EditSQL examples. The three main splits use disjoint database IDs. The README specifies CC BY-SA 4.0 for SPLASH. The baseline models were not run.",
     "source_depth": "full-text-reviewed",
-    "checked_on": "2026-11-09",
+    "checked_on": "2026-12-20",
     "added_on": "2026-11-09",
     "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/splash.md"
   },
@@ -4921,5 +4923,102 @@
     "artifact_status": "The paper uses generalized identifiers for a single enterprise schema. A public implementation, checkpoint and evaluation set were not verified.",
     "added_on": "2026-12-19",
     "checked_on": "2026-12-19"
+  },
+  {
+    "id": "scholar-feedback",
+    "title": "Learning a Neural Semantic Parser from User Feedback",
+    "year": 2017,
+    "publication_status": "ACL 2017",
+    "primary_url": "https://aclanthology.org/P17-1089/",
+    "code_url": "https://github.com/sriniiyer/nl2sql",
+    "dataset_url": "https://github.com/sriniiyer/nl2sql/tree/652edf4814dce2cddf1661e05a18602161c65e8f/data/scholar",
+    "category": "interaction",
+    "topics": [
+      "human-in-the-loop",
+      "error-correction",
+      "interactive-system",
+      "answerability"
+    ],
+    "scope": "adjacent",
+    "summary": "Users of an academic search system could flag an incomplete result even when the SQL looked right. The training loop accepted those queries alongside results marked correct. In the final round users accepted 6.3% of incorrect queries, illustrating how unreliable feedback can enter the next training set.",
+    "evidence": [
+      "https://aclanthology.org/P17-1089/",
+      "https://aclanthology.org/P17-1089.pdf",
+      "https://arxiv.org/abs/1704.08760",
+      "https://github.com/sriniiyer/nl2sql/blob/652edf4814dce2cddf1661e05a18602161c65e8f/README.md",
+      "https://sriniiyer.github.io/",
+      "https://github.com/sriniiyer/nl2sql/blob/652edf4814dce2cddf1661e05a18602161c65e8f/Supplementary%20Materials.pdf",
+      "https://github.com/sriniiyer/nl2sql/tree/652edf4814dce2cddf1661e05a18602161c65e8f/data/scholar"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/scholar-feedback.md",
+    "artifact_status": "The author repository includes the study interface screenshots, simulation scripts and SCHOLAR question and SQL files. The three released splits contain 817 paired lines in total. Section 6.3 describes 816 examples. The separate database download and the original live feedback logs were not verified.",
+    "added_on": "2026-12-20",
+    "checked_on": "2026-12-20"
+  },
+  {
+    "id": "misp-neil",
+    "title": "An Imitation Game for Learning Semantic Parsers from User Interaction",
+    "year": 2020,
+    "publication_status": "EMNLP 2020",
+    "primary_url": "https://aclanthology.org/2020.emnlp-main.559/",
+    "code_url": "https://github.com/sunlab-osu/MISP",
+    "dataset_url": null,
+    "category": "interaction",
+    "topics": [
+      "clarification",
+      "interactive-system",
+      "uncertainty",
+      "simulation",
+      "semantic-parsing"
+    ],
+    "scope": "core",
+    "summary": "MISP-NEIL asks for help with low-confidence SQL decisions and retrains on corrections and its own confident choices. Starting with 10% of WikiSQL training data, it reached 77.6% exact match versus 79.4% with full expert supervision. The simulator used reference SQL, and the gap widened on Spider.",
+    "evidence": [
+      "https://aclanthology.org/2020.emnlp-main.559/",
+      "https://aclanthology.org/2020.emnlp-main.559.pdf",
+      "https://arxiv.org/abs/2005.00689",
+      "https://github.com/sunlab-osu/MISP/blob/7870566ab6b9e121d648478968367bc79c12f7ef/README.md",
+      "https://github.com/sunlab-osu/MISP/blob/7870566ab6b9e121d648478968367bc79c12f7ef/scripts/sqlova/misp_neil.sh",
+      "https://github.com/sunlab-osu/MISP/blob/7870566ab6b9e121d648478968367bc79c12f7ef/scripts/editsql/misp_neil.sh",
+      "https://github.com/sunlab-osu/MISP/blob/7870566ab6b9e121d648478968367bc79c12f7ef/interaction_editsql.py"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/misp-neil.md",
+    "artifact_status": "The MISP repository documents the 2020 online learning experiments on its multi-choice branch. Its SQLova and EditSQL scripts set different confidence thresholds. The earlier binary-choice parser has a separate 2019 paper.",
+    "added_on": "2026-12-20",
+    "checked_on": "2026-12-20"
+  },
+  {
+    "id": "simulated-sql-feedback",
+    "title": "Learning to Simulate Natural Language Feedback for Interactive Semantic Parsing",
+    "year": 2023,
+    "publication_status": "ACL 2023",
+    "primary_url": "https://aclanthology.org/2023.acl-long.177/",
+    "code_url": "https://github.com/hyan5/Learning_to_Simulate_NL_Feedback",
+    "dataset_url": "https://github.com/hyan5/Learning_to_Simulate_NL_Feedback/tree/1a39664b3b4346197b6df62215c43c7a719f9316/data/splash/split",
+    "category": "interaction",
+    "topics": [
+      "natural-language-feedback",
+      "error-correction",
+      "simulation",
+      "evaluation"
+    ],
+    "scope": "adjacent",
+    "summary": "The simulator turns edits between a predicted query and reference SQL into a natural-language correction. Adding simulated training feedback raised correction accuracy on EditSQL errors from 25.70% to 29.22%. The evaluator’s rank correlation with human judgments was only 0.19.",
+    "evidence": [
+      "https://aclanthology.org/2023.acl-long.177/",
+      "https://aclanthology.org/2023.acl-long.177.pdf",
+      "https://arxiv.org/abs/2305.08195",
+      "https://github.com/hyan5/Learning_to_Simulate_NL_Feedback/blob/1a39664b3b4346197b6df62215c43c7a719f9316/README.md",
+      "https://github.com/hyan5/Learning_to_Simulate_NL_Feedback/blob/1a39664b3b4346197b6df62215c43c7a719f9316/feedback_simulation/README.md",
+      "https://github.com/hyan5/Learning_to_Simulate_NL_Feedback/blob/1a39664b3b4346197b6df62215c43c7a719f9316/data/splash/train_split.py",
+      "https://github.com/hyan5/Learning_to_Simulate_NL_Feedback/blob/1a39664b3b4346197b6df62215c43c7a719f9316/data/splash/split/splash_editsql_simulated_feedback.json"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/simulated-sql-feedback.md",
+    "artifact_status": "The repository provides training and evaluation code and derived SPLASH and EditSQL records. The combined file has 9,217 rows, including 6,829 shared with the filtered SPLASH training splits. The authors link checkpoints separately. Model loading and training were not tested.",
+    "added_on": "2026-12-20",
+    "checked_on": "2026-12-20"
   }
 ]

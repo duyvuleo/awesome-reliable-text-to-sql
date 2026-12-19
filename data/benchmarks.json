@@ -1594,7 +1594,7 @@
       "detail": "Offline question/incorrect-parse/feedback records support a single correction turn, not a responsive simulator."
     },
     "domain": "Cross-domain Spider relational databases",
-    "evaluation": "Correction and end-to-end parsing accuracy using Spider exact set match; README states that SQL values are ignored by the evaluation measure.",
+    "evaluation": "The original Spider exact-set comparison ignores literal values. Correction accuracy is measured on feedback records. The released test file contains 962 records for 506 distinct question strings. The later simulation study filters structural errors and scores literals.",
     "data_access": "public_artifacts",
     "evidence": [
       {
@@ -1617,9 +1617,24 @@
           "domain",
           "evaluation"
         ]
+      },
+      {
+        "url": "https://github.com/MSR-LIT/Splash/blob/ce6f552b426f973a313d71604fdc06eb23f98069/data/test.json",
+        "locator": "Released test.json, record count and distinct question strings",
+        "supports": [
+          "evaluation",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://aclanthology.org/2023.acl-long.177.pdf",
+        "locator": "Section 3.1, footnote 5 and Appendix B.2 on the later scoring and filtering rules",
+        "supports": [
+          "evaluation"
+        ]
       }
     ],
-    "checked_on": "2026-11-09"
+    "checked_on": "2026-12-20"
   },
   {
     "resource_id": "ent-sql-bench",
@@ -2999,5 +3014,61 @@
       }
     ],
     "checked_on": "2026-12-19"
+  },
+  {
+    "resource_id": "sql-feedback-splits",
+    "label": "SPLASH and EditSQL augmentation",
+    "relevance": "adjacent",
+    "ambiguity": {
+      "status": "not_targeted",
+      "detail": "The target is a particular correction derived from reference SQL. Multiple plausible readings are outside the task."
+    },
+    "unanswerability": {
+      "status": "not_targeted",
+      "detail": "Each correction has a target parse. The protocol does not score refusal."
+    },
+    "clarification": {
+      "mode": "supplied",
+      "detail": "The correction model receives a feedback sentence. Synthetic training feedback is generated from known SQL differences."
+    },
+    "interaction": {
+      "mode": "recorded",
+      "detail": "Offline feedback records support a single repair. The reported test sets use human feedback, with simulation used for training."
+    },
+    "domain": "Spider databases with errors from Seq2Struct and EditSQL.",
+    "evaluation": "Correction accuracy includes literal values. The study also reports changes in required edits and end-to-end parsing accuracy. The evaluator’s human ranking comparison is a separate experiment.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://aclanthology.org/2023.acl-long.177.pdf",
+        "locator": "Sections 2–3, Tables 1–3 and Appendices A.3, B.2 and C.2",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/hyan5/Learning_to_Simulate_NL_Feedback/tree/1a39664b3b4346197b6df62215c43c7a719f9316/data/splash/split",
+        "locator": "Training subsets, combined feedback and mixed human/simulated files",
+        "supports": [
+          "data_access",
+          "interaction"
+        ]
+      },
+      {
+        "url": "https://github.com/hyan5/Learning_to_Simulate_NL_Feedback/blob/1a39664b3b4346197b6df62215c43c7a719f9316/README.md",
+        "locator": "Sections 1.1–1.2 and setup instructions",
+        "supports": [
+          "data_access",
+          "domain",
+          "clarification"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-20"
   }
 ]

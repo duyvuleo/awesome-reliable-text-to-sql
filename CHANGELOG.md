@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-20
+
+- Added three readings on [judging database results](papers/notes/scholar-feedback.md), [asking about uncertain SQL decisions](papers/notes/misp-neil.md) and [simulating corrections](papers/notes/simulated-sql-feedback.md), with links to the released implementations.
+- Verified the original SPLASH splits and added the derived SPLASH and EditSQL training files. The [search record](docs/search-log/2026-12-20.md) explains which examples overlap and how the two studies score literal values differently.
+
 ## 2026-12-19
 
 - Added [BIF-SIF](papers/notes/bif-sif.md) and its public implementation. The two-stage system answered 150 BIRD questions that both individual stages missed and failed on 57 that both solved. The note checks the published scores and documents the extra model calls and simulated feedback.

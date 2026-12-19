@@ -1,5 +1,7 @@
 # Search records
 
+- [2026-12-20: human judgments, simulated corrections and feedback split checks](2026-12-20.md)
+
 - [2026-12-19: when to clarify, abstain or gather more evidence](2026-12-19.md)
 
 - [2026-12-18: clarifying SQL with example result rows](2026-12-18.md)

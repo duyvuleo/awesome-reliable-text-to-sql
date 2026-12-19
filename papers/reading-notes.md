@@ -6,7 +6,7 @@
 
 Source-located reading notes and explicit full-text access gaps. Completed notes cover the paper body, methods, results and available appendices. These readings are not independent reproductions or guarantees that a paper's claims are correct.
 
-Coverage: **168 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
+Coverage: **171 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
 
 Each note identifies the exact version, material read, remaining access gaps and source locations. Missing access is not evidence that a scientific claim is false.
 
@@ -164,11 +164,13 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2023 | [Evaluating Cross-Domain Text-to-SQL Models and Benchmarks](notes/cross-domain-evaluation.md) | Full paper read |
 | 2023 | [Interactive Text-to-SQL Generation via Editable Step-by-Step Explanations](notes/steps.md) | Full paper read |
 | 2023 | [Know What I don’t Know: Handling Ambiguous and Unanswerable Questions for Text-to-SQL](notes/dte-noisysp.md) | Full paper read |
+| 2023 | [Learning to Simulate Natural Language Feedback for Interactive Semantic Parsing](notes/simulated-sql-feedback.md) | Full paper read |
 | 2023 | [Non-Programmers Can Label Programs Indirectly via Active Examples: A Case Study with Text-to-SQL](notes/apel.md) | Full paper read |
 | 2022 | [EHRSQL: A Practical Text-to-SQL Benchmark for Electronic Health Records](notes/ehrsql.md) | Full paper read |
 | 2021 | [DIY: Assessing the Correctness of Natural Language to SQL Systems](notes/diy.md) | Full paper read |
 | 2021 | [NL-EDIT: Correcting Semantic Parse Errors through Natural Language Interaction](notes/nl-edit.md) | Full paper read |
 | 2021 | [Text-to-SQL in the Wild: A Naturally-Occurring Dataset Based on Stack Exchange Data](notes/sede.md) | Full paper read |
+| 2020 | [An Imitation Game for Learning Semantic Parsers from User Interaction](notes/misp-neil.md) | Full paper read |
 | 2020 | [Did You Ask a Good Question? A Cross-Domain Question Intention Classification Benchmark for Text-to-SQL](notes/triagesql.md) | Full paper read |
 | 2020 | [Duoquest: A Dual-Specification System for Expressive SQL Queries](notes/duoquest.md) | Full paper read |
 | 2020 | [Photon: A Robust Cross-Domain Text-to-SQL System](notes/photon.md) | Full paper read |
@@ -180,6 +182,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2019 | [Model-based Interactive Semantic Parsing: A Unified Framework and A Text-to-SQL Case Study](notes/misp.md) | Full paper read |
 | 2019 | [SParC: Cross-Domain Semantic Parsing in Context](notes/sparc.md) | Full paper read |
 | 2018 | [DialSQL: Dialogue Based Structured Query Generation](notes/dialsql.md) | Full paper read |
+| 2017 | [Learning a Neural Semantic Parser from User Feedback](notes/scholar-feedback.md) | Full paper read |
 | 2015 | [Replication and Generalization of PRECISE](notes/precise-replication.md) | Full paper read |
 | 2014 | [Constructing an Interactive Natural Language Interface for Relational Databases](notes/nalir.md) | Full paper read |
 | 2004 | [Modern Natural Language Interfaces to Databases: Composing Statistical Parsing with Semantic Tractability](notes/precise-coling.md) | Full paper read |

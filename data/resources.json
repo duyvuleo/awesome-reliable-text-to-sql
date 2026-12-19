@@ -1180,14 +1180,18 @@
     "url": "https://github.com/MSR-LIT/Splash",
     "description": "Spider-derived question, incorrect-SQL, explanation and human-feedback records for semantic parse correction.",
     "protocol": "Supply recorded feedback for one correction attempt and score exact set match against the reference parse. The original task uses fully specified questions, not ambiguity or refusal labels.",
-    "availability": "Official data directory lists train.json, dev.json, test.json and editsql.json. The README documents record fields and separate Spider database IDs. File contents and end-to-end evaluation were not independently checked.",
+    "availability": "All 9,314 records across train, development and test have a feedback field with content. The 962 test records contain 506 distinct question strings. A separate file contains 179 EditSQL examples. These counts reflect feedback records, which can repeat a question.",
     "license_note": "README explicitly declares CC BY-SA 4.0 for SPLASH. Upstream Spider assets retain their own terms.",
     "evidence": [
       "https://github.com/MSR-LIT/Splash",
       "https://github.com/MSR-LIT/Splash/tree/master/data",
-      "https://aclanthology.org/2020.acl-main.187.pdf"
+      "https://aclanthology.org/2020.acl-main.187.pdf",
+      "https://github.com/MSR-LIT/Splash/blob/ce6f552b426f973a313d71604fdc06eb23f98069/README.md",
+      "https://github.com/MSR-LIT/Splash/tree/ce6f552b426f973a313d71604fdc06eb23f98069/data",
+      "https://github.com/MSR-LIT/Splash/blob/ce6f552b426f973a313d71604fdc06eb23f98069/data/test.json",
+      "https://github.com/MSR-LIT/Splash/blob/ce6f552b426f973a313d71604fdc06eb23f98069/data/editsql.json"
     ],
-    "checked_on": "2026-11-09"
+    "checked_on": "2026-12-20"
   },
   {
     "id": "nl-edit-tool",
@@ -2669,5 +2673,91 @@
       "https://arxiv.org/pdf/2612.27703v1"
     ],
     "checked_on": "2026-12-19"
+  },
+  {
+    "id": "nl2sql-feedback-batches",
+    "name": "GEO880 and ATIS feedback simulation scripts",
+    "kind": "tool",
+    "paper_ids": [
+      "scholar-feedback"
+    ],
+    "url": "https://github.com/sriniiyer/nl2sql",
+    "description": "Simulate how a parser improves when an annotator supplies SQL for cases that the current model gets wrong.",
+    "protocol": "The simulations use database results to decide which predictions need correction. Their feedback assumes perfect judgments. The separate SCHOLAR experiment collected judgments from users.",
+    "availability": "The repository contains the two batch drivers, training code, question and SQL files and interface screenshots. The original online service and its individual user judgments were not verified.",
+    "license_note": "A software license for the repository was not verified.",
+    "evidence": [
+      "https://github.com/sriniiyer/nl2sql/blob/652edf4814dce2cddf1661e05a18602161c65e8f/README.md",
+      "https://github.com/sriniiyer/nl2sql/blob/652edf4814dce2cddf1661e05a18602161c65e8f/src/geo_interactive_batch.py",
+      "https://github.com/sriniiyer/nl2sql/blob/652edf4814dce2cddf1661e05a18602161c65e8f/src/atis_interactive_batch.py",
+      "https://github.com/sriniiyer/nl2sql/blob/652edf4814dce2cddf1661e05a18602161c65e8f/Supplementary%20Materials.pdf",
+      "https://aclanthology.org/P17-1089.pdf"
+    ],
+    "checked_on": "2026-12-20"
+  },
+  {
+    "id": "misp-neil-system",
+    "name": "MISP-NEIL",
+    "kind": "system",
+    "paper_ids": [
+      "misp-neil"
+    ],
+    "url": "https://github.com/sunlab-osu/MISP/tree/7870566ab6b9e121d648478968367bc79c12f7ef",
+    "description": "Asks for confirmation or alternatives at uncertain SQL decisions, then retrains the parser using corrections and high-confidence predictions.",
+    "protocol": "SQLova on WikiSQL and EditSQL on Spider use reference-based user simulation. Separate scripts implement the idealized intervention baseline. The earlier MISP release focuses on test-time feedback.",
+    "availability": "The authors’ multi-choice branch contains online training scripts and feedback handling code. The two scripts use different confidence thresholds. The experiments were not rerun.",
+    "license_note": "The repository has an MIT license. Embedded components and datasets have separate terms.",
+    "evidence": [
+      "https://github.com/sunlab-osu/MISP/blob/7870566ab6b9e121d648478968367bc79c12f7ef/README.md",
+      "https://github.com/sunlab-osu/MISP/blob/7870566ab6b9e121d648478968367bc79c12f7ef/scripts/sqlova/misp_neil.sh",
+      "https://github.com/sunlab-osu/MISP/blob/7870566ab6b9e121d648478968367bc79c12f7ef/scripts/editsql/misp_neil.sh",
+      "https://github.com/sunlab-osu/MISP/blob/7870566ab6b9e121d648478968367bc79c12f7ef/interaction_editsql.py",
+      "https://github.com/sunlab-osu/MISP/blob/7870566ab6b9e121d648478968367bc79c12f7ef/LICENSE",
+      "https://aclanthology.org/2020.emnlp-main.559.pdf"
+    ],
+    "checked_on": "2026-12-20"
+  },
+  {
+    "id": "sql-feedback-simulator",
+    "name": "Natural-language SQL feedback simulator and evaluator",
+    "kind": "tool",
+    "paper_ids": [
+      "simulated-sql-feedback"
+    ],
+    "url": "https://github.com/hyan5/Learning_to_Simulate_NL_Feedback",
+    "description": "Generates feedback from SQL edits, scores whether a response expresses the intended correction and trains a parser to revise its query.",
+    "protocol": "The simulator uses a reference query or edits derived from it. The evaluator compares feedback to a template. Human rankings and downstream correction accuracy are reported separately.",
+    "availability": "Source for feedback generation, evaluation and error correction is visible. The README links external checkpoints. Checkpoint availability and end-to-end execution were not verified.",
+    "license_note": "A standalone software license for the project was not verified.",
+    "evidence": [
+      "https://github.com/hyan5/Learning_to_Simulate_NL_Feedback/blob/1a39664b3b4346197b6df62215c43c7a719f9316/README.md",
+      "https://github.com/hyan5/Learning_to_Simulate_NL_Feedback/blob/1a39664b3b4346197b6df62215c43c7a719f9316/feedback_simulation/README.md",
+      "https://github.com/hyan5/Learning_to_Simulate_NL_Feedback/blob/1a39664b3b4346197b6df62215c43c7a719f9316/feedback_evaluation/aligner_model.py",
+      "https://github.com/hyan5/Learning_to_Simulate_NL_Feedback/blob/1a39664b3b4346197b6df62215c43c7a719f9316/error_correction/README.md",
+      "https://aclanthology.org/2023.acl-long.177.pdf"
+    ],
+    "checked_on": "2026-12-20"
+  },
+  {
+    "id": "sql-feedback-splits",
+    "name": "SPLASH and EditSQL feedback augmentation splits",
+    "kind": "dataset",
+    "paper_ids": [
+      "simulated-sql-feedback"
+    ],
+    "url": "https://github.com/hyan5/Learning_to_Simulate_NL_Feedback/tree/1a39664b3b4346197b6df62215c43c7a719f9316/data/splash/split",
+    "description": "Derived training files for studying how simulated feedback transfers to another SQL parser and how much human feedback the simulator needs.",
+    "protocol": "The combined training file contains 9,217 records. Of these, 6,829 match the released SPLASH subsets on database, question, reference SQL and feedback. The other 2,388 are additional records. The low-data splits sample databases.",
+    "availability": "The authors publish JSON splits and the split script. The combined file and the 20% and 80% files were checked for overlap. Training requires separate Spider assets.",
+    "license_note": "The original SPLASH release specifies CC BY-SA 4.0. Separate terms for the derived files were not verified.",
+    "evidence": [
+      "https://github.com/hyan5/Learning_to_Simulate_NL_Feedback/tree/1a39664b3b4346197b6df62215c43c7a719f9316/data/splash/split",
+      "https://github.com/hyan5/Learning_to_Simulate_NL_Feedback/blob/1a39664b3b4346197b6df62215c43c7a719f9316/data/splash/split/splash_editsql_simulated_feedback.json",
+      "https://github.com/hyan5/Learning_to_Simulate_NL_Feedback/blob/1a39664b3b4346197b6df62215c43c7a719f9316/data/splash/train_split.py",
+      "https://github.com/hyan5/Learning_to_Simulate_NL_Feedback/blob/1a39664b3b4346197b6df62215c43c7a719f9316/README.md",
+      "https://github.com/MSR-LIT/Splash/blob/ce6f552b426f973a313d71604fdc06eb23f98069/README.md",
+      "https://aclanthology.org/2023.acl-long.177.pdf"
+    ],
+    "checked_on": "2026-12-20"
   }
 ]
