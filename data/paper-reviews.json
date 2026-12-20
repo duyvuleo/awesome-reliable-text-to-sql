@@ -2299,6 +2299,67 @@
     ]
   },
   {
+    "paper_id": "flex",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-21",
+    "source_url": "https://aclanthology.org/2025.naacl-long.228.pdf",
+    "version": "NAACL 2025 long paper, pages 4448–4475. The ACL Anthology record shortens the PDF title by omitting “Reliable”.",
+    "coverage": "Read Sections 1–10, Appendices A–F, the comparison and ablation tables, worked cases and prompt variants. Checked the released human agreement CSV, four input and output files, prompt selection and scoring code.",
+    "unread": [],
+    "problem": "When execution agrees by coincidence or disagrees because the question leaves an output choice open, how closely can an LLM judge follow expert assessments?",
+    "method": "Both prompts include the question, schema, available evidence and both queries. When outputs match, the judge checks for flaws such as accidental filtering without seeing the rows. When outputs differ, it examines the results and considers whether alternative representations, interpretations or a faulty reference explain the discrepancy.",
+    "evaluation": "Three authors with SQL experience judged 200 BIRD pairs, split evenly between matching and differing execution results. The released pairs span 113 distinct question strings. The separate leaderboard study evaluates 30 Spider and 20 BIRD development prediction sets.",
+    "findings": "Using the released scoring convention, the saved GPT-4o decisions agree with the expert file on 187 of 200 pairs, versus 162 for execution matching. The corresponding Cohen’s kappa values are 0.8704 and 0.6200. Removing the reference query and its result reduced reported kappa to 0.2936.",
+    "limitations": "The audit deliberately balances execution outcomes, so the frequency of disagreements need not match a production workload. The scores depend on reference quality, supplied evidence, the judge version and handling of two fractional consensus labels.",
+    "relevance": "If a query returns every school tied for first while the reference returns one, a difference in row count can reflect an unstated tie policy. Even an expert’s acceptance of an alternative leaves the original user’s preference open.",
+    "claims": [
+      {
+        "claim": "When does the judge see execution results?",
+        "evidence": "Equation 4 and Table 4 provide result rows for mismatches. The caption of Figure 14 reverses that condition. The released driver selects strict mode for an execution match, and the base class selects a template without rows in that mode.",
+        "locator": "Section 5, Table 4, Appendix F.1 Figure 14, llm_human_agreement.py and utils/judge/base.py",
+        "disposition": "The method and the released base implementation agree. The description here follows those two sources."
+      },
+      {
+        "claim": "How are the 200 decisions aligned?",
+        "evidence": "The unscored fn.jsonl cases all have ex = 1 and the fp.jsonl cases have ex = 0. The saved GPT-4o outputs use the opposite filename prefixes. Comparing question, candidate SQL and reference SQL aligns all 100 entries in each group with the corresponding output file.",
+        "locator": "Section 4.2 and results/agreement input and output files",
+        "disposition": "Use the execution flag and pair contents to identify each cohort. Matching filenames alone would compare different cases."
+      },
+      {
+        "claim": "Can the published agreement be checked from saved outputs?",
+        "evidence": "The scoring code casts the consensus columns to integers, converting two 0.5 entries to zero. Following that rule gives 88 agreements on matches and 99 on mismatches. Execution alone agrees on 79 and 83 respectively.",
+        "locator": "Tables 3–4, experts_agreement_200.csv and cohen_kappa_score.py",
+        "disposition": "These counts recover the reported accuracy and kappa from stored decisions. They leave fresh model behavior untested."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Expert consensus table",
+        "url": "https://github.com/HeegyuKim/FLEX/blob/270abdba59306134adf0928b2ce92acb8fbd94eb/results/agreement/experts_agreement_200.csv"
+      },
+      {
+        "label": "Saved GPT-4o judgments for matching results",
+        "url": "https://github.com/HeegyuKim/FLEX/blob/270abdba59306134adf0928b2ce92acb8fbd94eb/results/agreement/fp_gpt-4o-2024-08-06.jsonl"
+      },
+      {
+        "label": "Saved GPT-4o judgments for differing results",
+        "url": "https://github.com/HeegyuKim/FLEX/blob/270abdba59306134adf0928b2ce92acb8fbd94eb/results/agreement/fn_gpt-4o-2024-08-06.jsonl"
+      },
+      {
+        "label": "Scorer and label conversion",
+        "url": "https://github.com/HeegyuKim/FLEX/blob/270abdba59306134adf0928b2ce92acb8fbd94eb/cohen_kappa_score.py"
+      },
+      {
+        "label": "Human agreement driver",
+        "url": "https://github.com/HeegyuKim/FLEX/blob/270abdba59306134adf0928b2ce92acb8fbd94eb/llm_human_agreement.py"
+      },
+      {
+        "label": "Base prompt selection",
+        "url": "https://github.com/HeegyuKim/FLEX/blob/270abdba59306134adf0928b2ce92acb8fbd94eb/utils/judge/base.py"
+      }
+    ]
+  },
+  {
     "paper_id": "flinkeval",
     "status": "full-text-reviewed",
     "reviewed_on": "2026-11-14",
@@ -2782,6 +2843,59 @@
       {
         "label": "Official workshop identity and non-archival status",
         "url": "https://neurips26-cl4fmagents.github.io/"
+      }
+    ]
+  },
+  {
+    "paper_id": "llm-sql-solver",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-21",
+    "source_url": "https://arxiv.org/pdf/2312.10321v4",
+    "version": "arXiv:2312.10321v4, 12 March 2025, 14 pages. The IEEE Big Data 2025 proceedings record lists pages 1887–1894.",
+    "coverage": "Read Sections 1–6, the COUNT example, Figure 1, Tables 1–4 and the limitations in the discussion. Checked the three public JSONL files, the prompt templates and the publication metadata. The page and section references below use the full arXiv version.",
+    "unread": [],
+    "problem": "Can an LLM distinguish two questions about a SQL pair, whether a database can expose a difference and whether experts consider the two outputs interchangeable in practice?",
+    "method": "Miniature and Mull prompts the model to imagine a small database and change rows to look for a counterexample. Explain and Compare asks it to describe the queries and assess how much their logic differs. The latter prompt assumes away null values. The released preference examples give the schema and both queries without a natural-language question field.",
+    "evaluation": "The study uses 232 Calcite pairs labeled equivalent and 180 Spider pairs with different execution results. For a separate comparison, at least three SQL experts voted on 70 Spider cases selected where an LLM judgment disagreed with execution matching.",
+    "findings": "On the 70 selected cases, five-shot GPT-4o achieved 78.6% agreement with the majority label and execution matching achieved 40.0%. In the released file, 33 execution mismatches were accepted as practically equivalent and nine execution matches were rejected.",
+    "limitations": "The two semantic classes come from different sources. The model can miscalculate outputs on an imagined database. Expert preferences can differ even about which field identifies an entity, and the disagreement sample is too selective to estimate overall performance.",
+    "relevance": "A request for the top result might permit any winner or require all ties. Comparing the SQL alone can show how those interpretations differ, while an individual user’s choice remains unknown.",
+    "claims": [
+      {
+        "claim": "Does the 78.6% result apply to the full benchmark?",
+        "evidence": "The authors sampled the preference set from disagreements. Their broader evaluation covers 1,034 Spider questions per system and reports agreement between metrics rather than an expert label for each prediction.",
+        "locator": "Sections 4.1 and 4.3, Tables 2–4",
+        "disposition": "The preference result applies to a selected slice and depends on the prompting method."
+      },
+      {
+        "claim": "What can be verified from the public preference file?",
+        "evidence": "Counting the 70 rows yields 19 execution matches accepted as equivalent and nine mismatches judged inequivalent. These 28 agreements give 40%. Lines 6 and 19 are identical, leaving 69 distinct records.",
+        "locator": "Section 4.3.2, Table 4 and data/relaxed.jsonl",
+        "disposition": "Retain the 70-row denominator when checking the paper. An analysis based on unique records needs to account for the repeat."
+      },
+      {
+        "claim": "Is a suggested counterexample conclusive?",
+        "evidence": "The prompted model sometimes gives incorrect results for the data it invents. The authors discuss adding external execution as future work.",
+        "locator": "Sections 3, 4.2 and 5.2",
+        "disposition": "Treat a proposed witness as a hypothesis until the data and both outputs have been checked on the target engine."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "IEEE publication metadata",
+        "url": "https://api.crossref.org/works/10.1109/BigData66926.2025.11401595"
+      },
+      {
+        "label": "Authors’ prompt templates",
+        "url": "https://github.com/ZhaoFuheng/LLM-SQL-Solver/blob/5b97da7a2d9ad18e12f8b1f1a186413d1eba6f81/Prompts/prompt_templates.py"
+      },
+      {
+        "label": "Three released SQL pair sets",
+        "url": "https://github.com/ZhaoFuheng/LLM-SQL-Solver/tree/5b97da7a2d9ad18e12f8b1f1a186413d1eba6f81/data"
+      },
+      {
+        "label": "Human preference and execution flags",
+        "url": "https://github.com/ZhaoFuheng/LLM-SQL-Solver/blob/5b97da7a2d9ad18e12f8b1f1a186413d1eba6f81/data/relaxed.jsonl"
       }
     ]
   },
@@ -3778,6 +3892,53 @@
         "evidence": "Main pair evaluation generates tests from both queries; Section 5.5 uses only gold queries and lists extra-join misses.",
         "locator": "Section 5.1; Section 5.5",
         "disposition": "Keep candidate-aware and precomputed-suite protocols separate."
+      }
+    ]
+  },
+  {
+    "paper_id": "parseval-demo",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-21",
+    "source_url": "https://www.vldb.org/pvldb/vol19/p4846-miao.pdf",
+    "version": "PVLDB 19(12), 2026 demonstration, pages 4846–4849.",
+    "coverage": "Read all four pages, Sections 1–4, both worked examples, Figures 1–4 and the comparison with the earlier generator. Inspected the paper-linked web interface branch and its comparison components.",
+    "unread": [],
+    "problem": "How can a developer identify which assumptions make a predicted SQL query disagree with a reference?",
+    "method": "The interface organizes predictions by run. It generates and reuses databases that exercise logical plan branches, then compares outputs with duplicate rows preserved or ignored. Users can change integrity constraints and inspect the rows responsible for a disagreement.",
+    "evaluation": "The paper walks through two scenarios. One compares model runs and opens a failing SQL pair. The other creates test instances from a schema and reference queries. The interface shows agreement across settings in a heatmap.",
+    "findings": "In the example, three matching school records include one with a missing name. Counting names gives two, while counting matching codes gives three. Requiring every name to be present rules out that example.",
+    "limitations": "The demonstration reports workflows and examples. It supplies no controlled estimate of accuracy, debugging time or how often users choose the appropriate assumptions. The web README marks dataset upload and the manual playground as outside the demo.",
+    "relevance": "Changing a nullability or duplicate rule can change the verdict without changing either query. Recording those rules helps a reader decide which disagreement matters for the intended use.",
+    "claims": [
+      {
+        "claim": "What does this add to the 2025 paper?",
+        "evidence": "The authors attribute plan-based database generation to the earlier paper. The new contribution is the project interface, comparison of runs and settings, and inspection of failing examples.",
+        "locator": "Page 4847, relation to prior work, and Sections 3–4",
+        "disposition": "The two publications share one ParSEval tool entry with distinct library and dashboard links."
+      },
+      {
+        "claim": "Can agreement under one configuration settle the question?",
+        "evidence": "The worked example depends on a missing name. The interface can also compare query results under set and bag semantics, which differ on repeated rows.",
+        "locator": "Section 2, Figures 2 and 4",
+        "disposition": "A witness can rule out equivalence for the selected assumptions. Agreement on a finite suite leaves other database states and the intended business rule unresolved."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Original plan-aware database generation paper",
+        "url": "https://www.vldb.org/pvldb/vol18/p4750-miao.pdf"
+      },
+      {
+        "label": "Paper-linked dashboard branch",
+        "url": "https://github.com/sfu-db/ParSEval/tree/b68cfa2926b3afc16d6fb755be97fc81b2f660e5/web"
+      },
+      {
+        "label": "Dashboard scope and setup",
+        "url": "https://github.com/sfu-db/ParSEval/blob/b68cfa2926b3afc16d6fb755be97fc81b2f660e5/web/README.md"
+      },
+      {
+        "label": "Configuration comparison component",
+        "url": "https://github.com/sfu-db/ParSEval/blob/b68cfa2926b3afc16d6fb755be97fc81b2f660e5/web/app/components/modelrun/SettingConfusionHeatmap.tsx"
       }
     ]
   },
@@ -6086,6 +6247,63 @@
         "evidence": "Table 4 and Figure 4 compare supported, non-equivalent cases. Figure 4 conditions on both systems finding a counterexample. Table 5 further restricts formula-size comparisons by the smallest successful bound.",
         "locator": "Sections 8.3 and 10, Tables 4–5 and Figure 4, pp. 11–12",
         "disposition": "Verification latency on this subset is distinct from end-to-end NL2SQL latency, SQL runtime or universal verifier coverage."
+      }
+    ]
+  },
+  {
+    "paper_id": "sqlwitness",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-21",
+    "source_url": "https://arxiv.org/pdf/2610.22442v1",
+    "version": "PACMMOD 4(6), article 337, December 2026. The 27-page author copy is arXiv:2610.22442v1. The authors list the conference presentation under SIGMOD 2027.",
+    "coverage": "Read Sections 1–9, Algorithm 1, the worked SQL examples, figures, tables and discussion of missed cases. Checked the release inventory and tallied the archived results for the six main suites, including the separate Mini-Dev ablation files.",
+    "unread": [],
+    "problem": "When SQL matches a reference on the available database, can a small, valid change to the data expose a difference on the actual database engine?",
+    "method": "SQLWitness samples values near query literals, includes nulls where allowed and constructs rows subject to integrity constraints. It executes both queries, expands the tables as needed and tracks which predicate outcomes it has seen. A run stops on a difference or when coverage stalls.",
+    "evaluation": "The six suites contain 26,665 pairs where both queries executed successfully, including 22,778 LeetCode pairs. The Text-to-SQL workloads include Spider and BIRD on SQLite, Mini-Dev on MySQL and PostgreSQL, and SEDE on SQL Server. The authors averaged ten randomized runs and used a separate translation study.",
+    "findings": "Across the released main runs, SQLWitness distinguished 24.79% of 1,032 eligible Spider pairs and 50.62% of 1,515 BIRD pairs on average. In the authors’ comparison of 1,111 Spider and BIRD pairs distinguished by at least one of three tools, SQLWitness missed 50 in all ten runs.",
+    "limitations": "The actual number of inequivalent pairs is unknown. A generated database can miss a needed value or combination of rows. Ties can make differences depend on insertion order. The stopping estimate tracks exploration and cannot certify equivalence.",
+    "relevance": "A proposed rewrite may change an answer only on certain data. The paper’s average-age example gives 20.5 for AVG and 20 for integer division on SQLite. A counterexample establishes where the queries diverge. Deciding which result a user wants requires the request and its context.",
+    "claims": [
+      {
+        "claim": "What does the reported BIRD rate count?",
+        "evidence": "The archive marks 1,515 of 1,534 BIRD pairs as executable on both sides. Restricting the ten main CSVs to those IDs gives a mean refutation rate of 50.62%. The paper does not have independent equivalence labels for every pair.",
+        "locator": "Sections 6.1–6.2, Table 3, Figure 2 and the archive’s sanity_check and main results",
+        "disposition": "This is the share of eligible pairs with an observed discrepancy. It cannot be used as recall over all inequivalent pairs or as an error rate for previously matching outputs."
+      },
+      {
+        "claim": "Why do the Mini-Dev percentages differ between Figure 2 and Table 7?",
+        "evidence": "The main files average 57.10% for 438 MySQL pairs and 57.84% for 407 PostgreSQL pairs after filtering. The separate default ablation files give 59.36% and 57.25% respectively.",
+        "locator": "Figure 2, Table 7 and the archived main and ablation result files",
+        "disposition": "Both sets of values follow from the published files. Use the ten-run means for the comparison with other tools."
+      },
+      {
+        "claim": "What can the stopping rule miss?",
+        "evidence": "Of 50 cases missed in all runs, the authors attribute 18 to absent candidate values, 21 to specific combinations of data and 11 to non-determinism. An example needs a negative value to distinguish sorting a column from sorting its absolute value.",
+        "locator": "Sections 4.3, 6.2 and 7, Table 5",
+        "disposition": "The threshold controls the search. The study leaves the probability of equivalence after an unsuccessful search uncalibrated."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Publisher metadata via Crossref",
+        "url": "https://api.crossref.org/works/10.1145/3856332"
+      },
+      {
+        "label": "Authors’ publication listing",
+        "url": "https://nus-test.github.io/publication/"
+      },
+      {
+        "label": "Archived experiment package",
+        "url": "https://zenodo.org/records/23396996"
+      },
+      {
+        "label": "Core library and search options",
+        "url": "https://github.com/wanteatfruit/SQLWitness/blob/bab13266a12694e890d9f85033a396b7d92641c4/README.md"
+      },
+      {
+        "label": "Public comparison functions",
+        "url": "https://github.com/wanteatfruit/SQLWitness/blob/bab13266a12694e890d9f85033a396b7d92641c4/sqlwitness/__init__.py"
       }
     ]
   },

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-21
+
+- Added [SQLWitness](papers/notes/sqlwitness.md), the [ParSEval dashboard](papers/notes/parseval-demo.md), [LLM-SQL-Solver](papers/notes/llm-sql-solver.md) and [FLEX](papers/notes/flex.md). The notes show how a database counterexample and an expert judgment can answer different questions about the same SQL pair.
+- Added three tools and three evaluation datasets. Updated the ParSEval and distilled test-suite entries with their comparison settings. The [search record](docs/search-log/2026-12-21.md) documents which rows enter each score and how to align the published labels.
+
 ## 2026-12-20
 
 - Added three readings on [judging database results](papers/notes/scholar-feedback.md), [asking about uncertain SQL decisions](papers/notes/misp-neil.md) and [simulating corrections](papers/notes/simulated-sql-feedback.md), with links to the released implementations.

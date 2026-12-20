@@ -3070,5 +3070,153 @@
       }
     ],
     "checked_on": "2026-12-20"
+  },
+  {
+    "resource_id": "sqlwitness-suites",
+    "label": "SQLWitness suites",
+    "relevance": "adjacent",
+    "ambiguity": {
+      "status": "not_targeted",
+      "detail": "The tests seek differences between concrete SQL queries. Tied ordering can affect results even when the intended ranking is unclear."
+    },
+    "unanswerability": {
+      "status": "not_targeted",
+      "detail": "Failure to find a counterexample leaves a SQL comparison open. The task supplies no user-level answerability labels."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "The tool receives paired queries and schema constraints."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "A fixed set of query pairs is tested on generated database states without user interaction."
+    },
+    "domain": "Spider, BIRD, Mini-Dev, SEDE and LeetCode across four database engines.",
+    "evaluation": "Refutation, unsupported and spurious witness rates and runtime. The main denominator includes only pairs where both queries execute. The total number of truly inequivalent pairs is unknown.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/pdf/2610.22442v1",
+        "locator": "Sections 2 and 6.1–6.5, Table 3 and Figure 2",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://zenodo.org/records/23396996",
+        "locator": "Archive README, benchmark folders, results/paper/sanity_check and results/paper/main",
+        "supports": [
+          "data_access",
+          "evaluation"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-21"
+  },
+  {
+    "resource_id": "llm-sql-solver-pairs",
+    "label": "LLM-SQL-Solver pairs",
+    "relevance": "adjacent",
+    "ambiguity": {
+      "status": "not_targeted",
+      "detail": "The preference task allows different outputs to convey similar information. It does not ask for multiple readings of a supplied question."
+    },
+    "unanswerability": {
+      "status": "not_targeted",
+      "detail": "The task classifies pairs of SQL queries without an answerability target."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "Experts label query pairs without a dialogue."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "Static comparison of two queries and a schema."
+    },
+    "domain": "Calcite rewrites and Spider model predictions.",
+    "evaluation": "Semantic classification accuracy on two source-specific sets. Separately, majority preference agreement on 70 selected Spider rows where an LLM and execution disagreed.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/pdf/2312.10321v4",
+        "locator": "Sections 2.1.1, 4.1–4.3 and Tables 1–4",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/ZhaoFuheng/LLM-SQL-Solver/tree/5b97da7a2d9ad18e12f8b1f1a186413d1eba6f81/data",
+        "locator": "Three JSONL files with semantic labels or human preference and execution_match fields",
+        "supports": [
+          "data_access",
+          "evaluation"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-21"
+  },
+  {
+    "resource_id": "flex-agreement",
+    "label": "FLEX expert agreement",
+    "relevance": "direct",
+    "ambiguity": {
+      "status": "yes",
+      "detail": "The rubric allows alternative interpretations, including unspecified output grain and ties. Human labels concern whether a prediction is acceptable. They do not mark every question for ambiguity."
+    },
+    "unanswerability": {
+      "status": "not_targeted",
+      "detail": "The judge assesses a candidate query against a reference. Refusal is outside this evaluation."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "The judge sees a fixed question and contextual evidence."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "Offline agreement study with three human annotators and saved model decisions."
+    },
+    "domain": "BIRD development predictions from TA-ACL and SuperSQL, sampled equally by execution outcome.",
+    "evaluation": "Agreement accuracy and Cohen’s kappa against expert consensus on 200 pairs. The input and output filenames use opposite prefixes for the same execution group. Use the execution flag to identify each group.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://aclanthology.org/2025.naacl-long.228.pdf",
+        "locator": "Sections 4.1–6.2, Tables 2–5 and Appendix C",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/HeegyuKim/FLEX/tree/270abdba59306134adf0928b2ce92acb8fbd94eb/results/agreement",
+        "locator": "Expert consensus CSV and the two input and two scored JSONL files",
+        "supports": [
+          "data_access",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/HeegyuKim/FLEX/blob/270abdba59306134adf0928b2ce92acb8fbd94eb/cohen_kappa_score.py",
+        "locator": "Consensus integer conversion and the two positional comparisons",
+        "supports": [
+          "evaluation"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-21"
   }
 ]

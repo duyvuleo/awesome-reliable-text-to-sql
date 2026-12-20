@@ -6,7 +6,7 @@
 
 Source-located reading notes and explicit full-text access gaps. Completed notes cover the paper body, methods, results and available appendices. These readings are not independent reproductions or guarantees that a paper's claims are correct.
 
-Coverage: **171 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
+Coverage: **175 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
 
 Each note identifies the exact version, material read, remaining access gaps and source locations. Missing access is not evidence that a scientific claim is false.
 
@@ -48,6 +48,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [Does a Governed Confidence Score Know When a Text-to-SQL Answer Is Right? An Exploratory Study on BIRD and a Pre-registered Confirmation on Spider](notes/governed-confidence.md) | Full paper read |
 | 2026 | [DSABench: Benchmarking Source Discovery, Coordination, and Execution for Multi-Database Agents](notes/dsabench.md) | Full paper read |
 | 2026 | [DualSQL: Text-to-SQL with Multi-Agent Reinforcement Learning](notes/dualsql.md) | Full paper read |
+| 2026 | [Efficient Dialect-Agnostic SQL Equivalence Refutation](notes/sqlwitness.md) | Full paper read |
 | 2026 | [Embarrassingly Simple Access Control for Large Language Models](notes/access-control-probes.md) | Full paper read |
 | 2026 | [EntSQL: A Benchmark for Grounding Text-to-SQL in Long-Context Enterprise Knowledge](notes/entsql.md) | Full paper read |
 | 2026 | [Evaluating LLMs on Conversational Text-to-SQL under Chain Ambiguity and Intent Drift](notes/tide-bench.md) | Full paper read |
@@ -76,6 +77,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [Noisy Data is Destructive to Reinforcement Learning with Verifiable Rewards](notes/rlvr-annotation-noise.md) | Full paper read |
 | 2026 | [ODUTQA-MDC: A Task for Open-Domain Underspecified Tabular QA with Multi-turn Dialogue-based Clarification](notes/odutqa-mdc.md) | Full paper read |
 | 2026 | [Optimizing Query Decomposition for Reliable Validation](notes/decoval.md) | Full paper read |
+| 2026 | [ParSEval: Interactive Counterexample-driven Evaluation for Text-to-SQL](notes/parseval-demo.md) | Full paper read |
 | 2026 | [Pervasive Annotation Errors Break Text-to-SQL Benchmarks and Leaderboards](notes/annotation-errors.md) | Full paper read |
 | 2026 | [PleaSQLarify: Visual Pragmatic Repair for Natural Language Database Querying](notes/pleasqlarify.md) | Full paper read |
 | 2026 | [Policy-Conditioned Constrained Decoding for Column-Level Access Control in Text-to-SQL](notes/pcc-sql.md) | Full paper read |
@@ -127,12 +129,14 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2025 | [Confidence Estimation for Error Detection in Text-to-SQL Systems](notes/confidence-error.md) | Full paper read |
 | 2025 | [Disambiguate First, Parse Later: Generating Interpretations for Ambiguity Resolution in Semantic Parsing](notes/disambiguate-first.md) | Full paper read |
 | 2025 | [Evaluating and Enhancing LLMs for Multi-turn Text-to-SQL with Multiple Question Types](notes/mmsql.md) | Full paper read |
+| 2025 | [FLEX: Expert-level False-Less EXecution Metric for Text-to-SQL Benchmark](notes/flex.md) | Full paper read |
 | 2025 | [Fundamental Challenges in Evaluating Text2SQL Solutions and Detecting Their Limitations](notes/evaluation-challenges.md) | Full paper read |
 | 2025 | [Grounding LLMs for Database Exploration: Intent Scoping and Paraphrasing for Robust NL2SQL](notes/intent-scoping-paraphrasing.md) | Full paper read |
 | 2025 | [Interactive Text-to-SQL via Expected Information Gain for Disambiguation](notes/sql-eig.md) | Full paper read |
 | 2025 | [Learning to Clarify: Multi-turn Conversations with Action-Based Contrastive Self-Training](notes/act-ambigsql.md) | Full paper read |
 | 2025 | [Leveraging LLM-Generated Schema Descriptions for Unanswerable Question Detection in Clinical Data](notes/sqd-schema-descriptions.md) | Full paper read |
 | 2025 | [LinkAlign: Scalable Schema Linking for Real-World Large-Scale Multi-Database Text-to-SQL](notes/linkalign-ambidb.md) | Full paper read |
+| 2025 | [LLM-SQL-Solver: Can LLMs Determine SQL Equivalence?](notes/llm-sql-solver.md) | Full paper read |
 | 2025 | [NL2SQL-BUGs: A Benchmark for Detecting Semantic Errors in NL2SQL Translation](notes/nl2sql-bugs.md) | Full paper read |
 | 2025 | [ParSEval: Plan-aware Test Database Generation for SQL Equivalence Evaluation](notes/parseval.md) | Full paper read |
 | 2025 | [PRACTIQ: A Practical Conversational Text-to-SQL dataset with Ambiguous and Unanswerable Queries](notes/practiq.md) | Full paper read |

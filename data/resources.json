@@ -338,14 +338,20 @@
     ],
     "url": "https://github.com/taoyds/test-suite-sql-eval",
     "description": "Evaluates candidate and reference SQL across test databases to reduce accidental execution matches.",
-    "protocol": "Supports Spider, SParC, CoSQL, and other datasets; agreement with reference SQL cannot resolve an incorrect or incomplete reference intent.",
-    "availability": "Public source and usage instructions inspected; not executed or independently reproduced. Test-suite downloads were not executed.",
-    "license_note": "Apache-2.0 code; check upstream database terms separately.",
+    "protocol": "The evaluator uses the reference ORDER BY to decide whether row order matters. By default it removes DISTINCT from both queries. The --keep_distinct flag preserves it, and --plug_value also tries values taken from the reference.",
+    "availability": "The maintained evaluator and original generator are public. The generator repository identifies its bundled suite as the historical EMNLP 2020 release. Source and options were inspected without running either implementation.",
+    "license_note": "The evaluator has an Apache-2.0 license. Separate terms for the generator and database files were not verified.",
     "evidence": [
       "https://github.com/taoyds/test-suite-sql-eval",
-      "https://aclanthology.org/2020.emnlp-main.29/"
+      "https://aclanthology.org/2020.emnlp-main.29/",
+      "https://github.com/taoyds/test-suite-sql-eval/blob/e97acc546ecbee8fa27fa8dbf025ef61493a876c/README.md",
+      "https://github.com/taoyds/test-suite-sql-eval/blob/e97acc546ecbee8fa27fa8dbf025ef61493a876c/exec_eval.py",
+      "https://github.com/taoyds/test-suite-sql-eval/blob/e97acc546ecbee8fa27fa8dbf025ef61493a876c/evaluation.py",
+      "https://github.com/taoyds/test-suite-sql-eval/blob/e97acc546ecbee8fa27fa8dbf025ef61493a876c/LICENSE",
+      "https://github.com/ruiqi-zhong/TestSuiteEval/blob/7bf637883cf092867d33f58ee6f365f5a05e0ee2/README.md",
+      "https://github.com/ruiqi-zhong/TestSuiteEval/tree/7bf637883cf092867d33f58ee6f365f5a05e0ee2/fuzz"
     ],
-    "checked_on": "2026-10-22"
+    "checked_on": "2026-12-21"
   },
   {
     "id": "spotit-tool",
@@ -374,18 +380,27 @@
     "name": "ParSEval",
     "kind": "tool",
     "paper_ids": [
-      "parseval"
+      "parseval",
+      "parseval-demo"
     ],
     "url": "https://github.com/sfu-db/ParSEval",
-    "description": "Generates test database instances guided by SQL logical-plan branches and symbolic constraints.",
-    "protocol": "Useful for distinguishing SQL queries through counterexamples; cannot establish the user's intended interpretation.",
-    "availability": "Public source and usage instructions inspected; not executed or independently reproduced.",
-    "license_note": "Apache-2.0.",
+    "description": "Generates databases from the branches of a logical SQL plan. The dashboard compares predictions under different constraints and displays the rows behind a disagreement.",
+    "protocol": "The library distinguishes a concrete counterexample, an unresolved comparison and a syntax error. Its default comparison removes a final ORDER BY and LIMIT shared by both queries. The dashboard compares configurations that preserve or ignore duplicates.",
+    "availability": "The default library and the demonstration’s webui branch are both public. The web README marks dataset upload and the manual playground as outside the demo. The dashboard was inspected as source only.",
+    "license_note": "The paper-linked webui revision includes an Apache-2.0 license. A license declaration was not verified in the separate parseval-main revision.",
     "evidence": [
       "https://github.com/sfu-db/ParSEval",
-      "https://www.vldb.org/pvldb/vol18/p4750-miao.pdf"
+      "https://www.vldb.org/pvldb/vol18/p4750-miao.pdf",
+      "https://github.com/sfu-db/ParSEval/blob/c2e0b2dac90b7ad86e3184a0753cfc64657e75b7/README.md",
+      "https://github.com/sfu-db/ParSEval/blob/c2e0b2dac90b7ad86e3184a0753cfc64657e75b7/src/parseval/__init__.py",
+      "https://github.com/sfu-db/ParSEval/blob/c2e0b2dac90b7ad86e3184a0753cfc64657e75b7/docs/guide/disprove.md",
+      "https://github.com/sfu-db/ParSEval/blob/c2e0b2dac90b7ad86e3184a0753cfc64657e75b7/pyproject.toml",
+      "https://www.vldb.org/pvldb/vol19/p4846-miao.pdf",
+      "https://github.com/sfu-db/ParSEval/blob/b68cfa2926b3afc16d6fb755be97fc81b2f660e5/web/README.md",
+      "https://github.com/sfu-db/ParSEval/blob/b68cfa2926b3afc16d6fb755be97fc81b2f660e5/web/app/components/modelrun/SettingConfusionHeatmap.tsx",
+      "https://github.com/sfu-db/ParSEval/blob/b68cfa2926b3afc16d6fb755be97fc81b2f660e5/LICENSE"
     ],
-    "checked_on": "2026-10-22"
+    "checked_on": "2026-12-21"
   },
   {
     "id": "confidence-error-tool",
@@ -2759,5 +2774,134 @@
       "https://aclanthology.org/2023.acl-long.177.pdf"
     ],
     "checked_on": "2026-12-20"
+  },
+  {
+    "id": "sqlwitness-tool",
+    "name": "SQLWitness",
+    "kind": "tool",
+    "paper_ids": [
+      "sqlwitness"
+    ],
+    "url": "https://github.com/wanteatfruit/SQLWitness",
+    "description": "Generates small databases that satisfy constraints, then looks for a result difference between two SQL queries on the selected engine.",
+    "protocol": "The search uses values from both queries and stops when predicate coverage stalls or the budget expires. An unsuccessful search leaves equivalence unresolved. The public API defaults to a ten-second search budget. The paper used sixty seconds.",
+    "availability": "The pinned library documents SQLite, MySQL and PostgreSQL. The separate experiment archive also covers SQL Server. Source and archived results were inspected without running the package.",
+    "license_note": "The GitHub library has an Apache-2.0 license. Benchmark terms are separate.",
+    "evidence": [
+      "https://github.com/wanteatfruit/SQLWitness/blob/bab13266a12694e890d9f85033a396b7d92641c4/README.md",
+      "https://github.com/wanteatfruit/SQLWitness/blob/bab13266a12694e890d9f85033a396b7d92641c4/sqlwitness/__init__.py",
+      "https://github.com/wanteatfruit/SQLWitness/blob/bab13266a12694e890d9f85033a396b7d92641c4/sqlwitness/online/runner.py",
+      "https://github.com/wanteatfruit/SQLWitness/blob/bab13266a12694e890d9f85033a396b7d92641c4/LICENSE",
+      "https://zenodo.org/records/23396996",
+      "https://arxiv.org/pdf/2610.22442v1"
+    ],
+    "checked_on": "2026-12-21"
+  },
+  {
+    "id": "llm-sql-solver-prompts",
+    "name": "LLM-SQL-Solver prompt generator",
+    "kind": "tool",
+    "paper_ids": [
+      "llm-sql-solver"
+    ],
+    "url": "https://github.com/ZhaoFuheng/LLM-SQL-Solver",
+    "description": "Creates prompts for reasoning through a small example database or comparing the practical meaning of a pair of queries.",
+    "protocol": "The prompts show the SQL and schema. The model reasons about candidate data, and its proposed counterexamples can contain mistakes. The practical comparison uses a relaxed criterion.",
+    "availability": "The release contains prompt templates, the input generator and labeled pairs. The authors point to a separate project for execution matching.",
+    "license_note": "The repository includes an MIT license. Upstream data terms were not reassessed.",
+    "evidence": [
+      "https://github.com/ZhaoFuheng/LLM-SQL-Solver/blob/5b97da7a2d9ad18e12f8b1f1a186413d1eba6f81/README.md",
+      "https://github.com/ZhaoFuheng/LLM-SQL-Solver/blob/5b97da7a2d9ad18e12f8b1f1a186413d1eba6f81/Prompts/prompt_templates.py",
+      "https://github.com/ZhaoFuheng/LLM-SQL-Solver/blob/5b97da7a2d9ad18e12f8b1f1a186413d1eba6f81/generate_questions.py",
+      "https://github.com/ZhaoFuheng/LLM-SQL-Solver/blob/5b97da7a2d9ad18e12f8b1f1a186413d1eba6f81/LICENSE",
+      "https://arxiv.org/pdf/2312.10321v4"
+    ],
+    "checked_on": "2026-12-21"
+  },
+  {
+    "id": "flex-judge",
+    "name": "FLEX evaluator",
+    "kind": "tool",
+    "paper_ids": [
+      "flex"
+    ],
+    "url": "https://github.com/HeegyuKim/FLEX",
+    "description": "Judges a SQL prediction against the question and schema using different prompts for execution matches and mismatches.",
+    "protocol": "The base judge hides matching result rows and shows differing results. The agreement scorer reads separate consensus columns and converts fractional entries to integers.",
+    "availability": "The authors publish evaluation scripts, the prompt implementation and saved judgments. Fresh scoring depends on a model backend and the relevant benchmark data.",
+    "license_note": "The project’s root license is Apache-2.0. Bundled components and benchmark data have separate terms.",
+    "evidence": [
+      "https://github.com/HeegyuKim/FLEX/blob/270abdba59306134adf0928b2ce92acb8fbd94eb/README.md",
+      "https://github.com/HeegyuKim/FLEX/blob/270abdba59306134adf0928b2ce92acb8fbd94eb/llm_human_agreement.py",
+      "https://github.com/HeegyuKim/FLEX/blob/270abdba59306134adf0928b2ce92acb8fbd94eb/utils/judge/base.py",
+      "https://github.com/HeegyuKim/FLEX/blob/270abdba59306134adf0928b2ce92acb8fbd94eb/cohen_kappa_score.py",
+      "https://github.com/HeegyuKim/FLEX/blob/270abdba59306134adf0928b2ce92acb8fbd94eb/LICENSE"
+    ],
+    "checked_on": "2026-12-21"
+  },
+  {
+    "id": "sqlwitness-suites",
+    "name": "SQLWitness query pairs and results",
+    "kind": "dataset",
+    "paper_ids": [
+      "sqlwitness"
+    ],
+    "url": "https://zenodo.org/records/23396996",
+    "description": "Six suites pair SQL queries for SQLite, MySQL, PostgreSQL and SQL Server. The archive also contains a separate dialect translation study.",
+    "protocol": "Filter on both queries executing successfully before comparing refutation rates. The six main suites retain 26,665 pairs, including 22,778 from LeetCode. Use the main runs for comparisons across tools.",
+    "availability": "The published archive contains schemas, query pairs, validity flags, experimental scripts and raw results. The eligible counts and refutation rates were tallied from the CSVs. Candidate SQL was not executed.",
+    "license_note": "The archive README assigns Apache-2.0 to the software and retains upstream licenses for the benchmarks. Zenodo lists CC BY 4.0 in the record metadata.",
+    "evidence": [
+      "https://zenodo.org/records/23396996",
+      "https://arxiv.org/pdf/2610.22442v1",
+      "https://github.com/wanteatfruit/SQLWitness/blob/bab13266a12694e890d9f85033a396b7d92641c4/README.md"
+    ],
+    "checked_on": "2026-12-21"
+  },
+  {
+    "id": "llm-sql-solver-pairs",
+    "name": "LLM-SQL-Solver equivalence and preference pairs",
+    "kind": "dataset",
+    "paper_ids": [
+      "llm-sql-solver"
+    ],
+    "url": "https://github.com/ZhaoFuheng/LLM-SQL-Solver/tree/5b97da7a2d9ad18e12f8b1f1a186413d1eba6f81/data",
+    "description": "Two files contain 232 equivalent Calcite pairs and 180 inequivalent Spider pairs. A separate Spider file records execution matches and human preferences for 70 selected comparisons.",
+    "protocol": "The preference sample targets disagreements between execution and an LLM. It includes 70 rows with 69 distinct records. Each entry gives the SQL pair and schema, without the original natural-language request.",
+    "availability": "The three JSONL files were inspected. The preference file includes a repeated record on lines 6 and 19. The authors report results on all 70 rows.",
+    "license_note": "The repository has an MIT license. Terms for the underlying datasets were not separately verified.",
+    "evidence": [
+      "https://github.com/ZhaoFuheng/LLM-SQL-Solver/blob/5b97da7a2d9ad18e12f8b1f1a186413d1eba6f81/data/semantic_equivalent.jsonl",
+      "https://github.com/ZhaoFuheng/LLM-SQL-Solver/blob/5b97da7a2d9ad18e12f8b1f1a186413d1eba6f81/data/semantic_inequivalent.jsonl",
+      "https://github.com/ZhaoFuheng/LLM-SQL-Solver/blob/5b97da7a2d9ad18e12f8b1f1a186413d1eba6f81/data/relaxed.jsonl",
+      "https://arxiv.org/pdf/2312.10321v4",
+      "https://github.com/ZhaoFuheng/LLM-SQL-Solver/blob/5b97da7a2d9ad18e12f8b1f1a186413d1eba6f81/LICENSE"
+    ],
+    "checked_on": "2026-12-21"
+  },
+  {
+    "id": "flex-agreement",
+    "name": "FLEX expert agreement sample",
+    "kind": "dataset",
+    "paper_ids": [
+      "flex"
+    ],
+    "url": "https://github.com/HeegyuKim/FLEX/tree/270abdba59306134adf0928b2ce92acb8fbd94eb/results/agreement",
+    "description": "A balanced BIRD evaluation sample with 200 candidate/reference comparisons across 113 distinct question strings, expert judgments and saved GPT-4o decisions.",
+    "protocol": "Check the execution flag when pairing inputs and saved predictions. The filename prefixes switch between them. The scorer converts two consensus values of 0.5 to zero before measuring agreement.",
+    "availability": "The pinned release contains two 100-row inputs, two corresponding output files and an expert CSV with separate columns for both groups. The saved decisions recover the reported 187 agreements under the published scoring convention.",
+    "license_note": "The code repository has an Apache-2.0 license. Separate terms for redistribution of the underlying BIRD examples were not verified.",
+    "evidence": [
+      "https://github.com/HeegyuKim/FLEX/tree/270abdba59306134adf0928b2ce92acb8fbd94eb/results/agreement",
+      "https://github.com/HeegyuKim/FLEX/blob/270abdba59306134adf0928b2ce92acb8fbd94eb/results/agreement/fn.jsonl",
+      "https://github.com/HeegyuKim/FLEX/blob/270abdba59306134adf0928b2ce92acb8fbd94eb/results/agreement/fp.jsonl",
+      "https://github.com/HeegyuKim/FLEX/blob/270abdba59306134adf0928b2ce92acb8fbd94eb/results/agreement/fp_gpt-4o-2024-08-06.jsonl",
+      "https://github.com/HeegyuKim/FLEX/blob/270abdba59306134adf0928b2ce92acb8fbd94eb/results/agreement/fn_gpt-4o-2024-08-06.jsonl",
+      "https://github.com/HeegyuKim/FLEX/blob/270abdba59306134adf0928b2ce92acb8fbd94eb/results/agreement/experts_agreement_200.csv",
+      "https://github.com/HeegyuKim/FLEX/blob/270abdba59306134adf0928b2ce92acb8fbd94eb/cohen_kappa_score.py",
+      "https://github.com/HeegyuKim/FLEX/blob/270abdba59306134adf0928b2ce92acb8fbd94eb/LICENSE",
+      "https://aclanthology.org/2025.naacl-long.228.pdf"
+    ],
+    "checked_on": "2026-12-21"
   }
 ]
