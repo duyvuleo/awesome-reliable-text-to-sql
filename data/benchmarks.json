@@ -60,27 +60,27 @@
     "relevance": "direct",
     "ambiguity": {
       "status": "yes",
-      "detail": "Lexical and structural alternatives."
+      "detail": "Column and table synonyms, alternative join paths and precomputed aggregates each yield two reference SQL queries."
     },
     "unanswerability": {
       "status": "not_targeted",
-      "detail": "Each question has two plausible SQL readings."
+      "detail": "The task supplies two candidate interpretations for every validation example."
     },
     "clarification": {
       "mode": "not_targeted",
-      "detail": "Enumerate interpretations; no dialogue task."
+      "detail": "The parser returns a ranked list of SQL candidates. There is no user response step."
     },
     "interaction": {
       "mode": "static",
-      "detail": "Question to multiple SQL candidates; no runtime user."
+      "detail": "The validation files pair 992 distinct question strings with modified schemas, yielding 3,046 cases."
     },
-    "domain": "Cross-domain; Spider-derived",
-    "evaluation": "Top-k coverage of both SQL readings; SQL matching.",
+    "domain": "Spider-derived validation sets over 20 database IDs.",
+    "evaluation": "EitherInTopK and BothInTopK check coverage among five candidates. The main results use execution matching. A case can share its exact question, database ID and schema text with CLAMBSQL, as 623 do here.",
     "data_access": "public_artifacts",
     "evidence": [
       {
-        "url": "https://aclanthology.org/2023.emnlp-main.436/",
-        "locator": "Abstract; benchmark construction and evaluation",
+        "url": "https://aclanthology.org/2023.emnlp-main.436.pdf",
+        "locator": "Section 3, Table 1 and Sections 6.1–6.2, Table 3",
         "supports": [
           "ambiguity",
           "unanswerability",
@@ -91,21 +91,25 @@
         ]
       },
       {
-        "url": "https://github.com/tomartushar/AmbiQT/tree/master/benchmark",
-        "locator": "Official artifact page and access instructions; files were not executed.",
+        "url": "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark",
+        "locator": "Four validation.json files, with question, db_id, schema_without_content, query1 and query2",
         "supports": [
+          "ambiguity",
+          "interaction",
+          "domain",
+          "evaluation",
           "data_access"
         ]
       },
       {
-        "url": "https://github.com/tomartushar/AmbiQT",
-        "locator": "Benchmark directory and data archive instructions.",
+        "url": "https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/clambsql.json",
+        "locator": "Exact comparison of question, db_id and schema_without_content with the four AmbiQT validation files",
         "supports": [
-          "data_access"
+          "evaluation"
         ]
       }
     ],
-    "checked_on": "2026-10-22"
+    "checked_on": "2026-12-22"
   },
   {
     "resource_id": "ambival-data",
@@ -319,45 +323,63 @@
     "relevance": "direct",
     "ambiguity": {
       "status": "yes",
-      "detail": "Schema mappings and alternative SQL queries."
+      "detail": "Seven types have 200 cases each. The vague category supplies three candidate slots per row, with one repeated SQL string at index 934. The other categories each supply two alternatives."
     },
     "unanswerability": {
       "status": "not_reported",
-      "detail": "No separate unanswerable class verified."
+      "detail": "Every row has a gold query among its candidates. No separate refusal label was verified."
     },
     "clarification": {
       "mode": "supplied",
-      "detail": "Annotated feedback and gold selection mappings."
+      "detail": "Each row includes a clarification context and a selected mapping alongside the target SQL."
     },
     "interaction": {
       "mode": "static",
-      "detail": "Dataset supplies clarification_context and gold_query."
+      "detail": "The released annotations fix the response to the ambiguity. The CLEAR paper describes a multiple-choice interface."
     },
-    "domain": "Cross-domain relational databases",
-    "evaluation": "Disambiguation and intended-SQL prediction after feedback.",
+    "domain": "1,400 cases across 117 database IDs with 640 referenced SQLite paths.",
+    "evaluation": "Inspect the selected interpretation against gold_query. In 623 cases the question, database ID and schema text match an AmbiQT validation record. Of these, 513 also have the same unordered pair of SQL strings.",
     "data_access": "public_artifacts",
     "evidence": [
       {
-        "url": "https://github.com/mengzhang18/CLEAR",
-        "locator": "README: Json Format for CLAMBSQL, clarification_context, clear_ambiguity and gold_query",
+        "url": "https://ieeexplore.ieee.org/abstract/document/11113237",
+        "locator": "IEEE abstract on candidate mappings, clarification and reformulation",
+        "supports": [
+          "ambiguity",
+          "clarification",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/clambsql.json",
+        "locator": "All records, including ambig_type, ambiguous_queries, clarification_context, db_file and gold_query",
         "supports": [
           "ambiguity",
           "unanswerability",
           "clarification",
           "interaction",
           "domain",
-          "evaluation"
+          "evaluation",
+          "data_access"
         ]
       },
       {
-        "url": "https://huggingface.co/datasets/mengxi123/CLAMBSQL",
-        "locator": "Official artifact page and access instructions; files were not executed.",
+        "url": "https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/database.zip",
+        "locator": "ZIP directory of referenced SQLite paths",
         "supports": [
+          "domain",
           "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark",
+        "locator": "Exact comparison with all four validation files using db_id, question and schema_without_content",
+        "supports": [
+          "evaluation"
         ]
       }
     ],
-    "checked_on": "2026-10-22"
+    "checked_on": "2026-12-22"
   },
   {
     "resource_id": "clarity-data",
@@ -3218,5 +3240,55 @@
       }
     ],
     "checked_on": "2026-12-21"
+  },
+  {
+    "resource_id": "vine-data",
+    "label": "VINE",
+    "relevance": "adjacent",
+    "ambiguity": {
+      "status": "not_reported",
+      "detail": "The release records spoken and written input and two automatic transcripts. Separate labels for competing interpretations were not established."
+    },
+    "unanswerability": {
+      "status": "not_reported",
+      "detail": "The CSV has 196 NP entries in SQL_Translation. The published protocol excludes non-translatable cases from execution scoring and gives no separate test of refusal."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "Reported metrics concern transcription and SQL translation. They do not score follow-up questions."
+    },
+    "interaction": {
+      "mode": "recorded",
+      "detail": "The CSV records queries from a Wizard-of-Oz study with study, phase, sequence and context fields. Each record can be inspected offline."
+    },
+    "domain": "Flight delays and credit card customers, using 12 columns per source according to the project.",
+    "evaluation": "The project uses Jaccard similarity for transcripts and execution accuracy for translation. Its split of 1,170 spoken and 382 written cases is recovered by treating the output study as spoken input and using Mode for the input study, after excluding NP rows. The Mode column alone gives different totals.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://ultra-seven.github.io/VINE/",
+        "locator": "Study description, data format and evaluation tables",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/Ultra-Seven/VINE/blob/d783ecb5500c6b1843d0241a9413d4bf9c29529a/vine.csv",
+        "locator": "Study, Mode, Context and SQL_Translation across 1,748 rows",
+        "supports": [
+          "interaction",
+          "unanswerability",
+          "evaluation",
+          "data_access"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-22"
   }
 ]

@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-21",
-  "updated": "2026-12-21",
+  "checked": "2026-12-22",
+  "updated": "2026-12-22",
   "repository": "https://github.com/duyvuleo/awesome-reliable-text-to-sql",
   "counts": {
-    "paper": 179,
-    "system": 39,
+    "paper": 180,
+    "system": 41,
     "tool": 45,
-    "benchmark": 63
+    "benchmark": 64
   },
   "categories": {
     "ambiguity": "Ambiguity and multiple interpretations",
@@ -3217,7 +3217,7 @@
       "date": "2025",
       "year": 2025,
       "kind": "paper",
-      "summary": "Builds candidate schema mappings, collects multiple-choice selections and rewrites both question and schema for a downstream parser. CLAMBSQL adds ambiguity and clarification annotations, so the evaluation depends on those annotated choices rather than unconstrained conversations.",
+      "summary": "CLEAR proposes competing schema mappings, asks the user to choose and rewrites the question and schema for a downstream parser. Its CLAMBSQL release contains 1,400 cases with supplied clarifications and intended SQL across seven ambiguity types. The recorded choices allow offline checks of how a parser uses feedback.",
       "entry_ids": [
         "clear-clambsql",
         "clear-system",
@@ -4218,10 +4218,11 @@
       "date": "2023",
       "year": 2023,
       "kind": "paper",
-      "summary": "Constructs two SQL references per question through four controlled Spider-schema perturbations. LogicalBeam varies join/selection plans and restricts template infilling to schema-name diversity, improving top-five coverage. Evaluation measures candidate availability against the constructed alternatives, not clarification-policy quality or selection of a real user's intended reading; gains and ablation effects vary by ambiguity type.",
+      "summary": "AmbiQT pairs each of 3,046 validation cases with two SQL readings. LogicalBeam varies the plan and schema names to cover both within five candidates. The four validation files contain 992 distinct question strings, so the same wording can appear under several schema changes. The benchmark measures interpretation coverage without asking a user to choose.",
       "entry_ids": [
         "ambiqt",
-        "ambiqt-data"
+        "ambiqt-data",
+        "logicalbeam"
       ],
       "themes": [
         "ambiguity",
@@ -4233,7 +4234,8 @@
       ],
       "kinds": [
         "benchmark",
-        "paper"
+        "paper",
+        "system"
       ],
       "years": [
         2023
@@ -4512,6 +4514,35 @@
       "kinds": [
         "paper",
         "tool"
+      ],
+      "years": [
+        2021
+      ]
+    },
+    {
+      "id": "muve",
+      "name": "Robust Voice Querying with MUVE: Optimally Visualizing Results of Phonetically Similar Queries",
+      "date": "2021",
+      "year": 2021,
+      "kind": "paper",
+      "summary": "MUVE runs several plausible interpretations of a spoken question and groups their answers in bar charts. It can merge related SQL queries and limit the estimated cost of showing alternatives. Ten participants found the intended result faster than with drop-down menus on two datasets. The study tested single-table aggregates and timed users after query processing.",
+      "entry_ids": [
+        "muve",
+        "muve-system"
+      ],
+      "themes": [
+        "ambiguity",
+        "human-in-the-loop",
+        "interpretation-coverage",
+        "query-planning",
+        "visual-interface"
+      ],
+      "categories": [
+        "ambiguity"
+      ],
+      "kinds": [
+        "paper",
+        "system"
       ],
       "years": [
         2021
@@ -5119,6 +5150,23 @@
         "system"
       ],
       "years": []
+    },
+    {
+      "id": "vine-data",
+      "name": "VINE voice and written queries",
+      "date": "Undated",
+      "year": null,
+      "kind": "benchmark",
+      "summary": "A study of spoken and written database exploration with flight and credit card data. The CSV pairs questions with two transcript fields, interaction context and a SQL translation field.",
+      "entry_ids": [
+        "vine-data"
+      ],
+      "themes": [],
+      "categories": [],
+      "kinds": [
+        "benchmark"
+      ],
+      "years": []
     }
   ],
   "records": [
@@ -5261,7 +5309,7 @@
       "year": 2023,
       "date": "2023",
       "date_label": "Publication year",
-      "summary": "Constructs two SQL references per question through four controlled Spider-schema perturbations. LogicalBeam varies join/selection plans and restricts template infilling to schema-name diversity, improving top-five coverage. Evaluation measures candidate availability against the constructed alternatives, not clarification-policy quality or selection of a real user's intended reading; gains and ablation effects vary by ambiguity type.",
+      "summary": "AmbiQT pairs each of 3,046 validation cases with two SQL readings. LogicalBeam varies the plan and schema names to cover both within five candidates. The four validation files contain 992 distinct question strings, so the same wording can appear under several schema changes. The benchmark measures interpretation coverage without asking a user to choose.",
       "tags": [
         "ambiguity",
         "interpretation-coverage",
@@ -5272,18 +5320,20 @@
         "ambiguity"
       ],
       "evidence": "EMNLP 2023",
-      "status": "Artifact execution and independent reproduction were not assessed.",
+      "status": "The paper-linked repository contains all four validation sets, LogicalBeam source and saved predictions. The validation and output files agree on database ID, question and both references in row order. The table-synonym split uses different schema strings in most corresponding rows.",
       "sources": [
         "https://aclanthology.org/2023.emnlp-main.436/",
-        "https://github.com/tomartushar/AmbiQT",
         "https://aclanthology.org/2023.emnlp-main.436.pdf",
-        "https://github.com/tomartushar/AmbiQT/tree/master/benchmark"
+        "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/README.md",
+        "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark",
+        "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/outputs",
+        "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/outputs/table-synonyms/logical-beam.json"
       ],
-      "checked": "2026-11-09",
+      "checked": "2026-12-22",
       "added_on": "2026-10-22",
       "url": "https://aclanthology.org/2023.emnlp-main.436/",
       "code_links": [
-        "https://github.com/tomartushar/AmbiQT"
+        "https://github.com/testzer0/AmbiQT"
       ],
       "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#ambiqt",
       "original": {
@@ -5292,8 +5342,8 @@
         "year": 2023,
         "publication_status": "EMNLP 2023",
         "primary_url": "https://aclanthology.org/2023.emnlp-main.436/",
-        "code_url": "https://github.com/tomartushar/AmbiQT",
-        "dataset_url": "https://github.com/tomartushar/AmbiQT/tree/master/benchmark",
+        "code_url": "https://github.com/testzer0/AmbiQT",
+        "dataset_url": "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark",
         "topics": [
           "ambiguity",
           "interpretation-coverage",
@@ -5301,17 +5351,19 @@
           "decoding"
         ],
         "scope": "core",
-        "summary": "Constructs two SQL references per question through four controlled Spider-schema perturbations. LogicalBeam varies join/selection plans and restricts template infilling to schema-name diversity, improving top-five coverage. Evaluation measures candidate availability against the constructed alternatives, not clarification-policy quality or selection of a real user's intended reading; gains and ablation effects vary by ambiguity type.",
+        "summary": "AmbiQT pairs each of 3,046 validation cases with two SQL readings. LogicalBeam varies the plan and schema names to cover both within five candidates. The four validation files contain 992 distinct question strings, so the same wording can appear under several schema changes. The benchmark measures interpretation coverage without asking a user to choose.",
         "evidence": [
           "https://aclanthology.org/2023.emnlp-main.436/",
-          "https://github.com/tomartushar/AmbiQT",
           "https://aclanthology.org/2023.emnlp-main.436.pdf",
-          "https://github.com/tomartushar/AmbiQT/tree/master/benchmark"
+          "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/README.md",
+          "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark",
+          "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/outputs",
+          "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/outputs/table-synonyms/logical-beam.json"
         ],
-        "checked_on": "2026-11-09",
+        "checked_on": "2026-12-22",
         "category": "ambiguity",
         "source_depth": "full-text-reviewed",
-        "artifact_status": "Artifact execution and independent reproduction were not assessed.",
+        "artifact_status": "The paper-linked repository contains all four validation sets, LogicalBeam source and saved predictions. The validation and output files agree on database ID, question and both references in row order. The table-synonym split uses different schema strings in most corresponding rows.",
         "added_on": "2026-10-22",
         "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/ambiqt.md"
       },
@@ -5761,7 +5813,7 @@
       "year": 2025,
       "date": "2025",
       "date_label": "Publication year",
-      "summary": "Builds candidate schema mappings, collects multiple-choice selections and rewrites both question and schema for a downstream parser. CLAMBSQL adds ambiguity and clarification annotations, so the evaluation depends on those annotated choices rather than unconstrained conversations.",
+      "summary": "CLEAR proposes competing schema mappings, asks the user to choose and rewrites the question and schema for a downstream parser. Its CLAMBSQL release contains 1,400 cases with supplied clarifications and intended SQL across seven ambiguity types. The recorded choices allow offline checks of how a parser uses feedback.",
       "tags": [
         "ambiguity",
         "clarification",
@@ -5772,26 +5824,26 @@
         "ambiguity"
       ],
       "evidence": "ICDE 2025",
-      "status": "Publisher abstract was available in search; direct publisher page required browser verification. Author repository and dataset page were inspected; dataset page has files but no dataset card.",
+      "status": "The code address in the IEEE abstract returned HTTP 404 on 22 December 2026. The separate Hugging Face release is public. All 1,400 records and the database archive’s file index were inspected. Full paper access remains unresolved.",
       "sources": [
-        "https://ieeexplore.ieee.org/document/11113237/",
-        "https://github.com/mengzhang18/CLEAR",
-        "https://huggingface.co/datasets/mengxi123/CLAMBSQL"
+        "https://ieeexplore.ieee.org/abstract/document/11113237",
+        "https://api.crossref.org/works/10.1109/ICDE65448.2025.00247",
+        "https://huggingface.co/datasets/mengxi123/CLAMBSQL",
+        "https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/clambsql.json",
+        "https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/database.zip"
       ],
-      "checked": "2026-11-09",
+      "checked": "2026-12-22",
       "added_on": "2026-10-22",
-      "url": "https://ieeexplore.ieee.org/document/11113237/",
-      "code_links": [
-        "https://github.com/mengzhang18/CLEAR"
-      ],
+      "url": "https://ieeexplore.ieee.org/abstract/document/11113237",
+      "code_links": [],
       "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#clear-clambsql",
       "original": {
         "id": "clear-clambsql",
         "title": "CLEAR: A Parser-Independent Disambiguation Framework for NL2SQL",
         "year": 2025,
         "publication_status": "ICDE 2025",
-        "primary_url": "https://ieeexplore.ieee.org/document/11113237/",
-        "code_url": "https://github.com/mengzhang18/CLEAR",
+        "primary_url": "https://ieeexplore.ieee.org/abstract/document/11113237",
+        "code_url": null,
         "dataset_url": "https://huggingface.co/datasets/mengxi123/CLAMBSQL",
         "topics": [
           "ambiguity",
@@ -5800,16 +5852,18 @@
           "interactive-system"
         ],
         "scope": "core",
-        "summary": "Builds candidate schema mappings, collects multiple-choice selections and rewrites both question and schema for a downstream parser. CLAMBSQL adds ambiguity and clarification annotations, so the evaluation depends on those annotated choices rather than unconstrained conversations.",
+        "summary": "CLEAR proposes competing schema mappings, asks the user to choose and rewrites the question and schema for a downstream parser. Its CLAMBSQL release contains 1,400 cases with supplied clarifications and intended SQL across seven ambiguity types. The recorded choices allow offline checks of how a parser uses feedback.",
         "evidence": [
-          "https://ieeexplore.ieee.org/document/11113237/",
-          "https://github.com/mengzhang18/CLEAR",
-          "https://huggingface.co/datasets/mengxi123/CLAMBSQL"
+          "https://ieeexplore.ieee.org/abstract/document/11113237",
+          "https://api.crossref.org/works/10.1109/ICDE65448.2025.00247",
+          "https://huggingface.co/datasets/mengxi123/CLAMBSQL",
+          "https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/clambsql.json",
+          "https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/database.zip"
         ],
-        "checked_on": "2026-11-09",
+        "checked_on": "2026-12-22",
         "category": "ambiguity",
         "source_depth": "primary-record",
-        "artifact_status": "Publisher abstract was available in search; direct publisher page required browser verification. Author repository and dataset page were inspected; dataset page has files but no dataset card.",
+        "artifact_status": "The code address in the IEEE abstract returned HTTP 404 on 22 December 2026. The separate Hugging Face release is public. All 1,400 records and the database archive’s file index were inspected. Full paper access remains unresolved.",
         "added_on": "2026-10-22",
         "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/clear-clambsql.md"
       },
@@ -16172,6 +16226,75 @@
       "work_id": "parseval-demo"
     },
     {
+      "id": "muve",
+      "name": "Robust Voice Querying with MUVE: Optimally Visualizing Results of Phonetically Similar Queries",
+      "kind": "paper",
+      "year": 2021,
+      "date": "2021",
+      "date_label": "Publication year",
+      "summary": "MUVE runs several plausible interpretations of a spoken question and groups their answers in bar charts. It can merge related SQL queries and limit the estimated cost of showing alternatives. Ten participants found the intended result faster than with drop-down menus on two datasets. The study tested single-table aggregates and timed users after query processing.",
+      "tags": [
+        "ambiguity",
+        "interpretation-coverage",
+        "visual-interface",
+        "query-planning",
+        "human-in-the-loop"
+      ],
+      "categories": [
+        "ambiguity"
+      ],
+      "evidence": "PVLDB 14(11), 2021, pages 2397–2409. Companion demo at SIGMOD 2021.",
+      "status": "The first author’s repository contains the planners, benchmark driver and user-study interface code. The README describes a hosted demo as a future release. A running service and an independent reproduction were not verified.",
+      "sources": [
+        "https://www.vldb.org/pvldb/vol14/p2397-wei.pdf",
+        "https://ultra-seven.github.io/files/demo-muve.pdf",
+        "https://itrummer.github.io/databyvoice/",
+        "https://github.com/Ultra-Seven/MUVE/blob/23716a17f55b449782a5cb6bb9b7d95ce644057a/README.md",
+        "https://github.com/Ultra-Seven/MUVE/blob/23716a17f55b449782a5cb6bb9b7d95ce644057a/src/main/java/planning/viz/WaitTimeGurobiPlanner.java",
+        "https://github.com/Ultra-Seven/MUVE/blob/23716a17f55b449782a5cb6bb9b7d95ce644057a/src/main/java/benchmarks/PlannerBenchmark.java"
+      ],
+      "checked": "2026-12-22",
+      "added_on": "2026-12-22",
+      "url": "https://www.vldb.org/pvldb/vol14/p2397-wei.pdf",
+      "code_links": [
+        "https://github.com/Ultra-Seven/MUVE"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#muve",
+      "original": {
+        "id": "muve",
+        "title": "Robust Voice Querying with MUVE: Optimally Visualizing Results of Phonetically Similar Queries",
+        "year": 2021,
+        "publication_status": "PVLDB 14(11), 2021, pages 2397–2409. Companion demo at SIGMOD 2021.",
+        "primary_url": "https://www.vldb.org/pvldb/vol14/p2397-wei.pdf",
+        "code_url": "https://github.com/Ultra-Seven/MUVE",
+        "dataset_url": null,
+        "category": "ambiguity",
+        "topics": [
+          "ambiguity",
+          "interpretation-coverage",
+          "visual-interface",
+          "query-planning",
+          "human-in-the-loop"
+        ],
+        "scope": "core",
+        "summary": "MUVE runs several plausible interpretations of a spoken question and groups their answers in bar charts. It can merge related SQL queries and limit the estimated cost of showing alternatives. Ten participants found the intended result faster than with drop-down menus on two datasets. The study tested single-table aggregates and timed users after query processing.",
+        "evidence": [
+          "https://www.vldb.org/pvldb/vol14/p2397-wei.pdf",
+          "https://ultra-seven.github.io/files/demo-muve.pdf",
+          "https://itrummer.github.io/databyvoice/",
+          "https://github.com/Ultra-Seven/MUVE/blob/23716a17f55b449782a5cb6bb9b7d95ce644057a/README.md",
+          "https://github.com/Ultra-Seven/MUVE/blob/23716a17f55b449782a5cb6bb9b7d95ce644057a/src/main/java/planning/viz/WaitTimeGurobiPlanner.java",
+          "https://github.com/Ultra-Seven/MUVE/blob/23716a17f55b449782a5cb6bb9b7d95ce644057a/src/main/java/benchmarks/PlannerBenchmark.java"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/muve.md",
+        "artifact_status": "The first author’s repository contains the planners, benchmark driver and user-study interface code. The README describes a hosted demo as a future release. A running service and an independent reproduction were not verified.",
+        "added_on": "2026-12-22",
+        "checked_on": "2026-12-22"
+      },
+      "work_id": "muve"
+    },
+    {
       "id": "clarity-pipeline",
       "name": "CLARITY generation pipeline",
       "kind": "system",
@@ -16274,12 +16397,12 @@
     },
     {
       "id": "clear-system",
-      "name": "CLEAR",
+      "name": "CLEAR (paper description)",
       "kind": "system",
       "year": 2025,
       "date": "2025",
       "date_label": "Latest linked paper year",
-      "summary": "Provides a parser-independent disambiguation pipeline and evaluation setup for questions with multiple SQL interpretations.",
+      "summary": "Detects alternative mappings, collects multiple-choice feedback and rewrites the question and schema before SQL generation.",
       "tags": [
         "ambiguity",
         "benchmark",
@@ -16290,33 +16413,35 @@
         "ambiguity"
       ],
       "evidence": "resource",
-      "status": "Public source and usage instructions inspected; not executed or independently reproduced.",
+      "status": "The repository cited in the IEEE abstract returned HTTP 404 on 22 December 2026. The system link points to the publication. The benchmark files remain available separately.",
       "sources": [
-        "https://github.com/mengzhang18/CLEAR"
+        "https://ieeexplore.ieee.org/abstract/document/11113237",
+        "https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/clambsql.json"
       ],
-      "checked": "2026-10-22",
+      "checked": "2026-12-22",
       "added_on": null,
-      "url": "https://github.com/mengzhang18/CLEAR",
+      "url": "https://ieeexplore.ieee.org/abstract/document/11113237",
       "code_links": [
-        "https://github.com/mengzhang18/CLEAR"
+        "https://ieeexplore.ieee.org/abstract/document/11113237"
       ],
       "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#clear-system",
       "original": {
         "id": "clear-system",
-        "name": "CLEAR",
+        "name": "CLEAR (paper description)",
         "kind": "system",
         "paper_ids": [
           "clear-clambsql"
         ],
-        "url": "https://github.com/mengzhang18/CLEAR",
-        "description": "Provides a parser-independent disambiguation pipeline and evaluation setup for questions with multiple SQL interpretations.",
-        "protocol": "Schema-aware disambiguation with CLAMBSQL, AmbiQT, and AMBROSIA inputs; not a general answerability guarantee.",
-        "availability": "Public source and usage instructions inspected; not executed or independently reproduced.",
-        "license_note": "License not verified; consult the resource and any upstream data terms before reuse.",
+        "url": "https://ieeexplore.ieee.org/abstract/document/11113237",
+        "description": "Detects alternative mappings, collects multiple-choice feedback and rewrites the question and schema before SQL generation.",
+        "protocol": "The public CLAMBSQL annotations provide candidate SQL, clarification context and the chosen query. The online behavior of the selection interface was not independently tested.",
+        "availability": "The repository cited in the IEEE abstract returned HTTP 404 on 22 December 2026. The system link points to the publication. The benchmark files remain available separately.",
+        "license_note": "Software terms were not verified.",
         "evidence": [
-          "https://github.com/mengzhang18/CLEAR"
+          "https://ieeexplore.ieee.org/abstract/document/11113237",
+          "https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/clambsql.json"
         ],
-        "checked_on": "2026-10-22"
+        "checked_on": "2026-12-22"
       },
       "work_id": "clear-clambsql"
     },
@@ -17475,7 +17600,7 @@
       "year": 2023,
       "date": "2023",
       "date_label": "Latest linked paper year",
-      "summary": "Questions paired with two plausible SQL queries arising from lexical or structural ambiguity.",
+      "summary": "Four Spider-derived validation sets cover 1,240 column, 1,417 table, 288 join and 101 precomputed-aggregate cases. Each case has two distinct reference SQL strings.",
       "tags": [
         "ambiguity",
         "benchmark",
@@ -17486,15 +17611,21 @@
         "ambiguity"
       ],
       "evidence": "resource",
-      "status": "Benchmark JSON, category generators/evaluators, and database-content archive visible; not executed.",
+      "status": "The validation files contain 3,046 cases on 20 database IDs and 992 distinct question strings. The repository also contains generators, evaluators and saved predictions. The database-content archive was listed separately.",
       "sources": [
-        "https://github.com/tomartushar/AmbiQT/tree/master/benchmark",
-        "https://github.com/tomartushar/AmbiQT",
-        "https://aclanthology.org/2023.emnlp-main.436/"
+        "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/README.md",
+        "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark",
+        "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark/col-synonyms/validation.json",
+        "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark/tbl-synonyms/validation.json",
+        "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark/tbl-split/validation.json",
+        "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark/tbl-agg/validation.json",
+        "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/LICENSE.txt",
+        "https://aclanthology.org/2023.emnlp-main.436.pdf",
+        "https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/clambsql.json"
       ],
-      "checked": "2026-10-22",
+      "checked": "2026-12-22",
       "added_on": null,
-      "url": "https://github.com/tomartushar/AmbiQT/tree/master/benchmark",
+      "url": "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark",
       "code_links": [],
       "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#ambiqt-data",
       "original": {
@@ -17504,17 +17635,23 @@
         "paper_ids": [
           "ambiqt"
         ],
-        "url": "https://github.com/tomartushar/AmbiQT/tree/master/benchmark",
-        "description": "Questions paired with two plausible SQL queries arising from lexical or structural ambiguity.",
-        "protocol": "Tests coverage of alternative SQL interpretations, rather than live clarification quality.",
-        "availability": "Benchmark JSON, category generators/evaluators, and database-content archive visible; not executed.",
-        "license_note": "Repository declares MIT; source Spider data terms remain relevant.",
+        "url": "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark",
+        "description": "Four Spider-derived validation sets cover 1,240 column, 1,417 table, 288 join and 101 precomputed-aggregate cases. Each case has two distinct reference SQL strings.",
+        "protocol": "Score coverage of either or both references among the top five candidates. For 623 CLAMBSQL cases, the database ID, question and schema text exactly match an AmbiQT validation case. Compare these datasets with that overlap in mind.",
+        "availability": "The validation files contain 3,046 cases on 20 database IDs and 992 distinct question strings. The repository also contains generators, evaluators and saved predictions. The database-content archive was listed separately.",
+        "license_note": "The repository specifies MIT. The underlying Spider assets have separate terms.",
         "evidence": [
-          "https://github.com/tomartushar/AmbiQT/tree/master/benchmark",
-          "https://github.com/tomartushar/AmbiQT",
-          "https://aclanthology.org/2023.emnlp-main.436/"
+          "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/README.md",
+          "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark",
+          "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark/col-synonyms/validation.json",
+          "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark/tbl-synonyms/validation.json",
+          "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark/tbl-split/validation.json",
+          "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark/tbl-agg/validation.json",
+          "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/LICENSE.txt",
+          "https://aclanthology.org/2023.emnlp-main.436.pdf",
+          "https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/clambsql.json"
         ],
-        "checked_on": "2026-10-22"
+        "checked_on": "2026-12-22"
       },
       "work_id": "ambiqt"
     },
@@ -17819,7 +17956,7 @@
       "year": 2025,
       "date": "2025",
       "date_label": "Latest linked paper year",
-      "summary": "Benchmark for systematic disambiguation, with ambiguous questions, schema context, possible SQL queries, and ambiguity types.",
+      "summary": "Seven categories with 200 records each cover column, table, join, aggregate, vague, attachment and scope ambiguity. Each row supplies SQL alternatives, clarification context and an intended query.",
       "tags": [
         "ambiguity",
         "benchmark",
@@ -17830,12 +17967,14 @@
         "ambiguity"
       ],
       "evidence": "resource",
-      "status": "Official author-linked artifact exists; no dataset card and no automatic preview were available; archive contents not inspected.",
+      "status": "The public JSON contains 1,190 distinct question strings and 117 database IDs. All 640 distinct database paths referenced in the JSON appear in the ZIP directory. Only the archive index was checked. Database contents and query execution were not tested.",
       "sources": [
-        "https://huggingface.co/datasets/mengxi123/CLAMBSQL",
-        "https://github.com/mengzhang18/CLEAR"
+        "https://ieeexplore.ieee.org/abstract/document/11113237",
+        "https://huggingface.co/datasets/mengxi123/CLAMBSQL/tree/50645679fdb24803583090d4d6c27ec56269f549",
+        "https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/clambsql.json",
+        "https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/database.zip"
       ],
-      "checked": "2026-10-22",
+      "checked": "2026-12-22",
       "added_on": null,
       "url": "https://huggingface.co/datasets/mengxi123/CLAMBSQL",
       "code_links": [],
@@ -17848,15 +17987,17 @@
           "clear-clambsql"
         ],
         "url": "https://huggingface.co/datasets/mengxi123/CLAMBSQL",
-        "description": "Benchmark for systematic disambiguation, with ambiguous questions, schema context, possible SQL queries, and ambiguity types.",
-        "protocol": "Used by CLEAR for interpretation and disambiguation evaluation.",
-        "availability": "Official author-linked artifact exists; no dataset card and no automatic preview were available; archive contents not inspected.",
-        "license_note": "License not verified; consult the resource and any upstream data terms before reuse.",
+        "description": "Seven categories with 200 records each cover column, table, join, aggregate, vague, attachment and scope ambiguity. Each row supplies SQL alternatives, clarification context and an intended query.",
+        "protocol": "All 1,400 gold SQL strings appear in the corresponding candidate lists. Of 200 vague cases, 199 have three distinct SQL strings and one repeats a candidate. The other six categories have two distinct strings per case.",
+        "availability": "The public JSON contains 1,190 distinct question strings and 117 database IDs. All 640 distinct database paths referenced in the JSON appear in the ZIP directory. Only the archive index was checked. Database contents and query execution were not tested.",
+        "license_note": "The inspected release has no dataset card or verified dataset license.",
         "evidence": [
-          "https://huggingface.co/datasets/mengxi123/CLAMBSQL",
-          "https://github.com/mengzhang18/CLEAR"
+          "https://ieeexplore.ieee.org/abstract/document/11113237",
+          "https://huggingface.co/datasets/mengxi123/CLAMBSQL/tree/50645679fdb24803583090d4d6c27ec56269f549",
+          "https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/clambsql.json",
+          "https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/database.zip"
         ],
-        "checked_on": "2026-10-22"
+        "checked_on": "2026-12-22"
       },
       "work_id": "clear-clambsql"
     },
@@ -23908,6 +24049,168 @@
         "checked_on": "2026-12-21"
       },
       "work_id": "flex"
+    },
+    {
+      "id": "muve-system",
+      "name": "MUVE",
+      "kind": "system",
+      "year": 2021,
+      "date": "2021",
+      "date_label": "Latest linked paper year",
+      "summary": "Displays several interpretations of a spoken or typed aggregate question as labeled bars. Related SQL queries can share execution work.",
+      "tags": [
+        "ambiguity",
+        "human-in-the-loop",
+        "interpretation-coverage",
+        "query-planning",
+        "visual-interface"
+      ],
+      "categories": [
+        "ambiguity"
+      ],
+      "evidence": "resource",
+      "status": "The author repository contains Java planners, an experiment driver and browser study code. Its setup lists Gurobi for integer programming. A live demo and an end-to-end run were not verified.",
+      "sources": [
+        "https://github.com/Ultra-Seven/MUVE/blob/23716a17f55b449782a5cb6bb9b7d95ce644057a/README.md",
+        "https://github.com/Ultra-Seven/MUVE/blob/23716a17f55b449782a5cb6bb9b7d95ce644057a/src/main/java/planning/viz/WaitTimeGurobiPlanner.java",
+        "https://github.com/Ultra-Seven/MUVE/blob/23716a17f55b449782a5cb6bb9b7d95ce644057a/src/main/java/planning/viz/PlotGreedyPlanner.java",
+        "https://github.com/Ultra-Seven/MUVE/blob/23716a17f55b449782a5cb6bb9b7d95ce644057a/src/main/java/benchmarks/PlannerBenchmark.java",
+        "https://github.com/Ultra-Seven/MUVE/blob/23716a17f55b449782a5cb6bb9b7d95ce644057a/client/js/exp/user_study_ambiguous.js",
+        "https://www.vldb.org/pvldb/vol14/p2397-wei.pdf"
+      ],
+      "checked": "2026-12-22",
+      "added_on": null,
+      "url": "https://github.com/Ultra-Seven/MUVE",
+      "code_links": [
+        "https://github.com/Ultra-Seven/MUVE"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#muve-system",
+      "original": {
+        "id": "muve-system",
+        "name": "MUVE",
+        "kind": "system",
+        "paper_ids": [
+          "muve"
+        ],
+        "url": "https://github.com/Ultra-Seven/MUVE",
+        "description": "Displays several interpretations of a spoken or typed aggregate question as labeled bars. Related SQL queries can share execution work.",
+        "protocol": "The planners choose results and highlights under screen constraints. The integer planner can also limit processing costs. The target workload returns one number per interpretation from a single table.",
+        "availability": "The author repository contains Java planners, an experiment driver and browser study code. Its setup lists Gurobi for integer programming. A live demo and an end-to-end run were not verified.",
+        "license_note": "No root software license was verified in the inspected repository.",
+        "evidence": [
+          "https://github.com/Ultra-Seven/MUVE/blob/23716a17f55b449782a5cb6bb9b7d95ce644057a/README.md",
+          "https://github.com/Ultra-Seven/MUVE/blob/23716a17f55b449782a5cb6bb9b7d95ce644057a/src/main/java/planning/viz/WaitTimeGurobiPlanner.java",
+          "https://github.com/Ultra-Seven/MUVE/blob/23716a17f55b449782a5cb6bb9b7d95ce644057a/src/main/java/planning/viz/PlotGreedyPlanner.java",
+          "https://github.com/Ultra-Seven/MUVE/blob/23716a17f55b449782a5cb6bb9b7d95ce644057a/src/main/java/benchmarks/PlannerBenchmark.java",
+          "https://github.com/Ultra-Seven/MUVE/blob/23716a17f55b449782a5cb6bb9b7d95ce644057a/client/js/exp/user_study_ambiguous.js",
+          "https://www.vldb.org/pvldb/vol14/p2397-wei.pdf"
+        ],
+        "checked_on": "2026-12-22"
+      },
+      "work_id": "muve"
+    },
+    {
+      "id": "logicalbeam",
+      "name": "LogicalBeam",
+      "kind": "system",
+      "year": 2023,
+      "date": "2023",
+      "date_label": "Latest linked paper year",
+      "summary": "Generates alternative SQL plans and fills their templates with different schema names so a short list can cover multiple interpretations.",
+      "tags": [
+        "ambiguity",
+        "benchmark",
+        "decoding",
+        "interpretation-coverage"
+      ],
+      "categories": [
+        "ambiguity"
+      ],
+      "evidence": "resource",
+      "status": "The authors publish template generation, controlled infilling and saved outputs for four ambiguity types. The model and SQL evaluator were not run.",
+      "sources": [
+        "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/README.md",
+        "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/src/main.py",
+        "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/src/logicalbeam/template_gen.py",
+        "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/src/logicalbeam/template_fill.py",
+        "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/outputs",
+        "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark/col-synonyms/evaluate.py",
+        "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/LICENSE.txt",
+        "https://aclanthology.org/2023.emnlp-main.436.pdf"
+      ],
+      "checked": "2026-12-22",
+      "added_on": null,
+      "url": "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/src/logicalbeam",
+      "code_links": [
+        "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/src/logicalbeam"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#logicalbeam",
+      "original": {
+        "id": "logicalbeam",
+        "name": "LogicalBeam",
+        "kind": "system",
+        "paper_ids": [
+          "ambiqt"
+        ],
+        "url": "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/src/logicalbeam",
+        "description": "Generates alternative SQL plans and fills their templates with different schema names so a short list can cover multiple interpretations.",
+        "protocol": "The AmbiQT experiment measures whether either or both reference queries appear among five candidates. The user’s preferred candidate is outside this scoring rule.",
+        "availability": "The authors publish template generation, controlled infilling and saved outputs for four ambiguity types. The model and SQL evaluator were not run.",
+        "license_note": "The repository specifies MIT. Spider data and external model terms are separate.",
+        "evidence": [
+          "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/README.md",
+          "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/src/main.py",
+          "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/src/logicalbeam/template_gen.py",
+          "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/src/logicalbeam/template_fill.py",
+          "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/outputs",
+          "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark/col-synonyms/evaluate.py",
+          "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/LICENSE.txt",
+          "https://aclanthology.org/2023.emnlp-main.436.pdf"
+        ],
+        "checked_on": "2026-12-22"
+      },
+      "work_id": "ambiqt"
+    },
+    {
+      "id": "vine-data",
+      "name": "VINE voice and written queries",
+      "kind": "benchmark",
+      "year": null,
+      "date": "Undated",
+      "date_label": "Latest linked paper year",
+      "summary": "A study of spoken and written database exploration with flight and credit card data. The CSV pairs questions with two transcript fields, interaction context and a SQL translation field.",
+      "tags": [],
+      "categories": [],
+      "evidence": "resource",
+      "status": "The author’s CSV and project description are public. The project’s separate SQLite download returned HTTP 404 on 22 December 2026. The CSV can be inspected without the database files.",
+      "sources": [
+        "https://ultra-seven.github.io/VINE/",
+        "https://github.com/Ultra-Seven/VINE/blob/d783ecb5500c6b1843d0241a9413d4bf9c29529a/vine.csv",
+        "https://github.com/Ultra-Seven/VINE/blob/d783ecb5500c6b1843d0241a9413d4bf9c29529a/README.md"
+      ],
+      "checked": "2026-12-22",
+      "added_on": null,
+      "url": "https://ultra-seven.github.io/VINE/",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#vine-data",
+      "original": {
+        "id": "vine-data",
+        "name": "VINE voice and written queries",
+        "kind": "dataset",
+        "paper_ids": [],
+        "url": "https://ultra-seven.github.io/VINE/",
+        "description": "A study of spoken and written database exploration with flight and credit card data. The CSV pairs questions with two transcript fields, interaction context and a SQL translation field.",
+        "protocol": "The translation score excludes non-executable cases. Of 1,748 rows, 196 carry the NP marker in the SQL field. These rows require review before use as unanswerability labels.",
+        "availability": "The author’s CSV and project description are public. The project’s separate SQLite download returned HTTP 404 on 22 December 2026. The CSV can be inspected without the database files.",
+        "license_note": "No license for the released CSV was verified. The project links the underlying data sources separately.",
+        "evidence": [
+          "https://ultra-seven.github.io/VINE/",
+          "https://github.com/Ultra-Seven/VINE/blob/d783ecb5500c6b1843d0241a9413d4bf9c29529a/vine.csv",
+          "https://github.com/Ultra-Seven/VINE/blob/d783ecb5500c6b1843d0241a9413d4bf9c29529a/README.md"
+        ],
+        "checked_on": "2026-12-22"
+      },
+      "work_id": "vine-data"
     }
   ],
   "themes": [
@@ -23919,7 +24222,7 @@
     {
       "id": "ambiguity",
       "label": "Ambiguity",
-      "count": 66
+      "count": 67
     },
     {
       "id": "verification",
@@ -23962,13 +24265,13 @@
       "count": 17
     },
     {
-      "id": "context",
-      "label": "Context",
-      "count": 16
-    },
-    {
       "id": "human-in-the-loop",
       "label": "Human in the loop",
+      "count": 17
+    },
+    {
+      "id": "context",
+      "label": "Context",
       "count": 16
     },
     {
@@ -24007,13 +24310,13 @@
       "count": 9
     },
     {
-      "id": "agent",
-      "label": "Agent",
-      "count": 8
-    },
-    {
       "id": "interpretation-coverage",
       "label": "Interpretation coverage",
+      "count": 9
+    },
+    {
+      "id": "agent",
+      "label": "Agent",
       "count": 8
     },
     {
@@ -24062,8 +24365,18 @@
       "count": 6
     },
     {
+      "id": "visual-interface",
+      "label": "Visual interface",
+      "count": 6
+    },
+    {
       "id": "natural-language-feedback",
       "label": "Natural language feedback",
+      "count": 5
+    },
+    {
+      "id": "query-planning",
+      "label": "Query planning",
       "count": 5
     },
     {
@@ -24074,11 +24387,6 @@
     {
       "id": "simulation",
       "label": "Simulation",
-      "count": 5
-    },
-    {
-      "id": "visual-interface",
-      "label": "Visual interface",
       "count": 5
     },
     {
@@ -24104,11 +24412,6 @@
     {
       "id": "interaction",
       "label": "Interaction",
-      "count": 4
-    },
-    {
-      "id": "query-planning",
-      "label": "Query planning",
       "count": 4
     },
     {
@@ -24479,27 +24782,27 @@
       "relevance": "direct",
       "ambiguity": {
         "status": "yes",
-        "detail": "Lexical and structural alternatives."
+        "detail": "Column and table synonyms, alternative join paths and precomputed aggregates each yield two reference SQL queries."
       },
       "unanswerability": {
         "status": "not_targeted",
-        "detail": "Each question has two plausible SQL readings."
+        "detail": "The task supplies two candidate interpretations for every validation example."
       },
       "clarification": {
         "mode": "not_targeted",
-        "detail": "Enumerate interpretations; no dialogue task."
+        "detail": "The parser returns a ranked list of SQL candidates. There is no user response step."
       },
       "interaction": {
         "mode": "static",
-        "detail": "Question to multiple SQL candidates; no runtime user."
+        "detail": "The validation files pair 992 distinct question strings with modified schemas, yielding 3,046 cases."
       },
-      "domain": "Cross-domain; Spider-derived",
-      "evaluation": "Top-k coverage of both SQL readings; SQL matching.",
+      "domain": "Spider-derived validation sets over 20 database IDs.",
+      "evaluation": "EitherInTopK and BothInTopK check coverage among five candidates. The main results use execution matching. A case can share its exact question, database ID and schema text with CLAMBSQL, as 623 do here.",
       "data_access": "public_artifacts",
       "evidence": [
         {
-          "url": "https://aclanthology.org/2023.emnlp-main.436/",
-          "locator": "Abstract; benchmark construction and evaluation",
+          "url": "https://aclanthology.org/2023.emnlp-main.436.pdf",
+          "locator": "Section 3, Table 1 and Sections 6.1–6.2, Table 3",
           "supports": [
             "ambiguity",
             "unanswerability",
@@ -24510,21 +24813,25 @@
           ]
         },
         {
-          "url": "https://github.com/tomartushar/AmbiQT/tree/master/benchmark",
-          "locator": "Official artifact page and access instructions; files were not executed.",
+          "url": "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark",
+          "locator": "Four validation.json files, with question, db_id, schema_without_content, query1 and query2",
           "supports": [
+            "ambiguity",
+            "interaction",
+            "domain",
+            "evaluation",
             "data_access"
           ]
         },
         {
-          "url": "https://github.com/tomartushar/AmbiQT",
-          "locator": "Benchmark directory and data archive instructions.",
+          "url": "https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/clambsql.json",
+          "locator": "Exact comparison of question, db_id and schema_without_content with the four AmbiQT validation files",
           "supports": [
-            "data_access"
+            "evaluation"
           ]
         }
       ],
-      "checked_on": "2026-10-22"
+      "checked_on": "2026-12-22"
     },
     {
       "resource_id": "ambival-data",
@@ -24738,45 +25045,63 @@
       "relevance": "direct",
       "ambiguity": {
         "status": "yes",
-        "detail": "Schema mappings and alternative SQL queries."
+        "detail": "Seven types have 200 cases each. The vague category supplies three candidate slots per row, with one repeated SQL string at index 934. The other categories each supply two alternatives."
       },
       "unanswerability": {
         "status": "not_reported",
-        "detail": "No separate unanswerable class verified."
+        "detail": "Every row has a gold query among its candidates. No separate refusal label was verified."
       },
       "clarification": {
         "mode": "supplied",
-        "detail": "Annotated feedback and gold selection mappings."
+        "detail": "Each row includes a clarification context and a selected mapping alongside the target SQL."
       },
       "interaction": {
         "mode": "static",
-        "detail": "Dataset supplies clarification_context and gold_query."
+        "detail": "The released annotations fix the response to the ambiguity. The CLEAR paper describes a multiple-choice interface."
       },
-      "domain": "Cross-domain relational databases",
-      "evaluation": "Disambiguation and intended-SQL prediction after feedback.",
+      "domain": "1,400 cases across 117 database IDs with 640 referenced SQLite paths.",
+      "evaluation": "Inspect the selected interpretation against gold_query. In 623 cases the question, database ID and schema text match an AmbiQT validation record. Of these, 513 also have the same unordered pair of SQL strings.",
       "data_access": "public_artifacts",
       "evidence": [
         {
-          "url": "https://github.com/mengzhang18/CLEAR",
-          "locator": "README: Json Format for CLAMBSQL, clarification_context, clear_ambiguity and gold_query",
+          "url": "https://ieeexplore.ieee.org/abstract/document/11113237",
+          "locator": "IEEE abstract on candidate mappings, clarification and reformulation",
+          "supports": [
+            "ambiguity",
+            "clarification",
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/clambsql.json",
+          "locator": "All records, including ambig_type, ambiguous_queries, clarification_context, db_file and gold_query",
           "supports": [
             "ambiguity",
             "unanswerability",
             "clarification",
             "interaction",
             "domain",
-            "evaluation"
+            "evaluation",
+            "data_access"
           ]
         },
         {
-          "url": "https://huggingface.co/datasets/mengxi123/CLAMBSQL",
-          "locator": "Official artifact page and access instructions; files were not executed.",
+          "url": "https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/database.zip",
+          "locator": "ZIP directory of referenced SQLite paths",
           "supports": [
+            "domain",
             "data_access"
+          ]
+        },
+        {
+          "url": "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark",
+          "locator": "Exact comparison with all four validation files using db_id, question and schema_without_content",
+          "supports": [
+            "evaluation"
           ]
         }
       ],
-      "checked_on": "2026-10-22"
+      "checked_on": "2026-12-22"
     },
     {
       "resource_id": "clarity-data",
@@ -27637,6 +27962,56 @@
         }
       ],
       "checked_on": "2026-12-21"
+    },
+    {
+      "resource_id": "vine-data",
+      "label": "VINE",
+      "relevance": "adjacent",
+      "ambiguity": {
+        "status": "not_reported",
+        "detail": "The release records spoken and written input and two automatic transcripts. Separate labels for competing interpretations were not established."
+      },
+      "unanswerability": {
+        "status": "not_reported",
+        "detail": "The CSV has 196 NP entries in SQL_Translation. The published protocol excludes non-translatable cases from execution scoring and gives no separate test of refusal."
+      },
+      "clarification": {
+        "mode": "not_targeted",
+        "detail": "Reported metrics concern transcription and SQL translation. They do not score follow-up questions."
+      },
+      "interaction": {
+        "mode": "recorded",
+        "detail": "The CSV records queries from a Wizard-of-Oz study with study, phase, sequence and context fields. Each record can be inspected offline."
+      },
+      "domain": "Flight delays and credit card customers, using 12 columns per source according to the project.",
+      "evaluation": "The project uses Jaccard similarity for transcripts and execution accuracy for translation. Its split of 1,170 spoken and 382 written cases is recovered by treating the output study as spoken input and using Mode for the input study, after excluding NP rows. The Mode column alone gives different totals.",
+      "data_access": "public_artifacts",
+      "evidence": [
+        {
+          "url": "https://ultra-seven.github.io/VINE/",
+          "locator": "Study description, data format and evaluation tables",
+          "supports": [
+            "ambiguity",
+            "unanswerability",
+            "clarification",
+            "interaction",
+            "domain",
+            "evaluation",
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://github.com/Ultra-Seven/VINE/blob/d783ecb5500c6b1843d0241a9413d4bf9c29529a/vine.csv",
+          "locator": "Study, Mode, Context and SQL_Translation across 1,748 rows",
+          "supports": [
+            "interaction",
+            "unanswerability",
+            "evaluation",
+            "data_access"
+          ]
+        }
+      ],
+      "checked_on": "2026-12-22"
     }
   ]
 }

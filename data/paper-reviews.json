@@ -209,29 +209,57 @@
   {
     "paper_id": "ambiqt",
     "status": "full-text-reviewed",
-    "reviewed_on": "2026-11-09",
+    "reviewed_on": "2026-12-22",
     "source_url": "https://aclanthology.org/2023.emnlp-main.436.pdf",
     "version": "EMNLP 2023 proceedings, printed pages 7053–7074",
-    "coverage": "All 22 pages: sections 1–7, limitations/ethics, algorithm 1, all result and ablation tables, and appendices A–F including prompts and SQL-output examples.",
+    "coverage": "The earlier review covered all 22 pages, including Algorithm 1, the result and ablation tables, and Appendices A–F. The December check revisited benchmark construction, scoring, all four validation files and the saved LogicalBeam outputs.",
     "unread": [],
     "problem": "A top-k SQL generator often returns superficial variants of one interpretation instead of covering plausible alternatives.",
     "method": "AmbiQT perturbs Spider schemas to construct two references per question across column, table, join and precomputed-aggregate ambiguity. LogicalBeam first generates plans/templates with controlled join/selection-count changes, then restricts infilling branches to schema names; candidates are combined with ordinary beam outputs.",
     "evaluation": "BothInTopK and EitherInTopK measure reference coverage among five outputs using execution matching, with exact-set-match results in the appendix. Historical T5, Flan-T5, RESDSQL, ChatGPT and Codex baselines are compared; standard Spider and KaggleDBQA top-five accuracy is also assessed.",
-    "findings": "Explicit structural and schema diversity increases coverage of both references. Ablations show different contributions by ambiguity type, and unrestricted sampling frequently repeats the same interpretation. The strongest relative gains depend on the chosen baseline and ambiguity category.",
-    "limitations": "The English-only benchmark is built by controlled schema changes, not observed user interactions. Two references and four transformation families bound coverage; neither user clarification success nor all naturally possible interpretations is measured. Two decoding stages add work and residual alias variants remain.",
+    "findings": "LogicalBeam covers both reference answers more often than the baselines in each ambiguity category. In the release, 992 distinct question strings produce 3,046 cases because the schema can change around a question. Of these cases, 623 share their exact database ID, question and schema text with CLAMBSQL.",
+    "limitations": "The English benchmark introduces ambiguity through controlled schema changes. Two references and four transformation families bound what the metric can recognize. Recovering both candidates leaves the user’s preferred reading unresolved. The two datasets also share some inputs, which matters when pooling evaluations.",
     "relevance": "A foundational interpretation-coverage benchmark and decoding baseline; top-five oracle coverage must remain separate from selecting the user-intended answer.",
     "claims": [
       {
-        "claim": "LogicalBeam resolves user ambiguity.",
-        "evidence": "Sections 3 and 6 score whether two constructed SQL references appear among five outputs; no interaction policy is evaluated.",
-        "locator": "Sections 3, 6.2; Tables 1, 3",
-        "disposition": "Supports candidate coverage, not completed user disambiguation."
+        "claim": "Does a higher coverage score identify which answer the user wanted?",
+        "evidence": "The experiment checks whether either or both of the two references occur among five candidates. It includes no user selection step.",
+        "locator": "Sections 3 and 6.2, Tables 1 and 3",
+        "disposition": "The result measures the availability of alternatives. A separate decision is needed to choose between them."
       },
       {
-        "claim": "All components improve every ambiguity type.",
-        "evidence": "Table 4 improves column/table coverage after schema diversity but decreases join/precomputed-aggregate coverage relative to template-only diversity.",
-        "locator": "Section 6.5/Table 4, page 7060",
-        "disposition": "Component benefits are category-dependent."
+        "claim": "Does schema diversification help every ambiguity type?",
+        "evidence": "Adding schema diversity to template diversity increases coverage on column and table cases and reduces it on join and precomputed-aggregate cases.",
+        "locator": "Section 6.5, Table 4",
+        "disposition": "The effect varies with the type of ambiguity."
+      },
+      {
+        "claim": "Can a saved prediction be located by its question or schema string alone?",
+        "evidence": "The table-synonym validation set contains 1,417 rows but only 896 question strings. All 1,417 saved output rows align in order on database ID, question, both SQL references and extra_table_map. Only one row has identical schema_without_content text across the two files.",
+        "locator": "benchmark/tbl-synonyms/validation.json and outputs/table-synonyms/logical-beam.json at the pinned revision",
+        "disposition": "Check the table mapping and SQL references when aligning predictions. A change in serialized schema text alone does not establish a change in the target query."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Pinned benchmark release",
+        "url": "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark"
+      },
+      {
+        "label": "Saved LogicalBeam outputs",
+        "url": "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/outputs"
+      },
+      {
+        "label": "Table-synonym validation cases",
+        "url": "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark/tbl-synonyms/validation.json"
+      },
+      {
+        "label": "Table-synonym predictions",
+        "url": "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/outputs/table-synonyms/logical-beam.json"
+      },
+      {
+        "label": "CLAMBSQL comparison file",
+        "url": "https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/clambsql.json"
       }
     ]
   },
@@ -1065,20 +1093,38 @@
   {
     "paper_id": "clear-clambsql",
     "status": "unavailable",
-    "reviewed_on": "2026-11-09",
-    "source_url": "https://ieeexplore.ieee.org/document/11113237/",
-    "version": "ICDE 2025 record; full manuscript version not retrieved",
-    "coverage": "Publisher metadata/abstract, official artifact README and author publication page checked. No full-paper body was accessible.",
+    "reviewed_on": "2026-12-22",
+    "source_url": "https://ieeexplore.ieee.org/abstract/document/11113237",
+    "version": "ICDE 2025, pages 1–14. IEEE abstract and the public CLAMBSQL release.",
+    "coverage": "Checked the IEEE abstract, publication metadata, all 1,400 CLAMBSQL JSON records and the file directory inside the database ZIP. The article body remains unavailable for review.",
     "unread": [
-      "Entire article body, figures, tables and appendices; IEEE returned a browser-verification gate. Author download link resolves to the same gated record; no lawful full-paper alternative was located."
+      "Full article, including experimental methods, figures, tables and any appendices."
     ],
-    "problem": "Full-text access unresolved; existing abstract-level task description is not upgraded.",
-    "method": "Not audited from the full paper.",
-    "evaluation": "Not audited from the full paper.",
-    "findings": "No new full-text findings established.",
-    "limitations": "Publisher verification gate blocked article retrieval. The official source repository does not substitute for reading the paper.",
-    "relevance": "Direct ambiguity/disambiguation candidate, pending full-paper access.",
-    "claims": []
+    "problem": "How can a system collect the user’s choice among plausible schema mappings and pass the clarified request to a SQL parser?",
+    "method": "The IEEE abstract describes detecting candidate mappings with rules and language models, asking multiple-choice questions and rewriting the request and schema using the selection.",
+    "evaluation": "The released data give a fixed clarification and an intended query for each case. The public files support checking candidate lists and comparing benchmark inputs. The paper’s full scoring procedure remains unverified.",
+    "findings": "The release has 200 cases in each of seven ambiguity categories. All 1,400 intended SQL strings occur in their candidate lists. There are 1,190 distinct question strings. The database archive lists all 640 distinct SQLite paths referenced by the JSON.",
+    "limitations": "The GitHub code address in the abstract returned HTTP 404 on 22 December 2026. Database paths were checked against the ZIP directory without opening SQLite files or evaluating SQL. The candidate counts concern exact strings. They cannot establish how many alternatives differ in meaning.",
+    "relevance": "For 623 CLAMBSQL cases, an AmbiQT validation case has exactly the same database ID, question and schema text. Of those, 513 also share the same unordered pair of SQL strings. The two benchmarks ask different things of a model, even on shared inputs.",
+    "claims": [],
+    "additional_sources": [
+      {
+        "label": "IEEE publication metadata",
+        "url": "https://api.crossref.org/works/10.1109/ICDE65448.2025.00247"
+      },
+      {
+        "label": "CLAMBSQL annotations",
+        "url": "https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/clambsql.json"
+      },
+      {
+        "label": "Database archive",
+        "url": "https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/database.zip"
+      },
+      {
+        "label": "AmbiQT validation sets",
+        "url": "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark"
+      }
+    ]
   },
   {
     "paper_id": "clinical-conversational-user-study",
@@ -3426,6 +3472,63 @@
         "evidence": "Appendix A uses GPT-3.5 to extract SQL from Llama output.",
         "locator": "Appendix A",
         "disposition": "Retain the assisted postprocessing boundary."
+      }
+    ]
+  },
+  {
+    "paper_id": "muve",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-22",
+    "source_url": "https://www.vldb.org/pvldb/vol14/p2397-wei.pdf",
+    "version": "PVLDB 14(11), pages 2397–2409, 2021. The five-page SIGMOD 2021 demonstration describes the same system.",
+    "coverage": "Read Sections 1–11, the user model, optimization and complexity arguments, Algorithms 1–4, figures and study designs. Also read the companion demonstration, inspected the interfaces and comparison plots, and checked the public planner source.",
+    "unread": [],
+    "problem": "When a spoken question could map to several SQL queries, can the system show enough alternatives for a person to find the intended answer within a limited display and processing budget?",
+    "method": "SQLova produces an initial query. MUVE substitutes similar-sounding column names and values, scores candidate interpretations and groups related results in plots. A planner chooses which bars to show and highlight. Compatible queries can share work, and an optional constraint uses PostgreSQL cost estimates to limit additional processing.",
+    "evaluation": "The researchers used 262 submitted crowd tasks to estimate how long people take to locate a result. A separate comparison had ten participants alternate between MUVE and a menu for selecting columns and values. Each issued 30 assigned queries, with the first ten treated as practice. A second ten-person study rated latency and clarity. Execution experiments varied the processing budget separately.",
+    "findings": "Participants reported results faster with the charts on both measured datasets. In the cost experiment, the authors report about 35.7% lower execution cost when tightening the processing bound, alongside an increase in modeled time to find the target. Merging related queries also reduced execution time in a separate comparison.",
+    "limitations": "The interface assumes a single intended answer among candidate interpretations and a single numeric result per query. The timed comparison starts after voice-query processing. Its assigned tasks do not establish speech recognition accuracy, how users fare when the right interpretation is absent or when a system should decline to answer.",
+    "relevance": "A request about a place name may refer to a city or a state. Showing labeled totals for both can save a follow-up question, but displaying another interpretation may require another database query. MUVE measures the costs of computing and finding those alternatives separately.",
+    "claims": [
+      {
+        "claim": "What part of the interaction was faster?",
+        "evidence": "The timer starts after processing the voice query and stops at the spoken answer. The first dataset was a warm-up. Figure 12 reports the other two datasets.",
+        "locator": "Section 9.5 and Figure 12, pages 2407–2408. SIGMOD demo Section 3.2 and Figure 5.",
+        "disposition": "The study measures the effort of finding an already displayed answer. It leaves end-to-end latency and the probability of selecting the correct SQL open."
+      },
+      {
+        "claim": "How does the database budget affect ambiguity handling?",
+        "evidence": "The planner can constrain the estimated extra cost of computing alternatives. The bound experiment averages ten generated queries per setting at a width of 900 pixels. The published integer planner makes the processing constraint optional.",
+        "locator": "Sections 8.1 and 9.3, Figures 7–8 and WaitTimeGurobiPlanner.java, lines 514–528.",
+        "disposition": "The reported 35.7% concerns the execution experiment. The disambiguation cost in that comparison comes from a user model. The paper reports no corresponding 35.7% saving in observed user time."
+      },
+      {
+        "claim": "Can both publications be counted as independent user studies?",
+        "evidence": "The SIGMOD and PVLDB comparisons describe the same ten-person protocol, alternating interfaces and excluding ten warm-up questions per person. The longer paper adds the processing-budget analysis and a second experiment on presentation variants.",
+        "locator": "SIGMOD Sections 3–4 and PVLDB Sections 8–9.",
+        "disposition": "Treat the demo and full study as one system record. The two reports do not establish independent replication."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "SIGMOD demonstration and interface",
+        "url": "https://ultra-seven.github.io/files/demo-muve.pdf"
+      },
+      {
+        "label": "Authors’ voice-query project page",
+        "url": "https://itrummer.github.io/databyvoice/"
+      },
+      {
+        "label": "Planner documentation",
+        "url": "https://github.com/Ultra-Seven/MUVE/blob/23716a17f55b449782a5cb6bb9b7d95ce644057a/README.md"
+      },
+      {
+        "label": "Integer planner and optional processing constraint",
+        "url": "https://github.com/Ultra-Seven/MUVE/blob/23716a17f55b449782a5cb6bb9b7d95ce644057a/src/main/java/planning/viz/WaitTimeGurobiPlanner.java"
+      },
+      {
+        "label": "Benchmark driver",
+        "url": "https://github.com/Ultra-Seven/MUVE/blob/23716a17f55b449782a5cb6bb9b7d95ce644057a/src/main/java/benchmarks/PlannerBenchmark.java"
       }
     ]
   },

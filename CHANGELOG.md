@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-22
+
+- Added [MUVE](papers/notes/muve.md), its visual query interface, LogicalBeam and the VINE spoken and written query dataset. The MUVE note distinguishes time spent computing alternatives from time spent finding the desired answer.
+- Updated AmbiQT and CLEAR with a [comparison of their public files](docs/search-log/2026-12-22.md). Of 1,400 CLAMBSQL cases, 623 match an AmbiQT validation input on database ID, question and schema text. Replaced the unavailable CLEAR code link with the publication and verified the separate dataset release.
+
 ## 2026-12-21
 
 - Added [SQLWitness](papers/notes/sqlwitness.md), the [ParSEval dashboard](papers/notes/parseval-demo.md), [LLM-SQL-Solver](papers/notes/llm-sql-solver.md) and [FLEX](papers/notes/flex.md). The notes show how a database counterexample and an expert judgment can answer different questions about the same SQL pair.

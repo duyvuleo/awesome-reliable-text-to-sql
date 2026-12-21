@@ -66,8 +66,8 @@
     "year": 2023,
     "publication_status": "EMNLP 2023",
     "primary_url": "https://aclanthology.org/2023.emnlp-main.436/",
-    "code_url": "https://github.com/tomartushar/AmbiQT",
-    "dataset_url": "https://github.com/tomartushar/AmbiQT/tree/master/benchmark",
+    "code_url": "https://github.com/testzer0/AmbiQT",
+    "dataset_url": "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark",
     "topics": [
       "ambiguity",
       "interpretation-coverage",
@@ -75,17 +75,19 @@
       "decoding"
     ],
     "scope": "core",
-    "summary": "Constructs two SQL references per question through four controlled Spider-schema perturbations. LogicalBeam varies join/selection plans and restricts template infilling to schema-name diversity, improving top-five coverage. Evaluation measures candidate availability against the constructed alternatives, not clarification-policy quality or selection of a real user's intended reading; gains and ablation effects vary by ambiguity type.",
+    "summary": "AmbiQT pairs each of 3,046 validation cases with two SQL readings. LogicalBeam varies the plan and schema names to cover both within five candidates. The four validation files contain 992 distinct question strings, so the same wording can appear under several schema changes. The benchmark measures interpretation coverage without asking a user to choose.",
     "evidence": [
       "https://aclanthology.org/2023.emnlp-main.436/",
-      "https://github.com/tomartushar/AmbiQT",
       "https://aclanthology.org/2023.emnlp-main.436.pdf",
-      "https://github.com/tomartushar/AmbiQT/tree/master/benchmark"
+      "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/README.md",
+      "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark",
+      "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/outputs",
+      "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/outputs/table-synonyms/logical-beam.json"
     ],
-    "checked_on": "2026-11-09",
+    "checked_on": "2026-12-22",
     "category": "ambiguity",
     "source_depth": "full-text-reviewed",
-    "artifact_status": "Artifact execution and independent reproduction were not assessed.",
+    "artifact_status": "The paper-linked repository contains all four validation sets, LogicalBeam source and saved predictions. The validation and output files agree on database ID, question and both references in row order. The table-synonym split uses different schema strings in most corresponding rows.",
     "added_on": "2026-10-22",
     "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/ambiqt.md"
   },
@@ -297,8 +299,8 @@
     "title": "CLEAR: A Parser-Independent Disambiguation Framework for NL2SQL",
     "year": 2025,
     "publication_status": "ICDE 2025",
-    "primary_url": "https://ieeexplore.ieee.org/document/11113237/",
-    "code_url": "https://github.com/mengzhang18/CLEAR",
+    "primary_url": "https://ieeexplore.ieee.org/abstract/document/11113237",
+    "code_url": null,
     "dataset_url": "https://huggingface.co/datasets/mengxi123/CLAMBSQL",
     "topics": [
       "ambiguity",
@@ -307,16 +309,18 @@
       "interactive-system"
     ],
     "scope": "core",
-    "summary": "Builds candidate schema mappings, collects multiple-choice selections and rewrites both question and schema for a downstream parser. CLAMBSQL adds ambiguity and clarification annotations, so the evaluation depends on those annotated choices rather than unconstrained conversations.",
+    "summary": "CLEAR proposes competing schema mappings, asks the user to choose and rewrites the question and schema for a downstream parser. Its CLAMBSQL release contains 1,400 cases with supplied clarifications and intended SQL across seven ambiguity types. The recorded choices allow offline checks of how a parser uses feedback.",
     "evidence": [
-      "https://ieeexplore.ieee.org/document/11113237/",
-      "https://github.com/mengzhang18/CLEAR",
-      "https://huggingface.co/datasets/mengxi123/CLAMBSQL"
+      "https://ieeexplore.ieee.org/abstract/document/11113237",
+      "https://api.crossref.org/works/10.1109/ICDE65448.2025.00247",
+      "https://huggingface.co/datasets/mengxi123/CLAMBSQL",
+      "https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/clambsql.json",
+      "https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/database.zip"
     ],
-    "checked_on": "2026-11-09",
+    "checked_on": "2026-12-22",
     "category": "ambiguity",
     "source_depth": "primary-record",
-    "artifact_status": "Publisher abstract was available in search; direct publisher page required browser verification. Author repository and dataset page were inspected; dataset page has files but no dataset card.",
+    "artifact_status": "The code address in the IEEE abstract returned HTTP 404 on 22 December 2026. The separate Hugging Face release is public. All 1,400 records and the database archive’s file index were inspected. Full paper access remains unresolved.",
     "added_on": "2026-10-22",
     "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/clear-clambsql.md"
   },
@@ -5153,5 +5157,37 @@
     "artifact_status": "The paper links the webui branch. Its interface documentation and comparison components are public. The dashboard and backend were not run.",
     "added_on": "2026-12-21",
     "checked_on": "2026-12-21"
+  },
+  {
+    "id": "muve",
+    "title": "Robust Voice Querying with MUVE: Optimally Visualizing Results of Phonetically Similar Queries",
+    "year": 2021,
+    "publication_status": "PVLDB 14(11), 2021, pages 2397–2409. Companion demo at SIGMOD 2021.",
+    "primary_url": "https://www.vldb.org/pvldb/vol14/p2397-wei.pdf",
+    "code_url": "https://github.com/Ultra-Seven/MUVE",
+    "dataset_url": null,
+    "category": "ambiguity",
+    "topics": [
+      "ambiguity",
+      "interpretation-coverage",
+      "visual-interface",
+      "query-planning",
+      "human-in-the-loop"
+    ],
+    "scope": "core",
+    "summary": "MUVE runs several plausible interpretations of a spoken question and groups their answers in bar charts. It can merge related SQL queries and limit the estimated cost of showing alternatives. Ten participants found the intended result faster than with drop-down menus on two datasets. The study tested single-table aggregates and timed users after query processing.",
+    "evidence": [
+      "https://www.vldb.org/pvldb/vol14/p2397-wei.pdf",
+      "https://ultra-seven.github.io/files/demo-muve.pdf",
+      "https://itrummer.github.io/databyvoice/",
+      "https://github.com/Ultra-Seven/MUVE/blob/23716a17f55b449782a5cb6bb9b7d95ce644057a/README.md",
+      "https://github.com/Ultra-Seven/MUVE/blob/23716a17f55b449782a5cb6bb9b7d95ce644057a/src/main/java/planning/viz/WaitTimeGurobiPlanner.java",
+      "https://github.com/Ultra-Seven/MUVE/blob/23716a17f55b449782a5cb6bb9b7d95ce644057a/src/main/java/benchmarks/PlannerBenchmark.java"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/muve.md",
+    "artifact_status": "The first author’s repository contains the planners, benchmark driver and user-study interface code. The README describes a hosted demo as a future release. A running service and an independent reproduction were not verified.",
+    "added_on": "2026-12-22",
+    "checked_on": "2026-12-22"
   }
 ]

@@ -4,11 +4,13 @@
 
 [All reading notes](../reading-notes.md) · [Catalog entry](../README.md#ambiqt)
 
-**Full paper read · 2026-11-09**
+**Full paper read · 2026-12-22**
 
 [Original source](https://aclanthology.org/2023.emnlp-main.436.pdf) · EMNLP 2023 proceedings, printed pages 7053–7074
 
-**Reading coverage:** All 22 pages: sections 1–7, limitations/ethics, algorithm 1, all result and ablation tables, and appendices A–F including prompts and SQL-output examples.
+**Reading coverage:** The earlier review covered all 22 pages, including Algorithm 1, the result and ablation tables, and Appendices A–F. The December check revisited benchmark construction, scoring, all four validation files and the saved LogicalBeam outputs.
+
+**Additional inspected sources:** [Pinned benchmark release](https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark) · [Saved LogicalBeam outputs](https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/outputs) · [Table-synonym validation cases](https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark/tbl-synonyms/validation.json) · [Table-synonym predictions](https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/outputs/table-synonyms/logical-beam.json) · [CLAMBSQL comparison file](https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/clambsql.json)
 
 ## Research question
 
@@ -24,11 +26,11 @@ BothInTopK and EitherInTopK measure reference coverage among five outputs using 
 
 ## What the results support
 
-Explicit structural and schema diversity increases coverage of both references. Ablations show different contributions by ambiguity type, and unrestricted sampling frequently repeats the same interpretation. The strongest relative gains depend on the chosen baseline and ambiguity category.
+LogicalBeam covers both reference answers more often than the baselines in each ambiguity category. In the release, 992 distinct question strings produce 3,046 cases because the schema can change around a question. Of these cases, 623 share their exact database ID, question and schema text with CLAMBSQL.
 
 ## Limits and qualifications
 
-The English-only benchmark is built by controlled schema changes, not observed user interactions. Two references and four transformation families bound coverage; neither user clarification success nor all naturally possible interpretations is measured. Two decoding stages add work and residual alias variants remain.
+The English benchmark introduces ambiguity through controlled schema changes. Two references and four transformation families bound what the metric can recognize. Recovering both candidates leaves the user’s preferred reading unresolved. The two datasets also share some inputs, which matters when pooling evaluations.
 
 ## Relevance to reliable Text-to-SQL
 
@@ -40,7 +42,8 @@ These are interpretations checked against the source, not verbatim quotations at
 
 | Claim or inference examined | Original evidence | Location | Assessment |
 | --- | --- | --- | --- |
-| LogicalBeam resolves user ambiguity. | Sections 3 and 6 score whether two constructed SQL references appear among five outputs; no interaction policy is evaluated. | Sections 3, 6.2; Tables 1, 3 | Supports candidate coverage, not completed user disambiguation. |
-| All components improve every ambiguity type. | Table 4 improves column/table coverage after schema diversity but decreases join/precomputed-aggregate coverage relative to template-only diversity. | Section 6.5/Table 4, page 7060 | Component benefits are category-dependent. |
+| Does a higher coverage score identify which answer the user wanted? | The experiment checks whether either or both of the two references occur among five candidates. It includes no user selection step. | Sections 3 and 6.2, Tables 1 and 3 | The result measures the availability of alternatives. A separate decision is needed to choose between them. |
+| Does schema diversification help every ambiguity type? | Adding schema diversity to template diversity increases coverage on column and table cases and reduces it on join and precomputed-aggregate cases. | Section 6.5, Table 4 | The effect varies with the type of ambiguity. |
+| Can a saved prediction be located by its question or schema string alone? | The table-synonym validation set contains 1,417 rows but only 896 question strings. All 1,417 saved output rows align in order on database ID, question, both SQL references and extra_table_map. Only one row has identical schema_without_content text across the two files. | benchmark/tbl-synonyms/validation.json and outputs/table-synonyms/logical-beam.json at the pinned revision | Check the table mapping and SQL references when aligning predictions. A change in serialized schema text alone does not establish a change in the target query. |
 
 Reading and source inspection do not establish independent reproduction. Artifact availability is recorded separately in the catalog.

@@ -4,38 +4,40 @@
 
 [All reading notes](../reading-notes.md) · [Catalog entry](../README.md#clear-clambsql)
 
-**Full text unavailable · 2026-11-09**
+**Full text unavailable · 2026-12-22**
 
-[Original source](https://ieeexplore.ieee.org/document/11113237/) · ICDE 2025 record; full manuscript version not retrieved
+[Original source](https://ieeexplore.ieee.org/abstract/document/11113237) · ICDE 2025, pages 1–14. IEEE abstract and the public CLAMBSQL release.
 
-**Reading coverage:** Publisher metadata/abstract, official artifact README and author publication page checked. No full-paper body was accessible.
+**Reading coverage:** Checked the IEEE abstract, publication metadata, all 1,400 CLAMBSQL JSON records and the file directory inside the database ZIP. The article body remains unavailable for review.
+
+**Additional inspected sources:** [IEEE publication metadata](https://api.crossref.org/works/10.1109/ICDE65448.2025.00247) · [CLAMBSQL annotations](https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/clambsql.json) · [Database archive](https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/database.zip) · [AmbiQT validation sets](https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark)
 
 **Unread or unavailable material:**
 
-- Entire article body, figures, tables and appendices; IEEE returned a browser-verification gate. Author download link resolves to the same gated record; no lawful full-paper alternative was located.
+- Full article, including experimental methods, figures, tables and any appendices.
 
 ## Research question
 
-Full-text access unresolved; existing abstract-level task description is not upgraded.
+How can a system collect the user’s choice among plausible schema mappings and pass the clarified request to a SQL parser?
 
 ## Method
 
-Not audited from the full paper.
+The IEEE abstract describes detecting candidate mappings with rules and language models, asking multiple-choice questions and rewriting the request and schema using the selection.
 
 ## Evaluation
 
-Not audited from the full paper.
+The released data give a fixed clarification and an intended query for each case. The public files support checking candidate lists and comparing benchmark inputs. The paper’s full scoring procedure remains unverified.
 
 ## What the results support
 
-No new full-text findings established.
+The release has 200 cases in each of seven ambiguity categories. All 1,400 intended SQL strings occur in their candidate lists. There are 1,190 distinct question strings. The database archive lists all 640 distinct SQLite paths referenced by the JSON.
 
 ## Limits and qualifications
 
-Publisher verification gate blocked article retrieval. The official source repository does not substitute for reading the paper.
+The GitHub code address in the abstract returned HTTP 404 on 22 December 2026. Database paths were checked against the ZIP directory without opening SQLite files or evaluating SQL. The candidate counts concern exact strings. They cannot establish how many alternatives differ in meaning.
 
 ## Relevance to reliable Text-to-SQL
 
-Direct ambiguity/disambiguation candidate, pending full-paper access.
+For 623 CLAMBSQL cases, an AmbiQT validation case has exactly the same database ID, question and schema text. Of those, 513 also share the same unordered pair of SQL strings. The two benchmarks ask different things of a model, even on shared inputs.
 
 Reading and source inspection do not establish independent reproduction. Artifact availability is recorded separately in the catalog.

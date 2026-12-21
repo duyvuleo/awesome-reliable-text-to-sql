@@ -6,7 +6,7 @@
 
 Source-located reading notes and explicit full-text access gaps. Completed notes cover the paper body, methods, results and available appendices. These readings are not independent reproductions or guarantees that a paper's claims are correct.
 
-Coverage: **175 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
+Coverage: **176 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
 
 Each note identifies the exact version, material read, remaining access gaps and source locations. Missing access is not evidence that a scientific claim is false.
 
@@ -173,6 +173,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2022 | [EHRSQL: A Practical Text-to-SQL Benchmark for Electronic Health Records](notes/ehrsql.md) | Full paper read |
 | 2021 | [DIY: Assessing the Correctness of Natural Language to SQL Systems](notes/diy.md) | Full paper read |
 | 2021 | [NL-EDIT: Correcting Semantic Parse Errors through Natural Language Interaction](notes/nl-edit.md) | Full paper read |
+| 2021 | [Robust Voice Querying with MUVE: Optimally Visualizing Results of Phonetically Similar Queries](notes/muve.md) | Full paper read |
 | 2021 | [Text-to-SQL in the Wild: A Naturally-Occurring Dataset Based on Stack Exchange Data](notes/sede.md) | Full paper read |
 | 2020 | [An Imitation Game for Learning Semantic Parsers from User Interaction](notes/misp-neil.md) | Full paper read |
 | 2020 | [Did You Ask a Good Question? A Cross-Domain Question Intention Classification Benchmark for Text-to-SQL](notes/triagesql.md) | Full paper read |

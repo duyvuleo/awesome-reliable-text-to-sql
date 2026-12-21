@@ -1,5 +1,7 @@
 # Search records
 
+- [2026-12-22: shared ambiguity cases and visual selection of spoken query results](2026-12-22.md)
+
 - [2026-12-21: counterexamples, expert judgments and SQL evaluation settings](2026-12-21.md)
 
 - [2026-12-20: human judgments, simulated corrections and feedback split checks](2026-12-20.md)

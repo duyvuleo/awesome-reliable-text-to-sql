@@ -37,20 +37,21 @@
   },
   {
     "id": "clear-system",
-    "name": "CLEAR",
+    "name": "CLEAR (paper description)",
     "kind": "system",
     "paper_ids": [
       "clear-clambsql"
     ],
-    "url": "https://github.com/mengzhang18/CLEAR",
-    "description": "Provides a parser-independent disambiguation pipeline and evaluation setup for questions with multiple SQL interpretations.",
-    "protocol": "Schema-aware disambiguation with CLAMBSQL, AmbiQT, and AMBROSIA inputs; not a general answerability guarantee.",
-    "availability": "Public source and usage instructions inspected; not executed or independently reproduced.",
-    "license_note": "License not verified; consult the resource and any upstream data terms before reuse.",
+    "url": "https://ieeexplore.ieee.org/abstract/document/11113237",
+    "description": "Detects alternative mappings, collects multiple-choice feedback and rewrites the question and schema before SQL generation.",
+    "protocol": "The public CLAMBSQL annotations provide candidate SQL, clarification context and the chosen query. The online behavior of the selection interface was not independently tested.",
+    "availability": "The repository cited in the IEEE abstract returned HTTP 404 on 22 December 2026. The system link points to the publication. The benchmark files remain available separately.",
+    "license_note": "Software terms were not verified.",
     "evidence": [
-      "https://github.com/mengzhang18/CLEAR"
+      "https://ieeexplore.ieee.org/abstract/document/11113237",
+      "https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/clambsql.json"
     ],
-    "checked_on": "2026-10-22"
+    "checked_on": "2026-12-22"
   },
   {
     "id": "sphinteract-system",
@@ -486,17 +487,23 @@
     "paper_ids": [
       "ambiqt"
     ],
-    "url": "https://github.com/tomartushar/AmbiQT/tree/master/benchmark",
-    "description": "Questions paired with two plausible SQL queries arising from lexical or structural ambiguity.",
-    "protocol": "Tests coverage of alternative SQL interpretations, rather than live clarification quality.",
-    "availability": "Benchmark JSON, category generators/evaluators, and database-content archive visible; not executed.",
-    "license_note": "Repository declares MIT; source Spider data terms remain relevant.",
+    "url": "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark",
+    "description": "Four Spider-derived validation sets cover 1,240 column, 1,417 table, 288 join and 101 precomputed-aggregate cases. Each case has two distinct reference SQL strings.",
+    "protocol": "Score coverage of either or both references among the top five candidates. For 623 CLAMBSQL cases, the database ID, question and schema text exactly match an AmbiQT validation case. Compare these datasets with that overlap in mind.",
+    "availability": "The validation files contain 3,046 cases on 20 database IDs and 992 distinct question strings. The repository also contains generators, evaluators and saved predictions. The database-content archive was listed separately.",
+    "license_note": "The repository specifies MIT. The underlying Spider assets have separate terms.",
     "evidence": [
-      "https://github.com/tomartushar/AmbiQT/tree/master/benchmark",
-      "https://github.com/tomartushar/AmbiQT",
-      "https://aclanthology.org/2023.emnlp-main.436/"
+      "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/README.md",
+      "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark",
+      "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark/col-synonyms/validation.json",
+      "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark/tbl-synonyms/validation.json",
+      "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark/tbl-split/validation.json",
+      "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark/tbl-agg/validation.json",
+      "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/LICENSE.txt",
+      "https://aclanthology.org/2023.emnlp-main.436.pdf",
+      "https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/clambsql.json"
     ],
-    "checked_on": "2026-10-22"
+    "checked_on": "2026-12-22"
   },
   {
     "id": "ambrosia-data",
@@ -618,15 +625,17 @@
       "clear-clambsql"
     ],
     "url": "https://huggingface.co/datasets/mengxi123/CLAMBSQL",
-    "description": "Benchmark for systematic disambiguation, with ambiguous questions, schema context, possible SQL queries, and ambiguity types.",
-    "protocol": "Used by CLEAR for interpretation and disambiguation evaluation.",
-    "availability": "Official author-linked artifact exists; no dataset card and no automatic preview were available; archive contents not inspected.",
-    "license_note": "License not verified; consult the resource and any upstream data terms before reuse.",
+    "description": "Seven categories with 200 records each cover column, table, join, aggregate, vague, attachment and scope ambiguity. Each row supplies SQL alternatives, clarification context and an intended query.",
+    "protocol": "All 1,400 gold SQL strings appear in the corresponding candidate lists. Of 200 vague cases, 199 have three distinct SQL strings and one repeats a candidate. The other six categories have two distinct strings per case.",
+    "availability": "The public JSON contains 1,190 distinct question strings and 117 database IDs. All 640 distinct database paths referenced in the JSON appear in the ZIP directory. Only the archive index was checked. Database contents and query execution were not tested.",
+    "license_note": "The inspected release has no dataset card or verified dataset license.",
     "evidence": [
-      "https://huggingface.co/datasets/mengxi123/CLAMBSQL",
-      "https://github.com/mengzhang18/CLEAR"
+      "https://ieeexplore.ieee.org/abstract/document/11113237",
+      "https://huggingface.co/datasets/mengxi123/CLAMBSQL/tree/50645679fdb24803583090d4d6c27ec56269f549",
+      "https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/clambsql.json",
+      "https://huggingface.co/datasets/mengxi123/CLAMBSQL/blob/50645679fdb24803583090d4d6c27ec56269f549/database.zip"
     ],
-    "checked_on": "2026-10-22"
+    "checked_on": "2026-12-22"
   },
   {
     "id": "ambival-data",
@@ -2903,5 +2912,68 @@
       "https://aclanthology.org/2025.naacl-long.228.pdf"
     ],
     "checked_on": "2026-12-21"
+  },
+  {
+    "id": "muve-system",
+    "name": "MUVE",
+    "kind": "system",
+    "paper_ids": [
+      "muve"
+    ],
+    "url": "https://github.com/Ultra-Seven/MUVE",
+    "description": "Displays several interpretations of a spoken or typed aggregate question as labeled bars. Related SQL queries can share execution work.",
+    "protocol": "The planners choose results and highlights under screen constraints. The integer planner can also limit processing costs. The target workload returns one number per interpretation from a single table.",
+    "availability": "The author repository contains Java planners, an experiment driver and browser study code. Its setup lists Gurobi for integer programming. A live demo and an end-to-end run were not verified.",
+    "license_note": "No root software license was verified in the inspected repository.",
+    "evidence": [
+      "https://github.com/Ultra-Seven/MUVE/blob/23716a17f55b449782a5cb6bb9b7d95ce644057a/README.md",
+      "https://github.com/Ultra-Seven/MUVE/blob/23716a17f55b449782a5cb6bb9b7d95ce644057a/src/main/java/planning/viz/WaitTimeGurobiPlanner.java",
+      "https://github.com/Ultra-Seven/MUVE/blob/23716a17f55b449782a5cb6bb9b7d95ce644057a/src/main/java/planning/viz/PlotGreedyPlanner.java",
+      "https://github.com/Ultra-Seven/MUVE/blob/23716a17f55b449782a5cb6bb9b7d95ce644057a/src/main/java/benchmarks/PlannerBenchmark.java",
+      "https://github.com/Ultra-Seven/MUVE/blob/23716a17f55b449782a5cb6bb9b7d95ce644057a/client/js/exp/user_study_ambiguous.js",
+      "https://www.vldb.org/pvldb/vol14/p2397-wei.pdf"
+    ],
+    "checked_on": "2026-12-22"
+  },
+  {
+    "id": "logicalbeam",
+    "name": "LogicalBeam",
+    "kind": "system",
+    "paper_ids": [
+      "ambiqt"
+    ],
+    "url": "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/src/logicalbeam",
+    "description": "Generates alternative SQL plans and fills their templates with different schema names so a short list can cover multiple interpretations.",
+    "protocol": "The AmbiQT experiment measures whether either or both reference queries appear among five candidates. The user’s preferred candidate is outside this scoring rule.",
+    "availability": "The authors publish template generation, controlled infilling and saved outputs for four ambiguity types. The model and SQL evaluator were not run.",
+    "license_note": "The repository specifies MIT. Spider data and external model terms are separate.",
+    "evidence": [
+      "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/README.md",
+      "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/src/main.py",
+      "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/src/logicalbeam/template_gen.py",
+      "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/src/logicalbeam/template_fill.py",
+      "https://github.com/testzer0/AmbiQT/tree/2dd908bd4a7173f98fa6637758f4d41852722a5c/outputs",
+      "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/benchmark/col-synonyms/evaluate.py",
+      "https://github.com/testzer0/AmbiQT/blob/2dd908bd4a7173f98fa6637758f4d41852722a5c/LICENSE.txt",
+      "https://aclanthology.org/2023.emnlp-main.436.pdf"
+    ],
+    "checked_on": "2026-12-22"
+  },
+  {
+    "id": "vine-data",
+    "name": "VINE voice and written queries",
+    "kind": "dataset",
+    "paper_ids": [],
+    "url": "https://ultra-seven.github.io/VINE/",
+    "description": "A study of spoken and written database exploration with flight and credit card data. The CSV pairs questions with two transcript fields, interaction context and a SQL translation field.",
+    "protocol": "The translation score excludes non-executable cases. Of 1,748 rows, 196 carry the NP marker in the SQL field. These rows require review before use as unanswerability labels.",
+    "availability": "The author’s CSV and project description are public. The project’s separate SQLite download returned HTTP 404 on 22 December 2026. The CSV can be inspected without the database files.",
+    "license_note": "No license for the released CSV was verified. The project links the underlying data sources separately.",
+    "evidence": [
+      "https://ultra-seven.github.io/VINE/",
+      "https://github.com/Ultra-Seven/VINE/blob/d783ecb5500c6b1843d0241a9413d4bf9c29529a/vine.csv",
+      "https://github.com/Ultra-Seven/VINE/blob/d783ecb5500c6b1843d0241a9413d4bf9c29529a/README.md"
+    ],
+    "checked_on": "2026-12-22"
   }
 ]
