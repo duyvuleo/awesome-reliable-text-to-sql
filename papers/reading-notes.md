@@ -6,7 +6,7 @@
 
 Source-located reading notes and explicit full-text access gaps. Completed notes cover the paper body, methods, results and available appendices. These readings are not independent reproductions or guarantees that a paper's claims are correct.
 
-Coverage: **176 full-paper readings**, **1 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
+Coverage: **178 full-paper readings**, **2 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
 
 Each note identifies the exact version, material read, remaining access gaps and source locations. Missing access is not evidence that a scientific claim is false.
 
@@ -23,6 +23,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [AskWise: Execution-Guided Clarification of Intent and Data in Text-to-SQL](notes/askwise.md) | Full paper read |
 | 2026 | [AtomSQL: Interactive Disambiguation of NL-to-SQL via User-Guided Atom-Level Alignment](notes/atomsql.md) | Full paper read |
 | 2026 | [Auditing and Repairing LLM-as-Judge Failures in a Production Text-to-SQL Pipeline](notes/synca-audit.md) | Full paper read |
+| 2026 | [Autoformalization for Ambiguous Inputs: Precision, Coverage, and Cost across SQL and Logical Forms](notes/ambiguous-autoformalization.md) | Full paper read |
 | 2026 | [BAP-SQL: Budget-Aware Planning for Agentic Text-to-SQL](notes/bap-sql.md) | Full paper read |
 | 2026 | [BASIL-W: Scope-Aware Evidence for Text-to-SQL Selection](notes/basil-w.md) | Full paper read |
 | 2026 | [Benchmarking Chinese Database Question Answering from Source Discovery to Final Answers](notes/cdbflow.md) | Full paper read |
@@ -79,6 +80,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [Optimizing Query Decomposition for Reliable Validation](notes/decoval.md) | Full paper read |
 | 2026 | [ParSEval: Interactive Counterexample-driven Evaluation for Text-to-SQL](notes/parseval-demo.md) | Full paper read |
 | 2026 | [Pervasive Annotation Errors Break Text-to-SQL Benchmarks and Leaderboards](notes/annotation-errors.md) | Full paper read |
+| 2026 | [Pipette: A Self-Checking Query Language for LLM Agents -- Learned from One Page, Trained into a 4B Model](notes/pipette.md) | Full paper read |
 | 2026 | [PleaSQLarify: Visual Pragmatic Repair for Natural Language Database Querying](notes/pleasqlarify.md) | Full paper read |
 | 2026 | [Policy-Conditioned Constrained Decoding for Column-Level Access Control in Text-to-SQL](notes/pcc-sql.md) | Full paper read |
 | 2026 | [Post-SQLFix: Property-Guided Repair of LLM-Generated SQL with Runtime Verification](notes/post-sqlfix.md) | Full paper read |
@@ -114,6 +116,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [Text-to-SQL Evaluation Toolkit](notes/text2sql-eval-toolkit.md) | Full paper read |
 | 2026 | [Text-to-SQL Models Make Choices Without Saying So](notes/specbridge.md) | Full paper read |
 | 2026 | [The Value Semantics Layer: Enabling Machine-Understandable Databases for Agentic AI](notes/value-semantics-layer.md) | Full paper read |
+| 2026 | [To RAG or Not to RAG, That Is the Question: Effective Text-to-SQL Generation Under Ambiguity](notes/shakespeare-sql.md) | Partial reading |
 | 2026 | [TraceSQL: Traceable Answerability Estimation for Reference-Free Text-to-SQL Verification](notes/tracesql.md) | Full paper read |
 | 2026 | [Tracing Recurrent and Emergent Hallucination Patterns in Decomposed Text-to-SQL Generation](notes/drilldown-hallucinations.md) | Full paper read |
 | 2026 | [Trajectory-Derived Confidence for Reliable, Resource-Aware Clinical Text-to-SQL Agents](notes/sentinel.md) | Full paper read |

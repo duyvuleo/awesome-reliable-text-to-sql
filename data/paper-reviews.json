@@ -207,6 +207,61 @@
     ]
   },
   {
+    "paper_id": "ambiguous-autoformalization",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-23",
+    "source_url": "https://arxiv.org/pdf/2611.00340v1",
+    "version": "arXiv:2611.00340v1, submitted 30 October 2026, 40 pages including supplementary material.",
+    "coverage": "Read Sections 1–7, ethics, the workflow diagrams, results and limitations, and supplementary Sections A–D. Checked the eligibility counts, paired estimates, token accounting and the worked examples through Table S48.",
+    "unread": [],
+    "problem": "Does spelling out possible readings or adding a model reviewer improve the set of answers an SQL agent returns, and how much extra inference does that require?",
+    "method": "A single generator family produces SQL directly or through workflows that add interpretation, checking, backtranslation or repair. The evaluator groups queries with the same observed result, matches each answer to at most one reference and penalizes extra answers and distinct invalid outputs. Separate experiments vary the interpretation step or reviewer while keeping the rest of AutoCedar fixed.",
+    "evaluation": "The five-way SQL comparison shares 2,249 scored inputs on AMBROSIA and 2,108 on AmbiQT. A separate experiment compares two decomposition methods. The interpretation experiment has 381 shared AMBROSIA scores and 382 token records. Model reviewers see shared initial proposals. There is no human clarification round.",
+    "findings": "On the five-way intersection, direct generation reached 53.72% F1 on AMBROSIA and 61.33% on AmbiQT. Adding free-form interpretation to AutoCedar raised full coverage by 5.51 points but reduced exact-set recovery by 11.02 points. A separate Kimi K3 reviewer improved AutoCedar F1 by 1.93 points on AMBROSIA and 2.04 on AmbiQT.",
+    "limitations": "The direct comparison covers five workflows. The two decomposition workflows have different input cohorts. Token counts include recorded generation, repair and recovery calls where available. They do not measure database work. Single-database result grouping can collapse distinct SQL meanings.",
+    "relevance": "Returning both intended readings plus an extra answer earns full recall while making the user sort through a spurious option. The study measures that cost in precision and tests whether a reviewer improves the returned set.",
+    "claims": [
+      {
+        "claim": "Do the workflow rankings depend on comparing different inputs?",
+        "evidence": "Table 1 reports F1 of 53.35% and 60.85% for direct generation on its own scored subsets. Restricting comparison to the five workflows’ shared scored inputs yields 53.72% and 61.33%, still the highest F1 in each group.",
+        "locator": "Section 4.3, Table 1 and supplementary Tables S4, S12 and S16",
+        "disposition": "Use the common-input figures for direct comparisons. The study does not supply a single matched seven-way SQL leaderboard."
+      },
+      {
+        "claim": "Can coverage and precision move in opposite directions?",
+        "evidence": "With free-form interpretation, AMBROSIA recall rose from 67.80% to 72.75% while precision fell from 44.41% to 34.70%. Mean token use rose from 45,538 to 154,105. The results cover a mix of clear and ambiguous inputs.",
+        "locator": "Table 3 and supplementary Tables S6–S10 and S14",
+        "disposition": "The extra stage found more reference answers but also added unmatched answers. Report the score denominator separately from the token denominator."
+      },
+      {
+        "claim": "Does a smaller drop from clear to ambiguous questions mean a better system?",
+        "evidence": "On the paired AMBROSIA records, AutoCedar trailed direct generation by 5.02 F1 points on 2,154 clear cases and led by 0.18 on 933 ambiguous cases.",
+        "locator": "Section 5.4 and supplementary Table S13",
+        "disposition": "The smaller decline partly reflects lower performance on clear inputs. These data do not establish a substantial advantage on the ambiguous subset."
+      },
+      {
+        "claim": "Do successful internal checks recover the requested alternatives?",
+        "evidence": "In the singer example, one checked query returns two different country-related attributes together. Each reference calls for a separate projection. The consistency checks passed while the answer matched neither target.",
+        "locator": "Figure 1 and supplementary Table S28",
+        "disposition": "Checking agreement among intermediate representations and covering the benchmark’s intended readings are separate tests."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Original AMBROSIA task",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/a4c942a8405cc910f0a833d28d2573cc-Abstract-Datasets_and_Benchmarks_Track.html"
+      },
+      {
+        "label": "AmbiQT construction and evaluation",
+        "url": "https://aclanthology.org/2023.emnlp-main.436/"
+      },
+      {
+        "label": "Disambiguate First, Parse Later",
+        "url": "https://aclanthology.org/2025.findings-acl.863/"
+      }
+    ]
+  },
+  {
     "paper_id": "ambiqt",
     "status": "full-text-reviewed",
     "reviewed_on": "2026-12-22",
@@ -4192,6 +4247,81 @@
     ]
   },
   {
+    "paper_id": "pipette",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-23",
+    "source_url": "https://arxiv.org/pdf/2612.33805v1",
+    "version": "arXiv:2612.33805v1, 21 December 2026, 18 pages.",
+    "coverage": "Read Sections 1–12, Figure 1, Tables 1–6, limitations and release information. Checked the two public audit files by ID, the question files, saved 4B summaries and the public runner’s handling of alternative readings.",
+    "unread": [],
+    "problem": "Can a compiler prevent a model from returning a plausible wrong number by making data-dependent choices explicit and sending repair diagnostics when a choice matters?",
+    "method": "Pipette compiles pipelines to PostgreSQL. Static checks cover issues such as summing values duplicated by a join. Runtime probes inspect the same snapshot as the query for problems such as unresolved ties and nulls. A failed check can withhold the result and give the model another attempt.",
+    "evaluation": "The paper compares up to three attempts on a 122-question synthetic suite and BIRD Mini-Dev. It separately studies a 4B model trained on the same underlying questions in two languages. The second-round BIRD development comparison uses 977 questions outside Mini-Dev. An audit revisits selected Mini-Dev references using two model readers.",
+    "findings": "On those 977 questions, second-round Pipette went from 62.6% correct on the first attempt to 66.3% after repair, and SQL went from 64.3% to 66.5%. Only Pipette succeeded on 66 cases and only SQL on 68. The reported paired p-value was 0.93. The audit identifies 65 underdetermined cases among 161 selected questions.",
+    "limitations": "The author revised the compiler after examining development errors. The small-model runs use one training seed, and the audit agents share a model family with the teacher. The audit concentrates on questions missed by selected systems. The study uses its own result comparison rules and reported no statistically significant second-round advantage.",
+    "relevance": "When a top-five request has a tie at the boundary, the system can require a policy or withhold the result. A separate issue is whether a person wanted one winner or every tie. The released code can compare the answers from several readings on the current data.",
+    "claims": [
+      {
+        "claim": "Does a rejected query mean the user’s question is unanswerable?",
+        "evidence": "A rejection can result from an unstated null policy, an unverified join or a tie at a limit. The model can repair the program and obtain a correct result without a new user message.",
+        "locator": "Sections 4.2–4.5, 6 and 7.8",
+        "disposition": "Count these as program checks and repair opportunities. They do not directly measure whether the database lacks the requested information."
+      },
+      {
+        "claim": "How many Mini-Dev cases did the two readers independently flag?",
+        "evidence": "The first file has 161 IDs and the second 116. They share 96. Both mark 66 as wrong. The paper further requires a corrected answer with a different result to reach 63. The public verdict files hold IDs, judgments and confidence only.",
+        "locator": "Section 7.4 and the two gold_audit JSONL files",
+        "disposition": "The 66 shared labels are verifiable from the files. The result-changing subset of 63 comes from the paper. Neither number estimates the overall defect rate from a random sample."
+      },
+      {
+        "claim": "Did the second training round establish an advantage?",
+        "evidence": "The paired counts are 66 versus 68. The study changed compiler behavior and added examples from rejected programs. The SQL arm with extra runtime checks ran only in round one.",
+        "locator": "Section 8, Table 6, Section 10 and the released small-model run summaries",
+        "disposition": "The larger first-to-final gain for Pipette is descriptive. The paired result leaves the benefit of the changed diagnostics unresolved."
+      },
+      {
+        "claim": "Which ambiguity behavior is implemented?",
+        "evidence": "Section 11 describes comparing named readings as future work. The inspected runner compares complete branch results as multisets and records agreement, divergence or an incomplete comparison. The evaluation code also distinguishes noticing a possible ambiguity from covering both intended answers.",
+        "locator": "Section 11, src/run.rs, tests/fork.rs and eval/ambiguity_report.py",
+        "disposition": "The source establishes that the comparison is implemented. The preprint’s accuracy tables do not measure this feature. Agreement on one snapshot cannot identify the user’s preferred reading."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Pipette runtime checks",
+        "url": "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/src/run.rs"
+      },
+      {
+        "label": "Tests for alternative readings",
+        "url": "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/tests/fork.rs"
+      },
+      {
+        "label": "Ambiguity scoring definitions",
+        "url": "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/ambiguity_report.py"
+      },
+      {
+        "label": "First audit labels",
+        "url": "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/results/2026-12-12-bird/gold_audit.jsonl"
+      },
+      {
+        "label": "Second audit labels",
+        "url": "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/results/2026-12-12-bird/gold_audit_second_reader.jsonl"
+      },
+      {
+        "label": "Paired 4B comparison",
+        "url": "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/results/2026-12-16-small-model/README.md"
+      },
+      {
+        "label": "Pipette run summary",
+        "url": "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/results/2026-12-16-small-model/devx_v1-p1v2-4b_trained_pipette.summary.md"
+      },
+      {
+        "label": "SQL run summary",
+        "url": "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/results/2026-12-16-small-model/devx_v1-s1v2-4b_trained_sql.summary.md"
+      }
+    ]
+  },
+  {
     "paper_id": "planpool",
     "status": "full-text-reviewed",
     "reviewed_on": "2026-11-09",
@@ -5529,6 +5659,75 @@
         "evidence": "Appendix A specifies set semantics, no row ordering, and unsupported LIMIT/OFFSET constructs. Assumptions can be encoded as hypotheses.",
         "locator": "Sections 1–2 and Appendix A.7",
         "disposition": "Use the proof within its modeled semantics. Distinctions about duplicate rows, requested order or user preference require separate checks."
+      }
+    ]
+  },
+  {
+    "paper_id": "shakespeare-sql",
+    "status": "partial",
+    "reviewed_on": "2026-12-23",
+    "source_url": "https://doi.org/10.1109/ACCESS.2026.3670064",
+    "version": "IEEE Access 14 (2026), pages 35440–35458, issue version dated 9 March 2026.",
+    "coverage": "Read the published article text across all 19 pages, including the algorithm, captions, results, limitations and Appendices A–I. Inspected the public routing, training and scoring source and counted rows in the released Ambrosia+ CSV.",
+    "unread": [
+      "The individual cells of the image-based tables and visual detail in the diagrams could not be verified from the available text extraction."
+    ],
+    "problem": "Can a model save work by detecting questions the database cannot answer while still covering several readings when the question is ambiguous?",
+    "method": "A classifier separates unsupported, clear and ambiguous requests. A second check can send a proposed refusal back for interpretation. On the ambiguous route, the system retrieves examples, generates SQL directly and from natural-language readings, removes duplicates and attempts repairs. The interpretation model trains in stages on scope, attachment, vagueness and then a mixture.",
+    "evaluation": "The released test split has 695 rows. It contains 255 unanswerable questions, 309 clear questions and 131 ambiguous questions. The evaluator measures routing for unsupported questions separately from SQL coverage for answerable questions. It gives an answerable question zero coverage if the system refuses it.",
+    "findings": "Section V.A.2 reports 98.4% correct routing of unanswerable cases with the router and 49.3% without it. Full coverage of reference answers falls from 78.4% to 73.0% with routing. The authors report 776 generated queries with the router and 1,481 without it.",
+    "limitations": "The examples are English and use SQLite. Generated unsupported questions are deliberately designed around missing information. The systems return candidate queries without a live clarification exchange. The article contains inconsistent claims about perfect refusal and the number of generated examples.",
+    "relevance": "A system can withhold more unsupported answers while also losing correct readings of answerable questions. The release supports measuring those two effects on separate groups.",
+    "claims": [
+      {
+        "claim": "Which count of unsupported questions is supported by the release?",
+        "evidence": "The abstract and Georgia Tech record give 2,535. Section III.A also uses 2,525 once. The public CSV contains 2,535 rows labeled unanswerable across 845 database file paths, three per path.",
+        "locator": "Abstract, Section III.A and the released question_type and db_file_full columns",
+        "disposition": "Use the file count of 2,535. The complete CSV has 846 distinct database paths, including one without these added rows."
+      },
+      {
+        "claim": "Does 73.0% measure coverage only on ambiguous questions?",
+        "evidence": "Section IV.B defines coverage on both answerable classes. In test_framework.py, the denominator accumulates clear and ambiguous cases together, including those incorrectly refused.",
+        "locator": "Sections IV.B and V.A.2, test_framework.py lines 182–315",
+        "disposition": "Treat it as answerable-set coverage. The test split contains only 131 ambiguous rows out of 440 answerable rows."
+      },
+      {
+        "claim": "Is refusal perfect?",
+        "evidence": "The conclusion describes perfect detection, while the main results report 98.4%. Section V.B also reports classifier-only scores before the separate validation step.",
+        "locator": "Sections III.B.2, V.A.2, V.B and VIII",
+        "disposition": "The summary uses the explicitly reported end-to-end rate. The released annotations alone cannot confirm model predictions."
+      },
+      {
+        "claim": "What was trained with 300 examples?",
+        "evidence": "The interpretation curriculum samples 100 examples from each ambiguity family. The classifier experiments also use other training questions, including augmentation from Spider and AmbiQT.",
+        "locator": "Section III.B.5, Algorithm 1 and Section V.B",
+        "disposition": "The 300 examples describe one training component. They do not represent all supervision used by the pipeline."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Georgia Tech publication record",
+        "url": "https://scp.cc.gatech.edu/external-news/ieee-xplore-rag-or-not-rag-question-effective-text-sql-generation-under-ambiguity"
+      },
+      {
+        "label": "Publisher metadata via Crossref",
+        "url": "https://api.crossref.org/works/10.1109/ACCESS.2026.3670064"
+      },
+      {
+        "label": "Ambrosia+ data and setup",
+        "url": "https://github.com/miahoang/shakespeare-sql/tree/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/data/Ambrosia%2B"
+      },
+      {
+        "label": "Three-way routing and validation",
+        "url": "https://github.com/miahoang/shakespeare-sql/blob/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/agents/unified_agent.py"
+      },
+      {
+        "label": "Coverage denominators",
+        "url": "https://github.com/miahoang/shakespeare-sql/blob/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/test_framework.py"
+      },
+      {
+        "label": "Interpretation curriculum",
+        "url": "https://github.com/miahoang/shakespeare-sql/blob/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/finetuning_scripts/train_llama_grpo_curriculum.py"
       }
     ]
   },

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23
+
+- Added [Shakespeare-SQL](papers/notes/shakespeare-sql.md), [Autoformalization for Ambiguous Inputs](papers/notes/ambiguous-autoformalization.md) and [Pipette](papers/notes/pipette.md). The notes compare how often systems decline unsupported questions, miss valid readings or return extra answers.
+- Added the Shakespeare-SQL system, Pipette compiler, Ambrosia+ questions, Mini-Dev audit labels and a synthetic query suite. [Checked the split and audit counts](docs/search-log/2026-12-23.md), distinguished AMBROSIA from its extension and linked three released adapters for Disambiguate First, Parse Later.
+
 ## 2026-12-22
 
 - Added [MUVE](papers/notes/muve.md), its visual query interface, LogicalBeam and the VINE spoken and written query dataset. The MUVE note distinguishes time spent computing alternatives from time spent finding the desired answer.

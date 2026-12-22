@@ -80,14 +80,20 @@
     ],
     "url": "https://github.com/saparina/disambiguate-then-parse",
     "description": "Generates and fills in candidate natural-language interpretations before parsing each into SQL.",
-    "protocol": "Multiple-interpretation generation and SQL coverage on AMBROSIA and AmbiQT, rather than a live clarification dialogue.",
-    "availability": "Public source and usage instructions inspected; not executed or independently reproduced.",
-    "license_note": "Code: MIT; upstream benchmark access terms remain separate.",
+    "protocol": "The infilling model adds readings before SQL generation. For AMBROSIA the authors regroup the examples by database file, allocating 80% of the shuffled files to training, 10% to test and the rest to validation. Coverage measures recovery of candidate readings without user feedback.",
+    "availability": "Source and three Llama 3.1 8B Instruct adapter releases are public. Each lists a configuration and a weights file. The releases cover AmbiQT, the new AMBROSIA split and joint training. Weights were not loaded.",
+    "license_note": "The code uses the MIT license. The base model and upstream datasets have separate terms.",
     "evidence": [
       "https://github.com/saparina/disambiguate-then-parse",
-      "https://aclanthology.org/2025.findings-acl.863/"
+      "https://aclanthology.org/2025.findings-acl.863/",
+      "https://github.com/saparina/disambiguate-then-parse/blob/39c92c0890e6c7b75fc6c9267d1bca45ca80f07d/README.md",
+      "https://github.com/saparina/disambiguate-then-parse/blob/39c92c0890e6c7b75fc6c9267d1bca45ca80f07d/src/utils/resplit_ambrosia.py",
+      "https://github.com/saparina/disambiguate-then-parse/blob/39c92c0890e6c7b75fc6c9267d1bca45ca80f07d/LICENSE",
+      "https://huggingface.co/irisaparina/llama-3-8b-instruct-ambiqt-infilling-lora/tree/418826c6d7611e9c2cccf75ea874a8fd1fd77e93",
+      "https://huggingface.co/irisaparina/llama-3-8b-instruct-ambrosia-infilling-lora/tree/355f2a38a9fecf8860e49187f2247724ff2e78af",
+      "https://huggingface.co/irisaparina/llama-3-8b-instruct-infilling-lora/tree/142dec49bc682a39f6e7d593938be12d98af1ded"
     ],
-    "checked_on": "2026-10-22"
+    "checked_on": "2026-12-23"
   },
   {
     "id": "intentrl-system",
@@ -515,15 +521,19 @@
     "url": "https://ambrosia-benchmark.github.io/",
     "description": "Ambiguous requests with interpretations and SQL for scope, attachment, and vagueness cases.",
     "protocol": "Models enumerate SQL interpretations with complete schema and database contents supplied. Precision, recall and AllFound use execution outputs flattened to sets of values, which can admit accidental matches.",
-    "availability": "Author-controlled download; project asks that data not be mirrored to GitHub or Hugging Face.",
+    "availability": "The authors provide the original download and ask users to avoid mirroring it. Ambrosia+ extends these inputs with 2,535 unanswerable questions and still requires the original databases. The two collections share examples.",
     "license_note": "The official author README declares CC BY 4.0 for AMBROSIA and its released software. The project separately asks users not to mirror the dataset on GitHub or Hugging Face; use the author-controlled download. No dataset archive was downloaded or inspected.",
     "evidence": [
       "https://ambrosia-benchmark.github.io/",
       "https://arxiv.org/abs/2406.19073",
       "https://arxiv.org/pdf/2406.19073v2",
-      "https://github.com/saparina/AMBROSIA/blob/7de80a41f1ad4f01aed9bb55e734654688b572a8/README.md"
+      "https://github.com/saparina/AMBROSIA/blob/7de80a41f1ad4f01aed9bb55e734654688b572a8/README.md",
+      "https://proceedings.neurips.cc/paper_files/paper/2024/hash/a4c942a8405cc910f0a833d28d2573cc-Abstract-Datasets_and_Benchmarks_Track.html",
+      "https://github.com/miahoang/shakespeare-sql/blob/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/data/Ambrosia%2B/README.md",
+      "https://github.com/miahoang/shakespeare-sql/blob/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/data/Ambrosia%2B/ambrosia_with_unanswerable_validated.csv",
+      "https://scp.cc.gatech.edu/external-news/ieee-xplore-rag-or-not-rag-question-effective-text-sql-generation-under-ambiguity"
     ],
-    "checked_on": "2026-11-22"
+    "checked_on": "2026-12-23"
   },
   {
     "id": "practiq-data",
@@ -2975,5 +2985,119 @@
       "https://github.com/Ultra-Seven/VINE/blob/d783ecb5500c6b1843d0241a9413d4bf9c29529a/README.md"
     ],
     "checked_on": "2026-12-22"
+  },
+  {
+    "id": "shakespeare-sql-system",
+    "name": "Shakespeare-SQL",
+    "kind": "system",
+    "paper_ids": [
+      "shakespeare-sql"
+    ],
+    "url": "https://github.com/miahoang/shakespeare-sql",
+    "description": "Routes a request to abstention, direct SQL generation or generation of multiple interpretations. It can reconsider an initial refusal against the available schema.",
+    "protocol": "Retrieval and interpretation generation depend on the route. The test driver counts an answerable request routed to refusal as a coverage failure. It scores refusal on unsupported questions separately.",
+    "availability": "The public repository includes routing, retrieval, training and evaluation code. The classifier and a checked adapter file are Git LFS pointers. Model loading and execution were not tested.",
+    "license_note": "The root license specifies MIT for the software. The source datasets and base models have separate terms.",
+    "evidence": [
+      "https://github.com/miahoang/shakespeare-sql/blob/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/README.md",
+      "https://github.com/miahoang/shakespeare-sql/blob/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/agents/unified_agent.py",
+      "https://github.com/miahoang/shakespeare-sql/blob/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/test_framework.py",
+      "https://github.com/miahoang/shakespeare-sql/blob/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/rag/hybrid_ambiguity_retrieval.py",
+      "https://github.com/miahoang/shakespeare-sql/blob/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/finetuning_scripts/train_llama_grpo_curriculum.py",
+      "https://github.com/miahoang/shakespeare-sql/blob/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/.gitattributes",
+      "https://github.com/miahoang/shakespeare-sql/tree/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/models",
+      "https://github.com/miahoang/shakespeare-sql/blob/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/models/deberta-v3-base_diverse_20251115_160058/model.safetensors",
+      "https://github.com/miahoang/shakespeare-sql/blob/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/LICENSE"
+    ],
+    "checked_on": "2026-12-23"
+  },
+  {
+    "id": "pipette-tool",
+    "name": "Pipette compiler and query checks",
+    "kind": "tool",
+    "paper_ids": [
+      "pipette"
+    ],
+    "url": "https://github.com/genezhang/pipette",
+    "description": "Compiles a pipeline language to PostgreSQL and runs checks against the same database snapshot. A failed check can trigger a repair. The runner can also compare answers from several named readings.",
+    "protocol": "The readings check compares rows with duplicate counts. It records agreement, divergence or an incomplete comparison. Two readings can agree on current data and diverge elsewhere.",
+    "availability": "The Rust runner, examples, tests and evaluation scripts are public. The paper’s main comparisons predate its proposed readings experiment. The presence of source does not establish its accuracy.",
+    "license_note": "The crate declares MIT or Apache-2.0. External benchmarks have separate terms.",
+    "evidence": [
+      "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/README.md",
+      "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/src/run.rs",
+      "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/tests/fork.rs",
+      "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/train/gen_ambiguity.py",
+      "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/ambiguity_report.py",
+      "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/Cargo.toml",
+      "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/LICENSE-MIT",
+      "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/LICENSE-APACHE"
+    ],
+    "checked_on": "2026-12-23"
+  },
+  {
+    "id": "ambrosia-plus-data",
+    "name": "Ambrosia+ (Shakespeare-SQL)",
+    "kind": "dataset",
+    "paper_ids": [
+      "shakespeare-sql"
+    ],
+    "url": "https://github.com/miahoang/shakespeare-sql/tree/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/data/Ambrosia%2B",
+    "description": "Adds 2,535 questions labeled unanswerable to 4,242 AMBROSIA records. The public file spans 16 domains and separates unsupported, clear and ambiguous cases.",
+    "protocol": "The 695 test rows include 255 unsupported cases, 309 clear cases and 131 ambiguous cases. Report refusal accuracy separately from coverage on the 440 answerable rows. The task supplies fixed questions without a clarification dialogue.",
+    "availability": "The CSV is public. All 6,777 rows were counted. The repository directs users to the original AMBROSIA project for separate database files. The evaluation driver’s default data directory differs from the folder name in the release.",
+    "license_note": "The software license does not specify separate terms for the added questions. The original AMBROSIA project documents its own license and distribution request.",
+    "evidence": [
+      "https://github.com/miahoang/shakespeare-sql/blob/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/data/Ambrosia%2B/README.md",
+      "https://github.com/miahoang/shakespeare-sql/blob/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/data/Ambrosia%2B/ambrosia_with_unanswerable_validated.csv",
+      "https://github.com/miahoang/shakespeare-sql/blob/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/test_framework.py",
+      "https://scp.cc.gatech.edu/external-news/ieee-xplore-rag-or-not-rag-question-effective-text-sql-generation-under-ambiguity",
+      "https://ambrosia-benchmark.github.io/",
+      "https://github.com/saparina/ambrosia/blob/7de80a41f1ad4f01aed9bb55e734654688b572a8/README.md"
+    ],
+    "checked_on": "2026-12-23"
+  },
+  {
+    "id": "pipette-mini-dev-audit",
+    "name": "Pipette Mini-Dev reference audit",
+    "kind": "dataset",
+    "paper_ids": [
+      "pipette"
+    ],
+    "url": "https://github.com/genezhang/pipette/tree/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/results/2026-12-12-bird",
+    "description": "Two files record model reviewers’ judgments by BIRD Mini-Dev question ID, including whether a reference is underdetermined, incorrect or acceptable.",
+    "protocol": "The first review covers 161 selected cases. The second covers 116, including all 68 initially labeled wrong and 48 controls. Ninety-six IDs occur in both files. Both reviewers marked 66 of those wrong.",
+    "availability": "The JSONL files contain IDs, verdicts and confidence. The referenced BIRD questions, database contents and replacement answers are separate from these labels.",
+    "license_note": "The project specifies software terms. Separate license terms for the audit labels were not verified. BIRD has its own access and use conditions.",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.33805v1",
+      "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/results/2026-12-12-bird/gold_audit.jsonl",
+      "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/results/2026-12-12-bird/gold_audit_second_reader.jsonl",
+      "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/README.md"
+    ],
+    "checked_on": "2026-12-23"
+  },
+  {
+    "id": "pipette-check-suite",
+    "name": "Pipette synthetic query suite",
+    "kind": "dataset",
+    "paper_ids": [
+      "pipette"
+    ],
+    "url": "https://github.com/genezhang/pipette/tree/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/questions",
+    "description": "A synthetic sales database and 122 questions cover ordinary requests and errors involving ties, null values, missing groups, duplicate rows and join multiplicity.",
+    "protocol": "The 63 challenge cases include a reference, another valid formulation and a plausible wrong query. The 59 ordinary cases provide controls. The evaluation specifies tie and missing-value policies up front.",
+    "availability": "The public release contains both question files, the database fixture and result comparison code. Counts and fields were inspected. The SQL was not run.",
+    "license_note": "The crate has MIT or Apache-2.0 software terms. A separate dataset license was not verified.",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.33805v1",
+      "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/README.md",
+      "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/questions/traps.jsonl",
+      "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/questions/ordinary.jsonl",
+      "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/fixture/schema.sql",
+      "https://github.com/genezhang/pipette/tree/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/fixture",
+      "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/scoring.py"
+    ],
+    "checked_on": "2026-12-23"
   }
 ]

@@ -167,7 +167,7 @@
     },
     "unanswerability": {
       "status": "not_targeted",
-      "detail": "Targets valid alternative SQL interpretations."
+      "detail": "The original task covers valid readings. The separate Ambrosia+ extension adds 2,535 unanswerable questions."
     },
     "clarification": {
       "mode": "not_targeted",
@@ -206,9 +206,23 @@
         "supports": [
           "evaluation"
         ]
+      },
+      {
+        "url": "https://scp.cc.gatech.edu/external-news/ieee-xplore-rag-or-not-rag-question-effective-text-sql-generation-under-ambiguity",
+        "locator": "Georgia Tech abstract describing the extension of AMBROSIA",
+        "supports": [
+          "unanswerability"
+        ]
+      },
+      {
+        "url": "https://github.com/miahoang/shakespeare-sql/blob/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/data/Ambrosia%2B/ambrosia_with_unanswerable_validated.csv",
+        "locator": "Ambrosia+ rows with question_type set to unanswerable",
+        "supports": [
+          "unanswerability"
+        ]
       }
     ],
-    "checked_on": "2026-11-09"
+    "checked_on": "2026-12-23"
   },
   {
     "resource_id": "arcs-data",
@@ -3290,5 +3304,197 @@
       }
     ],
     "checked_on": "2026-12-22"
+  },
+  {
+    "resource_id": "ambrosia-plus-data",
+    "label": "Ambrosia+ (Shakespeare-SQL)",
+    "relevance": "direct",
+    "ambiguity": {
+      "status": "yes",
+      "detail": "The 1,277 ambiguous cases cover scope, attachment and vagueness. The release also has 2,965 clear cases."
+    },
+    "unanswerability": {
+      "status": "yes",
+      "detail": "The file labels 2,535 cases as unanswerable. Each of 845 database paths has three such questions. The complete file references 846 paths."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "The system returns candidate SQL or declines. Interactive clarification is proposed as future work."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "A single question is routed and evaluated against fixed labels or reference answers."
+    },
+    "domain": "Sixteen domains in the original AMBROSIA setting with additional questions about unavailable information.",
+    "evaluation": "Routing accuracy on unsupported cases and execution-based coverage, precision and recall on answerable cases. Full coverage combines clear and ambiguous inputs. A refusal on an answerable case counts as a miss.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://doi.org/10.1109/ACCESS.2026.3670064",
+        "locator": "Sections III.A, III.B.2, IV.B, V.A.2 and VII.B",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/miahoang/shakespeare-sql/blob/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/data/Ambrosia%2B/ambrosia_with_unanswerable_validated.csv",
+        "locator": "question_type, ambig_type, domain, db_file_full and split fields in the complete CSV",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "interaction",
+          "domain",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/miahoang/shakespeare-sql/blob/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/data/Ambrosia%2B/README.md",
+        "locator": "Database download and layout instructions",
+        "supports": [
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/miahoang/shakespeare-sql/blob/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/test_framework.py",
+        "locator": "FrameworkMetrics.add_result and calculate_averages",
+        "supports": [
+          "evaluation"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-23"
+  },
+  {
+    "resource_id": "pipette-mini-dev-audit",
+    "label": "Pipette Mini-Dev audit",
+    "relevance": "direct",
+    "ambiguity": {
+      "status": "yes",
+      "detail": "The first agent reader labeled 65 of 161 selected cases underdetermined. The second reader saw a different selection."
+    },
+    "unanswerability": {
+      "status": "not_targeted",
+      "detail": "Seven cases with unstable answers were set aside in the paper’s rescoring. The published audit labels have no separate unanswerable class."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "Model readers reviewed references without questioning users."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "Fixed audit judgments from two model readers. The second pass used selected controls."
+    },
+    "domain": "BIRD Mini-Dev, PostgreSQL edition.",
+    "evaluation": "Review reference judgments by ID. The paper’s rescoring covers 486 distinct questions and uses a more permissive comparison than the BIRD leaderboard. The release provides no replacement SQL in the label files.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/pdf/2612.33805v1",
+        "locator": "Sections 6, 7.4–7.6 and 10, Table 5",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/results/2026-12-12-bird/gold_audit.jsonl",
+        "locator": "First reader, 161 identifier-level verdicts",
+        "supports": [
+          "data_access",
+          "ambiguity",
+          "interaction"
+        ]
+      },
+      {
+        "url": "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/results/2026-12-12-bird/gold_audit_second_reader.jsonl",
+        "locator": "Second reader, 116 identifier-level verdicts",
+        "supports": [
+          "data_access",
+          "evaluation",
+          "interaction"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-23"
+  },
+  {
+    "resource_id": "pipette-check-suite",
+    "label": "Pipette synthetic suite",
+    "relevance": "adjacent",
+    "ambiguity": {
+      "status": "not_targeted",
+      "detail": "Questions specify policies for ties and missing values, testing how well the program implements those choices."
+    },
+    "unanswerability": {
+      "status": "not_targeted",
+      "detail": "All 122 questions have a reference query. An execution check can reject a program and allow repair."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "The model may see a diagnostic after a failed attempt. Users supply no follow-up choices."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "Fixed questions on one PostgreSQL fixture, with up to three attempts per question."
+    },
+    "domain": "Synthetic business sales data in 11 tables.",
+    "evaluation": "First-attempt and final correctness, silent errors and failures. The evaluator compares row multiplicities and respects ordering when specified. The 63 challenge cases span 29 categories.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/pdf/2612.33805v1",
+        "locator": "Sections 6, 7.1–7.2 and 10, Table 3",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/questions/traps.jsonl",
+        "locator": "63 challenge records with alternate and incorrect SQL fields",
+        "supports": [
+          "data_access",
+          "evaluation",
+          "unanswerability"
+        ]
+      },
+      {
+        "url": "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/questions/ordinary.jsonl",
+        "locator": "59 ordinary cases with reference SQL",
+        "supports": [
+          "data_access",
+          "unanswerability"
+        ]
+      },
+      {
+        "url": "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/fixture/schema.sql",
+        "locator": "Fixture table definitions",
+        "supports": [
+          "domain",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/scoring.py",
+        "locator": "Result comparison and ordered rows",
+        "supports": [
+          "evaluation"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-23"
   }
 ]

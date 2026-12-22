@@ -127,7 +127,7 @@
     "title": "AMBROSIA: A Benchmark for Parsing Ambiguous Questions into Database Queries",
     "year": 2024,
     "publication_status": "NeurIPS 2024 Datasets and Benchmarks",
-    "primary_url": "https://arxiv.org/abs/2406.19073",
+    "primary_url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/a4c942a8405cc910f0a833d28d2573cc-Abstract-Datasets_and_Benchmarks_Track.html",
     "code_url": "https://github.com/saparina/ambrosia",
     "dataset_url": "https://ambrosia-benchmark.github.io/",
     "topics": [
@@ -141,12 +141,14 @@
       "https://arxiv.org/abs/2406.19073",
       "https://github.com/saparina/ambrosia",
       "https://arxiv.org/pdf/2406.19073v2",
-      "https://ambrosia-benchmark.github.io/"
+      "https://ambrosia-benchmark.github.io/",
+      "https://proceedings.neurips.cc/paper_files/paper/2024/hash/a4c942a8405cc910f0a833d28d2573cc-Abstract-Datasets_and_Benchmarks_Track.html",
+      "https://scp.cc.gatech.edu/external-news/ieee-xplore-rag-or-not-rag-question-effective-text-sql-generation-under-ambiguity"
     ],
-    "checked_on": "2026-11-09",
+    "checked_on": "2026-12-23",
     "category": "ambiguity",
     "source_depth": "full-text-reviewed",
-    "artifact_status": "Artifact execution and independent reproduction were not assessed.",
+    "artifact_status": "The authors provide a separate download for the original questions and databases. Shakespeare-SQL adds unanswerable questions in Ambrosia+. The original task evaluates alternative readings. The original archive was not inspected.",
     "added_on": "2026-10-22",
     "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/ambrosia.md"
   },
@@ -510,12 +512,17 @@
     "evidence": [
       "https://aclanthology.org/2025.findings-acl.863/",
       "https://github.com/saparina/disambiguate-then-parse",
-      "https://aclanthology.org/2025.findings-acl.863.pdf"
+      "https://aclanthology.org/2025.findings-acl.863.pdf",
+      "https://github.com/saparina/disambiguate-then-parse/blob/39c92c0890e6c7b75fc6c9267d1bca45ca80f07d/README.md",
+      "https://github.com/saparina/disambiguate-then-parse/blob/39c92c0890e6c7b75fc6c9267d1bca45ca80f07d/src/utils/resplit_ambrosia.py",
+      "https://huggingface.co/irisaparina/llama-3-8b-instruct-ambiqt-infilling-lora/tree/418826c6d7611e9c2cccf75ea874a8fd1fd77e93",
+      "https://huggingface.co/irisaparina/llama-3-8b-instruct-ambrosia-infilling-lora/tree/355f2a38a9fecf8860e49187f2247724ff2e78af",
+      "https://huggingface.co/irisaparina/llama-3-8b-instruct-infilling-lora/tree/142dec49bc682a39f6e7d593938be12d98af1ded"
     ],
-    "checked_on": "2026-11-09",
+    "checked_on": "2026-12-23",
     "category": "ambiguity",
     "source_depth": "full-text-reviewed",
-    "artifact_status": "Artifact execution and independent reproduction were not assessed.",
+    "artifact_status": "The authors release three LoRA adapters for filling in missing interpretations, trained on AmbiQT, a new split of AMBROSIA and the two together. Configuration and weight listings were checked. The adapters were not run.",
     "added_on": "2026-10-22",
     "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/disambiguate-first.md"
   },
@@ -5189,5 +5196,102 @@
     "artifact_status": "The first author’s repository contains the planners, benchmark driver and user-study interface code. The README describes a hosted demo as a future release. A running service and an independent reproduction were not verified.",
     "added_on": "2026-12-22",
     "checked_on": "2026-12-22"
+  },
+  {
+    "id": "shakespeare-sql",
+    "title": "To RAG or Not to RAG, That Is the Question: Effective Text-to-SQL Generation Under Ambiguity",
+    "year": 2026,
+    "publication_status": "IEEE Access 14, pages 35440–35458",
+    "primary_url": "https://doi.org/10.1109/ACCESS.2026.3670064",
+    "code_url": "https://github.com/miahoang/shakespeare-sql",
+    "dataset_url": "https://github.com/miahoang/shakespeare-sql/tree/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/data/Ambrosia%2B",
+    "category": "answerability",
+    "topics": [
+      "ambiguity",
+      "unanswerability",
+      "abstention",
+      "routing",
+      "interpretation-coverage",
+      "reinforcement-learning",
+      "benchmark"
+    ],
+    "scope": "core",
+    "summary": "Shakespeare-SQL decides whether to withhold SQL, generate a direct answer or explore several interpretations. On Ambrosia+, the authors report that routing raised correct abstention on unanswerable cases from 49.3% to 98.4% while full coverage on answerable cases fell from 78.4% to 73.0%. The system evaluates candidate answers without a user clarification turn.",
+    "evidence": [
+      "https://doi.org/10.1109/ACCESS.2026.3670064",
+      "https://scp.cc.gatech.edu/external-news/ieee-xplore-rag-or-not-rag-question-effective-text-sql-generation-under-ambiguity",
+      "https://api.crossref.org/works/10.1109/ACCESS.2026.3670064",
+      "https://github.com/miahoang/shakespeare-sql/blob/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/README.md",
+      "https://github.com/miahoang/shakespeare-sql/blob/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/data/Ambrosia%2B/ambrosia_with_unanswerable_validated.csv",
+      "https://github.com/miahoang/shakespeare-sql/blob/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/test_framework.py",
+      "https://github.com/miahoang/shakespeare-sql/blob/f55d8bea23ac343ba4a97e5f88089c3fd23478e0/agents/unified_agent.py"
+    ],
+    "source_depth": "targeted-full-text",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/shakespeare-sql.md",
+    "artifact_status": "The paper’s experimental text, appendices, routing code and public CSV were checked. Some tables could only be read through their captions and accompanying text. The CSV has 6,777 rows. The database files require separate access through AMBROSIA.",
+    "added_on": "2026-12-23",
+    "checked_on": "2026-12-23"
+  },
+  {
+    "id": "ambiguous-autoformalization",
+    "title": "Autoformalization for Ambiguous Inputs: Precision, Coverage, and Cost across SQL and Logical Forms",
+    "year": 2026,
+    "publication_status": "arXiv preprint, v1",
+    "primary_url": "https://arxiv.org/abs/2611.00340",
+    "code_url": null,
+    "dataset_url": null,
+    "category": "ambiguity",
+    "topics": [
+      "ambiguity",
+      "interpretation-coverage",
+      "evaluation",
+      "verification",
+      "agent"
+    ],
+    "scope": "core",
+    "summary": "A comparison on AMBROSIA and AmbiQT scores both missed readings and extra answers. Direct generation led five SQL workflows in F1 on their shared inputs. Adding a free-form interpretation step to AutoCedar recovered more readings on an AMBROSIA subset, but lowered precision and used 3.38 times as many tokens.",
+    "evidence": [
+      "https://arxiv.org/abs/2611.00340",
+      "https://arxiv.org/pdf/2611.00340v1"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/ambiguous-autoformalization.md",
+    "artifact_status": "The supplement includes scoring rules, paired comparisons and example outputs. The authors mention a project repository, but a public release of the adapted SQL workflows and per-case scores was not verified.",
+    "added_on": "2026-12-23",
+    "checked_on": "2026-12-23"
+  },
+  {
+    "id": "pipette",
+    "title": "Pipette: A Self-Checking Query Language for LLM Agents -- Learned from One Page, Trained into a 4B Model",
+    "year": 2026,
+    "publication_status": "arXiv preprint, v1",
+    "primary_url": "https://arxiv.org/abs/2612.33805",
+    "code_url": "https://github.com/genezhang/pipette",
+    "dataset_url": "https://github.com/genezhang/pipette/tree/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/results/2026-12-12-bird",
+    "category": "verification",
+    "topics": [
+      "ambiguity",
+      "underspecification",
+      "verification",
+      "benchmark-quality",
+      "error-correction",
+      "database-state"
+    ],
+    "scope": "adjacent",
+    "summary": "Pipette compiles a pipeline language to PostgreSQL and checks choices such as tie handling, nulls and join multiplicity. A failed check can trigger repair. Across 977 BIRD development questions outside Mini-Dev, the second-round 4B models scored 66.3% with Pipette and 66.5% with SQL. The paper found no significant difference. A separate audit flags questions with multiple defensible answers.",
+    "evidence": [
+      "https://arxiv.org/abs/2612.33805",
+      "https://arxiv.org/pdf/2612.33805v1",
+      "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/README.md",
+      "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/src/run.rs",
+      "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/results/2026-12-16-small-model/README.md",
+      "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/results/2026-12-12-bird/gold_audit.jsonl",
+      "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/results/2026-12-12-bird/gold_audit_second_reader.jsonl"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/pipette.md",
+    "artifact_status": "The public runner can compare several interpretations on one database snapshot. The preprint lists this feature as future work. Its reported accuracy comparisons cover earlier builds. Source, audit labels, fixtures and saved summaries were inspected without running the compiler.",
+    "added_on": "2026-12-23",
+    "checked_on": "2026-12-23"
   }
 ]
