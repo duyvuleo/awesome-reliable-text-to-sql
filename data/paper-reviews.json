@@ -6318,6 +6318,99 @@
     ]
   },
   {
+    "paper_id": "sqldriller",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-24",
+    "source_url": "https://ipads.sjtu.edu.cn/zh/publications/SQLDriller.pdf",
+    "version": "Proceedings of the ACM on Management of Data 3(3), article 134, June 2025. DOI 10.1145/3725271.",
+    "coverage": "Read Sections 1–9, including all seven tables, the worked SQL examples and figure captions. Checked the plots, scoring examples and evaluation tables against the PDF. Inspected the released scoring code, repair records and alternative references.",
+    "unread": [],
+    "problem": "When a reference query and a candidate agree on the supplied database, how can a reviewer tell if one would omit an important case on different data?",
+    "method": "SQLDriller generates diverse candidates and reuses earlier counterexamples. It combines SQLSolver, bounded VeriEQL searches and test databases to separate queries. A language model answers the original question on each small database. A candidate earns a point for each match. The tool recommends changing a reference only when a candidate outscores it. At inference time it scores the predictions against each other without a reference.",
+    "evaluation": "The authors reviewed 500 training mappings per benchmark and checked Spider test and BIRD development mappings after repair. They evaluated six model configurations using test suites. A separate analysis accepted two answers on selected ambiguous questions. For the language model’s answers on small databases, the study also tests five instances for each of 100 mappings per benchmark.",
+    "findings": "On Spider, the checker detected 149 of 183 training errors and fully repaired 110. On BIRD it detected 207 of 272 and fully repaired 142. It also changed 8 of 317 correct Spider references and 10 of 228 correct BIRD references. These figures concern the reviewed samples.",
+    "limitations": "The correctness definition assumes a single reading. A model can choose another valid interpretation, miss an omitted case or compute the wrong result. The candidate pool can also lack a correct query. The evaluation does not ask the original user to resolve ambiguity.",
+    "relevance": "A request for the number of flights per aircraft distinguishes an inner join from a left join only when an aircraft has no flights. A small example can expose that decision. It still takes evidence about intent to say whether the zero belongs in the answer.",
+    "claims": [
+      {
+        "claim": "Does a disagreement prove the annotation is wrong?",
+        "evidence": "Definition 1 assumes an unambiguous question. Section 7 explains how a different model interpretation can trigger a discrepancy, or a shared interpretation can hide the ambiguity.",
+        "locator": "Sections 3.1, 4.2–4.3 and 7, footnote 4",
+        "disposition": "Treat a discrepancy as a reason for review. Agreement on a finite set of cases cannot establish a unique intent."
+      },
+      {
+        "claim": "How many ambiguous examples have two references?",
+        "evidence": "Section 6.2 reports 25 Spider test and 33 BIRD development cases. In the pinned gold files, 24 and 33 rows respectively have two distinct SQL strings. All other rows have one.",
+        "locator": "Section 6.2, page 17, and the gold arrays in test_gold_ambiguity.json and dev_gold_ambiguity.json",
+        "disposition": "Use the file counts for an analysis of released alternatives. The one-case Spider difference is unresolved. The counts do not estimate the prevalence of ambiguity."
+      },
+      {
+        "claim": "Can the change log alone reconstruct the BIRD corrections?",
+        "evidence": "All 768 BIRD development change entries contain identical original and fixed SQL strings. Matching the full raw and revised files by ID, database and question instead gives 753 rows with different SQL text among 1,534.",
+        "locator": "Data guide, data/bird/raw/dev.json, data/bird/opt/dev.json and data/bird/opt/dev_fix.json",
+        "disposition": "Compare the full files to identify literal edits. String differences alone do not establish a change in meaning."
+      },
+      {
+        "claim": "How many BIRD training errors did the detector miss?",
+        "evidence": "Table 5 reports 207 detections among 272 errors, leaving 65. Section 6.3 first gives 48, then attributes 45 misses to absent counterexamples and 20 to incorrect simulated answers.",
+        "locator": "Section 6.3 and Tables 5–6, pages 17–19",
+        "disposition": "The table and breakdown support 65. A detected error and a successful repair are separate outcomes."
+      },
+      {
+        "claim": "What accounts for the largest accuracy gain?",
+        "evidence": "RESDSQL improved from 52.3% to 65.9% on revised Spider test references. Figure 11 attributes 7.2 percentage points to training data changes. Candidate selection contributed the rest.",
+        "locator": "Section 6.2, Tables 2 and 4 and Figure 11",
+        "disposition": "The combined 13.6-point gain includes training changes. It cannot be attributed to inference alone or compared directly with scores on the original references."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "SIGMOD proceedings",
+        "url": "https://2025.sigmod.org/toc-3-3.html"
+      },
+      {
+        "label": "Publisher metadata via Crossref",
+        "url": "https://api.crossref.org/works/10.1145/3725271"
+      },
+      {
+        "label": "Author release and dependencies",
+        "url": "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/README.md"
+      },
+      {
+        "label": "Reference scoring and repair",
+        "url": "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/dataset_refine.py"
+      },
+      {
+        "label": "Inference selection",
+        "url": "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/inference_optimize.py"
+      },
+      {
+        "label": "Data guide",
+        "url": "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/README.md"
+      },
+      {
+        "label": "Spider alternative references",
+        "url": "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/spider/opt/test_gold_ambiguity.json"
+      },
+      {
+        "label": "BIRD alternative references",
+        "url": "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/bird/opt/dev_gold_ambiguity.json"
+      },
+      {
+        "label": "BIRD change records",
+        "url": "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/bird/opt/dev_fix.json"
+      },
+      {
+        "label": "Original BIRD development split",
+        "url": "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/bird/raw/dev.json"
+      },
+      {
+        "label": "Revised BIRD development split",
+        "url": "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/bird/opt/dev.json"
+      }
+    ]
+  },
+  {
     "paper_id": "sqlens",
     "status": "full-text-reviewed",
     "reviewed_on": "2026-11-19",
@@ -6517,38 +6610,90 @@
   },
   {
     "paper_id": "sqlution",
-    "status": "partial",
-    "reviewed_on": "2026-11-26",
-    "source_url": "https://arxiv.org/pdf/2611.28516v1",
-    "version": "arXiv:2611.28516v1, 21 November 2026, 14 pages.",
-    "coverage": "Read the entire posted article, Sections 1–11, Algorithm 1, theorems, worked examples, tables and figure captions. Visually checked Tables 3–4 and Figure 4 on PDF pages 10–11. The separate proof supplement is an outstanding reading gap.",
-    "unread": [
-      "Reference [6], the external mathematical supplement for Sections 4–6, returned HTTP 403. The theorem statements were examined in the article. Their proofs were not checked."
-    ],
-    "problem": "Executing two plausible SQL programs on the current data can hide differences that would appear on another database satisfying the same constraints.",
-    "method": "The verifier translates SQL into functions that count result-tuple multiplicities. It expands sums over a bounded set of distinct symbolic input tuples and asks Z3 for a database that separates the queries. Deterministic ordering adds a check for a pair of rows in different relative orders. Integrity constraints restrict the search.",
-    "evaluation": "The Spider workload pairs DAIL-SQL predictions with references. The authors set aside 37 of 1,034 pairs because of ambiguous SQL ordering and label the remaining 997 using verifiers and manual inspection when necessary. Two further workloads use 127 mutated Spark pairs and Cubes tasks with 100 queries each. Baselines include Polygon and VeriEQL.",
-    "findings": "At bound four SQLution found 269 of the 271 known non-equivalent Spider pairs. The authors found the remaining two at bound ten. On mutually supported non-equivalent Spider cases Table 4 gives median verification times of 8.0 ms for SQLution and 47.4 ms for Polygon. These times measure how long it takes to distinguish queries, not the queries’ execution speed.",
-    "limitations": "The guarantee assumes supported SQL, satisfiable integrity constraints for the witness and a solver that can decide the formula. An exhausted search within one bound cannot settle global equivalence. Window functions, recursive CTEs and nondeterministic tie ordering are outside the described support. The separate proofs and executable release were not verified.",
-    "relevance": "A counterexample can distinguish two candidate interpretations that happen to agree on current data. Deciding which interpretation answers the question requires separate evidence. The paper evaluates the query-pair check, without evaluating clarification or abstention.",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-24",
+    "source_url": "https://arxiv.org/pdf/2611.28516v2",
+    "version": "arXiv:2611.28516v2, 10 December 2026. Author copy lists PVLDB 20(4), pages 1303–1316. Accepted at VLDB 2027.",
+    "coverage": "Read the revised 14-page article, Sections 1–11, Algorithm 1, worked examples and evaluation, and all four sections of the 14-page proof supplement. Visually checked Tables 2–3 and Figure 4. Compared the revised results with v1 and checked the released Spider inputs and selection scripts.",
+    "unread": [],
+    "problem": "Two candidate SQL queries can agree on the current data yet diverge on another database that satisfies the same constraints. How can a verifier find a small example that shows the difference?",
+    "method": "Each query maps a possible output row to its multiplicity. SQLution searches for a row with different multiplicities or an ordering disagreement. It bounds the distinct input rows per table, retains their repetition counts and asks Z3 to find a database satisfying the constraints. Ordering and row limits require determinate semantics.",
+    "evaluation": "The authors pair Spider references with DAIL-SQL predictions, set aside 37 of 1,034 IDs for ambiguity in SQL semantics, and classify the remaining 997 using verifiers and manual review. They also test 127 mutated Spark SQL pairs and 1,000 Cubes tasks with 100 queries each.",
+    "findings": "The revised paper reports 197, 262, 270 and 274 cumulative Spider counterexamples at bounds one through four. All 274 cases labeled non-equivalent were distinguished by bound four. For the timing comparison on a restricted Spider subset, the reported medians are 9.0 ms for SQLution and 38.1 ms for Polygon.",
+    "limitations": "A negative search at one bound leaves larger inputs unresolved. The guarantee assumes supported queries, valid constraints and a solver that can decide the encoding. The paper excludes nondeterministic ordering and lacks support for features including window functions and recursive CTEs. The supplement gives representative proof cases. This review did not independently certify the proofs or reproduce timings.",
+    "relevance": "A counterexample can expose a difference such as counting repeated rows once or several times. It cannot tell which count the user wants. The benchmark also sets aside some of the ordering decisions that a deployed system might need to clarify.",
     "claims": [
       {
-        "claim": "What does a successful or unsuccessful search establish?",
-        "evidence": "Theorem 6.3 assumes a distinguishing database with at most the given number of distinct rows per table, supported SQL and a solver that resolves the formula. Duplicate multiplicity may exceed the bound. Theorem 6.2 allows a pair to escape detection at a particular bound.",
-        "locator": "Sections 5.1 and 6, Algorithm 1 and Theorems 6.1–6.3, pp. 6–9",
-        "disposition": "A returned legal witness refutes equivalence under the modeled semantics. Failure to find one at a chosen bound or within a timeout cannot certify unrestricted equivalence."
+        "claim": "What changed in the Spider results?",
+        "evidence": "Version 1 reports 269 of 271 non-equivalent pairs at bound four and two more at ten. Version 2 keeps 997 IDs but reports 723 equivalent and 274 non-equivalent pairs. Its Table 2 reaches 274 at bound four.",
+        "locator": "Version 1, Section 8.2 and Table 3. Version 2, Sections 8.1–8.2 and Table 2",
+        "disposition": "Use the revised figures together. The changed denominators preclude attributing the difference to a faster or better algorithm from these totals alone."
       },
       {
-        "claim": "Which ambiguous cases are covered by the Spider result?",
-        "evidence": "The LIMIT/OFFSET construction assumes a determinate sort order. Of 1,034 input pairs, the authors remove 37 for ordering ambiguity and retain 726 equivalent and 271 non-equivalent pairs. Table 3 gives 269 witnesses at bound four. Section 8.2 locates the last two at ten.",
-        "locator": "Sections 4.1, 8.1–8.2 and 10, Table 3, pp. 5, 10 and 12",
-        "disposition": "The reported coverage is for the retained query pairs. It does not measure detection of ambiguous natural-language questions or recovery of a user’s tie-breaking preference."
+        "claim": "What does the bound count?",
+        "evidence": "A table with two copies of one row fits bound one. That can distinguish projection with and without duplicate elimination. Minimum and maximum can still agree at bound one despite disagreeing when two different values occur.",
+        "locator": "Sections 5.1 and 6, Algorithm 1, supplement Sections 4.2–4.4",
+        "disposition": "Read a witness as evidence of non-equivalence under the modeled semantics. A timeout or agreement at one bound cannot establish unrestricted equivalence."
       },
       {
-        "claim": "What does the timing advantage measure?",
-        "evidence": "Table 4 and Figure 4 compare supported, non-equivalent cases. Figure 4 conditions on both systems finding a counterexample. Table 5 further restricts formula-size comparisons by the smallest successful bound.",
-        "locator": "Sections 8.3 and 10, Tables 4–5 and Figure 4, pp. 11–12",
-        "disposition": "Verification latency on this subset is distinct from end-to-end NL2SQL latency, SQL runtime or universal verifier coverage."
+        "claim": "Does the method resolve ties?",
+        "evidence": "The rank transformation for LIMIT and OFFSET assumes a unique ordering attribute. The proof uses that assumption to identify the ranked tuple. The release excludes 37 ambiguous IDs.",
+        "locator": "Sections 4.1, 8.1 and 10, supplement Section 2.1, benchmark_case_ids.py",
+        "disposition": "Keep this exclusion distinct from a benchmark of ambiguous natural-language questions. A tie policy still needs to be specified."
+      },
+      {
+        "claim": "How many distinct inputs does the released runner use?",
+        "evidence": "The selection script and Java test share the 37 exclusions. The remaining 997 IDs yield 814 distinct triples of database ID, first SQL line and second SQL line. Of those triples, 631 occur once and 183 occur twice.",
+        "locator": "scripts/benchmark_case_ids.py, BoundedVerificationTest.testSpiderSelected and the three Spider input files",
+        "disposition": "These are exact file comparisons before SQL normalization. Report case counts and unique inputs separately. The baseline files differ in some query strings."
+      },
+      {
+        "claim": "What does the timing comparison measure?",
+        "evidence": "The authors compare non-equivalent queries supported by both systems. The timing script pairs IDs where both found a counterexample and sums the time through each system’s first successful bound.",
+        "locator": "Section 8.3, Table 3, Figure 4 and spider_times in reproduce_paper_table4.py",
+        "disposition": "The times measure verification on a selected subset. They do not measure SQL execution speed or end-to-end user latency."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Earlier version for comparison",
+        "url": "https://arxiv.org/pdf/2611.28516v1"
+      },
+      {
+        "label": "First author’s venue listing",
+        "url": "https://haoran-ding.github.io/"
+      },
+      {
+        "label": "Author PDF",
+        "url": "https://haoran-ding.github.io/assets/pdf/sqlution.pdf"
+      },
+      {
+        "label": "Proof supplement",
+        "url": "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/proof/Proof%20of%20Theorems.pdf"
+      },
+      {
+        "label": "Artifact guide",
+        "url": "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/README.md"
+      },
+      {
+        "label": "Spider case selection",
+        "url": "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/scripts/benchmark_case_ids.py"
+      },
+      {
+        "label": "Java test entry point",
+        "url": "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/sqlution/api/src/test/java/sqlsolver/api/entry/BoundedVerificationTest.java"
+      },
+      {
+        "label": "Spider input files",
+        "url": "https://github.com/haoran-ding/SQLution/tree/ba2f99af6ac974406c13539ba172791101d74fc7/sqlution/sqlsolver_data/spider"
+      },
+      {
+        "label": "Cumulative counts",
+        "url": "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/scripts/reproduce_paper_table3.py"
+      },
+      {
+        "label": "Paired timing calculation",
+        "url": "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/scripts/reproduce_paper_table4.py"
       }
     ]
   },

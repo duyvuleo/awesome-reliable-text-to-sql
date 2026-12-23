@@ -64,6 +64,7 @@ class ReadingRecordTests(unittest.TestCase):
         self.assertIn("Supplement not retrieved", note)
         self.assertIn("A &#124; B", note)
         self.assertIn("**0 full-paper readings**", files[Path("papers/reading-notes.md")])
+        self.assertIn("**1 partial reading**", files[Path("papers/reading-notes.md")])
 
 
 if __name__ == "__main__":

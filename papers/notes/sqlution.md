@@ -4,39 +4,37 @@
 
 [All reading notes](../reading-notes.md) · [Catalog entry](../README.md#sqlution)
 
-**Partial reading · 2026-11-26**
+**Full paper read · 2026-12-24**
 
-[Original source](https://arxiv.org/pdf/2611.28516v1) · arXiv:2611.28516v1, 21 November 2026, 14 pages.
+[Original source](https://arxiv.org/pdf/2611.28516v2) · arXiv:2611.28516v2, 10 December 2026. Author copy lists PVLDB 20(4), pages 1303–1316. Accepted at VLDB 2027.
 
-**Reading coverage:** Read the entire posted article, Sections 1–11, Algorithm 1, theorems, worked examples, tables and figure captions. Visually checked Tables 3–4 and Figure 4 on PDF pages 10–11. The separate proof supplement is an outstanding reading gap.
+**Reading coverage:** Read the revised 14-page article, Sections 1–11, Algorithm 1, worked examples and evaluation, and all four sections of the 14-page proof supplement. Visually checked Tables 2–3 and Figure 4. Compared the revised results with v1 and checked the released Spider inputs and selection scripts.
 
-**Unread or unavailable material:**
-
-- Reference [6], the external mathematical supplement for Sections 4–6, returned HTTP 403. The theorem statements were examined in the article. Their proofs were not checked.
+**Additional inspected sources:** [Earlier version for comparison](https://arxiv.org/pdf/2611.28516v1) · [First author’s venue listing](https://haoran-ding.github.io/) · [Author PDF](https://haoran-ding.github.io/assets/pdf/sqlution.pdf) · [Proof supplement](https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/proof/Proof%20of%20Theorems.pdf) · [Artifact guide](https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/README.md) · [Spider case selection](https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/scripts/benchmark_case_ids.py) · [Java test entry point](https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/sqlution/api/src/test/java/sqlsolver/api/entry/BoundedVerificationTest.java) · [Spider input files](https://github.com/haoran-ding/SQLution/tree/ba2f99af6ac974406c13539ba172791101d74fc7/sqlution/sqlsolver_data/spider) · [Cumulative counts](https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/scripts/reproduce_paper_table3.py) · [Paired timing calculation](https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/scripts/reproduce_paper_table4.py)
 
 ## Research question
 
-Executing two plausible SQL programs on the current data can hide differences that would appear on another database satisfying the same constraints.
+Two candidate SQL queries can agree on the current data yet diverge on another database that satisfies the same constraints. How can a verifier find a small example that shows the difference?
 
 ## Method
 
-The verifier translates SQL into functions that count result-tuple multiplicities. It expands sums over a bounded set of distinct symbolic input tuples and asks Z3 for a database that separates the queries. Deterministic ordering adds a check for a pair of rows in different relative orders. Integrity constraints restrict the search.
+Each query maps a possible output row to its multiplicity. SQLution searches for a row with different multiplicities or an ordering disagreement. It bounds the distinct input rows per table, retains their repetition counts and asks Z3 to find a database satisfying the constraints. Ordering and row limits require determinate semantics.
 
 ## Evaluation
 
-The Spider workload pairs DAIL-SQL predictions with references. The authors set aside 37 of 1,034 pairs because of ambiguous SQL ordering and label the remaining 997 using verifiers and manual inspection when necessary. Two further workloads use 127 mutated Spark pairs and Cubes tasks with 100 queries each. Baselines include Polygon and VeriEQL.
+The authors pair Spider references with DAIL-SQL predictions, set aside 37 of 1,034 IDs for ambiguity in SQL semantics, and classify the remaining 997 using verifiers and manual review. They also test 127 mutated Spark SQL pairs and 1,000 Cubes tasks with 100 queries each.
 
 ## What the results support
 
-At bound four SQLution found 269 of the 271 known non-equivalent Spider pairs. The authors found the remaining two at bound ten. On mutually supported non-equivalent Spider cases Table 4 gives median verification times of 8.0 ms for SQLution and 47.4 ms for Polygon. These times measure how long it takes to distinguish queries, not the queries’ execution speed.
+The revised paper reports 197, 262, 270 and 274 cumulative Spider counterexamples at bounds one through four. All 274 cases labeled non-equivalent were distinguished by bound four. For the timing comparison on a restricted Spider subset, the reported medians are 9.0 ms for SQLution and 38.1 ms for Polygon.
 
 ## Limits and qualifications
 
-The guarantee assumes supported SQL, satisfiable integrity constraints for the witness and a solver that can decide the formula. An exhausted search within one bound cannot settle global equivalence. Window functions, recursive CTEs and nondeterministic tie ordering are outside the described support. The separate proofs and executable release were not verified.
+A negative search at one bound leaves larger inputs unresolved. The guarantee assumes supported queries, valid constraints and a solver that can decide the encoding. The paper excludes nondeterministic ordering and lacks support for features including window functions and recursive CTEs. The supplement gives representative proof cases. This review did not independently certify the proofs or reproduce timings.
 
 ## Relevance to reliable Text-to-SQL
 
-A counterexample can distinguish two candidate interpretations that happen to agree on current data. Deciding which interpretation answers the question requires separate evidence. The paper evaluates the query-pair check, without evaluating clarification or abstention.
+A counterexample can expose a difference such as counting repeated rows once or several times. It cannot tell which count the user wants. The benchmark also sets aside some of the ordering decisions that a deployed system might need to clarify.
 
 ## Checks against the paper
 
@@ -44,8 +42,10 @@ These are interpretations checked against the source, not verbatim quotations at
 
 | Claim or inference examined | Original evidence | Location | Assessment |
 | --- | --- | --- | --- |
-| What does a successful or unsuccessful search establish? | Theorem 6.3 assumes a distinguishing database with at most the given number of distinct rows per table, supported SQL and a solver that resolves the formula. Duplicate multiplicity may exceed the bound. Theorem 6.2 allows a pair to escape detection at a particular bound. | Sections 5.1 and 6, Algorithm 1 and Theorems 6.1–6.3, pp. 6–9 | A returned legal witness refutes equivalence under the modeled semantics. Failure to find one at a chosen bound or within a timeout cannot certify unrestricted equivalence. |
-| Which ambiguous cases are covered by the Spider result? | The LIMIT/OFFSET construction assumes a determinate sort order. Of 1,034 input pairs, the authors remove 37 for ordering ambiguity and retain 726 equivalent and 271 non-equivalent pairs. Table 3 gives 269 witnesses at bound four. Section 8.2 locates the last two at ten. | Sections 4.1, 8.1–8.2 and 10, Table 3, pp. 5, 10 and 12 | The reported coverage is for the retained query pairs. It does not measure detection of ambiguous natural-language questions or recovery of a user’s tie-breaking preference. |
-| What does the timing advantage measure? | Table 4 and Figure 4 compare supported, non-equivalent cases. Figure 4 conditions on both systems finding a counterexample. Table 5 further restricts formula-size comparisons by the smallest successful bound. | Sections 8.3 and 10, Tables 4–5 and Figure 4, pp. 11–12 | Verification latency on this subset is distinct from end-to-end NL2SQL latency, SQL runtime or universal verifier coverage. |
+| What changed in the Spider results? | Version 1 reports 269 of 271 non-equivalent pairs at bound four and two more at ten. Version 2 keeps 997 IDs but reports 723 equivalent and 274 non-equivalent pairs. Its Table 2 reaches 274 at bound four. | Version 1, Section 8.2 and Table 3. Version 2, Sections 8.1–8.2 and Table 2 | Use the revised figures together. The changed denominators preclude attributing the difference to a faster or better algorithm from these totals alone. |
+| What does the bound count? | A table with two copies of one row fits bound one. That can distinguish projection with and without duplicate elimination. Minimum and maximum can still agree at bound one despite disagreeing when two different values occur. | Sections 5.1 and 6, Algorithm 1, supplement Sections 4.2–4.4 | Read a witness as evidence of non-equivalence under the modeled semantics. A timeout or agreement at one bound cannot establish unrestricted equivalence. |
+| Does the method resolve ties? | The rank transformation for LIMIT and OFFSET assumes a unique ordering attribute. The proof uses that assumption to identify the ranked tuple. The release excludes 37 ambiguous IDs. | Sections 4.1, 8.1 and 10, supplement Section 2.1, benchmark_case_ids.py | Keep this exclusion distinct from a benchmark of ambiguous natural-language questions. A tie policy still needs to be specified. |
+| How many distinct inputs does the released runner use? | The selection script and Java test share the 37 exclusions. The remaining 997 IDs yield 814 distinct triples of database ID, first SQL line and second SQL line. Of those triples, 631 occur once and 183 occur twice. | scripts/benchmark_case_ids.py, BoundedVerificationTest.testSpiderSelected and the three Spider input files | These are exact file comparisons before SQL normalization. Report case counts and unique inputs separately. The baseline files differ in some query strings. |
+| What does the timing comparison measure? | The authors compare non-equivalent queries supported by both systems. The timing script pairs IDs where both found a counterexample and sums the time through each system’s first successful bound. | Section 8.3, Table 3, Figure 4 and spider_times in reproduce_paper_table4.py | The times measure verification on a selected subset. They do not measure SQL execution speed or end-to-end user latency. |
 
 Reading and source inspection do not establish independent reproduction. Artifact availability is recorded separately in the catalog.

@@ -99,6 +99,10 @@ def validate_reviews(reviews, papers, updated):
     return errors
 
 
+def _count_label(count, singular):
+    return f"{count} {singular}{'' if count == 1 else 's'}"
+
+
 def render_reviews(root, papers):
     reviews = load_reviews(root)
     if not reviews:
@@ -113,9 +117,10 @@ def render_reviews(root, papers):
              "Source-located reading notes and explicit full-text access gaps. Completed notes cover "
              "the paper body, methods, results and available appendices. "
              "These readings are not independent reproductions or guarantees that a paper's claims are correct.", "",
-             f"Coverage: **{counts['full-text-reviewed']} full-paper readings**, "
-             f"**{counts['partial']} partial readings**, **{counts['unavailable']} unavailable full texts**, "
-             f"and **{len(papers) - len(reviews)} papers awaiting this audit**.", "",
+             f"The collection has **{_count_label(counts['full-text-reviewed'], 'full-paper reading')}**, "
+             f"**{_count_label(counts['partial'], 'partial reading')}**, "
+             f"**{_count_label(counts['unavailable'], 'unavailable full text')}**, "
+             f"and **{_count_label(len(papers) - len(reviews), 'paper')} awaiting this audit**.", "",
              "Each note identifies the exact version, material read, remaining access gaps and source locations. "
              "Missing access is not evidence that a scientific claim is false.", ""]
     rows, result = [], {}

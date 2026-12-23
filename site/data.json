@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-23",
-  "updated": "2026-12-23",
+  "checked": "2026-12-24",
+  "updated": "2026-12-24",
   "repository": "https://github.com/duyvuleo/awesome-reliable-text-to-sql",
   "counts": {
-    "paper": 183,
+    "paper": 184,
     "system": 42,
-    "tool": 46,
-    "benchmark": 67
+    "tool": 48,
+    "benchmark": 69
   },
   "categories": {
     "ambiguity": "Ambiguity and multiple interpretations",
@@ -576,9 +576,11 @@
       "date": "2026",
       "year": 2026,
       "kind": "paper",
-      "summary": "SQLution searches for a database on which two candidate queries differ. Its bound limits distinct tuples per table while preserving duplicate multiplicities. Among 271 retained, non-equivalent Spider pairs it finds 269 counterexamples at bound four and the other two at ten. Queries with nondeterministic ordering were excluded. Agreement within a bound leaves larger databases and the user’s intended meaning unresolved.",
+      "summary": "SQLution searches for a database on which two SQL queries return different results. The revised paper reports counterexamples for all 274 Spider pairs labeled non-equivalent by a bound of four distinct rows per table. The evaluation excludes 37 cases with ambiguous SQL semantics. A counterexample shows where queries differ but cannot tell which one a user intended.",
       "entry_ids": [
-        "sqlution"
+        "sqlution",
+        "sqlution-tool",
+        "sqlution-spider"
       ],
       "themes": [
         "counterexample-generation",
@@ -589,7 +591,9 @@
         "verification"
       ],
       "kinds": [
-        "paper"
+        "benchmark",
+        "paper",
+        "tool"
       ],
       "years": [
         2026
@@ -2245,7 +2249,8 @@
       "kind": "paper",
       "summary": "RTS++ clusters candidate SQL by execution results and combines execution entropy with reranker scores for conformal calibration, abstention and user selection. Spider/BIRD results report accuracy on the non-abstained subset and assume accurate feedback. The stated prediction-set coverage should not be read as an unconditional semantic-error guarantee; candidate coverage, calibration validity and database-result normalization constrain interpretation.",
       "entry_ids": [
-        "rts-plus"
+        "rts-plus",
+        "rts-sql-tool"
       ],
       "themes": [
         "abstention",
@@ -2256,7 +2261,8 @@
         "answerability"
       ],
       "kinds": [
-        "paper"
+        "paper",
+        "tool"
       ],
       "years": [
         2026
@@ -2340,33 +2346,6 @@
       "kinds": [
         "benchmark",
         "paper",
-        "tool"
-      ],
-      "years": [
-        2026
-      ]
-    },
-    {
-      "id": "rts-sql-tool",
-      "name": "RTS-SQL",
-      "date": "2026",
-      "year": 2026,
-      "kind": "tool",
-      "summary": "RTS uses hidden-state conformal checks during schema linking; RTS++ adds execution-result clustering, entropy and reranking for selective full-query generation.",
-      "entry_ids": [
-        "rts-sql-tool"
-      ],
-      "themes": [
-        "abstention",
-        "clarification",
-        "human-in-the-loop",
-        "schema-linking",
-        "uncertainty"
-      ],
-      "categories": [
-        "answerability"
-      ],
-      "kinds": [
         "tool"
       ],
       "years": [
@@ -3275,6 +3254,37 @@
       ],
       "years": [
         2026
+      ]
+    },
+    {
+      "id": "sqldriller",
+      "name": "Automated Validating and Fixing of Text-to-SQL Translation with Execution Consistency",
+      "date": "2025",
+      "year": 2025,
+      "kind": "paper",
+      "summary": "SQLDriller generates small databases where candidate queries disagree, then asks an LLM to answer the question on each database. It uses those answers to rank repairs. An apparent annotation error can reflect another plausible reading. The authors separately test scoring with two accepted SQL answers.",
+      "entry_ids": [
+        "sqldriller",
+        "sqldriller-tool",
+        "sqldriller-data"
+      ],
+      "themes": [
+        "ambiguity",
+        "benchmark-quality",
+        "counterexample-generation",
+        "error-correction",
+        "verification"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "kinds": [
+        "benchmark",
+        "paper",
+        "tool"
+      ],
+      "years": [
+        2025
       ]
     },
     {
@@ -8066,19 +8076,20 @@
         "answerability"
       ],
       "evidence": "PACMMOD / SIGMOD 2025",
-      "status": "Official artifact link inspected or linked by the primary source; no execution reproduced.",
+      "status": "The EDBT follow-up links RTS-SQL for execution entropy. The inspected repository does not establish a public implementation of the earlier schema-linking classifiers. A separate release for those classifiers remains unverified.",
       "sources": [
         "https://arxiv.org/abs/2501.10858",
         "https://github.com/kckevinchen/RTS-SQL",
         "https://doi.org/10.1145/3709719",
-        "https://arxiv.org/pdf/2501.10858v1"
+        "https://arxiv.org/pdf/2501.10858v1",
+        "https://openproceedings.org/2026/conf/edbt/paper-177.pdf",
+        "https://github.com/kckevinchen/RTS-SQL/blob/7ac4146872dd242497b68cd7756f9b12985f608a/README.md",
+        "https://github.com/kckevinchen/RTS-SQL/blob/7ac4146872dd242497b68cd7756f9b12985f608a/src/execution_entropy.py"
       ],
-      "checked": "2026-11-09",
+      "checked": "2026-12-24",
       "added_on": "2026-10-22",
       "url": "https://arxiv.org/abs/2501.10858",
-      "code_links": [
-        "https://github.com/kckevinchen/RTS-SQL"
-      ],
+      "code_links": [],
       "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#rts",
       "original": {
         "id": "rts",
@@ -8086,7 +8097,7 @@
         "year": 2025,
         "publication_status": "PACMMOD / SIGMOD 2025",
         "primary_url": "https://arxiv.org/abs/2501.10858",
-        "code_url": "https://github.com/kckevinchen/RTS-SQL",
+        "code_url": null,
         "dataset_url": null,
         "category": "answerability",
         "scope": "core",
@@ -8100,11 +8111,14 @@
           "https://arxiv.org/abs/2501.10858",
           "https://github.com/kckevinchen/RTS-SQL",
           "https://doi.org/10.1145/3709719",
-          "https://arxiv.org/pdf/2501.10858v1"
+          "https://arxiv.org/pdf/2501.10858v1",
+          "https://openproceedings.org/2026/conf/edbt/paper-177.pdf",
+          "https://github.com/kckevinchen/RTS-SQL/blob/7ac4146872dd242497b68cd7756f9b12985f608a/README.md",
+          "https://github.com/kckevinchen/RTS-SQL/blob/7ac4146872dd242497b68cd7756f9b12985f608a/src/execution_entropy.py"
         ],
-        "checked_on": "2026-11-09",
+        "checked_on": "2026-12-24",
         "source_depth": "full-text-reviewed",
-        "artifact_status": "Official artifact link inspected or linked by the primary source; no execution reproduced.",
+        "artifact_status": "The EDBT follow-up links RTS-SQL for execution entropy. The inspected repository does not establish a public implementation of the earlier schema-linking classifiers. A separate release for those classifiers remains unverified.",
         "added_on": "2026-10-22",
         "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/rts.md"
       },
@@ -8127,13 +8141,17 @@
         "answerability"
       ],
       "evidence": "EDBT 2026",
-      "status": "Official artifact link inspected or linked by the primary source; no execution reproduced.",
+      "status": "The paper links RTS-SQL. The public notebook sweeps confidence thresholds. The scoring module normally sorts values within each row and drops duplicate rows when grouping results. Two distinct outputs can therefore contribute to the same confidence score. The reported calibration was not reproduced.",
       "sources": [
         "https://openproceedings.org/2026/conf/edbt/paper-177.pdf",
         "https://github.com/kckevinchen/RTS-SQL",
-        "https://doi.org/10.48786/EDBT.2026.44"
+        "https://doi.org/10.48786/EDBT.2026.44",
+        "https://github.com/kckevinchen/RTS-SQL/blob/7ac4146872dd242497b68cd7756f9b12985f608a/README.md",
+        "https://github.com/kckevinchen/RTS-SQL/blob/7ac4146872dd242497b68cd7756f9b12985f608a/src/execution_entropy.py",
+        "https://github.com/kckevinchen/RTS-SQL/blob/7ac4146872dd242497b68cd7756f9b12985f608a/run.ipynb",
+        "https://github.com/kckevinchen/RTS-SQL/blob/7ac4146872dd242497b68cd7756f9b12985f608a/src/candidate_selector.py"
       ],
-      "checked": "2026-11-09",
+      "checked": "2026-12-24",
       "added_on": "2026-10-22",
       "url": "https://openproceedings.org/2026/conf/edbt/paper-177.pdf",
       "code_links": [
@@ -8159,11 +8177,15 @@
         "evidence": [
           "https://openproceedings.org/2026/conf/edbt/paper-177.pdf",
           "https://github.com/kckevinchen/RTS-SQL",
-          "https://doi.org/10.48786/EDBT.2026.44"
+          "https://doi.org/10.48786/EDBT.2026.44",
+          "https://github.com/kckevinchen/RTS-SQL/blob/7ac4146872dd242497b68cd7756f9b12985f608a/README.md",
+          "https://github.com/kckevinchen/RTS-SQL/blob/7ac4146872dd242497b68cd7756f9b12985f608a/src/execution_entropy.py",
+          "https://github.com/kckevinchen/RTS-SQL/blob/7ac4146872dd242497b68cd7756f9b12985f608a/run.ipynb",
+          "https://github.com/kckevinchen/RTS-SQL/blob/7ac4146872dd242497b68cd7756f9b12985f608a/src/candidate_selector.py"
         ],
-        "checked_on": "2026-11-09",
+        "checked_on": "2026-12-24",
         "source_depth": "full-text-reviewed",
-        "artifact_status": "Official artifact link inspected or linked by the primary source; no execution reproduced.",
+        "artifact_status": "The paper links RTS-SQL. The public notebook sweeps confidence thresholds. The scoring module normally sorts values within each row and drops duplicate rows when grouping results. Two distinct outputs can therefore contribute to the same confidence score. The reported calibration was not reproduced.",
         "added_on": "2026-10-22",
         "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/rts-plus.md"
       },
@@ -13423,7 +13445,7 @@
       "year": 2026,
       "date": "2026",
       "date_label": "Publication year",
-      "summary": "SQLution searches for a database on which two candidate queries differ. Its bound limits distinct tuples per table while preserving duplicate multiplicities. Among 271 retained, non-equivalent Spider pairs it finds 269 counterexamples at bound four and the other two at ten. Queries with nondeterministic ordering were excluded. Agreement within a bound leaves larger databases and the user’s intended meaning unresolved.",
+      "summary": "SQLution searches for a database on which two SQL queries return different results. The revised paper reports counterexamples for all 274 Spider pairs labeled non-equivalent by a bound of four distinct rows per table. The evaluation excludes 37 cases with ambiguous SQL semantics. A counterexample shows where queries differ but cannot tell which one a user intended.",
       "tags": [
         "sql-equivalence",
         "counterexample-generation",
@@ -13432,25 +13454,35 @@
       "categories": [
         "verification"
       ],
-      "evidence": "arXiv preprint",
-      "status": "The paper describes a verifier built with SQLSolver components and Z3. Its separately cited proofs were inaccessible on the check date. No separately verified public implementation, new dataset release or reproduced result is claimed.",
+      "evidence": "Accepted at VLDB 2027. Author version dated December 2026, PVLDB 20(4), pages 1303–1316.",
+      "status": "The authors released the verifier, proof supplement, Spider inputs and comparison scripts. The 997 retained case IDs correspond to 814 distinct combinations of database ID and literal query strings in the SQLution files. The reported verifier results were not independently reproduced.",
       "sources": [
         "https://arxiv.org/abs/2611.28516",
-        "https://arxiv.org/pdf/2611.28516v1"
+        "https://arxiv.org/pdf/2611.28516v1",
+        "https://arxiv.org/pdf/2611.28516v2",
+        "https://haoran-ding.github.io/",
+        "https://haoran-ding.github.io/assets/pdf/sqlution.pdf",
+        "https://github.com/haoran-ding/SQLution",
+        "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/README.md",
+        "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/proof/Proof%20of%20Theorems.pdf",
+        "https://github.com/haoran-ding/SQLution/tree/ba2f99af6ac974406c13539ba172791101d74fc7/sqlution/sqlsolver_data/spider",
+        "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/scripts/benchmark_case_ids.py"
       ],
-      "checked": "2026-11-26",
+      "checked": "2026-12-24",
       "added_on": "2026-11-26",
       "url": "https://arxiv.org/abs/2611.28516",
-      "code_links": [],
+      "code_links": [
+        "https://github.com/haoran-ding/SQLution"
+      ],
       "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#sqlution",
       "original": {
         "id": "sqlution",
         "title": "Bound to be Complete: Efficient Verification for SQL Equivalence via U-Expressions",
         "year": 2026,
-        "publication_status": "arXiv preprint",
+        "publication_status": "Accepted at VLDB 2027. Author version dated December 2026, PVLDB 20(4), pages 1303–1316.",
         "primary_url": "https://arxiv.org/abs/2611.28516",
-        "code_url": null,
-        "dataset_url": null,
+        "code_url": "https://github.com/haoran-ding/SQLution",
+        "dataset_url": "https://github.com/haoran-ding/SQLution/tree/ba2f99af6ac974406c13539ba172791101d74fc7/sqlution/sqlsolver_data/spider",
         "category": "verification",
         "scope": "adjacent",
         "topics": [
@@ -13458,16 +13490,24 @@
           "counterexample-generation",
           "formal-verification"
         ],
-        "summary": "SQLution searches for a database on which two candidate queries differ. Its bound limits distinct tuples per table while preserving duplicate multiplicities. Among 271 retained, non-equivalent Spider pairs it finds 269 counterexamples at bound four and the other two at ten. Queries with nondeterministic ordering were excluded. Agreement within a bound leaves larger databases and the user’s intended meaning unresolved.",
+        "summary": "SQLution searches for a database on which two SQL queries return different results. The revised paper reports counterexamples for all 274 Spider pairs labeled non-equivalent by a bound of four distinct rows per table. The evaluation excludes 37 cases with ambiguous SQL semantics. A counterexample shows where queries differ but cannot tell which one a user intended.",
         "evidence": [
           "https://arxiv.org/abs/2611.28516",
-          "https://arxiv.org/pdf/2611.28516v1"
+          "https://arxiv.org/pdf/2611.28516v1",
+          "https://arxiv.org/pdf/2611.28516v2",
+          "https://haoran-ding.github.io/",
+          "https://haoran-ding.github.io/assets/pdf/sqlution.pdf",
+          "https://github.com/haoran-ding/SQLution",
+          "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/README.md",
+          "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/proof/Proof%20of%20Theorems.pdf",
+          "https://github.com/haoran-ding/SQLution/tree/ba2f99af6ac974406c13539ba172791101d74fc7/sqlution/sqlsolver_data/spider",
+          "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/scripts/benchmark_case_ids.py"
         ],
-        "source_depth": "targeted-full-text",
+        "source_depth": "full-text-reviewed",
         "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/sqlution.md",
         "added_on": "2026-11-26",
-        "checked_on": "2026-11-26",
-        "artifact_status": "The paper describes a verifier built with SQLSolver components and Z3. Its separately cited proofs were inaccessible on the check date. No separately verified public implementation, new dataset release or reproduced result is claimed."
+        "checked_on": "2026-12-24",
+        "artifact_status": "The authors released the verifier, proof supplement, Spider inputs and comparison scripts. The 997 retained case IDs correspond to 814 distinct combinations of database ID and literal query strings in the SQLution files. The reported verifier results were not independently reproduced."
       },
       "work_id": "sqlution"
     },
@@ -16554,7 +16594,7 @@
         "verification"
       ],
       "evidence": "arXiv preprint, v1",
-      "status": "The public runner can compare several interpretations on one database snapshot. The preprint lists this feature as future work. Its reported accuracy comparisons cover earlier builds. Source, audit labels, fixtures and saved summaries were inspected without running the compiler.",
+      "status": "The released runner compares named readings on one database snapshot. A later SQL check also compares a midnight cutoff with inclusion of the entire day. A changed answer can trigger a refusal, while an inconclusive rerun can return an answer with a warning. The preprint’s accuracy results do not evaluate these features.",
       "sources": [
         "https://arxiv.org/abs/2612.33805",
         "https://arxiv.org/pdf/2612.33805v1",
@@ -16562,9 +16602,13 @@
         "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/src/run.rs",
         "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/results/2026-12-16-small-model/README.md",
         "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/results/2026-12-12-bird/gold_audit.jsonl",
-        "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/results/2026-12-12-bird/gold_audit_second_reader.jsonl"
+        "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/results/2026-12-12-bird/gold_audit_second_reader.jsonl",
+        "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/README.md",
+        "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/src/sqlcheck.rs",
+        "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/src/rerun.rs",
+        "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/tests/live_pg.rs"
       ],
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "added_on": "2026-12-23",
       "url": "https://arxiv.org/abs/2612.33805",
       "code_links": [
@@ -16597,15 +16641,90 @@
           "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/src/run.rs",
           "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/results/2026-12-16-small-model/README.md",
           "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/results/2026-12-12-bird/gold_audit.jsonl",
-          "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/results/2026-12-12-bird/gold_audit_second_reader.jsonl"
+          "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/results/2026-12-12-bird/gold_audit_second_reader.jsonl",
+          "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/README.md",
+          "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/src/sqlcheck.rs",
+          "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/src/rerun.rs",
+          "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/tests/live_pg.rs"
         ],
         "source_depth": "full-text-reviewed",
         "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/pipette.md",
-        "artifact_status": "The public runner can compare several interpretations on one database snapshot. The preprint lists this feature as future work. Its reported accuracy comparisons cover earlier builds. Source, audit labels, fixtures and saved summaries were inspected without running the compiler.",
+        "artifact_status": "The released runner compares named readings on one database snapshot. A later SQL check also compares a midnight cutoff with inclusion of the entire day. A changed answer can trigger a refusal, while an inconclusive rerun can return an answer with a warning. The preprint’s accuracy results do not evaluate these features.",
         "added_on": "2026-12-23",
-        "checked_on": "2026-12-23"
+        "checked_on": "2026-12-24"
       },
       "work_id": "pipette"
+    },
+    {
+      "id": "sqldriller",
+      "name": "Automated Validating and Fixing of Text-to-SQL Translation with Execution Consistency",
+      "kind": "paper",
+      "year": 2025,
+      "date": "2025",
+      "date_label": "Publication year",
+      "summary": "SQLDriller generates small databases where candidate queries disagree, then asks an LLM to answer the question on each database. It uses those answers to rank repairs. An apparent annotation error can reflect another plausible reading. The authors separately test scoring with two accepted SQL answers.",
+      "tags": [
+        "benchmark-quality",
+        "verification",
+        "counterexample-generation",
+        "ambiguity",
+        "error-correction"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "Proceedings of the ACM on Management of Data 3(3), article 134 (SIGMOD 2025)",
+      "status": "Source and revised Spider and BIRD mappings are public. The two-reference files contain 24 Spider test rows and 33 BIRD development rows with two SQL strings. The article reports 25 and 33 ambiguous cases. No system results were reproduced.",
+      "sources": [
+        "https://ipads.sjtu.edu.cn/zh/publications/SQLDriller.pdf",
+        "https://api.crossref.org/works/10.1145/3725271",
+        "https://2025.sigmod.org/toc-3-3.html",
+        "https://github.com/SJTU-IPADS/SQLDriller",
+        "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/README.md",
+        "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/spider/opt/test_gold_ambiguity.json",
+        "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/bird/opt/dev_gold_ambiguity.json"
+      ],
+      "checked": "2026-12-24",
+      "added_on": "2026-12-24",
+      "url": "https://ipads.sjtu.edu.cn/zh/publications/SQLDriller.pdf",
+      "code_links": [
+        "https://github.com/SJTU-IPADS/SQLDriller"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#sqldriller",
+      "original": {
+        "id": "sqldriller",
+        "title": "Automated Validating and Fixing of Text-to-SQL Translation with Execution Consistency",
+        "year": 2025,
+        "publication_status": "Proceedings of the ACM on Management of Data 3(3), article 134 (SIGMOD 2025)",
+        "primary_url": "https://ipads.sjtu.edu.cn/zh/publications/SQLDriller.pdf",
+        "code_url": "https://github.com/SJTU-IPADS/SQLDriller",
+        "dataset_url": "https://github.com/SJTU-IPADS/SQLDriller/tree/651401923af77db68f7f32b060f57da1b8e1e444/data",
+        "category": "verification",
+        "topics": [
+          "benchmark-quality",
+          "verification",
+          "counterexample-generation",
+          "ambiguity",
+          "error-correction"
+        ],
+        "scope": "adjacent",
+        "summary": "SQLDriller generates small databases where candidate queries disagree, then asks an LLM to answer the question on each database. It uses those answers to rank repairs. An apparent annotation error can reflect another plausible reading. The authors separately test scoring with two accepted SQL answers.",
+        "evidence": [
+          "https://ipads.sjtu.edu.cn/zh/publications/SQLDriller.pdf",
+          "https://api.crossref.org/works/10.1145/3725271",
+          "https://2025.sigmod.org/toc-3-3.html",
+          "https://github.com/SJTU-IPADS/SQLDriller",
+          "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/README.md",
+          "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/spider/opt/test_gold_ambiguity.json",
+          "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/bird/opt/dev_gold_ambiguity.json"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/sqldriller.md",
+        "added_on": "2026-12-24",
+        "checked_on": "2026-12-24",
+        "artifact_status": "Source and revised Spider and BIRD mappings are public. The two-reference files contain 24 Spider test rows and 33 BIRD development rows with two SQL strings. The article reports 25 and 33 ambiguous cases. No system results were reproduced."
+      },
+      "work_id": "sqldriller"
     },
     {
       "id": "clarity-pipeline",
@@ -17476,26 +17595,28 @@
       "year": 2026,
       "date": "2026",
       "date_label": "Latest linked paper year",
-      "summary": "RTS uses hidden-state conformal checks during schema linking; RTS++ adds execution-result clustering, entropy and reranking for selective full-query generation.",
+      "summary": "RTS++ groups candidate SQL by observed results and scores candidates using execution entropy. The earlier RTS paper studies abstention during schema linking.",
       "tags": [
         "abstention",
-        "clarification",
         "human-in-the-loop",
-        "schema-linking",
         "uncertainty"
       ],
       "categories": [
         "answerability"
       ],
       "evidence": "resource",
-      "status": "Public source and usage instructions inspected; not executed or independently reproduced.",
+      "status": "The EDBT paper links this repository. Source and a confidence threshold sweep are visible. The earlier hidden-state classifier release remains unverified. The code was not run.",
       "sources": [
         "https://github.com/kckevinchen/RTS-SQL",
         "https://arxiv.org/abs/2501.10858",
         "https://openproceedings.org/2026/conf/edbt/paper-177.pdf",
-        "https://arxiv.org/pdf/2501.10858v1"
+        "https://arxiv.org/pdf/2501.10858v1",
+        "https://github.com/kckevinchen/RTS-SQL/blob/7ac4146872dd242497b68cd7756f9b12985f608a/README.md",
+        "https://github.com/kckevinchen/RTS-SQL/blob/7ac4146872dd242497b68cd7756f9b12985f608a/src/execution_entropy.py",
+        "https://github.com/kckevinchen/RTS-SQL/blob/7ac4146872dd242497b68cd7756f9b12985f608a/src/candidate_selector.py",
+        "https://github.com/kckevinchen/RTS-SQL/blob/7ac4146872dd242497b68cd7756f9b12985f608a/run.ipynb"
       ],
-      "checked": "2026-11-09",
+      "checked": "2026-12-24",
       "added_on": null,
       "url": "https://github.com/kckevinchen/RTS-SQL",
       "code_links": [
@@ -17507,23 +17628,26 @@
         "name": "RTS-SQL",
         "kind": "tool",
         "paper_ids": [
-          "rts",
           "rts-plus"
         ],
         "url": "https://github.com/kckevinchen/RTS-SQL",
-        "description": "RTS uses hidden-state conformal checks during schema linking; RTS++ adds execution-result clustering, entropy and reranking for selective full-query generation.",
-        "protocol": "Distinguish RTS schema-linking prediction-set coverage from RTS++ selective execution accuracy. Report abstention coverage and feedback assumptions; execution agreement and calibrated sets do not certify user intent.",
-        "availability": "Public source and usage instructions inspected; not executed or independently reproduced.",
+        "description": "RTS++ groups candidate SQL by observed results and scores candidates using execution entropy. The earlier RTS paper studies abstention during schema linking.",
+        "protocol": "The normal two-dimensional result path sorts values within each row, removes duplicate rows and ignores row order. Swapped columns or repeated rows can therefore disappear when estimating agreement. The fallback uses a string representation.",
+        "availability": "The EDBT paper links this repository. Source and a confidence threshold sweep are visible. The earlier hidden-state classifier release remains unverified. The code was not run.",
         "license_note": "License not verified; consult the resource and any upstream data terms before reuse.",
         "evidence": [
           "https://github.com/kckevinchen/RTS-SQL",
           "https://arxiv.org/abs/2501.10858",
           "https://openproceedings.org/2026/conf/edbt/paper-177.pdf",
-          "https://arxiv.org/pdf/2501.10858v1"
+          "https://arxiv.org/pdf/2501.10858v1",
+          "https://github.com/kckevinchen/RTS-SQL/blob/7ac4146872dd242497b68cd7756f9b12985f608a/README.md",
+          "https://github.com/kckevinchen/RTS-SQL/blob/7ac4146872dd242497b68cd7756f9b12985f608a/src/execution_entropy.py",
+          "https://github.com/kckevinchen/RTS-SQL/blob/7ac4146872dd242497b68cd7756f9b12985f608a/src/candidate_selector.py",
+          "https://github.com/kckevinchen/RTS-SQL/blob/7ac4146872dd242497b68cd7756f9b12985f608a/run.ipynb"
         ],
-        "checked_on": "2026-11-09"
+        "checked_on": "2026-12-24"
       },
-      "work_id": "rts-sql-tool"
+      "work_id": "rts-plus"
     },
     {
       "id": "test-suite-evaluator",
@@ -24632,7 +24756,7 @@
         "verification"
       ],
       "evidence": "resource",
-      "status": "The Rust runner, examples, tests and evaluation scripts are public. The paper’s main comparisons predate its proposed readings experiment. The presence of source does not establish its accuracy.",
+      "status": "The public Rust source and PostgreSQL tests cover date boundaries, including failures and timeouts. The preprint does not evaluate this later check. The checks were not run independently.",
       "sources": [
         "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/README.md",
         "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/src/run.rs",
@@ -24641,9 +24765,13 @@
         "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/ambiguity_report.py",
         "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/Cargo.toml",
         "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/LICENSE-MIT",
-        "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/LICENSE-APACHE"
+        "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/LICENSE-APACHE",
+        "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/README.md",
+        "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/src/sqlcheck.rs",
+        "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/src/rerun.rs",
+        "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/tests/live_pg.rs"
       ],
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "added_on": null,
       "url": "https://github.com/genezhang/pipette",
       "code_links": [
@@ -24659,8 +24787,8 @@
         ],
         "url": "https://github.com/genezhang/pipette",
         "description": "Compiles a pipeline language to PostgreSQL and runs checks against the same database snapshot. A failed check can trigger a repair. The runner can also compare answers from several named readings.",
-        "protocol": "The readings check compares rows with duplicate counts. It records agreement, divergence or an incomplete comparison. Two readings can agree on current data and diverge elsewhere.",
-        "availability": "The Rust runner, examples, tests and evaluation scripts are public. The paper’s main comparisons predate its proposed readings experiment. The presence of source does not establish its accuracy.",
+        "protocol": "Named readings are compared with duplicate counts. For a timestamp cutoff in SQL, the partial_day check can rerun the query including the whole day. It withholds the answer if the result changes and can return it with a warning if the comparison cannot finish.",
+        "availability": "The public Rust source and PostgreSQL tests cover date boundaries, including failures and timeouts. The preprint does not evaluate this later check. The checks were not run independently.",
         "license_note": "The crate declares MIT or Apache-2.0. External benchmarks have separate terms.",
         "evidence": [
           "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/README.md",
@@ -24670,9 +24798,13 @@
           "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/eval/ambiguity_report.py",
           "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/Cargo.toml",
           "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/LICENSE-MIT",
-          "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/LICENSE-APACHE"
+          "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/LICENSE-APACHE",
+          "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/README.md",
+          "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/src/sqlcheck.rs",
+          "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/src/rerun.rs",
+          "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/tests/live_pg.rs"
         ],
-        "checked_on": "2026-12-23"
+        "checked_on": "2026-12-24"
       },
       "work_id": "pipette"
     },
@@ -24848,6 +24980,260 @@
         "checked_on": "2026-12-23"
       },
       "work_id": "pipette"
+    },
+    {
+      "id": "sqldriller-tool",
+      "name": "SQLDriller",
+      "kind": "tool",
+      "year": 2025,
+      "date": "2025",
+      "date_label": "Latest linked paper year",
+      "summary": "Ranks proposed repairs to a reference query and can also select among predictions when no reference is available.",
+      "tags": [
+        "ambiguity",
+        "benchmark-quality",
+        "counterexample-generation",
+        "error-correction",
+        "verification"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "resource",
+      "status": "The authors provide repair and candidate selection code. Model access, external verification tools and database files are separate dependencies. The code was inspected without executing it.",
+      "sources": [
+        "https://github.com/SJTU-IPADS/SQLDriller",
+        "https://ipads.sjtu.edu.cn/zh/publications/SQLDriller.pdf",
+        "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/README.md",
+        "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/dataset_refine.py",
+        "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/inference_optimize.py",
+        "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/LICENSE"
+      ],
+      "checked": "2026-12-24",
+      "added_on": null,
+      "url": "https://github.com/SJTU-IPADS/SQLDriller",
+      "code_links": [
+        "https://github.com/SJTU-IPADS/SQLDriller"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#sqldriller-tool",
+      "original": {
+        "id": "sqldriller-tool",
+        "name": "SQLDriller",
+        "kind": "tool",
+        "paper_ids": [
+          "sqldriller"
+        ],
+        "url": "https://github.com/SJTU-IPADS/SQLDriller",
+        "description": "Ranks proposed repairs to a reference query and can also select among predictions when no reference is available.",
+        "protocol": "The checker looks for small databases that separate candidates. A language model predicts the answer from the question and rows. A better match to those predictions can reflect the model’s preferred interpretation.",
+        "availability": "The authors provide repair and candidate selection code. Model access, external verification tools and database files are separate dependencies. The code was inspected without executing it.",
+        "license_note": "The repository includes Apache-2.0 for the software. Check separate terms for upstream components and data.",
+        "evidence": [
+          "https://github.com/SJTU-IPADS/SQLDriller",
+          "https://ipads.sjtu.edu.cn/zh/publications/SQLDriller.pdf",
+          "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/README.md",
+          "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/dataset_refine.py",
+          "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/inference_optimize.py",
+          "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/LICENSE"
+        ],
+        "checked_on": "2026-12-24"
+      },
+      "work_id": "sqldriller"
+    },
+    {
+      "id": "sqlution-tool",
+      "name": "SQLution",
+      "kind": "tool",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "Searches for counterexamples to SQL equivalence using symbolic tables, tuple multiplicities and ordering constraints.",
+      "tags": [
+        "counterexample-generation",
+        "formal-verification",
+        "sql-equivalence"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "resource",
+      "status": "The verifier source, evaluation scripts and proof supplement are public. No build, solver run or independent timing measurement was performed.",
+      "sources": [
+        "https://github.com/haoran-ding/SQLution",
+        "https://arxiv.org/pdf/2611.28516v2",
+        "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/README.md",
+        "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/sqlution/api/src/main/java/sqlsolver/api/entry/BoundedVerificationImpl.java",
+        "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/sqlution/api/src/test/java/sqlsolver/api/entry/BoundedVerificationTest.java",
+        "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/scripts/run_spider.sh",
+        "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/proof/Proof%20of%20Theorems.pdf",
+        "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/LICENSE"
+      ],
+      "checked": "2026-12-24",
+      "added_on": null,
+      "url": "https://github.com/haoran-ding/SQLution",
+      "code_links": [
+        "https://github.com/haoran-ding/SQLution"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#sqlution-tool",
+      "original": {
+        "id": "sqlution-tool",
+        "name": "SQLution",
+        "kind": "tool",
+        "paper_ids": [
+          "sqlution"
+        ],
+        "url": "https://github.com/haoran-ding/SQLution",
+        "description": "Searches for counterexamples to SQL equivalence using symbolic tables, tuple multiplicities and ordering constraints.",
+        "protocol": "The bound limits distinct rows in each input table. A database can have more rows through repetition. An unsuccessful bounded search leaves open whether a larger database would distinguish the queries.",
+        "availability": "The verifier source, evaluation scripts and proof supplement are public. No build, solver run or independent timing measurement was performed.",
+        "license_note": "The repository includes Apache-2.0. Check the terms of the bundled comparators and datasets separately.",
+        "evidence": [
+          "https://github.com/haoran-ding/SQLution",
+          "https://arxiv.org/pdf/2611.28516v2",
+          "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/README.md",
+          "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/sqlution/api/src/main/java/sqlsolver/api/entry/BoundedVerificationImpl.java",
+          "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/sqlution/api/src/test/java/sqlsolver/api/entry/BoundedVerificationTest.java",
+          "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/scripts/run_spider.sh",
+          "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/proof/Proof%20of%20Theorems.pdf",
+          "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/LICENSE"
+        ],
+        "checked_on": "2026-12-24"
+      },
+      "work_id": "sqlution"
+    },
+    {
+      "id": "sqldriller-data",
+      "name": "SQLDriller repaired Spider and BIRD mappings",
+      "kind": "benchmark",
+      "year": 2025,
+      "date": "2025",
+      "date_label": "Latest linked paper year",
+      "summary": "Original and revised mappings, change notes and alternative references for checking how annotation choices affect scoring.",
+      "tags": [
+        "ambiguity",
+        "benchmark-quality",
+        "counterexample-generation",
+        "error-correction",
+        "verification"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "resource",
+      "status": "The authors publish JSON files and describe separate database downloads. All 768 BIRD development change records repeat the same text in the original and fixed fields. The full raw and revised splits do differ. The authors manually checked samples of the training repairs.",
+      "sources": [
+        "https://github.com/SJTU-IPADS/SQLDriller/tree/651401923af77db68f7f32b060f57da1b8e1e444/data",
+        "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/README.md",
+        "https://ipads.sjtu.edu.cn/zh/publications/SQLDriller.pdf",
+        "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/spider/opt/test_gold_ambiguity.json",
+        "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/bird/opt/dev_gold_ambiguity.json",
+        "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/spider/raw/test.json",
+        "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/spider/opt/test.json",
+        "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/spider/opt/test_fix.json",
+        "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/bird/raw/dev.json",
+        "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/bird/opt/dev.json",
+        "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/bird/opt/dev_fix.json",
+        "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/spider/opt/train_sampled_fix.json",
+        "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/bird/opt/train_sampled_fix.json"
+      ],
+      "checked": "2026-12-24",
+      "added_on": null,
+      "url": "https://github.com/SJTU-IPADS/SQLDriller/tree/651401923af77db68f7f32b060f57da1b8e1e444/data",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#sqldriller-data",
+      "original": {
+        "id": "sqldriller-data",
+        "name": "SQLDriller repaired Spider and BIRD mappings",
+        "kind": "dataset",
+        "paper_ids": [
+          "sqldriller"
+        ],
+        "url": "https://github.com/SJTU-IPADS/SQLDriller/tree/651401923af77db68f7f32b060f57da1b8e1e444/data",
+        "description": "Original and revised mappings, change notes and alternative references for checking how annotation choices affect scoring.",
+        "protocol": "Compare the raw and revised files for SQL edits. For alternative answers use the gold lists. There are two SQL strings for 24 of 2,147 Spider test rows and 33 of 1,534 BIRD development rows. The authors report one additional ambiguous Spider case.",
+        "availability": "The authors publish JSON files and describe separate database downloads. All 768 BIRD development change records repeat the same text in the original and fixed fields. The full raw and revised splits do differ. The authors manually checked samples of the training repairs.",
+        "license_note": "A separate license for these annotations was not verified. Spider and BIRD have their own terms.",
+        "evidence": [
+          "https://github.com/SJTU-IPADS/SQLDriller/tree/651401923af77db68f7f32b060f57da1b8e1e444/data",
+          "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/README.md",
+          "https://ipads.sjtu.edu.cn/zh/publications/SQLDriller.pdf",
+          "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/spider/opt/test_gold_ambiguity.json",
+          "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/bird/opt/dev_gold_ambiguity.json",
+          "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/spider/raw/test.json",
+          "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/spider/opt/test.json",
+          "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/spider/opt/test_fix.json",
+          "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/bird/raw/dev.json",
+          "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/bird/opt/dev.json",
+          "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/bird/opt/dev_fix.json",
+          "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/spider/opt/train_sampled_fix.json",
+          "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/bird/opt/train_sampled_fix.json"
+        ],
+        "checked_on": "2026-12-24"
+      },
+      "work_id": "sqldriller"
+    },
+    {
+      "id": "sqlution-spider",
+      "name": "SQLution Spider query pairs",
+      "kind": "benchmark",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "Pairs DAIL-SQL predictions with Spider references across 20 databases. The exclusions identify cases the authors set aside for ambiguous SQL semantics.",
+      "tags": [
+        "counterexample-generation",
+        "formal-verification",
+        "sql-equivalence"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "resource",
+      "status": "The authors provide query files, schema definitions, case filters and scripts. The input files do not supply a user’s preferred interpretation. The counts come from static file comparisons.",
+      "sources": [
+        "https://github.com/haoran-ding/SQLution/tree/ba2f99af6ac974406c13539ba172791101d74fc7/sqlution/sqlsolver_data/spider",
+        "https://arxiv.org/pdf/2611.28516v2",
+        "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/sqlution/sqlsolver_data/spider/db_ids.txt",
+        "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/sqlution/sqlsolver_data/spider/query0.sql",
+        "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/sqlution/sqlsolver_data/spider/query1.sql",
+        "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/scripts/benchmark_case_ids.py",
+        "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/sqlution/api/src/test/java/sqlsolver/api/entry/BoundedVerificationTest.java",
+        "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/scripts/run_spider.sh",
+        "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/sqlution/baseline/data_polygon_spider/spider_sql_pair.json",
+        "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/verieql/data_polygon_spider/spider_sql_pair.json"
+      ],
+      "checked": "2026-12-24",
+      "added_on": null,
+      "url": "https://github.com/haoran-ding/SQLution/tree/ba2f99af6ac974406c13539ba172791101d74fc7/sqlution/sqlsolver_data/spider",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#sqlution-spider",
+      "original": {
+        "id": "sqlution-spider",
+        "name": "SQLution Spider query pairs",
+        "kind": "dataset",
+        "paper_ids": [
+          "sqlution"
+        ],
+        "url": "https://github.com/haoran-ding/SQLution/tree/ba2f99af6ac974406c13539ba172791101d74fc7/sqlution/sqlsolver_data/spider",
+        "description": "Pairs DAIL-SQL predictions with Spider references across 20 databases. The exclusions identify cases the authors set aside for ambiguous SQL semantics.",
+        "protocol": "The runner keeps 997 of 1,034 case IDs. Grouping the retained lines by database ID and the two exact SQL strings gives 814 distinct triples. The baseline files use different SQL text for some IDs.",
+        "availability": "The authors provide query files, schema definitions, case filters and scripts. The input files do not supply a user’s preferred interpretation. The counts come from static file comparisons.",
+        "license_note": "Separate licensing of the derived pairs was not verified. Consult the original Spider terms before reuse.",
+        "evidence": [
+          "https://github.com/haoran-ding/SQLution/tree/ba2f99af6ac974406c13539ba172791101d74fc7/sqlution/sqlsolver_data/spider",
+          "https://arxiv.org/pdf/2611.28516v2",
+          "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/sqlution/sqlsolver_data/spider/db_ids.txt",
+          "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/sqlution/sqlsolver_data/spider/query0.sql",
+          "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/sqlution/sqlsolver_data/spider/query1.sql",
+          "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/scripts/benchmark_case_ids.py",
+          "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/sqlution/api/src/test/java/sqlsolver/api/entry/BoundedVerificationTest.java",
+          "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/scripts/run_spider.sh",
+          "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/sqlution/baseline/data_polygon_spider/spider_sql_pair.json",
+          "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/verieql/data_polygon_spider/spider_sql_pair.json"
+        ],
+        "checked_on": "2026-12-24"
+      },
+      "work_id": "sqlution"
     }
   ],
   "themes": [
@@ -24859,17 +25245,17 @@
     {
       "id": "ambiguity",
       "label": "Ambiguity",
-      "count": 70
+      "count": 71
     },
     {
       "id": "verification",
       "label": "Verification",
-      "count": 53
+      "count": 54
     },
     {
       "id": "clarification",
       "label": "Clarification",
-      "count": 46
+      "count": 45
     },
     {
       "id": "unanswerability",
@@ -24879,17 +25265,17 @@
     {
       "id": "abstention",
       "label": "Abstention",
-      "count": 35
+      "count": 34
     },
     {
       "id": "uncertainty",
       "label": "Uncertainty",
-      "count": 24
+      "count": 23
     },
     {
       "id": "benchmark-quality",
       "label": "Benchmark quality",
-      "count": 18
+      "count": 19
     },
     {
       "id": "clinical",
@@ -24899,11 +25285,6 @@
     {
       "id": "schema-linking",
       "label": "Schema linking",
-      "count": 18
-    },
-    {
-      "id": "human-in-the-loop",
-      "label": "Human in the loop",
       "count": 17
     },
     {
@@ -24912,9 +25293,19 @@
       "count": 16
     },
     {
+      "id": "human-in-the-loop",
+      "label": "Human in the loop",
+      "count": 16
+    },
+    {
       "id": "sql-equivalence",
       "label": "SQL equivalence",
       "count": 16
+    },
+    {
+      "id": "error-correction",
+      "label": "Error correction",
+      "count": 13
     },
     {
       "id": "interactive-system",
@@ -24925,11 +25316,6 @@
       "id": "underspecification",
       "label": "Underspecification",
       "count": 13
-    },
-    {
-      "id": "error-correction",
-      "label": "Error correction",
-      "count": 12
     },
     {
       "id": "interpretation-coverage",
@@ -25007,6 +25393,11 @@
       "count": 6
     },
     {
+      "id": "counterexample-generation",
+      "label": "Counterexample generation",
+      "count": 5
+    },
+    {
       "id": "database-state",
       "label": "Database state",
       "count": 5
@@ -25030,11 +25421,6 @@
       "id": "simulation",
       "label": "Simulation",
       "count": 5
-    },
-    {
-      "id": "counterexample-generation",
-      "label": "Counterexample generation",
-      "count": 4
     },
     {
       "id": "detection",
@@ -25268,28 +25654,6 @@
     }
   ],
   "relations": [
-    {
-      "source": "rts-sql-tool",
-      "target": "rts",
-      "kind": "paper-resource",
-      "entry_pairs": [
-        [
-          "rts-sql-tool",
-          "rts"
-        ]
-      ]
-    },
-    {
-      "source": "rts-sql-tool",
-      "target": "rts-plus",
-      "kind": "paper-resource",
-      "entry_pairs": [
-        [
-          "rts-sql-tool",
-          "rts-plus"
-        ]
-      ]
-    },
     {
       "source": "spotit-tool",
       "target": "spotit",
@@ -28855,6 +29219,156 @@
         }
       ],
       "checked_on": "2026-12-23"
+    },
+    {
+      "resource_id": "sqldriller-data",
+      "label": "SQLDriller repairs",
+      "relevance": "direct",
+      "ambiguity": {
+        "status": "yes",
+        "detail": "A secondary evaluation accepts two references for selected questions. The release has 24 such Spider test rows and 33 BIRD development rows. The paper reports 25 and 33."
+      },
+      "unanswerability": {
+        "status": "not_targeted",
+        "detail": "The task checks existing question and SQL mappings. A mismatch can reflect an interpretation or computation error."
+      },
+      "clarification": {
+        "mode": "not_targeted",
+        "detail": "A model simulates the expected answer on a small database. The user does not resolve disagreements."
+      },
+      "interaction": {
+        "mode": "static",
+        "detail": "Fixed benchmark questions, repairs and reference lists. Counterexamples are generated during checking."
+      },
+      "domain": "Spider and BIRD, including Spider test and BIRD development evaluation splits.",
+      "evaluation": "Counts detected errors and successful repairs separately on reviewed training samples. The authors also measure test suite accuracy and rescore selected questions with two accepted answers.",
+      "data_access": "public_artifacts",
+      "evidence": [
+        {
+          "url": "https://ipads.sjtu.edu.cn/zh/publications/SQLDriller.pdf",
+          "locator": "Definition 1, Sections 4–7, Tables 4–6 and the ambiguity analysis on page 17",
+          "supports": [
+            "ambiguity",
+            "unanswerability",
+            "clarification",
+            "interaction",
+            "domain",
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/README.md",
+          "locator": "Raw and revised split conventions, sample review and evaluation metric",
+          "supports": [
+            "data_access",
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/spider/opt/test_gold_ambiguity.json",
+          "locator": "Length of the gold list in each of 2,147 Spider test entries",
+          "supports": [
+            "data_access",
+            "ambiguity",
+            "domain"
+          ]
+        },
+        {
+          "url": "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/bird/opt/dev_gold_ambiguity.json",
+          "locator": "Length of the gold list in each of 1,534 BIRD development entries",
+          "supports": [
+            "data_access",
+            "ambiguity",
+            "domain"
+          ]
+        },
+        {
+          "url": "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/bird/opt/dev_fix.json",
+          "locator": "Comparison of original and fixed fields in the BIRD development repair file",
+          "supports": [
+            "data_access"
+          ]
+        }
+      ],
+      "checked_on": "2026-12-24"
+    },
+    {
+      "resource_id": "sqlution-spider",
+      "label": "SQLution Spider pairs",
+      "relevance": "adjacent",
+      "ambiguity": {
+        "status": "not_targeted",
+        "detail": "The authors exclude 37 pairs for ambiguous SQL semantics. The verifier does not infer a user’s intended tie policy."
+      },
+      "unanswerability": {
+        "status": "not_targeted",
+        "detail": "Failing to find a separating example leaves equivalence unresolved. It does not classify the question’s answerability."
+      },
+      "clarification": {
+        "mode": "not_targeted",
+        "detail": "The checker receives two SQL queries and a schema without asking a user."
+      },
+      "interaction": {
+        "mode": "static",
+        "detail": "A fixed set of paired queries. The solver constructs example databases under a bound."
+      },
+      "domain": "Spider references and DAIL-SQL predictions across 20 databases.",
+      "evaluation": "Count case IDs with a counterexample through each bound on distinct input rows per table. The timing comparison restricts attention to cases both systems distinguish. Keep the verifier-specific exclusions with the reported results.",
+      "data_access": "public_artifacts",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/pdf/2611.28516v2",
+          "locator": "Sections 4.1, 5.1, 6, 8.1–8.3 and 10, Tables 2–3",
+          "supports": [
+            "ambiguity",
+            "unanswerability",
+            "clarification",
+            "interaction",
+            "domain",
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://github.com/haoran-ding/SQLution/tree/ba2f99af6ac974406c13539ba172791101d74fc7/sqlution/sqlsolver_data/spider",
+          "locator": "Database identifiers, paired SQL lines and schema directory",
+          "supports": [
+            "data_access",
+            "domain",
+            "interaction"
+          ]
+        },
+        {
+          "url": "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/scripts/benchmark_case_ids.py",
+          "locator": "SPIDER_EXCLUDED and comparator-specific exclusions",
+          "supports": [
+            "ambiguity",
+            "evaluation",
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/scripts/run_spider.sh",
+          "locator": "Per-system input selection and bounds one through four",
+          "supports": [
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/scripts/reproduce_paper_table3.py",
+          "locator": "Cumulative case counts in spider",
+          "supports": [
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/scripts/reproduce_paper_table4.py",
+          "locator": "Shared successful cases in spider_times",
+          "supports": [
+            "evaluation"
+          ]
+        }
+      ],
+      "checked_on": "2026-12-24"
     }
   ]
 }

@@ -6,7 +6,7 @@
 
 Source-located reading notes and explicit full-text access gaps. Completed notes cover the paper body, methods, results and available appendices. These readings are not independent reproductions or guarantees that a paper's claims are correct.
 
-Coverage: **178 full-paper readings**, **2 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
+The collection has **180 full-paper readings**, **1 partial reading**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
 
 Each note identifies the exact version, material read, remaining access gaps and source locations. Missing access is not evidence that a scientific claim is false.
 
@@ -31,7 +31,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [Beyond Correctness: Resolving Underspecification in Agentic Text-to-SQL](notes/planpool.md) | Full paper read |
 | 2026 | [BIRD-INTERACT: Re-imagining Text-to-SQL Evaluation for Large Language Models via Lens of Dynamic Interactions](notes/bird-interact.md) | Full paper read |
 | 2026 | [BIRD-Persona: A Persona-Aware Benchmark for SQL and pandas Analytics Code Generation](notes/bird-persona.md) | Full paper read |
-| 2026 | [Bound to be Complete: Efficient Verification for SQL Equivalence via U-Expressions](notes/sqlution.md) | Partial reading |
+| 2026 | [Bound to be Complete: Efficient Verification for SQL Equivalence via U-Expressions](notes/sqlution.md) | Full paper read |
 | 2026 | [Boundary-Aware NL2SQL: Integrating Reliability through Hybrid Reward and Data Synthesis](notes/bar-sql.md) | Full paper read |
 | 2026 | [Bounded Semantic Planning and Deterministic Compilation for Reliable Enterprise Text-to-SQL](notes/semantic-path-compilation.md) | Full paper read |
 | 2026 | [Bridge: Database-Grounded Interactive Disambiguation for Text-to-SQL](notes/bridge-disambiguation.md) | Full paper read |
@@ -127,6 +127,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [What Is a Clarification? Estimating Model-Dependent Input Ambiguity](notes/circleclar.md) | Full paper read |
 | 2026 | [What Predicts Correctness in Text-to-SQL? A Selective-Prediction Study](notes/selective-prediction.md) | Full paper read |
 | 2026 | [When the Bottleneck Shifts: Diagnosing and Closing Information Gaps in Interactive Text-to-SQL](notes/pascal.md) | Full paper read |
+| 2025 | [Automated Validating and Fixing of Text-to-SQL Translation with Execution Consistency](notes/sqldriller.md) | Full paper read |
 | 2025 | [Calibrating LLMs for Text-to-SQL Parsing by Leveraging Sub-clause Frequencies](notes/scf-calibration.md) | Full paper read |
 | 2025 | [CLEAR: A Parser-Independent Disambiguation Framework for NL2SQL](notes/clear-clambsql.md) | Full text unavailable |
 | 2025 | [Confidence Estimation for Error Detection in Text-to-SQL Systems](notes/confidence-error.md) | Full paper read |

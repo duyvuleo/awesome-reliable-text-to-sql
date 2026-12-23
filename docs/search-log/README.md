@@ -1,5 +1,7 @@
 # Search records
 
+- [2026-12-24: alternative references, repeated query pairs and date cutoffs](2026-12-24.md)
+
 - [2026-12-23: refusal, interpretation coverage and reference audits](2026-12-23.md)
 
 - [2026-12-22: shared ambiguity cases and visual selection of spoken query results](2026-12-22.md)

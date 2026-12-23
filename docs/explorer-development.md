@@ -20,7 +20,7 @@ The interface adapts the CC0 [AI Co-Scientist explorer](https://github.com/duyvu
 
 ## Identity and evidence
 
-Each paper starts a work group. A resource with exactly one `paper_ids` reference joins that paper's group. Resources with zero or multiple references remain independent; multiple references remain navigation links in the inspector. Titles, shared repositories, topical overlap and evidence citations are never merge keys. This keeps RTS/RTS++ and SpotIt/SpotIt+ distinct while linking their shared tools.
+Each paper starts a work group. A resource with exactly one `paper_ids` reference joins that paper's group. Resources with zero or multiple references remain independent; multiple references remain navigation links in the inspector. Titles, shared repositories, topical overlap and evidence citations are never merge keys. For example, the SpotIt+ tool links to both SpotIt papers. RTS-SQL groups with the RTS++ paper that identifies it as an artifact. The earlier RTS paper remains separate.
 
 The payload preserves each source object under `original`, adds display fields and canonical catalog links, and includes the benchmark comparison records unchanged. No release date or resource addition date is invented. Resources inherit paper themes and research areas only for discovery. The theme vocabulary excludes the administrative `benchmark` tag from the cloud.
 

@@ -3496,5 +3496,155 @@
       }
     ],
     "checked_on": "2026-12-23"
+  },
+  {
+    "resource_id": "sqldriller-data",
+    "label": "SQLDriller repairs",
+    "relevance": "direct",
+    "ambiguity": {
+      "status": "yes",
+      "detail": "A secondary evaluation accepts two references for selected questions. The release has 24 such Spider test rows and 33 BIRD development rows. The paper reports 25 and 33."
+    },
+    "unanswerability": {
+      "status": "not_targeted",
+      "detail": "The task checks existing question and SQL mappings. A mismatch can reflect an interpretation or computation error."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "A model simulates the expected answer on a small database. The user does not resolve disagreements."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "Fixed benchmark questions, repairs and reference lists. Counterexamples are generated during checking."
+    },
+    "domain": "Spider and BIRD, including Spider test and BIRD development evaluation splits.",
+    "evaluation": "Counts detected errors and successful repairs separately on reviewed training samples. The authors also measure test suite accuracy and rescore selected questions with two accepted answers.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://ipads.sjtu.edu.cn/zh/publications/SQLDriller.pdf",
+        "locator": "Definition 1, Sections 4–7, Tables 4–6 and the ambiguity analysis on page 17",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/README.md",
+        "locator": "Raw and revised split conventions, sample review and evaluation metric",
+        "supports": [
+          "data_access",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/spider/opt/test_gold_ambiguity.json",
+        "locator": "Length of the gold list in each of 2,147 Spider test entries",
+        "supports": [
+          "data_access",
+          "ambiguity",
+          "domain"
+        ]
+      },
+      {
+        "url": "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/bird/opt/dev_gold_ambiguity.json",
+        "locator": "Length of the gold list in each of 1,534 BIRD development entries",
+        "supports": [
+          "data_access",
+          "ambiguity",
+          "domain"
+        ]
+      },
+      {
+        "url": "https://github.com/SJTU-IPADS/SQLDriller/blob/651401923af77db68f7f32b060f57da1b8e1e444/data/bird/opt/dev_fix.json",
+        "locator": "Comparison of original and fixed fields in the BIRD development repair file",
+        "supports": [
+          "data_access"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-24"
+  },
+  {
+    "resource_id": "sqlution-spider",
+    "label": "SQLution Spider pairs",
+    "relevance": "adjacent",
+    "ambiguity": {
+      "status": "not_targeted",
+      "detail": "The authors exclude 37 pairs for ambiguous SQL semantics. The verifier does not infer a user’s intended tie policy."
+    },
+    "unanswerability": {
+      "status": "not_targeted",
+      "detail": "Failing to find a separating example leaves equivalence unresolved. It does not classify the question’s answerability."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "The checker receives two SQL queries and a schema without asking a user."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "A fixed set of paired queries. The solver constructs example databases under a bound."
+    },
+    "domain": "Spider references and DAIL-SQL predictions across 20 databases.",
+    "evaluation": "Count case IDs with a counterexample through each bound on distinct input rows per table. The timing comparison restricts attention to cases both systems distinguish. Keep the verifier-specific exclusions with the reported results.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/pdf/2611.28516v2",
+        "locator": "Sections 4.1, 5.1, 6, 8.1–8.3 and 10, Tables 2–3",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/haoran-ding/SQLution/tree/ba2f99af6ac974406c13539ba172791101d74fc7/sqlution/sqlsolver_data/spider",
+        "locator": "Database identifiers, paired SQL lines and schema directory",
+        "supports": [
+          "data_access",
+          "domain",
+          "interaction"
+        ]
+      },
+      {
+        "url": "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/scripts/benchmark_case_ids.py",
+        "locator": "SPIDER_EXCLUDED and comparator-specific exclusions",
+        "supports": [
+          "ambiguity",
+          "evaluation",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/scripts/run_spider.sh",
+        "locator": "Per-system input selection and bounds one through four",
+        "supports": [
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/scripts/reproduce_paper_table3.py",
+        "locator": "Cumulative case counts in spider",
+        "supports": [
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/scripts/reproduce_paper_table4.py",
+        "locator": "Shared successful cases in spider_times",
+        "supports": [
+          "evaluation"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-24"
   }
 ]

@@ -25,10 +25,16 @@ class ExplorerTests(unittest.TestCase):
         records={r['id']:r for r in self.data['records']}
         self.assertEqual(records['clarity-data']['work_id'],'clarity')
         self.assertEqual(records['clarity-pipeline']['work_id'],'clarity')
-        self.assertEqual(records['rts-sql-tool']['work_id'],'rts-sql-tool')
+        self.assertEqual(records['rts-sql-tool']['work_id'],'rts-plus')
         edges={(e['source'],e['target']) for e in self.data['relations']}
-        self.assertIn(('rts-sql-tool','rts'),edges)
-        self.assertIn(('rts-sql-tool','rts-plus'),edges)
+        self.assertNotIn(('rts-sql-tool','rts'),edges)
+        shared = [r for r in self.resources if len(r['paper_ids']) > 1]
+        self.assertTrue(shared)
+        for resource in shared:
+            rid = resource['id']
+            with self.subTest(resource=rid):
+                self.assertEqual(records[rid]['work_id'], rid)
+                self.assertEqual({dst for src, dst in edges if src == rid}, set(resource['paper_ids']))
         ids={w['id'] for w in self.data['works']}
         self.assertTrue(all(e['source'] in ids and e['target'] in ids for e in self.data['relations']))
 

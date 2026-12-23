@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24
+
+- Added [SQLDriller](papers/notes/sqldriller.md) and its repaired Spider and BIRD data. The [file comparison](docs/search-log/2026-12-24.md) shows where to find alternative answers and why the BIRD change file alone cannot recover the original queries.
+- Updated [SQLution](papers/notes/sqlution.md) for the revised results and newly accessible proofs. Added both verification tools and SQLution’s Spider pairs. Its 997 retained case IDs contain 814 distinct combinations of database and SQL strings.
+- Linked RTS-SQL to the EDBT implementation and documented how its result grouping treats duplicates. Updated Pipette with its new check for ambiguous dates.
+
 ## 2026-12-23
 
 - Added [Shakespeare-SQL](papers/notes/shakespeare-sql.md), [Autoformalization for Ambiguous Inputs](papers/notes/ambiguous-autoformalization.md) and [Pipette](papers/notes/pipette.md). The notes compare how often systems decline unsupported questions, miss valid readings or return extra answers.
