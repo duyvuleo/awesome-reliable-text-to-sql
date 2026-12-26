@@ -823,22 +823,22 @@
     "relevance": "direct",
     "ambiguity": {
       "status": "yes",
-      "detail": "Column/value and conversational-context ambiguity."
+      "detail": "84 ambiguous user turns across 67 test dialogues. The paper describes uncertainty about columns, values and prior context."
     },
     "unanswerability": {
       "status": "yes",
-      "detail": "Unanswerable and improper question types."
+      "detail": "21 unanswerable questions. The 149 turns labeled improper form a separate category for off-topic or conversational requests."
     },
     "clarification": {
       "mode": "supplied",
-      "detail": "Fixed histories; generated clarification responses are assessed."
+      "detail": "The agent can generate a clarification. Follow-up user turns are recorded. A matching label can earn credit without a successful SQL rewrite."
     },
     "interaction": {
       "mode": "recorded",
-      "detail": "CoSQL-derived and generated multi-turn test conversations."
+      "detail": "The test file contains 149 fixed dialogues. Count the speaker flags because six dialogues depart from strict alternation."
     },
     "domain": "Cross-domain; CoSQL-derived databases",
-    "evaluation": "Question-type F1, EM/EX and interaction EX; TDEX uses execution on answerable/ambiguous turns and type matching otherwise. RQS is separately model-judged response quality.",
+    "evaluation": "Equation 1 assigns execution matching to answerable and ambiguous turns. The released TDEX script credits a matching ambiguity label and reports candidate SQL diagnostics separately. The response-quality judge sees the reference type and answer.",
     "data_access": "public_artifacts",
     "evidence": [
       {
@@ -866,9 +866,51 @@
         "supports": [
           "evaluation"
         ]
+      },
+      {
+        "url": "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/datasets/MMSQL_test.json",
+        "locator": "User speaker flags, type, database name and ordered turns in the 149 test records",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://huggingface.co/datasets/GuoZiming/MMSQL/blob/ffce844ff33e59a4a68a539e17a1a2fc505b31ed/MMSQL_test.json",
+        "locator": "Matching Hugging Face test JSON",
+        "supports": [
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/TDEX_eval.py",
+        "locator": "Lines 698–759, 802–845, 850–898 and 916–933, TDEX numerator and denominator",
+        "supports": [
+          "clarification",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/RQS_eval.py",
+        "locator": "Lines 41–114 and 139–183, judge prompt and response type assignment",
+        "supports": [
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/multi-agent.py",
+        "locator": "Lines 180–215, reply and candidate rewrite fields",
+        "supports": [
+          "clarification",
+          "interaction"
+        ]
       }
     ],
-    "checked_on": "2026-11-09"
+    "checked_on": "2026-12-27"
   },
   {
     "resource_id": "multisql-data",

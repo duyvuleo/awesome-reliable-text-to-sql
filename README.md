@@ -11,7 +11,7 @@
 [![Validation](https://github.com/duyvuleo/awesome-reliable-text-to-sql/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/duyvuleo/awesome-reliable-text-to-sql/actions/workflows/checks.yml)
 [![License: CC0](https://img.shields.io/badge/license-CC0%201.0-315da7)](LICENSE)
 [![Annotated papers: 188](https://img.shields.io/badge/annotated_papers-188-315da7)](papers/README.md)
-[![Systems and tools: 93](https://img.shields.io/badge/systems_%26_tools-93-168577)](systems/README.md)
+[![Systems and tools: 94](https://img.shields.io/badge/systems_%26_tools-94-168577)](systems/README.md)
 [![Datasets and benchmarks: 72](https://img.shields.io/badge/datasets_%26_benchmarks-72-a66b16)](datasets/README.md)
 
 > Curated papers, systems, and datasets for Text-to-SQL that can recognize ambiguity, ask useful questions, and decline unsupported requests.
@@ -20,7 +20,7 @@ Natural-language questions do not always determine one SQL query, and a database
 
 [**Explore the interactive catalog →**](https://duyvuleo.github.io/awesome-reliable-text-to-sql/) · [Browse papers](papers/README.md) · [Compare benchmarks](docs/benchmark-matrix.md) · [Try the examples](examples/README.md) · [Contribute](CONTRIBUTING.md)
 
-Updated **2026-12-26**. Each paper includes a concise summary, publication status, public sources, and a verification date. Core work and adjacent methods are marked separately. Resource counts include clearly labeled benchmark designs whose artifacts are not yet verified released.
+Updated **2026-12-27**. Each paper includes a concise summary, publication status, public sources, and a verification date. Core work and adjacent methods are marked separately. Resource counts include clearly labeled benchmark designs whose artifacts are not yet verified released.
 
 [**Read the detailed paper notes →**](papers/reading-notes.md) for methods, evaluation conditions, findings, limitations and checks against the original text. The index records completed readings and remaining access gaps.
 

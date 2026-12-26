@@ -22,3 +22,15 @@ The following questions help decide whether an evaluation matches an intended us
 For any quantitative comparison, record the benchmark version and split, database snapshot, accepted answers, model and prompt configuration, access to external context, interaction budget, user or simulator protocol, metric denominator, and evaluation oracle. Keep paper-reported results separate from independent reproductions. We omit a combined leaderboard because these conditions differ across the collection.
 
 Useful measures include ambiguity detection and localization, recovery of valid interpretations, answerability classification, clarification usefulness, end-to-end task success, incorrect-answer rate, answer coverage, and interaction cost. Each measure addresses a different decision; none is a substitute for the others.
+
+## When a clarification earns credit
+
+Suppose a user asks for the “top store” and the database tracks both revenue and number of orders. The system replies, “Do you mean the store with the highest revenue or the most orders?” The benchmark marks the question ambiguous, and the evaluator assigns that same label to the reply.
+
+| What is being scored? | What happens on this turn? |
+| --- | --- |
+| [QDA-SQL, Equation 3](https://arxiv.org/pdf/2406.10593v3) | The matching type earns an AccS point. Only answerable questions also require a query match. |
+| [MMSQL, Equation 1](https://arxiv.org/pdf/2412.17867v4) | The formula calls for execution matching on ambiguous turns. A question alone supplies no executable prediction. |
+| [MMSQL’s released TDEX script](https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/TDEX_eval.py) | The matching label earns a point immediately. A separate check examines proposed SQL rewrites. |
+
+The [response judge](https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/RQS_eval.py) can see the reference type and answer when it labels a reply. A type match by itself cannot tell us whether the clarification separates the two meanings or whether the next SQL uses the user’s choice. Report those outcomes separately and [check which conversations each result file covers](search-log/2026-12-27.md#are-the-archived-responses-paired).

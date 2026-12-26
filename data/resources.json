@@ -122,16 +122,22 @@
       "mmsql"
     ],
     "url": "https://github.com/mcxiaoxiao/MMSQL",
-    "description": "Specialized selector, detector, decomposer, and refiner agents handle different conversational question types.",
-    "protocol": "Recorded/generated dialogue evaluation. TDEX uses SQL execution for gold answerable/ambiguous turns and question-type matching for other turns; RQS separately uses GPT-4o-mini judging. These are class-dependent measures, not a conjunction of correct routing and SQL on every turn.",
-    "availability": "Public source and usage instructions inspected; not executed or independently reproduced.",
+    "description": "A schema selector, question detector, SQL decomposer and refiner handle mixed dialogue turns. The system can save alternative rewrites alongside its reply.",
+    "protocol": "The detector can suggest readings for an ambiguous question. The recorded history supplies the next user message. Distinguish the reply, the candidate SQL for possible readings and the query after clarification.",
+    "availability": "Source, run instructions and archived predictions are public. Some archived runs cover different user sequences from the current test file. The models and SQL were not rerun.",
     "license_note": "Code license not verified; author dataset card declares CC BY 4.0.",
     "evidence": [
       "https://github.com/mcxiaoxiao/MMSQL",
       "https://arxiv.org/abs/2412.17867",
-      "https://arxiv.org/pdf/2412.17867v4"
+      "https://arxiv.org/pdf/2412.17867v4",
+      "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/README.md",
+      "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/multi-agent.py",
+      "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/datasets/MMSQL_test.json",
+      "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/outputs/one-shot/gpt4_scored_Llama-3-70B.json",
+      "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/outputs/multi-agent/gpt4_scored_gpt-w.json",
+      "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/outputs/multi-agent/gpt4_scored_llama-w.json"
     ],
-    "checked_on": "2026-11-09"
+    "checked_on": "2026-12-27"
   },
   {
     "id": "bird-interact-harness",
@@ -249,15 +255,24 @@
       "qda-sql"
     ],
     "url": "https://github.com/mcxiaoxiao/QDA-SQL",
-    "description": "Generates multi-turn QA examples with diverse question types and applies validation and correction.",
-    "protocol": "Schema-based synthetic-data augmentation with a StateFlow-style example; generated examples still need appropriate validity checks.",
-    "availability": "Public source and usage instructions inspected; not executed or independently reproduced.",
-    "license_note": "MIT; underlying databases retain their own licenses.",
+    "description": "Builds multi-turn training data from example questions and database schemas. Dedicated generation and review steps handle ambiguous and unanswerable requests.",
+    "protocol": "The paper’s AccS score requires the correct question type and a query match on answerable turns. Other turns receive credit for the type. It does not score the usefulness of a clarification.",
+    "availability": "Generation and review scripts are public. The released training file is identical to the MMSQL training JSON. Count it once when combining these sources. The generators were not run.",
+    "license_note": "The QDA-SQL repository includes an MIT license. The MMSQL card declares CC BY 4.0 for its data. Check upstream database terms separately.",
     "evidence": [
       "https://github.com/mcxiaoxiao/QDA-SQL",
-      "https://arxiv.org/abs/2406.10593"
+      "https://arxiv.org/abs/2406.10593",
+      "https://arxiv.org/pdf/2406.10593v3",
+      "https://github.com/mcxiaoxiao/QDA-SQL/blob/7a8039526ae4b3d0347bb1498449e460d777c9e5/datasets/readme.md",
+      "https://github.com/mcxiaoxiao/QDA-SQL/blob/7a8039526ae4b3d0347bb1498449e460d777c9e5/QAs_generate/tools/generate_questions.py",
+      "https://github.com/mcxiaoxiao/QDA-SQL/blob/7a8039526ae4b3d0347bb1498449e460d777c9e5/QAs_generate/critic_merge_classification_generate.py",
+      "https://github.com/mcxiaoxiao/QDA-SQL/blob/7a8039526ae4b3d0347bb1498449e460d777c9e5/datasets/train_sets/QDASQL_train.json",
+      "https://github.com/mcxiaoxiao/QDA-SQL/blob/7a8039526ae4b3d0347bb1498449e460d777c9e5/datasets/train_sets.rar",
+      "https://github.com/mcxiaoxiao/QDA-SQL/blob/7a8039526ae4b3d0347bb1498449e460d777c9e5/LICENSE",
+      "https://huggingface.co/datasets/GuoZiming/MMSQL/blob/ffce844ff33e59a4a68a539e17a1a2fc505b31ed/README.md",
+      "https://huggingface.co/datasets/GuoZiming/MMSQL/blob/ffce844ff33e59a4a68a539e17a1a2fc505b31ed/MMSQL_train.json"
     ],
-    "checked_on": "2026-10-22"
+    "checked_on": "2026-12-27"
   },
   {
     "id": "practiq-generator",
@@ -727,17 +742,27 @@
       "mmsql"
     ],
     "url": "https://huggingface.co/datasets/GuoZiming/MMSQL",
-    "description": "Multi-turn conversations with different question types for assessing classification and SQL generation together.",
-    "protocol": "Recorded/generated dialogue evaluation. TDEX uses SQL execution for gold answerable/ambiguous turns and question-type matching for other turns; RQS separately uses GPT-4o-mini judging. These are class-dependent measures, not a conjunction of correct routing and SQL on every turn.",
-    "availability": "Public train/test data and dataset card visible; upstream CoSQL SQLite databases are obtained separately.",
-    "license_note": "Author dataset card declares CC BY 4.0; upstream CoSQL terms remain relevant.",
+    "description": "The released test set contains 149 dialogues and 808 user turns. There are 554 answerable, 84 ambiguous, 21 unanswerable and 149 off-topic turns labeled improper.",
+    "protocol": "Of 84 ambiguous turns, 78 have an answerable next user turn. The released TDEX script awards a matching ambiguity label directly and checks candidate SQL separately. Compare archived runs on aligned conversations before comparing scores.",
+    "availability": "The GitHub and Hugging Face splits match. Removing only the ID gives 4,779 distinct training records out of 6,493. Four test conversations share a database name and the complete user message sequence with training. None matches the full sequence of user and assistant turns. CoSQL databases are separate.",
+    "license_note": "The MMSQL data card declares CC BY 4.0. Check the upstream CoSQL terms for the databases.",
     "evidence": [
       "https://huggingface.co/datasets/GuoZiming/MMSQL",
       "https://github.com/mcxiaoxiao/MMSQL",
       "https://arxiv.org/abs/2412.17867",
-      "https://arxiv.org/pdf/2412.17867v4"
+      "https://arxiv.org/pdf/2412.17867v4",
+      "https://huggingface.co/datasets/GuoZiming/MMSQL/blob/ffce844ff33e59a4a68a539e17a1a2fc505b31ed/README.md",
+      "https://huggingface.co/datasets/GuoZiming/MMSQL/blob/ffce844ff33e59a4a68a539e17a1a2fc505b31ed/MMSQL_train.json",
+      "https://huggingface.co/datasets/GuoZiming/MMSQL/blob/ffce844ff33e59a4a68a539e17a1a2fc505b31ed/MMSQL_test.json",
+      "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/datasets/MMSQL_train.json",
+      "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/datasets/MMSQL_test.json",
+      "https://github.com/mcxiaoxiao/QDA-SQL/blob/7a8039526ae4b3d0347bb1498449e460d777c9e5/datasets/train_sets/QDASQL_train.json",
+      "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/TDEX_eval.py",
+      "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/outputs/one-shot/gpt4_scored_Llama-3-70B.json",
+      "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/outputs/multi-agent/gpt4_scored_gpt-w.json",
+      "https://yale-lily.github.io/cosql"
     ],
-    "checked_on": "2026-11-09"
+    "checked_on": "2026-12-27"
   },
   {
     "id": "cosql-data",
@@ -3361,5 +3386,28 @@
       "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/LICENSE"
     ],
     "checked_on": "2026-12-26"
+  },
+  {
+    "id": "mmsql-evaluator",
+    "name": "MMSQL dialogue evaluator",
+    "kind": "tool",
+    "paper_ids": [
+      "mmsql"
+    ],
+    "url": "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/TDEX_eval.py",
+    "description": "Scores saved conversational responses. One script assigns response types and quality scores. A second combines type matches and SQL execution in the TDEX metric.",
+    "protocol": "When a reply is sent to the model judge, the prompt includes the reference type and answer. The returned type is used in downstream scoring. A matching ambiguous label earns a TDEX point even if there is no candidate SQL. Report response quality and SQL recovery separately.",
+    "availability": "Both scripts and scored examples are public. The evaluator expects local CoSQL databases for execution checks. The finding about label visibility comes from reading the source. Its effect on reported scores was not measured.",
+    "license_note": "No separate software license was verified for these scripts. The dataset card describes terms for the data.",
+    "evidence": [
+      "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/README.md",
+      "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/TDEX_eval.py",
+      "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/RQS_eval.py",
+      "https://arxiv.org/pdf/2412.17867v4",
+      "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/outputs/one-shot/gpt4_scored_Llama-3-70B.json",
+      "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/outputs/multi-agent/gpt4_scored_gemini-complete.json",
+      "https://huggingface.co/datasets/GuoZiming/MMSQL/blob/ffce844ff33e59a4a68a539e17a1a2fc505b31ed/README.md"
+    ],
+    "checked_on": "2026-12-27"
   }
 ]

@@ -3582,29 +3582,103 @@
   {
     "paper_id": "mmsql",
     "status": "full-text-reviewed",
-    "reviewed_on": "2026-11-09",
+    "reviewed_on": "2026-12-27",
     "source_url": "https://arxiv.org/pdf/2412.17867v4",
-    "version": "arXiv:2412.17867v4, 8 April 2025",
-    "coverage": "All 10 actual PDF pages, sections I–VII, appendices A–C, tables I–VIII; rendered question-distribution and performance figures inspected. PDF text contained spurious form-feed glyphs, repaired by per-page extraction.",
+    "version": "arXiv:2412.17867v4, 8 April 2025. The IJCNN 2025 proceedings record lists the same title and authors, DOI 10.1109/IJCNN64981.2025.11228279.",
+    "coverage": "Full reading of arXiv v4, Sections I–VII, Appendices A–C, figures and Tables I–VIII. Rechecked Figures 2–3, Equation 1 and Tables III and V on the rendered pages. Compared the GitHub and Hugging Face splits, scoring source and eleven archived output files. The conference PDF was not separately reviewed.",
     "unread": [],
     "problem": "Conversation turns require different behavior for answerable, ambiguous, unsupported and improper requests.",
     "method": "MMSQL combines refined CoSQL records with Gemini-generated QDA-SQL dialogues. A schema selector, question detector, decomposer and SQL refiner choose responses and generate/repair candidate queries.",
-    "evaluation": "Eight base LLMs and three multi-agent variants are evaluated on a curated 149-dialogue test. SQL metrics and type classification are separate; TDEX scores SQL execution for answerable/ambiguous turns but type matching for other turns. GPT-4o-mini judges response quality, with a 100-sample human comparison.",
+    "evaluation": "The paper compares eight base models and three multi-agent configurations. It reports SQL execution, question-type classification and a composite metric called TDEX. GPT-4o-mini assesses response quality, with a 100-example human comparison. The public test file contains 808 user turns in 149 dialogues.",
     "findings": "The multi-agent configuration improves the reported aggregate scores, particularly for weaker baselines. Ambiguity classification and SQL after ambiguous requests remain challenging. Removing the detector hurts several measures; removing the refiner does not reduce every metric.",
-    "limitations": "This evaluates curated/generated conversation records rather than uncontrolled real-user interaction. Class frequencies differ sharply between training and test. Prose reverses some Table V unanswerable/ambiguous precision-recall values, and Figure 3 execution numbers coincide with Table III exact-match values; avoid unqualified numeric comparisons.",
-    "relevance": "A mixed-question routing benchmark; its hybrid TDEX and model-judged response quality need explicit interpretation.",
+    "limitations": "The history is fixed. Four test dialogues share a database and the entire sequence of user messages with training, although the assistant messages differ. The archived outputs vary in size and content. The displayed TDEX equation and released scoring branches differ. No score change can be inferred without a matched rerun.",
+    "relevance": "A system may correctly recognize ambiguity, ask an unhelpful question and still earn credit for the label. Measure recognition, clarification quality and recovery of the intended SQL separately.",
     "claims": [
       {
-        "claim": "TDEX jointly requires correct question classification and SQL for every turn.",
-        "evidence": "Equation 1 uses execution alone for gold answerable/ambiguous classes and type equality otherwise.",
-        "locator": "Section III-C, PDF page 4",
-        "disposition": "Describe the class-dependent composite rather than a conjunction on all turns."
+        "claim": "What earns credit for an ambiguous turn?",
+        "evidence": "Equation 1 assigns execution matching to answerable and ambiguous turns. In TDEX_eval.py, a matching ambiguous label increments duem directly. A later check compares proposed rewrites with a subsequent query in a separate counter. The script prints duem divided by allqa as TDEX.",
+        "locator": "Section III-C, Equation 1, and TDEX_eval.py lines 749–759, 802–845, 917 and 932",
+        "disposition": "State whether the comparison follows the equation or the released code. Matching the label in the code does not require any successful rewrite."
       },
       {
-        "claim": "Removing any component reduces all metrics.",
-        "evidence": "Table VII keeps RQS 7.05 and F1 70.7 unchanged without the refiner, despite the blanket statement in section V-C.",
-        "locator": "Section V-C/Table VII, PDF page 8",
-        "disposition": "Component contributions differ by metric."
+        "claim": "Does the judge infer a type without reference information?",
+        "evidence": "RQS_eval.py labels a response answerable when extracted SQL occupies at least half its text. Other replies go to a judge given the reference type and answer. Its returned type populates predict_type, which the next script reads.",
+        "locator": "RQS_eval.py lines 41–114 and 139–183, TDEX_eval.py lines 726–744",
+        "disposition": "This is an evaluation of saved replies with reference information available to the judge. It cannot independently measure how a classifier behaves without those hints. This inspection does not quantify any bias."
+      },
+      {
+        "claim": "How many turns are in the public splits?",
+        "evidence": "The speaker flags yield 38,666 training and 808 test user turns. Figure 2 shows one fewer item per category in each split, totaling 38,662 and 804. Table I gives 38,666 for training. The example in the repository README uses 806 for TDEX.",
+        "locator": "Sections III-B–C, Table I, Figure 2, release JSON and README lines 63–74",
+        "disposition": "Report the input file and counting rule. Read the speaker flags because six test dialogues contain consecutive assistant entries."
+      },
+      {
+        "claim": "Which percentages describe ambiguous questions?",
+        "evidence": "For GPT-4 Turbo, Table V assigns 56.9% precision and 38.4% recall to ambiguous questions, and 25.9% and 70.0% to unanswerable questions. The accompanying prose reverses these pairs. Figure 3 labels the answerable GPT-4 bar as 51.0%, which matches the exact-match column in Table III. That table lists 70.0% for execution accuracy.",
+        "locator": "Section III-E, Tables III and V and Figure 3, pages 5–6",
+        "disposition": "Identify the table and metric when citing these values. The current files do not resolve the discrepancy between the chart and the reported execution column."
+      },
+      {
+        "claim": "Are the archived outputs directly paired?",
+        "evidence": "The scored Llama-3-70B file named in the README has 149 dialogues, but only 121 match a current test conversation by database name and exact ordered user text. The scored GPT multi-agent file has 151 entries with 149 IDs. IDs 117 and 118 occur twice each.",
+        "locator": "Archived files gpt4_scored_Llama-3-70B.json and gpt4_scored_gpt-w.json, compared with datasets/MMSQL_test.json",
+        "disposition": "Check the messages and labels as well as the IDs before pairing results. The public files do not establish which revision produced each paper table."
+      },
+      {
+        "claim": "Does every model component improve every reported metric?",
+        "evidence": "Removing the refiner leaves the displayed response-quality score at 7.05 and F1 at 70.7.",
+        "locator": "Section V-C and Table VII",
+        "disposition": "Compare components metric by metric. The paper’s general statement about declines does not apply to every displayed value."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "IJCNN publication record",
+        "url": "https://doi.org/10.1109/IJCNN64981.2025.11228279"
+      },
+      {
+        "label": "Publisher metadata",
+        "url": "https://api.crossref.org/works/10.1109/IJCNN64981.2025.11228279"
+      },
+      {
+        "label": "Author project",
+        "url": "https://mcxiaoxiao.github.io/MMSQL/"
+      },
+      {
+        "label": "Evaluation instructions",
+        "url": "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/README.md"
+      },
+      {
+        "label": "Response labeling",
+        "url": "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/RQS_eval.py"
+      },
+      {
+        "label": "TDEX calculation",
+        "url": "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/TDEX_eval.py"
+      },
+      {
+        "label": "Training file",
+        "url": "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/datasets/MMSQL_train.json"
+      },
+      {
+        "label": "Test file",
+        "url": "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/datasets/MMSQL_test.json"
+      },
+      {
+        "label": "Archived single-model responses",
+        "url": "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/outputs/one-shot/gpt4_scored_Llama-3-70B.json"
+      },
+      {
+        "label": "Archived multi-agent responses",
+        "url": "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/outputs/multi-agent/gpt4_scored_gpt-w.json"
+      },
+      {
+        "label": "Hugging Face data card",
+        "url": "https://huggingface.co/datasets/GuoZiming/MMSQL/blob/ffce844ff33e59a4a68a539e17a1a2fc505b31ed/README.md"
+      },
+      {
+        "label": "QDA-SQL training file",
+        "url": "https://github.com/mcxiaoxiao/QDA-SQL/blob/7a8039526ae4b3d0347bb1498449e460d777c9e5/datasets/train_sets/QDASQL_train.json"
       }
     ]
   },
@@ -5021,29 +5095,69 @@
   {
     "paper_id": "qda-sql",
     "status": "full-text-reviewed",
-    "reviewed_on": "2026-11-09",
+    "reviewed_on": "2026-12-27",
     "source_url": "https://arxiv.org/pdf/2406.10593v3",
-    "version": "arXiv:2406.10593v3, 16 July 2026; 10 PDF pages",
-    "coverage": "All substantive text Sections I-VIII, Tables I-VIII and figures. Rendered pages 5, 6, 8, 9 inspected to recover encoded chart labels and compare tables. No appendices.",
+    "version": "arXiv:2406.10593v3, 16 July 2026. The authors identify CICAI 2026 in the arXiv record.",
+    "coverage": "Full reading of the ten-page paper, Sections I–VIII, Tables I–VIII and figures. Rechecked Table III, the definition of AccS and the generated dialogue count. Compared the training JSON, its archived copy and both official MMSQL distributions.",
     "unread": [],
     "problem": "SQL-only dialogue fine-tuning can leave systems unable to clarify ambiguous questions, refuse unsupported requests or handle non-database conversation.",
     "method": "Combines goal SQL, four thematic relations and four question types to synthesize dialogues; LLM alignment checks, expression refinement and execution checks filter outputs. StateFlow separates intent recognition, SQL generation and execution-error repair.",
-    "evaluation": "Generates 10,874 dialogues/65,393 turns from SParC and CoSQL training data. QLoRA experiments report query/interaction match and classification; AccS combines classification with SQL matching only for answerable turns. Quality evidence includes 50 misclassified samples and GPT-4 pairwise judgments.",
+    "evaluation": "The paper reports 10,874 generated dialogues and 65,393 turns based on SParC and CoSQL. It measures question and interaction matching and classification, and includes a review of 50 misclassified samples and pairwise model judgments. The posted training JSON contains 6,493 dialogue records.",
     "findings": "Mixed-type training improves intent recognition relative to SQL-only training, while SQL-only augmentation sometimes yields better SQL matching. CoSQL ambiguity and unanswerability F1 remain 20% each for the displayed mixed-type model; verification ablation gains are modest.",
-    "limitations": "The taxonomy includes absent database values as unanswerable, so labels should not be equated with missing-schema impossibility. Nonanswerable AccS rewards the type label, not response quality. Reported mixed-type CoSQL QM differs between Tables V(50.9) andVI(55.9) without a clear reconciliation.",
-    "relevance": "Useful synthetic training and routing baseline, with limited evidence for reliable clarification or refusal in real conversations.",
+    "limitations": "An absent value can receive an unanswerable label. For questions outside the answerable class, AccS rewards a matching type. The reported mixed-type CoSQL question match differs between Table V (50.9) and Table VI (55.9). The public 6,493-record file does not document the full reported training population.",
+    "relevance": "The generated conversations support training a system to choose an action. Deciding that a question is ambiguous and asking a question that resolves it require separate measurements.",
     "claims": [
       {
-        "claim": "AccS assesses appropriate non-SQL responses.",
-        "evidence": "Equation 3 scores nonanswerable cases solely by matching the question-type label.",
-        "locator": "Section VI-B Equation 3",
-        "disposition": "Measures routing accuracy there; do not interpret as clarification or explanation quality."
+        "claim": "What does AccS require?",
+        "evidence": "For an answerable question, Equation 3 requires a correct type and query match. For the remaining types it checks only the type.",
+        "locator": "Section VI-B, Equation 3, page 7",
+        "disposition": "A correctly classified ambiguous request can earn full turn credit without a useful clarification."
       },
       {
-        "claim": "Mixed-type training yields robust ambiguity handling.",
-        "evidence": "Table VII reports F1=20.0 for both ambiguous and unanswerable classes; Tables V/VI also disagree on mixed-type CoSQL QM.",
-        "locator": "Tables V-VII, PDF p. 8",
-        "disposition": "Relative improvement with substantial residual failure and one unresolved numeric inconsistency."
+        "claim": "How well do the rarer classes transfer?",
+        "evidence": "The mixed-type model in Table VII has 20.0 F1 for both ambiguity and unanswerability on CoSQL. The reported query matching numbers differ across two tables.",
+        "locator": "Tables V–VII, page 8",
+        "disposition": "The gains from mixed training still leave low F1 on both actions. Interpret the query matching figures with the table number and specific setting."
+      },
+      {
+        "claim": "Which training release is available?",
+        "evidence": "Table III reports 10,874 dialogues and 65,393 turns. The public QDASQL_train.json contains 6,493 records with 38,666 user turns. Its bytes match the MMSQL training files on GitHub and Hugging Face. The archived copy parses identically after accounting for line endings.",
+        "locator": "Table III, Section VI-C and the public training files and archive",
+        "disposition": "Count these files as one shared release. The relationship to the remaining paper-reported dialogues is unresolved. The two papers are distinct bibliographic records."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Author repository",
+        "url": "https://github.com/mcxiaoxiao/QDA-SQL/blob/7a8039526ae4b3d0347bb1498449e460d777c9e5/README.md"
+      },
+      {
+        "label": "Data guide",
+        "url": "https://github.com/mcxiaoxiao/QDA-SQL/blob/7a8039526ae4b3d0347bb1498449e460d777c9e5/datasets/readme.md"
+      },
+      {
+        "label": "QDA-SQL training JSON",
+        "url": "https://github.com/mcxiaoxiao/QDA-SQL/blob/7a8039526ae4b3d0347bb1498449e460d777c9e5/datasets/train_sets/QDASQL_train.json"
+      },
+      {
+        "label": "Training archive",
+        "url": "https://github.com/mcxiaoxiao/QDA-SQL/blob/7a8039526ae4b3d0347bb1498449e460d777c9e5/datasets/train_sets.rar"
+      },
+      {
+        "label": "MMSQL training JSON on GitHub",
+        "url": "https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/datasets/MMSQL_train.json"
+      },
+      {
+        "label": "MMSQL training JSON on Hugging Face",
+        "url": "https://huggingface.co/datasets/GuoZiming/MMSQL/blob/ffce844ff33e59a4a68a539e17a1a2fc505b31ed/MMSQL_train.json"
+      },
+      {
+        "label": "CoSQL proceedings",
+        "url": "https://aclanthology.org/D19-1204/"
+      },
+      {
+        "label": "SParC proceedings",
+        "url": "https://aclanthology.org/P19-1443/"
       }
     ]
   },

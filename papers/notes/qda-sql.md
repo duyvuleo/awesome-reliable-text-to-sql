@@ -4,11 +4,13 @@
 
 [All reading notes](../reading-notes.md) · [Catalog entry](../README.md#qda-sql)
 
-**Full paper read · 2026-11-09**
+**Full paper read · 2026-12-27**
 
-[Original source](https://arxiv.org/pdf/2406.10593v3) · arXiv:2406.10593v3, 16 July 2026; 10 PDF pages
+[Original source](https://arxiv.org/pdf/2406.10593v3) · arXiv:2406.10593v3, 16 July 2026. The authors identify CICAI 2026 in the arXiv record.
 
-**Reading coverage:** All substantive text Sections I-VIII, Tables I-VIII and figures. Rendered pages 5, 6, 8, 9 inspected to recover encoded chart labels and compare tables. No appendices.
+**Reading coverage:** Full reading of the ten-page paper, Sections I–VIII, Tables I–VIII and figures. Rechecked Table III, the definition of AccS and the generated dialogue count. Compared the training JSON, its archived copy and both official MMSQL distributions.
+
+**Additional inspected sources:** [Author repository](https://github.com/mcxiaoxiao/QDA-SQL/blob/7a8039526ae4b3d0347bb1498449e460d777c9e5/README.md) · [Data guide](https://github.com/mcxiaoxiao/QDA-SQL/blob/7a8039526ae4b3d0347bb1498449e460d777c9e5/datasets/readme.md) · [QDA-SQL training JSON](https://github.com/mcxiaoxiao/QDA-SQL/blob/7a8039526ae4b3d0347bb1498449e460d777c9e5/datasets/train_sets/QDASQL_train.json) · [Training archive](https://github.com/mcxiaoxiao/QDA-SQL/blob/7a8039526ae4b3d0347bb1498449e460d777c9e5/datasets/train_sets.rar) · [MMSQL training JSON on GitHub](https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/datasets/MMSQL_train.json) · [MMSQL training JSON on Hugging Face](https://huggingface.co/datasets/GuoZiming/MMSQL/blob/ffce844ff33e59a4a68a539e17a1a2fc505b31ed/MMSQL_train.json) · [CoSQL proceedings](https://aclanthology.org/D19-1204/) · [SParC proceedings](https://aclanthology.org/P19-1443/)
 
 ## Research question
 
@@ -20,7 +22,7 @@ Combines goal SQL, four thematic relations and four question types to synthesize
 
 ## Evaluation
 
-Generates 10,874 dialogues/65,393 turns from SParC and CoSQL training data. QLoRA experiments report query/interaction match and classification; AccS combines classification with SQL matching only for answerable turns. Quality evidence includes 50 misclassified samples and GPT-4 pairwise judgments.
+The paper reports 10,874 generated dialogues and 65,393 turns based on SParC and CoSQL. It measures question and interaction matching and classification, and includes a review of 50 misclassified samples and pairwise model judgments. The posted training JSON contains 6,493 dialogue records.
 
 ## What the results support
 
@@ -28,11 +30,11 @@ Mixed-type training improves intent recognition relative to SQL-only training, w
 
 ## Limits and qualifications
 
-The taxonomy includes absent database values as unanswerable, so labels should not be equated with missing-schema impossibility. Nonanswerable AccS rewards the type label, not response quality. Reported mixed-type CoSQL QM differs between Tables V(50.9) andVI(55.9) without a clear reconciliation.
+An absent value can receive an unanswerable label. For questions outside the answerable class, AccS rewards a matching type. The reported mixed-type CoSQL question match differs between Table V (50.9) and Table VI (55.9). The public 6,493-record file does not document the full reported training population.
 
 ## Relevance to reliable Text-to-SQL
 
-Useful synthetic training and routing baseline, with limited evidence for reliable clarification or refusal in real conversations.
+The generated conversations support training a system to choose an action. Deciding that a question is ambiguous and asking a question that resolves it require separate measurements.
 
 ## Checks against the paper
 
@@ -40,7 +42,8 @@ These are interpretations checked against the source, not verbatim quotations at
 
 | Claim or inference examined | Original evidence | Location | Assessment |
 | --- | --- | --- | --- |
-| AccS assesses appropriate non-SQL responses. | Equation 3 scores nonanswerable cases solely by matching the question-type label. | Section VI-B Equation 3 | Measures routing accuracy there; do not interpret as clarification or explanation quality. |
-| Mixed-type training yields robust ambiguity handling. | Table VII reports F1=20.0 for both ambiguous and unanswerable classes; Tables V/VI also disagree on mixed-type CoSQL QM. | Tables V-VII, PDF p. 8 | Relative improvement with substantial residual failure and one unresolved numeric inconsistency. |
+| What does AccS require? | For an answerable question, Equation 3 requires a correct type and query match. For the remaining types it checks only the type. | Section VI-B, Equation 3, page 7 | A correctly classified ambiguous request can earn full turn credit without a useful clarification. |
+| How well do the rarer classes transfer? | The mixed-type model in Table VII has 20.0 F1 for both ambiguity and unanswerability on CoSQL. The reported query matching numbers differ across two tables. | Tables V–VII, page 8 | The gains from mixed training still leave low F1 on both actions. Interpret the query matching figures with the table number and specific setting. |
+| Which training release is available? | Table III reports 10,874 dialogues and 65,393 turns. The public QDASQL_train.json contains 6,493 records with 38,666 user turns. Its bytes match the MMSQL training files on GitHub and Hugging Face. The archived copy parses identically after accounting for line endings. | Table III, Section VI-C and the public training files and archive | Count these files as one shared release. The relationship to the remaining paper-reported dialogues is unresolved. The two papers are distinct bibliographic records. |
 
 Reading and source inspection do not establish independent reproduction. Artifact availability is recorded separately in the catalog.

@@ -1,5 +1,7 @@
 # Search records
 
+- [2026-12-27: shared dialogue data and clarification scoring](2026-12-27.md)
+
 - [2026-12-26: SQL recovery, value benchmarks and biomedical abstention](2026-12-26.md)
 
 - [2026-12-24: alternative references, repeated query pairs and date cutoffs](2026-12-24.md)

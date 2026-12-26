@@ -4,11 +4,13 @@
 
 [All reading notes](../reading-notes.md) · [Catalog entry](../README.md#mmsql)
 
-**Full paper read · 2026-11-09**
+**Full paper read · 2026-12-27**
 
-[Original source](https://arxiv.org/pdf/2412.17867v4) · arXiv:2412.17867v4, 8 April 2025
+[Original source](https://arxiv.org/pdf/2412.17867v4) · arXiv:2412.17867v4, 8 April 2025. The IJCNN 2025 proceedings record lists the same title and authors, DOI 10.1109/IJCNN64981.2025.11228279.
 
-**Reading coverage:** All 10 actual PDF pages, sections I–VII, appendices A–C, tables I–VIII; rendered question-distribution and performance figures inspected. PDF text contained spurious form-feed glyphs, repaired by per-page extraction.
+**Reading coverage:** Full reading of arXiv v4, Sections I–VII, Appendices A–C, figures and Tables I–VIII. Rechecked Figures 2–3, Equation 1 and Tables III and V on the rendered pages. Compared the GitHub and Hugging Face splits, scoring source and eleven archived output files. The conference PDF was not separately reviewed.
+
+**Additional inspected sources:** [IJCNN publication record](https://doi.org/10.1109/IJCNN64981.2025.11228279) · [Publisher metadata](https://api.crossref.org/works/10.1109/IJCNN64981.2025.11228279) · [Author project](https://mcxiaoxiao.github.io/MMSQL/) · [Evaluation instructions](https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/README.md) · [Response labeling](https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/RQS_eval.py) · [TDEX calculation](https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/TDEX_eval.py) · [Training file](https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/datasets/MMSQL_train.json) · [Test file](https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/datasets/MMSQL_test.json) · [Archived single-model responses](https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/outputs/one-shot/gpt4_scored_Llama-3-70B.json) · [Archived multi-agent responses](https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/outputs/multi-agent/gpt4_scored_gpt-w.json) · [Hugging Face data card](https://huggingface.co/datasets/GuoZiming/MMSQL/blob/ffce844ff33e59a4a68a539e17a1a2fc505b31ed/README.md) · [QDA-SQL training file](https://github.com/mcxiaoxiao/QDA-SQL/blob/7a8039526ae4b3d0347bb1498449e460d777c9e5/datasets/train_sets/QDASQL_train.json)
 
 ## Research question
 
@@ -20,7 +22,7 @@ MMSQL combines refined CoSQL records with Gemini-generated QDA-SQL dialogues. A 
 
 ## Evaluation
 
-Eight base LLMs and three multi-agent variants are evaluated on a curated 149-dialogue test. SQL metrics and type classification are separate; TDEX scores SQL execution for answerable/ambiguous turns but type matching for other turns. GPT-4o-mini judges response quality, with a 100-sample human comparison.
+The paper compares eight base models and three multi-agent configurations. It reports SQL execution, question-type classification and a composite metric called TDEX. GPT-4o-mini assesses response quality, with a 100-example human comparison. The public test file contains 808 user turns in 149 dialogues.
 
 ## What the results support
 
@@ -28,11 +30,11 @@ The multi-agent configuration improves the reported aggregate scores, particular
 
 ## Limits and qualifications
 
-This evaluates curated/generated conversation records rather than uncontrolled real-user interaction. Class frequencies differ sharply between training and test. Prose reverses some Table V unanswerable/ambiguous precision-recall values, and Figure 3 execution numbers coincide with Table III exact-match values; avoid unqualified numeric comparisons.
+The history is fixed. Four test dialogues share a database and the entire sequence of user messages with training, although the assistant messages differ. The archived outputs vary in size and content. The displayed TDEX equation and released scoring branches differ. No score change can be inferred without a matched rerun.
 
 ## Relevance to reliable Text-to-SQL
 
-A mixed-question routing benchmark; its hybrid TDEX and model-judged response quality need explicit interpretation.
+A system may correctly recognize ambiguity, ask an unhelpful question and still earn credit for the label. Measure recognition, clarification quality and recovery of the intended SQL separately.
 
 ## Checks against the paper
 
@@ -40,7 +42,11 @@ These are interpretations checked against the source, not verbatim quotations at
 
 | Claim or inference examined | Original evidence | Location | Assessment |
 | --- | --- | --- | --- |
-| TDEX jointly requires correct question classification and SQL for every turn. | Equation 1 uses execution alone for gold answerable/ambiguous classes and type equality otherwise. | Section III-C, PDF page 4 | Describe the class-dependent composite rather than a conjunction on all turns. |
-| Removing any component reduces all metrics. | Table VII keeps RQS 7.05 and F1 70.7 unchanged without the refiner, despite the blanket statement in section V-C. | Section V-C/Table VII, PDF page 8 | Component contributions differ by metric. |
+| What earns credit for an ambiguous turn? | Equation 1 assigns execution matching to answerable and ambiguous turns. In TDEX_eval.py, a matching ambiguous label increments duem directly. A later check compares proposed rewrites with a subsequent query in a separate counter. The script prints duem divided by allqa as TDEX. | Section III-C, Equation 1, and TDEX_eval.py lines 749–759, 802–845, 917 and 932 | State whether the comparison follows the equation or the released code. Matching the label in the code does not require any successful rewrite. |
+| Does the judge infer a type without reference information? | RQS_eval.py labels a response answerable when extracted SQL occupies at least half its text. Other replies go to a judge given the reference type and answer. Its returned type populates predict_type, which the next script reads. | RQS_eval.py lines 41–114 and 139–183, TDEX_eval.py lines 726–744 | This is an evaluation of saved replies with reference information available to the judge. It cannot independently measure how a classifier behaves without those hints. This inspection does not quantify any bias. |
+| How many turns are in the public splits? | The speaker flags yield 38,666 training and 808 test user turns. Figure 2 shows one fewer item per category in each split, totaling 38,662 and 804. Table I gives 38,666 for training. The example in the repository README uses 806 for TDEX. | Sections III-B–C, Table I, Figure 2, release JSON and README lines 63–74 | Report the input file and counting rule. Read the speaker flags because six test dialogues contain consecutive assistant entries. |
+| Which percentages describe ambiguous questions? | For GPT-4 Turbo, Table V assigns 56.9% precision and 38.4% recall to ambiguous questions, and 25.9% and 70.0% to unanswerable questions. The accompanying prose reverses these pairs. Figure 3 labels the answerable GPT-4 bar as 51.0%, which matches the exact-match column in Table III. That table lists 70.0% for execution accuracy. | Section III-E, Tables III and V and Figure 3, pages 5–6 | Identify the table and metric when citing these values. The current files do not resolve the discrepancy between the chart and the reported execution column. |
+| Are the archived outputs directly paired? | The scored Llama-3-70B file named in the README has 149 dialogues, but only 121 match a current test conversation by database name and exact ordered user text. The scored GPT multi-agent file has 151 entries with 149 IDs. IDs 117 and 118 occur twice each. | Archived files gpt4_scored_Llama-3-70B.json and gpt4_scored_gpt-w.json, compared with datasets/MMSQL_test.json | Check the messages and labels as well as the IDs before pairing results. The public files do not establish which revision produced each paper table. |
+| Does every model component improve every reported metric? | Removing the refiner leaves the displayed response-quality score at 7.05 and F1 at 70.7. | Section V-C and Table VII | Compare components metric by metric. The paper’s general statement about declines does not apply to every displayed value. |
 
 Reading and source inspection do not establish independent reproduction. Artifact availability is recorded separately in the catalog.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-27
+
+- Checked [MMSQL](papers/notes/mmsql.md) and [QDA-SQL](papers/notes/qda-sql.md) against the released dialogue files. Both projects distribute the same training JSON. Its 6,493 records contain 4,779 distinct conversations after removing only the record ID.
+- Added the [MMSQL evaluator](systems/README.md#mmsql-evaluator) and a [clarification scoring example](docs/evaluation.md#when-a-clarification-earns-credit). The [file comparison](docs/search-log/2026-12-27.md) shows how the script scores ambiguous turns and why archived predictions need alignment before comparison.
+
 ## 2026-12-26
 
 - Added [OncoMX-NAQ](datasets/README.md#oncomx-naq) and the [Query Carefully pipeline](systems/README.md#query-carefully-system) to the healthcare coverage. The [file check](docs/search-log/2026-12-26.md#what-does-a-refusal-mean-in-oncomx-naq) explains how to recover eight categories from eleven raw labels. Half the questions concern ambiguity.
