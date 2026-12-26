@@ -4,11 +4,13 @@
 
 [All reading notes](../reading-notes.md) · [Catalog entry](../README.md#falcon-synthesis)
 
-**Full paper read · 2026-11-09**
+**Full paper read · 2026-12-26**
 
-[Original source](https://arxiv.org/pdf/2610.03625v1) · arXiv v1, 2 October 2026
+[Original source](https://aclanthology.org/2026.akbc-1.6.pdf) · AKBC 2026 proceedings, pages 56–87, 28 October 2026. DOI 10.18653/2026.akbc-1.6.
 
-**Reading coverage:** All 32 pages: main sections 1–8, limitations; Appendices A.1–A.12, generation/filtering prompts and examples. Figure 4/5 performance plots visually inspected; tables and pipeline figures fully read.
+**Reading coverage:** Reviewed all 32 pages, including Sections 1–8, Appendices A.1–A.12, prompts and worked examples. Compared the extracted proceedings text with the previously reviewed arXiv v1 page by page. After removing pagination, the preprint stamp and whitespace differences, only the proceedings footer differed. Visually rechecked Tables 3 and 7 and Figures 4–6.
+
+**Additional inspected sources:** [ACL Anthology proceedings record](https://aclanthology.org/2026.akbc-1.6/) · [Earlier arXiv version](https://arxiv.org/pdf/2610.03625v1) · [Workshop program](https://www.akbc.ws/2026/) · [Author poster](https://www.akbc.ws/2026/presentations/posters/poster_Darian_Lee.pdf)
 
 ## Research question
 
@@ -24,7 +26,7 @@ Generation/filtering ablations, small human-rated samples and Qwen 1.5B/3B fine-
 
 ## What the results support
 
-The ambiguity audit reports 94% accuracy but only 28.6% recall and 66.7% precision. Synthetic-only training improves harder-query slices while losing aggregate Spider performance; the 3B result-overlap score is 0.32 versus 0.42 for Spider training. Mixing 5% Spider restores much of string-match performance.
+A positive decision required a genuinely ambiguous question and a valid alternative query. The authors report 94% accuracy, 98.9% specificity, 66.7% precision and 28.6% recall. For the 3B model on Spider, the synthetic-only model scored 0.32 on soft execution accuracy against 0.42 for Spider training. The synthetic-only model led in the two harder quartiles.
 
 ## Limits and qualifications
 
@@ -40,7 +42,8 @@ These are interpretations checked against the source, not verbatim quotations at
 
 | Claim or inference examined | Original evidence | Location | Assessment |
 | --- | --- | --- | --- |
-| 94% ambiguity accuracy means ambiguity is reliably recovered. | The same audit reports 28.6% recall, 66.7% precision and 40% F1; high accuracy is compatible with missing most positives. | §5.3 and Table 3 | Report recall and precision alongside accuracy. |
+| How many successes can support 94% accuracy? | The authors tabulate rounded binary metrics for 100 examples. Under standard rounding, the only integer counts consistent with all five metrics are two true positives, one false positive, five false negatives and 92 true negatives. | Section 5.3 and Table 3, pages 60–61 | These counts are inferred from the table. They explain how accuracy can be high when the pipeline succeeds on only two of seven positive cases. The paper evaluates detection together with alternative generation. |
+| What happens at an ambiguity score of exactly seven? | Section 3.1.2 gives a strict threshold above seven. The worked description and decision diagram include seven. The example with a score of 7.4 would trigger either rule. | Section 3.1.2, page 58, worked description on page 66 and Figures 6–7, pages 72–73 | The boundary remains unclear. A replication should state its comparison operator. The paper gives no count of examples exactly at the threshold. |
 | Synthetic data improves overall real-benchmark accuracy. | For 3B, Spider Soft-EX is 0.32 under FALCON-only training versus 0.42 under Spider training; gains are concentrated in harder slices. Mixed Soft-EX is not reported. | Table 7; Figure 4 | Qualify to complexity-stratified improvement; do not claim universal transfer. |
 | The 16-fold cost reduction is measured end to end. | Appendix A.4 estimates token counts, retention and throughput and applies spot/API prices rather than reporting a controlled timed comparison. | §6.2; Appendix A.4 | Describe as a scenario estimate, not measured benchmark cost. |
 

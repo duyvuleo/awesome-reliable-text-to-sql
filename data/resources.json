@@ -3312,5 +3312,54 @@
       "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/recompute_all_p12_v5_tables.py"
     ],
     "checked_on": "2026-12-26"
+  },
+  {
+    "id": "query-carefully-system",
+    "name": "Query Carefully",
+    "kind": "system",
+    "paper_ids": [
+      "query-carefully"
+    ],
+    "url": "https://github.com/JasminSaxer/QueryCarefully",
+    "description": "Uses schema-aware refusal rules and retrieved examples to generate PostgreSQL queries or decline a biomedical request. The interface shows results or explains a refusal.",
+    "protocol": "A second prompt asks the model for SQL or a refusal if its first response contains neither. An optional loop attempts repairs after database errors. The study scores no-answer detection separately from SQL and result accuracy.",
+    "availability": "Source, the Streamlit interface, prompts and OncoMX-NAQ questions are public. The evaluation scripts expect prepared embedding files absent from the inspected tree. The database and model must be supplied separately. The pipeline was not run.",
+    "license_note": "The repository includes an MIT license. The database and language model have separate terms.",
+    "evidence": [
+      "https://github.com/JasminSaxer/QueryCarefully",
+      "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/README.md",
+      "https://arxiv.org/pdf/2512.21345v1",
+      "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/src/prompts/user_prompts.py",
+      "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/src/pipeline.py",
+      "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/user_interface.py",
+      "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/main_unanswerables.py",
+      "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/main.py",
+      "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/src/few_shot_nearest/few_shot_nearest.py",
+      "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/LICENSE"
+    ],
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "oncomx-naq",
+    "name": "OncoMX-NAQ",
+    "kind": "dataset",
+    "paper_ids": [
+      "query-carefully"
+    ],
+    "url": "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/data/addtional/unanswerable_questions.csv",
+    "description": "Eighty synthetic, author-reviewed biomedical questions labeled for refusal. Forty involve ambiguity in a column, value, operator or context. The others concern absent columns or values, requests outside the domain or questions that SQL cannot answer.",
+    "protocol": "The benchmark scores refusal across all eight categories. Normalize trailing whitespace in the category field to recover ten questions per group. Negative examples for prompting come from this same pool. The paper evaluates 99 answerable OncoMX questions separately.",
+    "availability": "The public file is tab-separated despite its .csv extension. It contains question text and category labels. It excludes the answerable evaluation set and database contents. The question file was inspected without running a model or SQL.",
+    "license_note": "The project includes an MIT license. Separate terms for the question file were not verified. Consult ScienceBenchmark for the underlying OncoMX resources.",
+    "evidence": [
+      "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/data/addtional/unanswerable_questions.csv",
+      "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/README.md",
+      "https://arxiv.org/pdf/2512.21345v1",
+      "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/src/few_shot_nearest/few_shot_nearest.py",
+      "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/main_unanswerables.py",
+      "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/src/prompts/user_prompts.py",
+      "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/LICENSE"
+    ],
+    "checked_on": "2026-12-26"
   }
 ]

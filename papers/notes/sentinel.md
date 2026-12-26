@@ -4,11 +4,13 @@
 
 [All reading notes](../reading-notes.md) · [Catalog entry](../README.md#sentinel)
 
-**Full paper read · 2026-11-09**
+**Full paper read · 2026-12-26**
 
-[Original source](https://arxiv.org/pdf/2610.04156v1) · arXiv:2610.04156v1, 2 October 2026; manuscript reports a Resource-Aware Agentic AI workshop
+[Original source](https://arxiv.org/pdf/2610.04156v1) · arXiv:2610.04156v1, 2 October 2026. Listed as poster A524-L at the non-archival NeurIPS 2026 Workshop on Resource-Aware Agentic AI.
 
-**Reading coverage:** All 19 pages, Sections 1-6, Appendices A-M, decision equations, Tables 1-9, figure captions, prompts and complete example trajectory.
+**Reading coverage:** Full 19-page reading including Sections 1–6, Appendices A–M, decision equations, Tables 1–9, figures, prompts and example trajectory. Rechecked Tables 1–2 and 4–5, the scoring sensitivity and the workshop program.
+
+**Additional inspected sources:** [Official workshop poster list, session I, A524-L](https://resource-aware-workshop.github.io/#posters) · [Workshop publication policy](https://resource-aware-workshop.github.io/) · [Function-calling comparator discussed in Appendix K](https://arxiv.org/abs/2607.04034)
 
 ## Research question
 
@@ -24,15 +26,15 @@ Five fixed ReAct agents on template-disjoint pools constructed from EHRSQL/MIMIC
 
 ## What the results support
 
-At low error penalty the monitor improves utility over always abstaining for four of five agents while reducing coverage. At higher penalties results are statistically comparable to refusing everything. Early stopping saves agent steps, but reported savings exclude monitor inference overhead.
+With a unit penalty for errors, four of five agents had a reliability gain over always abstaining whose 95% interval excluded zero. At penalties of four and nine all five intervals included zero. For GPT-4o the unit-penalty gain fell from about 0.21 under semantic judging to 0.03 under strict execution matching.
 
 ## Limits and qualifications
 
-One database and mostly one seed; monitors need agent-specific trajectories. A human audit finds judge disagreement on 26% of adjudicated hard cases. Question-only shortcuts nearly solve answerability, and strict execution labels substantially reduce gains. No competing confidence implementation is evaluated.
+The study uses one database and mostly one seed. Each agent needs its own training trajectories. Only about 3% of the evaluation pool was unanswerable. The primary judgment rule materially affects the scores. No competing confidence system was run in the same setting.
 
 ## Relevance to reliable Text-to-SQL
 
-Clarifies trade-offs among refusal, correctness, coverage and compute; benchmark utility is not evidence of safe clinical deployment.
+A monitor can be good at catching an agent’s likely mistakes even if it adds little to detecting missing information. The two capabilities need separate evaluation.
 
 ## Checks against the paper
 
@@ -40,7 +42,8 @@ These are interpretations checked against the source, not verbatim quotations at
 
 | Claim or inference examined | Original evidence | Location | Assessment |
 | --- | --- | --- | --- |
-| Sentinel yields reliable high-stakes answers. | Appendix F finds gains over always-refuse indistinguishable from zero at medium/high penalties; coverage is very low. | Table 1, Appendices E-F, Tables 3-4 | A useful abstention verdict rather than demonstrated high-coverage clinical reliability. |
+| What changes when the error penalty rises? | At the unit penalty, the full system’s reliability advantage over always abstaining is positive with an interval excluding zero for four agents. At penalties of four or nine every reported interval includes zero. | Table 1 and Appendix F, Table 4 | Report coverage and the cost of an incorrect answer alongside utility. At higher penalties very few answers are delivered. |
+| Which prediction benefits from seeing the trajectory? | Across five agents, correctness AUROC rises by 0.044 to 0.178 from the initial question to delivery. Answerability AUROC starts between 0.910 and 0.988 and falls for three agents. For Llama-3.1-8B it falls from 0.962 to 0.903. | Appendix F, Table 5, page 13 | The trajectories add a consistent signal for eventual correctness in this evaluation. Their value for identifying unsupported requests varies by agent. |
 | The confidence layer saves computation. | Table 2 and Appendix G count avoided agent steps/tokens; two ModernBERT passes per step are explicitly not subtracted. | Section 4.3/Table 2 and Appendix G | Gross agent-call savings, not measured net end-to-end resource savings. |
 | Semantic scoring is unbiased. | Two authors agree on 93/100 selected hard cases; judge agrees on 69 of 93, with 11 false positives and 13 false negatives. | Appendix B | Near-balanced errors in this selected audit do not establish unbiasedness outside it; label uncertainty affects results. |
 

@@ -11,8 +11,8 @@
 [![Validation](https://github.com/duyvuleo/awesome-reliable-text-to-sql/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/duyvuleo/awesome-reliable-text-to-sql/actions/workflows/checks.yml)
 [![License: CC0](https://img.shields.io/badge/license-CC0%201.0-315da7)](LICENSE)
 [![Annotated papers: 188](https://img.shields.io/badge/annotated_papers-188-315da7)](papers/README.md)
-[![Systems and tools: 92](https://img.shields.io/badge/systems_%26_tools-92-168577)](systems/README.md)
-[![Datasets and benchmarks: 71](https://img.shields.io/badge/datasets_%26_benchmarks-71-a66b16)](datasets/README.md)
+[![Systems and tools: 93](https://img.shields.io/badge/systems_%26_tools-93-168577)](systems/README.md)
+[![Datasets and benchmarks: 72](https://img.shields.io/badge/datasets_%26_benchmarks-72-a66b16)](datasets/README.md)
 
 > Curated papers, systems, and datasets for Text-to-SQL that can recognize ambiguity, ask useful questions, and decline unsupported requests.
 

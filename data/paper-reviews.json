@@ -2354,23 +2354,29 @@
   {
     "paper_id": "falcon-synthesis",
     "status": "full-text-reviewed",
-    "reviewed_on": "2026-11-09",
-    "source_url": "https://arxiv.org/pdf/2610.03625v1",
-    "version": "arXiv v1, 2 October 2026",
-    "coverage": "All 32 pages: main sections 1–8, limitations; Appendices A.1–A.12, generation/filtering prompts and examples. Figure 4/5 performance plots visually inspected; tables and pipeline figures fully read.",
+    "reviewed_on": "2026-12-26",
+    "source_url": "https://aclanthology.org/2026.akbc-1.6.pdf",
+    "version": "AKBC 2026 proceedings, pages 56–87, 28 October 2026. DOI 10.18653/2026.akbc-1.6.",
+    "coverage": "Reviewed all 32 pages, including Sections 1–8, Appendices A.1–A.12, prompts and worked examples. Compared the extracted proceedings text with the previously reviewed arXiv v1 page by page. After removing pagination, the preprint stamp and whitespace differences, only the proceedings footer differed. Visually rechecked Tables 3 and 7 and Figures 4–6.",
     "unread": [],
     "problem": "Synthetic SQL training data can be structurally simple, linguistically repetitive or incorrectly aligned, while discarding every ambiguous question removes useful alternative-interpretation supervision.",
     "method": "FALCON interleaves persona and reserved-word seeding, generates executable SQL then candidate questions, and combines a learned alignment filter with prompt-based screening. An Ambrosia-trained ambiguity scorer triggers generation and validation of a second interpretation. Implemented queries use SQLite.",
     "evaluation": "Generation/filtering ablations, small human-rated samples and Qwen 1.5B/3B fine-tuning compare synthetic, Spider and mixed data. The ambiguity pipeline is audited on 100 examples. Downstream measures include raw string match, string similarity and result-overlap scores, with difficulty-stratified plots.",
-    "findings": "The ambiguity audit reports 94% accuracy but only 28.6% recall and 66.7% precision. Synthetic-only training improves harder-query slices while losing aggregate Spider performance; the 3B result-overlap score is 0.32 versus 0.42 for Spider training. Mixing 5% Spider restores much of string-match performance.",
+    "findings": "A positive decision required a genuinely ambiguous question and a valid alternative query. The authors report 94% accuracy, 98.9% specificity, 66.7% precision and 28.6% recall. For the 3B model on Spider, the synthetic-only model scored 0.32 on soft execution accuracy against 0.42 for Spider training. The synthetic-only model led in the two harder quartiles.",
     "limitations": "High specificity does not imply complete ambiguity coverage. Complexity and linguistic richness are weighted proxies, and partial result overlap is not semantic correctness. Mixed-model execution results are absent. The 1.5B setup supplies gold-query tables, making it different from unrestricted schema selection. Cost savings are estimated from assumed throughput and prices. Human subsets are described as disjoint, leaving inter-rater reliability unclear.",
     "relevance": "A relevant synthesis approach for retaining some semantic alternatives in training data, with evidence for controlled complexity coverage rather than demonstrated clarification or abstention capability.",
     "claims": [
       {
-        "claim": "94% ambiguity accuracy means ambiguity is reliably recovered.",
-        "evidence": "The same audit reports 28.6% recall, 66.7% precision and 40% F1; high accuracy is compatible with missing most positives.",
-        "locator": "§5.3 and Table 3",
-        "disposition": "Report recall and precision alongside accuracy."
+        "claim": "How many successes can support 94% accuracy?",
+        "evidence": "The authors tabulate rounded binary metrics for 100 examples. Under standard rounding, the only integer counts consistent with all five metrics are two true positives, one false positive, five false negatives and 92 true negatives.",
+        "locator": "Section 5.3 and Table 3, pages 60–61",
+        "disposition": "These counts are inferred from the table. They explain how accuracy can be high when the pipeline succeeds on only two of seven positive cases. The paper evaluates detection together with alternative generation."
+      },
+      {
+        "claim": "What happens at an ambiguity score of exactly seven?",
+        "evidence": "Section 3.1.2 gives a strict threshold above seven. The worked description and decision diagram include seven. The example with a score of 7.4 would trigger either rule.",
+        "locator": "Section 3.1.2, page 58, worked description on page 66 and Figures 6–7, pages 72–73",
+        "disposition": "The boundary remains unclear. A replication should state its comparison operator. The paper gives no count of examples exactly at the threshold."
       },
       {
         "claim": "Synthetic data improves overall real-benchmark accuracy.",
@@ -2383,6 +2389,24 @@
         "evidence": "Appendix A.4 estimates token counts, retention and throughput and applies spot/API prices rather than reporting a controlled timed comparison.",
         "locator": "§6.2; Appendix A.4",
         "disposition": "Describe as a scenario estimate, not measured benchmark cost."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "ACL Anthology proceedings record",
+        "url": "https://aclanthology.org/2026.akbc-1.6/"
+      },
+      {
+        "label": "Earlier arXiv version",
+        "url": "https://arxiv.org/pdf/2610.03625v1"
+      },
+      {
+        "label": "Workshop program",
+        "url": "https://www.akbc.ws/2026/"
+      },
+      {
+        "label": "Author poster",
+        "url": "https://www.akbc.ws/2026/presentations/posters/poster_Darian_Lee.pdf"
       }
     ]
   },
@@ -5103,35 +5127,57 @@
   {
     "paper_id": "query-carefully",
     "status": "full-text-reviewed",
-    "reviewed_on": "2026-11-09",
+    "reviewed_on": "2026-12-26",
     "source_url": "https://arxiv.org/pdf/2512.21345v1",
     "version": "arXiv:2512.21345v1, 19 December 2025",
-    "coverage": "All 13 PDF pages: sections 1–6, references, pipeline figure and rendered result/UI figures 2–5; no appendix in this version.",
+    "coverage": "Read all 13 pages of arXiv v1, Sections 1–6, the pipeline diagram, result plots and interface example. Rechecked Sections 3–5 and Figure 4 against the public question file, retrieval logic and execution loop. The chapter metadata was checked separately.",
     "unread": [],
     "problem": "Detect unsupported or ambiguous biomedical requests before plausible SQL is mistaken for a supported answer.",
     "method": "Llama 3.3 70B receives a reformatted OncoMX schema, no-answer rules and retrieved positive/negative demonstrations. A fallback requests SQL or refusal; an optional loop repairs execution errors up to three times.",
-    "evaluation": "The study uses 99 answerable OncoMX development questions and 80 author-reviewed GPT-4o no-answer questions across eight categories. Negative demonstrations come from the same 80-question pool with the current question excluded; this is not a separately held-out negative retrieval corpus.",
-    "findings": "Balanced demonstrations improve no-answer detection. Execution-error repair removes database errors but can increase incorrect results. Missing values and column ambiguity remain difficult; the interface displays SQL, results and abstention explanations.",
-    "limitations": "One model and biomedical database, ten negatives per category, reference-result evaluation and a shared negative-demonstration pool limit transfer.",
-    "relevance": "A concrete refusal-prompting baseline, with useful evidence that executable SQL and successful error repair need not mean correct answers.",
+    "evaluation": "The study compares 99 answerable OncoMX development questions and 80 GPT-4o-generated, author-reviewed no-answer questions in eight categories. Demonstrations for the latter come from the same 80 questions. The retrieval routine drops the highest-ranked match.",
+    "findings": "The best combined prompts detect about 80% of the no-answer set. Across prompt settings, detection of column ambiguity peaks at 30%. Repair after an execution error reduces database errors but can produce executable queries with incorrect results.",
+    "limitations": "This is one biomedical database, one tested model and ten questions per category. In Section 5.2 the authors reconsider one operator case as answerable. The released file contains category labels without a separate field for that reassessment.",
+    "relevance": "The category labels let a reviewer separate ambiguous questions that could benefit from clarification from requests about absent data. The benchmark scores a common refusal response for both.",
     "claims": [
       {
-        "claim": "Balanced examples help no-answer detection.",
-        "evidence": "Figure 2 shows the strongest negative-set detection under combined positive/negative few-shot prompts; section 4.2 retrieves negatives from the other evaluation-pool questions.",
-        "locator": "Sections 4.2, 5; Figure 2, PDF pages 7–9",
-        "disposition": "Supported within the same-pool demonstration protocol, not held-out domain transfer."
+        "claim": "How independent are the no-answer examples?",
+        "evidence": "The paper describes excluding the current question. The released retrieval function ranks the same 80 questions by cosine similarity and skips the first result for no-answer retrieval. It does not compare question IDs.",
+        "locator": "Section 4.2 and few_shot_nearest.py, lines 16–43 and 67–84",
+        "disposition": "This is retrieval within the evaluation pool. Excluding the current question by rank assumes it is the top match."
       },
       {
         "claim": "Execution-error repair ensures correct answers.",
         "evidence": "Section 5.1 states that the error-checking loop removes database execution errors but increases incorrect results.",
         "locator": "Section 5.1, PDF page 8; Figure 3, PDF page 10",
         "disposition": "Not supported; distinguish executability from correct answers."
+      },
+      {
+        "claim": "Why does a count of the raw labels give eleven categories?",
+        "evidence": "The tab-separated question file has 80 distinct questions. Operator ambiguity, value ambiguity and missing values each appear with and without trailing whitespace. Trimming the labels gives eight categories of ten.",
+        "locator": "Section 3.2, Figure 4 and the category field in unanswerable_questions.csv",
+        "disposition": "Normalize category whitespace before stratifying. Forty questions concern ambiguity in a column, value, context or operator."
       }
     ],
     "additional_sources": [
       {
         "label": "Official implementation and data",
         "url": "https://github.com/JasminSaxer/QueryCarefully"
+      },
+      {
+        "label": "OncoMX-NAQ questions",
+        "url": "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/data/addtional/unanswerable_questions.csv"
+      },
+      {
+        "label": "Example selection",
+        "url": "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/src/few_shot_nearest/few_shot_nearest.py"
+      },
+      {
+        "label": "Refusal prompts",
+        "url": "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/src/prompts/user_prompts.py"
+      },
+      {
+        "label": "SQL execution and repair",
+        "url": "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/src/pipeline.py"
       }
     ]
   },
@@ -5830,23 +5876,29 @@
   {
     "paper_id": "sentinel",
     "status": "full-text-reviewed",
-    "reviewed_on": "2026-11-09",
+    "reviewed_on": "2026-12-26",
     "source_url": "https://arxiv.org/pdf/2610.04156v1",
-    "version": "arXiv:2610.04156v1, 2 October 2026; manuscript reports a Resource-Aware Agentic AI workshop",
-    "coverage": "All 19 pages, Sections 1-6, Appendices A-M, decision equations, Tables 1-9, figure captions, prompts and complete example trajectory.",
+    "version": "arXiv:2610.04156v1, 2 October 2026. Listed as poster A524-L at the non-archival NeurIPS 2026 Workshop on Resource-Aware Agentic AI.",
+    "coverage": "Full 19-page reading including Sections 1–6, Appendices A–M, decision equations, Tables 1–9, figures, prompts and example trajectory. Rechecked Tables 1–2 and 4–5, the scoring sensitivity and the workshop program.",
     "unread": [],
     "problem": "Clinical SQL agents can spend multiple steps producing plausible incorrect answers or answering questions unsupported by the database.",
     "method": "Two per-agent ModernBERT classifiers score question/trajectory prefixes for answerability and eventual correctness. Calibration selects early-exit thresholds and delivery-time Chow-style withholding, optionally combining transcript scores with execution/schema features.",
     "evaluation": "Five fixed ReAct agents on template-disjoint pools constructed from EHRSQL/MIMIC-III training and validation data. Primary correctness uses GPT-4o-mini judgments after strict mismatches; template-cluster intervals and strict-label sensitivity are reported.",
-    "findings": "At low error penalty the monitor improves utility over always abstaining for four of five agents while reducing coverage. At higher penalties results are statistically comparable to refusing everything. Early stopping saves agent steps, but reported savings exclude monitor inference overhead.",
-    "limitations": "One database and mostly one seed; monitors need agent-specific trajectories. A human audit finds judge disagreement on 26% of adjudicated hard cases. Question-only shortcuts nearly solve answerability, and strict execution labels substantially reduce gains. No competing confidence implementation is evaluated.",
-    "relevance": "Clarifies trade-offs among refusal, correctness, coverage and compute; benchmark utility is not evidence of safe clinical deployment.",
+    "findings": "With a unit penalty for errors, four of five agents had a reliability gain over always abstaining whose 95% interval excluded zero. At penalties of four and nine all five intervals included zero. For GPT-4o the unit-penalty gain fell from about 0.21 under semantic judging to 0.03 under strict execution matching.",
+    "limitations": "The study uses one database and mostly one seed. Each agent needs its own training trajectories. Only about 3% of the evaluation pool was unanswerable. The primary judgment rule materially affects the scores. No competing confidence system was run in the same setting.",
+    "relevance": "A monitor can be good at catching an agent’s likely mistakes even if it adds little to detecting missing information. The two capabilities need separate evaluation.",
     "claims": [
       {
-        "claim": "Sentinel yields reliable high-stakes answers.",
-        "evidence": "Appendix F finds gains over always-refuse indistinguishable from zero at medium/high penalties; coverage is very low.",
-        "locator": "Table 1, Appendices E-F, Tables 3-4",
-        "disposition": "A useful abstention verdict rather than demonstrated high-coverage clinical reliability."
+        "claim": "What changes when the error penalty rises?",
+        "evidence": "At the unit penalty, the full system’s reliability advantage over always abstaining is positive with an interval excluding zero for four agents. At penalties of four or nine every reported interval includes zero.",
+        "locator": "Table 1 and Appendix F, Table 4",
+        "disposition": "Report coverage and the cost of an incorrect answer alongside utility. At higher penalties very few answers are delivered."
+      },
+      {
+        "claim": "Which prediction benefits from seeing the trajectory?",
+        "evidence": "Across five agents, correctness AUROC rises by 0.044 to 0.178 from the initial question to delivery. Answerability AUROC starts between 0.910 and 0.988 and falls for three agents. For Llama-3.1-8B it falls from 0.962 to 0.903.",
+        "locator": "Appendix F, Table 5, page 13",
+        "disposition": "The trajectories add a consistent signal for eventual correctness in this evaluation. Their value for identifying unsupported requests varies by agent."
       },
       {
         "claim": "The confidence layer saves computation.",
@@ -5859,6 +5911,20 @@
         "evidence": "Two authors agree on 93/100 selected hard cases; judge agrees on 69 of 93, with 11 false positives and 13 false negatives.",
         "locator": "Appendix B",
         "disposition": "Near-balanced errors in this selected audit do not establish unbiasedness outside it; label uncertainty affects results."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Official workshop poster list, session I, A524-L",
+        "url": "https://resource-aware-workshop.github.io/#posters"
+      },
+      {
+        "label": "Workshop publication policy",
+        "url": "https://resource-aware-workshop.github.io/"
+      },
+      {
+        "label": "Function-calling comparator discussed in Appendix K",
+        "url": "https://arxiv.org/abs/2607.04034"
       }
     ]
   },

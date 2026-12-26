@@ -11,7 +11,7 @@ Compare **{{BENCHMARK_COUNT}} dataset and benchmark entries** by the question yo
 | Recovery of several valid SQL interpretations | [AmbiQT](#ambiqt-data), [AMBROSIA](#ambrosia-data) | Interpretation coverage differs from selecting the actual user's intent. |
 | Detection of problematic or unanswerable requests | [TriageSQL](#triagesql-data), [MMSQL](#mmsql-data), [SCARE](#scare-data) | Classification labels, response tasks and candidate-SQL inputs differ. |
 | SQL answering with an abstention option | [TrustSQL](#trustsql-data), [EHRSQL](#ehrsql-data), [EHRSQL 2024](#ehrsql-2024-data) | Record the error penalty, answer coverage and database access conditions. |
-| Healthcare ambiguity and unanswerability | [SCARE](#scare-data), [EHRSQL](#ehrsql-data), [EHRSQL 2024](#ehrsql-2024-data) | SCARE explicitly labels both; the EHRSQL benchmarks target answerability and reliable SQL answering. |
+| Healthcare ambiguity and unanswerability | [SCARE](#scare-data), [OncoMX-NAQ](#oncomx-naq), [EHRSQL](#ehrsql-data), [EHRSQL 2024](#ehrsql-2024-data) | SCARE uses distinct labels for ambiguous and unanswerable cases. OncoMX-NAQ scores both as refusals. |
 | SQL after receiving clarification | [PRACTIQ](#practiq-data), [CLARITY](#clarity-data), [CLAMBSQL](#clambsql-data) | Supplied clarification evaluates a different step from choosing what to ask. |
 | An agent that conducts clarification | [ABISS](#abiss-data), [ARCS](#arcs-data), [BIRD-Interact](#bird-interact-data), [TIDE-Bench](#tide-bench-data) | Pin the user simulator, interaction budget, protocol and available release. |
 | Continued interaction as requests or database state change | [DySQL-Bench](#dysql-data), [BIRD-Interact](#bird-interact-data), [TIDE-Bench](#tide-bench-data) | Request revisions, SQL writes and clarification dependencies are different test conditions. |
@@ -26,6 +26,8 @@ These are starting options, not rankings. Match the task and access conditions t
 [EHRSQL](#ehrsql-data) includes held-out unanswerable questions over MIMIC-III/eICU, while [EHRSQL 2024](#ehrsql-2024-data) evaluates reliable answering and abstention using MIMIC-IV demo. A separate ambiguity-resolution task is not established in the checked sources for these two entries. Use their rows below for the precise coverage and access notes. [EHRSQL paper](https://arxiv.org/abs/2301.07695) · [EHRSQL 2024 task](https://github.com/glee4810/ehrsql-2024).
 
 [Text-to-OMOP](#text-to-omop-data) adds a synthetic OMOP setting with concept IDs supplied and an explicit abstention target. It evaluates SQL generation and answerability, not raw-text entity linking or live clarification. [Primary source](https://aclanthology.org/2026.clinicalnlp-1.40/).
+
+[OncoMX-NAQ](#oncomx-naq) groups four types of ambiguity with four other reasons to decline. Half of its 80 questions concern ambiguity. Report detection by category to separate these cases from missing data and out-of-domain requests. The [question file](https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/data/addtional/unanswerable_questions.csv) is tab-separated. Trim the category labels before counting.
 
 Public question/SQL annotations do not grant access to every underlying EHR database. Check the linked resource's version, license and access conditions before running an experiment. Benchmark correctness is distinct from clinical validity or deployment readiness.
 

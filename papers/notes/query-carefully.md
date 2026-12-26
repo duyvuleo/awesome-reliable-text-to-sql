@@ -4,13 +4,13 @@
 
 [All reading notes](../reading-notes.md) · [Catalog entry](../README.md#query-carefully)
 
-**Full paper read · 2026-11-09**
+**Full paper read · 2026-12-26**
 
 [Original source](https://arxiv.org/pdf/2512.21345v1) · arXiv:2512.21345v1, 19 December 2025
 
-**Reading coverage:** All 13 PDF pages: sections 1–6, references, pipeline figure and rendered result/UI figures 2–5; no appendix in this version.
+**Reading coverage:** Read all 13 pages of arXiv v1, Sections 1–6, the pipeline diagram, result plots and interface example. Rechecked Sections 3–5 and Figure 4 against the public question file, retrieval logic and execution loop. The chapter metadata was checked separately.
 
-**Additional inspected sources:** [Official implementation and data](https://github.com/JasminSaxer/QueryCarefully)
+**Additional inspected sources:** [Official implementation and data](https://github.com/JasminSaxer/QueryCarefully) · [OncoMX-NAQ questions](https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/data/addtional/unanswerable_questions.csv) · [Example selection](https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/src/few_shot_nearest/few_shot_nearest.py) · [Refusal prompts](https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/src/prompts/user_prompts.py) · [SQL execution and repair](https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/src/pipeline.py)
 
 ## Research question
 
@@ -22,19 +22,19 @@ Llama 3.3 70B receives a reformatted OncoMX schema, no-answer rules and retrieve
 
 ## Evaluation
 
-The study uses 99 answerable OncoMX development questions and 80 author-reviewed GPT-4o no-answer questions across eight categories. Negative demonstrations come from the same 80-question pool with the current question excluded; this is not a separately held-out negative retrieval corpus.
+The study compares 99 answerable OncoMX development questions and 80 GPT-4o-generated, author-reviewed no-answer questions in eight categories. Demonstrations for the latter come from the same 80 questions. The retrieval routine drops the highest-ranked match.
 
 ## What the results support
 
-Balanced demonstrations improve no-answer detection. Execution-error repair removes database errors but can increase incorrect results. Missing values and column ambiguity remain difficult; the interface displays SQL, results and abstention explanations.
+The best combined prompts detect about 80% of the no-answer set. Across prompt settings, detection of column ambiguity peaks at 30%. Repair after an execution error reduces database errors but can produce executable queries with incorrect results.
 
 ## Limits and qualifications
 
-One model and biomedical database, ten negatives per category, reference-result evaluation and a shared negative-demonstration pool limit transfer.
+This is one biomedical database, one tested model and ten questions per category. In Section 5.2 the authors reconsider one operator case as answerable. The released file contains category labels without a separate field for that reassessment.
 
 ## Relevance to reliable Text-to-SQL
 
-A concrete refusal-prompting baseline, with useful evidence that executable SQL and successful error repair need not mean correct answers.
+The category labels let a reviewer separate ambiguous questions that could benefit from clarification from requests about absent data. The benchmark scores a common refusal response for both.
 
 ## Checks against the paper
 
@@ -42,7 +42,8 @@ These are interpretations checked against the source, not verbatim quotations at
 
 | Claim or inference examined | Original evidence | Location | Assessment |
 | --- | --- | --- | --- |
-| Balanced examples help no-answer detection. | Figure 2 shows the strongest negative-set detection under combined positive/negative few-shot prompts; section 4.2 retrieves negatives from the other evaluation-pool questions. | Sections 4.2, 5; Figure 2, PDF pages 7–9 | Supported within the same-pool demonstration protocol, not held-out domain transfer. |
+| How independent are the no-answer examples? | The paper describes excluding the current question. The released retrieval function ranks the same 80 questions by cosine similarity and skips the first result for no-answer retrieval. It does not compare question IDs. | Section 4.2 and few_shot_nearest.py, lines 16–43 and 67–84 | This is retrieval within the evaluation pool. Excluding the current question by rank assumes it is the top match. |
 | Execution-error repair ensures correct answers. | Section 5.1 states that the error-checking loop removes database execution errors but increases incorrect results. | Section 5.1, PDF page 8; Figure 3, PDF page 10 | Not supported; distinguish executability from correct answers. |
+| Why does a count of the raw labels give eleven categories? | The tab-separated question file has 80 distinct questions. Operator ambiguity, value ambiguity and missing values each appear with and without trailing whitespace. Trimming the labels gives eight categories of ten. | Section 3.2, Figure 4 and the category field in unanswerable_questions.csv | Normalize category whitespace before stratifying. Forty questions concern ambiguity in a column, value, context or operator. |
 
 Reading and source inspection do not establish independent reproduction. Artifact availability is recorded separately in the catalog.

@@ -2,6 +2,8 @@
 
 ## 2026-12-26
 
+- Added [OncoMX-NAQ](datasets/README.md#oncomx-naq) and the [Query Carefully pipeline](systems/README.md#query-carefully-system) to the healthcare coverage. The [file check](docs/search-log/2026-12-26.md#what-does-a-refusal-mean-in-oncomx-naq) explains how to recover eight categories from eleven raw labels. Half the questions concern ambiguity.
+- Matched [FALCON](papers/notes/falcon-synthesis.md) to its published AKBC paper and [Sentinel](papers/notes/sentinel.md) to the non-archival workshop program. The notes explain what counts as a valid alternative query and when an agent’s intermediate steps improve confidence estimates.
 - Added [IntentGuard](papers/notes/intentguard.md), its checker and two evaluation resources. The [paired comparison](docs/search-log/2026-12-26.md) locates all 15 additional correct recoveries in one time-window task family and separates them from the six ambiguity decisions shared by both methods.
 - Added the [BIRD column audit](papers/notes/column-error-audit.md), [WikiSQL filter tests](papers/notes/right-rows-wrong-rule.md) and [VALASQL](papers/notes/valasql.md) with its data generator. Updated AmbiVal and RAQS-SQL with verified WikiSQL coverage and documented shared generation files.
 - Reviewed [BAP-SQL v3](papers/notes/bap-sql.md) and updated Pipette’s handling of ambiguous references in nested queries.

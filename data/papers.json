@@ -728,8 +728,8 @@
     "id": "falcon-synthesis",
     "title": "FALCON: A Model and Dataset Agnostic Framework for Synthetic Data Generation for NL2SQL Pairs",
     "year": 2026,
-    "publication_status": "Accepted to AKBC Workshop at EMNLP, according to arXiv comments",
-    "primary_url": "https://arxiv.org/abs/2610.03625",
+    "publication_status": "AKBC 2026 at EMNLP, pages 56–87",
+    "primary_url": "https://aclanthology.org/2026.akbc-1.6/",
     "code_url": null,
     "dataset_url": null,
     "topics": [
@@ -738,14 +738,18 @@
       "multi-interpretation"
     ],
     "scope": "core",
-    "summary": "Synthesizes SQLite question–SQL pairs using persona/reserved-word seeding, alignment filtering and optional alternative interpretations. Reported gains concentrate on harder queries, while synthetic-only training loses aggregate Spider accuracy; the ambiguity audit has high specificity but 28.6% recall, and cost savings are estimated rather than measured end to end.",
+    "summary": "FALCON generates SQLite training pairs and can add a second interpretation of an ambiguous question. In a 100-example audit, the pipeline achieved 94% accuracy but only 28.6% recall when success required a valid alternative. Synthetic training helped on harder queries while reducing overall Spider performance.",
     "evidence": [
       "https://arxiv.org/abs/2610.03625",
       "https://arxiv.org/html/2610.03625v1",
-      "https://arxiv.org/pdf/2610.03625v1"
+      "https://arxiv.org/pdf/2610.03625v1",
+      "https://aclanthology.org/2026.akbc-1.6/",
+      "https://aclanthology.org/2026.akbc-1.6.pdf",
+      "https://www.akbc.ws/2026/",
+      "https://www.akbc.ws/2026/presentations/posters/poster_Darian_Lee.pdf"
     ],
-    "artifact_status": "Paper verified; public code or dataset artifact not located in manuscript links or targeted search. Distinct from the eosphoros-ai/Falcon Chinese enterprise benchmark.",
-    "checked_on": "2026-11-09",
+    "artifact_status": "The proceedings paper includes prompts and worked examples. The workshop lists a poster. A standalone release of this generation pipeline or its synthetic training set remains unverified. The Chinese enterprise benchmark with a similar name is a separate project.",
+    "checked_on": "2026-12-26",
     "category": "ambiguity",
     "source_depth": "full-text-reviewed",
     "added_on": "2026-10-22",
@@ -1212,26 +1216,35 @@
     "publication_status": "HC@AIxIA + HYDRA 2025; Springer CCIS 2830 proceedings published 2026",
     "primary_url": "https://link.springer.com/chapter/10.1007/978-3-032-16708-8_39",
     "code_url": "https://github.com/JasminSaxer/QueryCarefully",
-    "dataset_url": "https://github.com/JasminSaxer/QueryCarefully",
+    "dataset_url": "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/data/addtional/unanswerable_questions.csv",
     "topics": [
+      "ambiguity",
       "unanswerability",
       "abstention",
       "clinical",
       "benchmark"
     ],
     "scope": "core",
-    "summary": "Adds schema-aware refusal rules and retrieved answerable/unanswerable examples to a biomedical SQL pipeline. Evaluation covers 99 OncoMX development questions and 80 synthetic, author-reviewed negatives; negative demonstrations are retrieved from that same pool excluding the current question. Balanced prompts help detection, but execution-error repair can increase wrong results and missing values or column ambiguity remain difficult.",
+    "summary": "Query Carefully uses schema rules and retrieved examples to decide whether to generate SQL for biomedical questions. Half of the 80 OncoMX-NAQ questions concern ambiguity. The evaluation groups them with other reasons to decline. It tests refusal separately from answering 99 OncoMX development questions.",
     "evidence": [
       "https://arxiv.org/abs/2512.21345",
       "https://arxiv.org/pdf/2512.21345v1",
       "https://github.com/JasminSaxer/QueryCarefully",
       "https://link.springer.com/chapter/10.1007/978-3-032-16708-8_39",
-      "https://digitalcollection.zhaw.ch/items/f30948a1-ab7c-44cf-8766-b1bbb063d8f1"
+      "https://digitalcollection.zhaw.ch/items/f30948a1-ab7c-44cf-8766-b1bbb063d8f1",
+      "https://api.crossref.org/works/10.1007/978-3-032-16708-8_39",
+      "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/README.md",
+      "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/data/addtional/unanswerable_questions.csv",
+      "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/src/few_shot_nearest/few_shot_nearest.py",
+      "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/main_unanswerables.py",
+      "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/main.py",
+      "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/src/pipeline.py",
+      "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/src/prompts/user_prompts.py"
     ],
-    "checked_on": "2026-11-23",
+    "checked_on": "2026-12-26",
     "category": "answerability",
     "source_depth": "full-text-reviewed",
-    "artifact_status": "Publication metadata verified against the Springer proceedings record. The detailed reading and scientific summary cover arXiv:2512.21345v1; the publisher full text was not newly read. Artifact execution and independent reproduction were not assessed.",
+    "artifact_status": "The authors publish a tab-separated file of 80 no-answer questions, prompts, schema text and pipeline source. The evaluation also needs prepared embeddings and separate OncoMX inputs. The detailed reading covers the arXiv version. Model results were not reproduced.",
     "added_on": "2026-10-22",
     "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/query-carefully.md"
   },
@@ -1424,7 +1437,7 @@
     "id": "sentinel",
     "title": "Trajectory-Derived Confidence for Reliable, Resource-Aware Clinical Text-to-SQL Agents",
     "year": 2026,
-    "publication_status": "arXiv preprint; workshop acceptance reported by authors",
+    "publication_status": "NeurIPS 2026 Workshop on Resource-Aware Agentic AI, non-archival poster",
     "primary_url": "https://arxiv.org/abs/2610.04156",
     "code_url": null,
     "dataset_url": null,
@@ -1436,15 +1449,17 @@
       "agent"
     ],
     "scope": "core",
-    "summary": "Learns per-agent confidence from execution trajectories to refuse, stop early or withhold final answers. EHRSQL utility improves at low error penalties, while higher-penalty results approach always refusing. Primary labels use an LLM judge, answerability has strong question-template shortcuts, and reported agent-step savings exclude monitor overhead; the study does not establish clinical deployment safety.",
+    "summary": "Sentinel uses a clinical SQL agent’s intermediate steps to estimate whether the question is answerable and whether the agent will answer correctly. The steps improved correctness prediction for all five agents. The question alone already predicted answerability well. Reported savings exclude the cost of running the monitor.",
     "evidence": [
       "https://arxiv.org/abs/2610.04156",
-      "https://arxiv.org/pdf/2610.04156v1"
+      "https://arxiv.org/pdf/2610.04156v1",
+      "https://resource-aware-workshop.github.io/",
+      "https://resource-aware-workshop.github.io/#posters"
     ],
-    "checked_on": "2026-11-09",
+    "checked_on": "2026-12-26",
     "category": "answerability",
     "source_depth": "full-text-reviewed",
-    "artifact_status": "Artifact execution and independent reproduction were not assessed.",
+    "artifact_status": "The workshop program lists the paper in poster session I. Appendix M describes saved training and evaluation artifacts. A public release of the trajectories and trained monitors was not verified.",
     "added_on": "2026-10-22",
     "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/sentinel.md"
   },
