@@ -6,7 +6,7 @@
 
 Source-located reading notes and explicit full-text access gaps. Completed notes cover the paper body, methods, results and available appendices. These readings are not independent reproductions or guarantees that a paper's claims are correct.
 
-The collection has **180 full-paper readings**, **1 partial reading**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
+The collection has **184 full-paper readings**, **1 partial reading**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
 
 Each note identifies the exact version, material read, remaining access gaps and source locations. Missing access is not evidence that a scientific claim is false.
 
@@ -17,6 +17,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [ABISS: Evaluating Text-to-SQL Systems Through Agent Interaction](notes/abiss.md) | Full paper read |
 | 2026 | [AI-Powered Text-to-SQL System for Large Databases](notes/erp-vocabulary.md) | Full paper read |
 | 2026 | [AmbiSQL: Interactive Ambiguity Detection and Resolution for Text-to-SQL](notes/ambisql.md) | Full paper read |
+| 2026 | [An Extensible Benchmark for Value Ambiguity Resolution in Text-to-SQL](notes/valasql.md) | Full paper read |
 | 2026 | [An OMOP-Based Open-Source Text-to-SQL Benchmark Dataset](notes/text-to-omop.md) | Full paper read |
 | 2026 | [ARCS: Towards Precise Text-to-SQL via Structured Disambiguation](notes/arcs.md) | Full paper read |
 | 2026 | [Asking What Matters: Disagreement-Guided Ambiguity Detection for Interactive Text-to-SQL](notes/disguad.md) | Full paper read |
@@ -60,6 +61,8 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [From Textual Columns to Query Plans: A Unified Relational-Semantic Execution Framework for Hybrid Query Processing](notes/omnitqa.md) | Full paper read |
 | 2026 | [Harness engineering as a capacity substitute for small language models on commodity hardware](notes/keel.md) | Full paper read |
 | 2026 | [Human-Level Text-to-SQL via Reinforcement Learning on Verified Data, Without Pipeline Engineering](notes/revisql.md) | Full paper read |
+| 2026 | [IntentGuard: SQL Recovery When the Initial Query Is Wrong](notes/intentguard.md) | Full paper read |
+| 2026 | [Is the Model to Blame? Auditing Column Errors in Text-to-SQL](notes/column-error-audit.md) | Full paper read |
 | 2026 | [ISEE: Interactive Semantic Enrichment for Database Fields](notes/isee.md) | Full paper read |
 | 2026 | [Know When to Abstain: Conformal Confidence Estimation for Text-to-SQL](notes/conformal-confidence-abstention.md) | Full paper read |
 | 2026 | [Know Your Context Bank: Repairing Inconsistency and Measuring Generalization in Context-Aware Text-to-SQL](notes/context-bank.md) | Full paper read |
@@ -93,6 +96,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [Reasoning about Intent for Ambiguous Requests](notes/intentrl.md) | Full paper read |
 | 2026 | [Reliable End-to-End Text-to-SQL Generation](notes/rts-plus.md) | Full paper read |
 | 2026 | [Rethinking Text-to-SQL: Dynamic Multi-turn SQL Interaction for Real-world Database Exploration](notes/dysql-bench.md) | Full paper read |
+| 2026 | [Right Rows, Wrong Rule? Testing Text-to-SQL Filters by Recombining Observed Values](notes/right-rows-wrong-rule.md) | Full paper read |
 | 2026 | [Role-Conditioned Refusals: Evaluating Access Control Reasoning in Large Language Models](notes/role-conditioned-refusals.md) | Full paper read |
 | 2026 | [ROSE: An Intent-Centered Evaluation Metric for NL2SQL](notes/rose.md) | Full paper read |
 | 2026 | [Same SQL, Different Decision: Aggregate Risk Hides Cross-Lingual Instability in Text-to-SQL Verification](notes/same-sql-different-decision.md) | Full paper read |

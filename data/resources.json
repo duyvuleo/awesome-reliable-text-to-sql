@@ -658,16 +658,26 @@
       "raqs-sql"
     ],
     "url": "https://huggingface.co/datasets/griffith-bigdata/ambival",
-    "description": "Author-linked resource for schema and value ambiguity in the RAQS-SQL work.",
-    "protocol": "Ambiguous-query and schema/value-context evaluation; use the paper and associated files to establish the intended splits.",
-    "availability": "Public files/preview visible; README is empty and the viewer reports a schema mismatch; no download or execution attempted.",
+    "description": "The RAQS-SQL authors link paired SQL annotations for value grounding. The release includes Spider, BIRD and WikiSQL identifiers. Its split sizes match the VALASQL chapter, and the projects share generation files.",
+    "protocol": "The 5,655 training and 2,638 test rows have no identical question strings across splits. One database ID, formula_1, occurs in both. The two SQL fields match literally on 1,597 training and 27 test rows. Interpret these fields with their respective database context.",
+    "availability": "Both public JSON splits were inspected directly. The 478 test database IDs match the keys of the supplied test schema file. The database archives were not inspected and no queries were executed.",
     "license_note": "Hugging Face metadata declares MIT; upstream datasets may impose additional terms.",
     "evidence": [
       "https://huggingface.co/datasets/griffith-bigdata/ambival",
       "https://huggingface.co/collections/griffith-bigdata/raqs-sql",
-      "https://ieeexplore.ieee.org/abstract/document/11720244"
+      "https://ieeexplore.ieee.org/abstract/document/11720244",
+      "https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/README.md",
+      "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/README.md",
+      "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/train.json",
+      "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/test.json",
+      "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/dbschema_test.json",
+      "https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data/labeled_column/wikisqltrain.csv",
+      "https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data/labeled_column/wikisqldev.csv",
+      "https://github.com/pminhtam/VALASQL/tree/5593c9a5175c06b4e70b18e9c65f05406a44a452/generate_data",
+      "https://github.com/pminhtam/RAQS-SQL/tree/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data",
+      "https://www.researchgate.net/publication/400487831_An_Extensible_Benchmark_for_Value_Ambiguity_Resolution_in_Text-to-SQL"
     ],
-    "checked_on": "2026-10-22"
+    "checked_on": "2026-12-26"
   },
   {
     "id": "bird-interact-data",
@@ -3023,8 +3033,8 @@
     ],
     "url": "https://github.com/genezhang/pipette",
     "description": "Compiles a pipeline language to PostgreSQL and runs checks against the same database snapshot. A failed check can trigger a repair. The runner can also compare answers from several named readings.",
-    "protocol": "Named readings are compared with duplicate counts. For a timestamp cutoff in SQL, the partial_day check can rerun the query including the whole day. It withholds the answer if the result changes and can return it with a warning if the comparison cannot finish.",
-    "availability": "The public Rust source and PostgreSQL tests cover date boundaries, including failures and timeouts. The preprint does not evaluate this later check. The checks were not run independently.",
+    "protocol": "The compiler requests a fully qualified path when a relationship could start from multiple rows in nested queries. Named readings are compared with duplicate counts. For a date cutoff the runner can test a whole-day interpretation and withhold a changed answer.",
+    "availability": "Public source and tests cover nested row references, dates and inconclusive comparisons. These checks concern the submitted program. The preprint does not evaluate the later changes. No compiler or database tests were run.",
     "license_note": "The crate declares MIT or Apache-2.0. External benchmarks have separate terms.",
     "evidence": [
       "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/README.md",
@@ -3038,9 +3048,12 @@
       "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/README.md",
       "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/src/sqlcheck.rs",
       "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/src/rerun.rs",
-      "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/tests/live_pg.rs"
+      "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/tests/live_pg.rs",
+      "https://github.com/genezhang/pipette/blob/1f1a2bb9b8afe494684b450be56768cdd066ccda/README.md",
+      "https://github.com/genezhang/pipette/blob/1f1a2bb9b8afe494684b450be56768cdd066ccda/src/compile.rs",
+      "https://github.com/genezhang/pipette/blob/1f1a2bb9b8afe494684b450be56768cdd066ccda/tests/enclosing_rows.rs"
     ],
-    "checked_on": "2026-12-24"
+    "checked_on": "2026-12-26"
   },
   {
     "id": "ambrosia-plus-data",
@@ -3207,5 +3220,97 @@
       "https://github.com/haoran-ding/SQLution/blob/ba2f99af6ac974406c13539ba172791101d74fc7/verieql/data_polygon_spider/spider_sql_pair.json"
     ],
     "checked_on": "2026-12-24"
+  },
+  {
+    "id": "intentguard-checker",
+    "name": "IntentGuard",
+    "kind": "tool",
+    "paper_ids": [
+      "intentguard"
+    ],
+    "url": "https://github.com/kilianhuang/intentguard",
+    "description": "Checks a proposed SQL repair against requirements inferred from a question and schema. The checker can allow execution, block a change with a diagnostic or abstain.",
+    "protocol": "A model first decides whether the request is specific enough. The checker then tests time ranges, required filters, grouping and whether joins multiply an entity’s contribution. A pass cannot certify the chosen measure or the initial interpretation.",
+    "availability": "The public project contains the checker, benchmark definitions, evaluation scripts and saved outcomes. The source was inspected without running it.",
+    "license_note": "No repository license was verified at the inspected revision. Upstream databases and models have separate terms.",
+    "evidence": [
+      "https://github.com/kilianhuang/intentguard",
+      "https://arxiv.org/pdf/2612.38209v1",
+      "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/README.md",
+      "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/intent_guard_v5.py",
+      "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/benchmark_checker_v5.py",
+      "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/run_p12_v5_cohort6_and_7.py"
+    ],
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "valasql-generator",
+    "name": "VALASQL data generator",
+    "kind": "tool",
+    "paper_ids": [
+      "valasql"
+    ],
+    "url": "https://github.com/pminhtam/VALASQL/tree/5593c9a5175c06b4e70b18e9c65f05406a44a452/generate_data",
+    "description": "Selects candidate categorical columns, synthesizes related values and updates databases and SQL predicates for value-grounding tests.",
+    "protocol": "The pipeline draws from Spider, BIRD and WikiSQL. The same nine scripts and six column-label CSVs also appear in the inspected RAQS-SQL project. See the AmbiVal comparison before combining results.",
+    "availability": "The authors publish generation scripts, labels and setup instructions. A separate copy of the finished VALASQL splits and a runnable implementation of the paper’s full inference pipeline were not verified.",
+    "license_note": "The VALASQL project includes an MIT license. Upstream database and model terms require separate checks.",
+    "evidence": [
+      "https://github.com/pminhtam/VALASQL",
+      "https://github.com/pminhtam/VALASQL/blob/5593c9a5175c06b4e70b18e9c65f05406a44a452/README.md",
+      "https://github.com/pminhtam/VALASQL/blob/5593c9a5175c06b4e70b18e9c65f05406a44a452/generate_data/README.md",
+      "https://github.com/pminhtam/VALASQL/tree/5593c9a5175c06b4e70b18e9c65f05406a44a452/generate_data",
+      "https://github.com/pminhtam/VALASQL/tree/5593c9a5175c06b4e70b18e9c65f05406a44a452/generate_data/labeled_column",
+      "https://github.com/pminhtam/VALASQL/blob/5593c9a5175c06b4e70b18e9c65f05406a44a452/generate_data/step3_2_update_sql_query_with_amb_value.py",
+      "https://github.com/pminhtam/VALASQL/blob/5593c9a5175c06b4e70b18e9c65f05406a44a452/LICENSE",
+      "https://github.com/pminhtam/RAQS-SQL/tree/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data",
+      "https://github.com/pminhtam/RAQS-SQL/tree/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data/labeled_column"
+    ],
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "intentguard-contract-semantics",
+    "name": "ContractSemantics-112",
+    "kind": "dataset",
+    "paper_ids": [
+      "intentguard"
+    ],
+    "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/benchmark_checker_v5.py",
+    "description": "A fixed suite of SQL candidates, schemas, supplied requirements and expected checker decisions. It separates 104 in-scope checks from eight probes outside the stated guarantees.",
+    "protocol": "Two ambiguity cases supply an underspecified contract in advance. They test whether the checker respects the flag. They cannot measure whether a model detects ambiguity in a new question.",
+    "availability": "The public benchmark script defines cases and expected outcomes. A separate audit file reports category totals and decisions on the boundary probes. The suite was not run.",
+    "license_note": "No explicit reuse terms for the suite were verified.",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.38209v1",
+      "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/README.md",
+      "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/benchmark_checker_v5.py",
+      "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/checker_v5_audit.json"
+    ],
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "intentguard-recovery",
+    "name": "IntentGuard recovery cohorts IV–VII",
+    "kind": "dataset",
+    "paper_ids": [
+      "intentguard"
+    ],
+    "url": "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results",
+    "description": "Four PostgreSQL evaluation logs distinguish natural and induced timeouts, incorrect answers, abstention and recovery. The six ambiguous prompts in cohort VI are scored separately.",
+    "protocol": "Cohort VII tests 48 tasks with two models. Compare prompt-only and checked recovery on the same task and model. Separate timeout origins and query families before interpreting pooled accuracy.",
+    "availability": "The public release includes task definitions and archived outcomes. The files support a recount. Database reconstruction and fresh model calls were not attempted.",
+    "license_note": "No explicit license for the saved logs was verified. Upstream data have separate terms.",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.38209v1",
+      "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/README.md",
+      "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results",
+      "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort4_clean_ledger.jsonl",
+      "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort5_bird_clean_ledger.jsonl",
+      "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort6_clean_ledger.jsonl",
+      "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort7_clean_ledger.jsonl",
+      "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/run_p12_v5_cohort6_and_7.py",
+      "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/recompute_all_p12_v5_tables.py"
+    ],
+    "checked_on": "2026-12-26"
   }
 ]

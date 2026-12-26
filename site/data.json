@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-24",
-  "updated": "2026-12-24",
+  "checked": "2026-12-26",
+  "updated": "2026-12-26",
   "repository": "https://github.com/duyvuleo/awesome-reliable-text-to-sql",
   "counts": {
-    "paper": 184,
+    "paper": 188,
     "system": 42,
-    "tool": 48,
-    "benchmark": 69
+    "tool": 50,
+    "benchmark": 71
   },
   "categories": {
     "ambiguity": "Ambiguity and multiple interpretations",
@@ -155,6 +155,33 @@
       "kinds": [
         "paper",
         "system"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
+      "id": "valasql",
+      "name": "An Extensible Benchmark for Value Ambiguity Resolution in Text-to-SQL",
+      "date": "2026",
+      "year": 2026,
+      "kind": "paper",
+      "summary": "VALASQL tests whether a phrase can be mapped to stored values, including abbreviations and members of a broader category. The method retrieves candidates, classifies their relationship to the phrase and rewrites SQL predicates. Execution accuracy measures agreement with the annotated mapping without a user clarification turn.",
+      "entry_ids": [
+        "valasql",
+        "valasql-generator"
+      ],
+      "themes": [
+        "ambiguity",
+        "evaluation",
+        "value-grounding"
+      ],
+      "categories": [
+        "ambiguity"
+      ],
+      "kinds": [
+        "paper",
+        "tool"
       ],
       "years": [
         2026
@@ -385,7 +412,7 @@
       "date": "2026",
       "year": 2026,
       "kind": "paper",
-      "summary": "An agent estimates how much evidence a query will return, then can rewrite it, run it or abstain. Under the two tightest budgets the general 4B model answered more questions correctly than its supervised counterpart while using fewer tokens. Pooled database work rose slightly. The study tests resource limits on answerable tasks and gives no separate score for detecting missing information.",
+      "summary": "BAP-SQL lets an agent estimate query costs, rewrite a query to collect different evidence or abstain. Under the two tightest budgets a general 4B model improved answer success and used fewer tokens than its supervised baseline. Pooled database work rose slightly. The evaluation does not isolate unanswerable questions.",
       "entry_ids": [
         "bap-sql"
       ],
@@ -1353,6 +1380,67 @@
       ]
     },
     {
+      "id": "intentguard",
+      "name": "IntentGuard: SQL Recovery When the Initial Query Is Wrong",
+      "date": "2026",
+      "year": 2026,
+      "kind": "paper",
+      "summary": "After a timeout, IntentGuard checks rewritten SQL against requirements inferred from the question and schema. All 15 extra correct answers over prompting alone in cohort VII came from time-window checks. On six ambiguous prompts in cohort VI, both methods abstained using the same initial decision.",
+      "entry_ids": [
+        "intentguard",
+        "intentguard-checker",
+        "intentguard-contract-semantics",
+        "intentguard-recovery"
+      ],
+      "themes": [
+        "abstention",
+        "agent",
+        "ambiguity",
+        "evaluation",
+        "query-rewriting",
+        "underspecification",
+        "verification"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "kinds": [
+        "benchmark",
+        "paper",
+        "tool"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
+      "id": "column-error-audit",
+      "name": "Is the Model to Blame? Auditing Column Errors in Text-to-SQL",
+      "date": "2026",
+      "year": 2026,
+      "kind": "paper",
+      "summary": "A BIRD audit separates column substitutions due to redundant schema representations, ambiguous wording and model mistakes. Of 178 substitutions assigned a cause, 109 were attributed to ambiguity. Requiring the chosen column to support the requested detail reduces that count to 97. The labels assess column choices within queries.",
+      "entry_ids": [
+        "column-error-audit"
+      ],
+      "themes": [
+        "ambiguity",
+        "benchmark-quality",
+        "error-detection",
+        "evaluation",
+        "schema-linking"
+      ],
+      "categories": [
+        "ambiguity"
+      ],
+      "kinds": [
+        "paper"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
       "id": "isee",
       "name": "ISEE: Interactive Semantic Enrichment for Database Fields",
       "date": "2026",
@@ -2193,7 +2281,7 @@
       "date": "2026",
       "year": 2026,
       "kind": "paper",
-      "summary": "Combines question-to-column alignment with semantic and hierarchical value matching, and introduces AmbiVal from Spider and BIRD. The approach focuses on schema and value ambiguity; those grounding tasks should be distinguished from evaluating a full clarification dialogue.",
+      "summary": "RAQS-SQL aligns questions to columns and matches terms to stored values using semantic and hierarchical relationships. The linked AmbiVal release includes database IDs from the project’s WikiSQL lists alongside Spider and BIRD examples. The task concerns value grounding without a verified dialogue protocol.",
       "entry_ids": [
         "raqs-sql",
         "ambival-data"
@@ -2289,6 +2377,33 @@
       ],
       "kinds": [
         "benchmark",
+        "paper"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
+      "id": "right-rows-wrong-rule",
+      "name": "Right Rows, Wrong Rule? Testing Text-to-SQL Filters by Recombining Observed Values",
+      "date": "2026",
+      "year": 2026,
+      "kind": "paper",
+      "summary": "Two filters can return the same rows even if one omits a condition. Recombining observed values exposed 348 disagreements for a WikiSQL parser on cases where at least one combination met the reference filter. The guarantee covers fixed conjunctions of single-column intervals. Synthetic rows can violate real-world constraints.",
+      "entry_ids": [
+        "right-rows-wrong-rule"
+      ],
+      "themes": [
+        "counterexample-generation",
+        "database-state",
+        "evaluation",
+        "sql-equivalence",
+        "verification"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "kinds": [
         "paper"
       ],
       "years": [
@@ -7936,7 +8051,7 @@
       "year": 2026,
       "date": "2026",
       "date_label": "Publication year",
-      "summary": "Combines question-to-column alignment with semantic and hierarchical value matching, and introduces AmbiVal from Spider and BIRD. The approach focuses on schema and value ambiguity; those grounding tasks should be distinguished from evaluating a full clarification dialogue.",
+      "summary": "RAQS-SQL aligns questions to columns and matches terms to stored values using semantic and hierarchical relationships. The linked AmbiVal release includes database IDs from the project’s WikiSQL lists alongside Spider and BIRD examples. The task concerns value grounding without a verified dialogue protocol.",
       "tags": [
         "ambiguity",
         "schema-linking",
@@ -7947,16 +8062,22 @@
         "ambiguity"
       ],
       "evidence": "IEEE TKDE Early Access",
-      "status": "Official code repository names the paper and DOI and exposes source/configuration/evaluation directories; code was not executed. The root source license was verified as MIT; vendored baselines, models and datasets have separate terms not verified in this check. Full article could not be read through the publisher verification gate or located in checked public alternatives.",
+      "status": "The authors link AmbiVal and provide source under an MIT license. Upstream components have separate terms. The split files and column lists were inspected without executing the code. Access to the full IEEE article remains unverified.",
       "sources": [
         "https://ieeexplore.ieee.org/abstract/document/11720244",
         "https://huggingface.co/collections/griffith-bigdata/raqs-sql",
         "https://huggingface.co/datasets/griffith-bigdata/ambival",
         "https://ieeexplore.ieee.org/document/11720244",
         "https://github.com/pminhtam/RAQS-SQL",
-        "https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/LICENSE"
+        "https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/LICENSE",
+        "https://api.crossref.org/works/10.1109/TKDE.2026.3740539",
+        "https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/README.md",
+        "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/train.json",
+        "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/test.json",
+        "https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data/labeled_column/wikisqltrain.csv",
+        "https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data/labeled_column/wikisqldev.csv"
       ],
-      "checked": "2026-11-13",
+      "checked": "2026-12-26",
       "added_on": "2026-10-22",
       "url": "https://ieeexplore.ieee.org/abstract/document/11720244",
       "code_links": [
@@ -7978,19 +8099,25 @@
           "benchmark"
         ],
         "scope": "core",
-        "summary": "Combines question-to-column alignment with semantic and hierarchical value matching, and introduces AmbiVal from Spider and BIRD. The approach focuses on schema and value ambiguity; those grounding tasks should be distinguished from evaluating a full clarification dialogue.",
+        "summary": "RAQS-SQL aligns questions to columns and matches terms to stored values using semantic and hierarchical relationships. The linked AmbiVal release includes database IDs from the project’s WikiSQL lists alongside Spider and BIRD examples. The task concerns value grounding without a verified dialogue protocol.",
         "evidence": [
           "https://ieeexplore.ieee.org/abstract/document/11720244",
           "https://huggingface.co/collections/griffith-bigdata/raqs-sql",
           "https://huggingface.co/datasets/griffith-bigdata/ambival",
           "https://ieeexplore.ieee.org/document/11720244",
           "https://github.com/pminhtam/RAQS-SQL",
-          "https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/LICENSE"
+          "https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/LICENSE",
+          "https://api.crossref.org/works/10.1109/TKDE.2026.3740539",
+          "https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/README.md",
+          "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/train.json",
+          "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/test.json",
+          "https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data/labeled_column/wikisqltrain.csv",
+          "https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data/labeled_column/wikisqldev.csv"
         ],
-        "checked_on": "2026-11-13",
+        "checked_on": "2026-12-26",
         "category": "ambiguity",
         "source_depth": "primary-record",
-        "artifact_status": "Official code repository names the paper and DOI and exposes source/configuration/evaluation directories; code was not executed. The root source license was verified as MIT; vendored baselines, models and datasets have separate terms not verified in this check. Full article could not be read through the publisher verification gate or located in checked public alternatives.",
+        "artifact_status": "The authors link AmbiVal and provide source under an MIT license. Upstream components have separate terms. The split files and column lists were inspected without executing the code. Access to the full IEEE article remains unverified.",
         "added_on": "2026-10-22",
         "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/raqs-sql.md"
       },
@@ -15777,7 +15904,7 @@
       "year": 2026,
       "date": "2026",
       "date_label": "Publication year",
-      "summary": "An agent estimates how much evidence a query will return, then can rewrite it, run it or abstain. Under the two tightest budgets the general 4B model answered more questions correctly than its supervised counterpart while using fewer tokens. Pooled database work rose slightly. The study tests resource limits on answerable tasks and gives no separate score for detecting missing information.",
+      "summary": "BAP-SQL lets an agent estimate query costs, rewrite a query to collect different evidence or abstain. Under the two tightest budgets a general 4B model improved answer success and used fewer tokens than its supervised baseline. Pooled database work rose slightly. The evaluation does not isolate unanswerable questions.",
       "tags": [
         "agent",
         "query-planning",
@@ -15789,14 +15916,15 @@
       "categories": [
         "context"
       ],
-      "evidence": "arXiv v2, authors report acceptance at AAAI 2027",
+      "evidence": "arXiv v3, authors report AAAI 2027 oral acceptance",
       "status": "The paper describes an execution environment and training procedure. A public release of the authors’ implementation, trained adapters or evaluation traces was not verified.",
       "sources": [
         "https://arxiv.org/abs/2608.02876",
         "https://arxiv.org/pdf/2608.02876v2",
-        "https://arxiv.org/abs/2608.02876v1"
+        "https://arxiv.org/abs/2608.02876v1",
+        "https://arxiv.org/pdf/2608.02876v3"
       ],
-      "checked": "2026-12-19",
+      "checked": "2026-12-26",
       "added_on": "2026-12-19",
       "url": "https://arxiv.org/abs/2608.02876",
       "code_links": [],
@@ -15805,7 +15933,7 @@
         "id": "bap-sql",
         "title": "BAP-SQL: Budget-Aware Planning for Agentic Text-to-SQL",
         "year": 2026,
-        "publication_status": "arXiv v2, authors report acceptance at AAAI 2027",
+        "publication_status": "arXiv v3, authors report AAAI 2027 oral acceptance",
         "primary_url": "https://arxiv.org/abs/2608.02876",
         "code_url": null,
         "dataset_url": null,
@@ -15819,17 +15947,18 @@
           "evaluation"
         ],
         "scope": "adjacent",
-        "summary": "An agent estimates how much evidence a query will return, then can rewrite it, run it or abstain. Under the two tightest budgets the general 4B model answered more questions correctly than its supervised counterpart while using fewer tokens. Pooled database work rose slightly. The study tests resource limits on answerable tasks and gives no separate score for detecting missing information.",
+        "summary": "BAP-SQL lets an agent estimate query costs, rewrite a query to collect different evidence or abstain. Under the two tightest budgets a general 4B model improved answer success and used fewer tokens than its supervised baseline. Pooled database work rose slightly. The evaluation does not isolate unanswerable questions.",
         "evidence": [
           "https://arxiv.org/abs/2608.02876",
           "https://arxiv.org/pdf/2608.02876v2",
-          "https://arxiv.org/abs/2608.02876v1"
+          "https://arxiv.org/abs/2608.02876v1",
+          "https://arxiv.org/pdf/2608.02876v3"
         ],
         "source_depth": "full-text-reviewed",
         "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/bap-sql.md",
         "artifact_status": "The paper describes an execution environment and training procedure. A public release of the authors’ implementation, trained adapters or evaluation traces was not verified.",
         "added_on": "2026-12-19",
-        "checked_on": "2026-12-19"
+        "checked_on": "2026-12-26"
       },
       "work_id": "bap-sql"
     },
@@ -16725,6 +16854,284 @@
         "artifact_status": "Source and revised Spider and BIRD mappings are public. The two-reference files contain 24 Spider test rows and 33 BIRD development rows with two SQL strings. The article reports 25 and 33 ambiguous cases. No system results were reproduced."
       },
       "work_id": "sqldriller"
+    },
+    {
+      "id": "intentguard",
+      "name": "IntentGuard: SQL Recovery When the Initial Query Is Wrong",
+      "kind": "paper",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Publication year",
+      "summary": "After a timeout, IntentGuard checks rewritten SQL against requirements inferred from the question and schema. All 15 extra correct answers over prompting alone in cohort VII came from time-window checks. On six ambiguous prompts in cohort VI, both methods abstained using the same initial decision.",
+      "tags": [
+        "query-rewriting",
+        "verification",
+        "ambiguity",
+        "underspecification",
+        "abstention",
+        "agent",
+        "evaluation"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "arXiv preprint, v1",
+      "status": "The checker, benchmark cases and evaluation logs are public. The comparison here counts archived outcomes without rerunning PostgreSQL or the models. The repository names a conference track, but publication was not independently verified.",
+      "sources": [
+        "https://arxiv.org/abs/2612.38209",
+        "https://arxiv.org/pdf/2612.38209v1",
+        "https://github.com/kilianhuang/intentguard",
+        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/README.md",
+        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/intent_guard_v5.py",
+        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/benchmark_checker_v5.py",
+        "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results",
+        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/run_p12_v5_cohort6_and_7.py",
+        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort6_clean_ledger.jsonl",
+        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort7_clean_ledger.jsonl"
+      ],
+      "checked": "2026-12-26",
+      "added_on": "2026-12-26",
+      "url": "https://arxiv.org/abs/2612.38209",
+      "code_links": [
+        "https://github.com/kilianhuang/intentguard"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#intentguard",
+      "original": {
+        "id": "intentguard",
+        "title": "IntentGuard: SQL Recovery When the Initial Query Is Wrong",
+        "year": 2026,
+        "publication_status": "arXiv preprint, v1",
+        "primary_url": "https://arxiv.org/abs/2612.38209",
+        "code_url": "https://github.com/kilianhuang/intentguard",
+        "dataset_url": "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results",
+        "category": "verification",
+        "topics": [
+          "query-rewriting",
+          "verification",
+          "ambiguity",
+          "underspecification",
+          "abstention",
+          "agent",
+          "evaluation"
+        ],
+        "scope": "core",
+        "summary": "After a timeout, IntentGuard checks rewritten SQL against requirements inferred from the question and schema. All 15 extra correct answers over prompting alone in cohort VII came from time-window checks. On six ambiguous prompts in cohort VI, both methods abstained using the same initial decision.",
+        "evidence": [
+          "https://arxiv.org/abs/2612.38209",
+          "https://arxiv.org/pdf/2612.38209v1",
+          "https://github.com/kilianhuang/intentguard",
+          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/README.md",
+          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/intent_guard_v5.py",
+          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/benchmark_checker_v5.py",
+          "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results",
+          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/run_p12_v5_cohort6_and_7.py",
+          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort6_clean_ledger.jsonl",
+          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort7_clean_ledger.jsonl"
+        ],
+        "source_depth": "full-text-reviewed",
+        "added_on": "2026-12-26",
+        "checked_on": "2026-12-26",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/intentguard.md",
+        "artifact_status": "The checker, benchmark cases and evaluation logs are public. The comparison here counts archived outcomes without rerunning PostgreSQL or the models. The repository names a conference track, but publication was not independently verified."
+      },
+      "work_id": "intentguard"
+    },
+    {
+      "id": "column-error-audit",
+      "name": "Is the Model to Blame? Auditing Column Errors in Text-to-SQL",
+      "kind": "paper",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Publication year",
+      "summary": "A BIRD audit separates column substitutions due to redundant schema representations, ambiguous wording and model mistakes. Of 178 substitutions assigned a cause, 109 were attributed to ambiguity. Requiring the chosen column to support the requested detail reduces that count to 97. The labels assess column choices within queries.",
+      "tags": [
+        "ambiguity",
+        "schema-linking",
+        "benchmark-quality",
+        "error-detection",
+        "evaluation"
+      ],
+      "categories": [
+        "ambiguity"
+      ],
+      "evidence": "arXiv preprint, v1",
+      "status": "The appendices give shortened prompts, labeling rules, database checks and annotation details. A public release of the individual judgments and runnable audit pipeline was not verified.",
+      "sources": [
+        "https://arxiv.org/abs/2612.38201",
+        "https://arxiv.org/pdf/2612.38201v1",
+        "https://aclanthology.org/2023.emnlp-main.436/",
+        "https://aclanthology.org/2025.naacl-long.13/"
+      ],
+      "checked": "2026-12-26",
+      "added_on": "2026-12-26",
+      "url": "https://arxiv.org/abs/2612.38201",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#column-error-audit",
+      "original": {
+        "id": "column-error-audit",
+        "title": "Is the Model to Blame? Auditing Column Errors in Text-to-SQL",
+        "year": 2026,
+        "publication_status": "arXiv preprint, v1",
+        "primary_url": "https://arxiv.org/abs/2612.38201",
+        "code_url": null,
+        "dataset_url": null,
+        "category": "ambiguity",
+        "topics": [
+          "ambiguity",
+          "schema-linking",
+          "benchmark-quality",
+          "error-detection",
+          "evaluation"
+        ],
+        "scope": "core",
+        "summary": "A BIRD audit separates column substitutions due to redundant schema representations, ambiguous wording and model mistakes. Of 178 substitutions assigned a cause, 109 were attributed to ambiguity. Requiring the chosen column to support the requested detail reduces that count to 97. The labels assess column choices within queries.",
+        "evidence": [
+          "https://arxiv.org/abs/2612.38201",
+          "https://arxiv.org/pdf/2612.38201v1",
+          "https://aclanthology.org/2023.emnlp-main.436/",
+          "https://aclanthology.org/2025.naacl-long.13/"
+        ],
+        "source_depth": "full-text-reviewed",
+        "added_on": "2026-12-26",
+        "checked_on": "2026-12-26",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/column-error-audit.md",
+        "artifact_status": "The appendices give shortened prompts, labeling rules, database checks and annotation details. A public release of the individual judgments and runnable audit pipeline was not verified."
+      },
+      "work_id": "column-error-audit"
+    },
+    {
+      "id": "right-rows-wrong-rule",
+      "name": "Right Rows, Wrong Rule? Testing Text-to-SQL Filters by Recombining Observed Values",
+      "kind": "paper",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Publication year",
+      "summary": "Two filters can return the same rows even if one omits a condition. Recombining observed values exposed 348 disagreements for a WikiSQL parser on cases where at least one combination met the reference filter. The guarantee covers fixed conjunctions of single-column intervals. Synthetic rows can violate real-world constraints.",
+      "tags": [
+        "verification",
+        "counterexample-generation",
+        "evaluation",
+        "database-state",
+        "sql-equivalence"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "arXiv preprint, v1",
+      "status": "The article describes supplementary code and measurements. The inspected arXiv source archive contains LaTeX sources and a bibliography. A separate public release of the implementation and generated tests remains unverified.",
+      "sources": [
+        "https://arxiv.org/abs/2612.41206",
+        "https://arxiv.org/pdf/2612.41206v1",
+        "https://aclanthology.org/2020.emnlp-main.29/"
+      ],
+      "checked": "2026-12-26",
+      "added_on": "2026-12-26",
+      "url": "https://arxiv.org/abs/2612.41206",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#right-rows-wrong-rule",
+      "original": {
+        "id": "right-rows-wrong-rule",
+        "title": "Right Rows, Wrong Rule? Testing Text-to-SQL Filters by Recombining Observed Values",
+        "year": 2026,
+        "publication_status": "arXiv preprint, v1",
+        "primary_url": "https://arxiv.org/abs/2612.41206",
+        "code_url": null,
+        "dataset_url": null,
+        "category": "verification",
+        "topics": [
+          "verification",
+          "counterexample-generation",
+          "evaluation",
+          "database-state",
+          "sql-equivalence"
+        ],
+        "scope": "adjacent",
+        "summary": "Two filters can return the same rows even if one omits a condition. Recombining observed values exposed 348 disagreements for a WikiSQL parser on cases where at least one combination met the reference filter. The guarantee covers fixed conjunctions of single-column intervals. Synthetic rows can violate real-world constraints.",
+        "evidence": [
+          "https://arxiv.org/abs/2612.41206",
+          "https://arxiv.org/pdf/2612.41206v1",
+          "https://aclanthology.org/2020.emnlp-main.29/"
+        ],
+        "source_depth": "full-text-reviewed",
+        "added_on": "2026-12-26",
+        "checked_on": "2026-12-26",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/right-rows-wrong-rule.md",
+        "artifact_status": "The article describes supplementary code and measurements. The inspected arXiv source archive contains LaTeX sources and a bibliography. A separate public release of the implementation and generated tests remains unverified."
+      },
+      "work_id": "right-rows-wrong-rule"
+    },
+    {
+      "id": "valasql",
+      "name": "An Extensible Benchmark for Value Ambiguity Resolution in Text-to-SQL",
+      "kind": "paper",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Publication year",
+      "summary": "VALASQL tests whether a phrase can be mapped to stored values, including abbreviations and members of a broader category. The method retrieves candidates, classifies their relationship to the phrase and rewrites SQL predicates. Execution accuracy measures agreement with the annotated mapping without a user clarification turn.",
+      "tags": [
+        "ambiguity",
+        "value-grounding",
+        "benchmark",
+        "evaluation"
+      ],
+      "categories": [
+        "ambiguity"
+      ],
+      "evidence": "ADC 2025 proceedings, Springer LNCS, published 2026, pages 124–138",
+      "status": "The authors released generation scripts and column labels. The public AmbiVal files match the reported split sizes. Both projects share nine generation scripts and six label files. Identity of the final examples was not established, so the catalog does not count another independent dataset.",
+      "sources": [
+        "https://link.springer.com/book/10.1007/978-981-95-6196-4",
+        "https://api.crossref.org/works/10.1007/978-981-95-6196-4_9",
+        "https://www.researchgate.net/publication/400487831_An_Extensible_Benchmark_for_Value_Ambiguity_Resolution_in_Text-to-SQL",
+        "https://github.com/pminhtam/VALASQL",
+        "https://github.com/pminhtam/VALASQL/blob/5593c9a5175c06b4e70b18e9c65f05406a44a452/README.md",
+        "https://github.com/pminhtam/VALASQL/tree/5593c9a5175c06b4e70b18e9c65f05406a44a452/generate_data",
+        "https://github.com/pminhtam/RAQS-SQL/tree/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data",
+        "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/train.json",
+        "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/test.json"
+      ],
+      "checked": "2026-12-26",
+      "added_on": "2026-12-26",
+      "url": "https://www.researchgate.net/publication/400487831_An_Extensible_Benchmark_for_Value_Ambiguity_Resolution_in_Text-to-SQL",
+      "code_links": [
+        "https://github.com/pminhtam/VALASQL"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#valasql",
+      "original": {
+        "id": "valasql",
+        "title": "An Extensible Benchmark for Value Ambiguity Resolution in Text-to-SQL",
+        "year": 2026,
+        "publication_status": "ADC 2025 proceedings, Springer LNCS, published 2026, pages 124–138",
+        "primary_url": "https://www.researchgate.net/publication/400487831_An_Extensible_Benchmark_for_Value_Ambiguity_Resolution_in_Text-to-SQL",
+        "code_url": "https://github.com/pminhtam/VALASQL",
+        "dataset_url": null,
+        "category": "ambiguity",
+        "topics": [
+          "ambiguity",
+          "value-grounding",
+          "benchmark",
+          "evaluation"
+        ],
+        "scope": "core",
+        "summary": "VALASQL tests whether a phrase can be mapped to stored values, including abbreviations and members of a broader category. The method retrieves candidates, classifies their relationship to the phrase and rewrites SQL predicates. Execution accuracy measures agreement with the annotated mapping without a user clarification turn.",
+        "evidence": [
+          "https://link.springer.com/book/10.1007/978-981-95-6196-4",
+          "https://api.crossref.org/works/10.1007/978-981-95-6196-4_9",
+          "https://www.researchgate.net/publication/400487831_An_Extensible_Benchmark_for_Value_Ambiguity_Resolution_in_Text-to-SQL",
+          "https://github.com/pminhtam/VALASQL",
+          "https://github.com/pminhtam/VALASQL/blob/5593c9a5175c06b4e70b18e9c65f05406a44a452/README.md",
+          "https://github.com/pminhtam/VALASQL/tree/5593c9a5175c06b4e70b18e9c65f05406a44a452/generate_data",
+          "https://github.com/pminhtam/RAQS-SQL/tree/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data",
+          "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/train.json",
+          "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/test.json"
+        ],
+        "source_depth": "full-text-reviewed",
+        "added_on": "2026-12-26",
+        "checked_on": "2026-12-26",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/valasql.md",
+        "artifact_status": "The authors released generation scripts and column labels. The public AmbiVal files match the reported split sizes. Both projects share nine generation scripts and six label files. Identity of the final examples was not established, so the catalog does not count another independent dataset."
+      },
+      "work_id": "valasql"
     },
     {
       "id": "clarity-pipeline",
@@ -18465,7 +18872,7 @@
       "year": 2026,
       "date": "2026",
       "date_label": "Latest linked paper year",
-      "summary": "Author-linked resource for schema and value ambiguity in the RAQS-SQL work.",
+      "summary": "The RAQS-SQL authors link paired SQL annotations for value grounding. The release includes Spider, BIRD and WikiSQL identifiers. Its split sizes match the VALASQL chapter, and the projects share generation files.",
       "tags": [
         "ambiguity",
         "benchmark",
@@ -18476,13 +18883,23 @@
         "ambiguity"
       ],
       "evidence": "resource",
-      "status": "Public files/preview visible; README is empty and the viewer reports a schema mismatch; no download or execution attempted.",
+      "status": "Both public JSON splits were inspected directly. The 478 test database IDs match the keys of the supplied test schema file. The database archives were not inspected and no queries were executed.",
       "sources": [
         "https://huggingface.co/datasets/griffith-bigdata/ambival",
         "https://huggingface.co/collections/griffith-bigdata/raqs-sql",
-        "https://ieeexplore.ieee.org/abstract/document/11720244"
+        "https://ieeexplore.ieee.org/abstract/document/11720244",
+        "https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/README.md",
+        "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/README.md",
+        "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/train.json",
+        "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/test.json",
+        "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/dbschema_test.json",
+        "https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data/labeled_column/wikisqltrain.csv",
+        "https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data/labeled_column/wikisqldev.csv",
+        "https://github.com/pminhtam/VALASQL/tree/5593c9a5175c06b4e70b18e9c65f05406a44a452/generate_data",
+        "https://github.com/pminhtam/RAQS-SQL/tree/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data",
+        "https://www.researchgate.net/publication/400487831_An_Extensible_Benchmark_for_Value_Ambiguity_Resolution_in_Text-to-SQL"
       ],
-      "checked": "2026-10-22",
+      "checked": "2026-12-26",
       "added_on": null,
       "url": "https://huggingface.co/datasets/griffith-bigdata/ambival",
       "code_links": [],
@@ -18495,16 +18912,26 @@
           "raqs-sql"
         ],
         "url": "https://huggingface.co/datasets/griffith-bigdata/ambival",
-        "description": "Author-linked resource for schema and value ambiguity in the RAQS-SQL work.",
-        "protocol": "Ambiguous-query and schema/value-context evaluation; use the paper and associated files to establish the intended splits.",
-        "availability": "Public files/preview visible; README is empty and the viewer reports a schema mismatch; no download or execution attempted.",
+        "description": "The RAQS-SQL authors link paired SQL annotations for value grounding. The release includes Spider, BIRD and WikiSQL identifiers. Its split sizes match the VALASQL chapter, and the projects share generation files.",
+        "protocol": "The 5,655 training and 2,638 test rows have no identical question strings across splits. One database ID, formula_1, occurs in both. The two SQL fields match literally on 1,597 training and 27 test rows. Interpret these fields with their respective database context.",
+        "availability": "Both public JSON splits were inspected directly. The 478 test database IDs match the keys of the supplied test schema file. The database archives were not inspected and no queries were executed.",
         "license_note": "Hugging Face metadata declares MIT; upstream datasets may impose additional terms.",
         "evidence": [
           "https://huggingface.co/datasets/griffith-bigdata/ambival",
           "https://huggingface.co/collections/griffith-bigdata/raqs-sql",
-          "https://ieeexplore.ieee.org/abstract/document/11720244"
+          "https://ieeexplore.ieee.org/abstract/document/11720244",
+          "https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/README.md",
+          "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/README.md",
+          "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/train.json",
+          "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/test.json",
+          "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/dbschema_test.json",
+          "https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data/labeled_column/wikisqltrain.csv",
+          "https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data/labeled_column/wikisqldev.csv",
+          "https://github.com/pminhtam/VALASQL/tree/5593c9a5175c06b4e70b18e9c65f05406a44a452/generate_data",
+          "https://github.com/pminhtam/RAQS-SQL/tree/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data",
+          "https://www.researchgate.net/publication/400487831_An_Extensible_Benchmark_for_Value_Ambiguity_Resolution_in_Text-to-SQL"
         ],
-        "checked_on": "2026-10-22"
+        "checked_on": "2026-12-26"
       },
       "work_id": "raqs-sql"
     },
@@ -24756,7 +25183,7 @@
         "verification"
       ],
       "evidence": "resource",
-      "status": "The public Rust source and PostgreSQL tests cover date boundaries, including failures and timeouts. The preprint does not evaluate this later check. The checks were not run independently.",
+      "status": "Public source and tests cover nested row references, dates and inconclusive comparisons. These checks concern the submitted program. The preprint does not evaluate the later changes. No compiler or database tests were run.",
       "sources": [
         "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/README.md",
         "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/src/run.rs",
@@ -24769,9 +25196,12 @@
         "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/README.md",
         "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/src/sqlcheck.rs",
         "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/src/rerun.rs",
-        "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/tests/live_pg.rs"
+        "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/tests/live_pg.rs",
+        "https://github.com/genezhang/pipette/blob/1f1a2bb9b8afe494684b450be56768cdd066ccda/README.md",
+        "https://github.com/genezhang/pipette/blob/1f1a2bb9b8afe494684b450be56768cdd066ccda/src/compile.rs",
+        "https://github.com/genezhang/pipette/blob/1f1a2bb9b8afe494684b450be56768cdd066ccda/tests/enclosing_rows.rs"
       ],
-      "checked": "2026-12-24",
+      "checked": "2026-12-26",
       "added_on": null,
       "url": "https://github.com/genezhang/pipette",
       "code_links": [
@@ -24787,8 +25217,8 @@
         ],
         "url": "https://github.com/genezhang/pipette",
         "description": "Compiles a pipeline language to PostgreSQL and runs checks against the same database snapshot. A failed check can trigger a repair. The runner can also compare answers from several named readings.",
-        "protocol": "Named readings are compared with duplicate counts. For a timestamp cutoff in SQL, the partial_day check can rerun the query including the whole day. It withholds the answer if the result changes and can return it with a warning if the comparison cannot finish.",
-        "availability": "The public Rust source and PostgreSQL tests cover date boundaries, including failures and timeouts. The preprint does not evaluate this later check. The checks were not run independently.",
+        "protocol": "The compiler requests a fully qualified path when a relationship could start from multiple rows in nested queries. Named readings are compared with duplicate counts. For a date cutoff the runner can test a whole-day interpretation and withhold a changed answer.",
+        "availability": "Public source and tests cover nested row references, dates and inconclusive comparisons. These checks concern the submitted program. The preprint does not evaluate the later changes. No compiler or database tests were run.",
         "license_note": "The crate declares MIT or Apache-2.0. External benchmarks have separate terms.",
         "evidence": [
           "https://github.com/genezhang/pipette/blob/9aabe30e9eae5251aaa5f13779b1a89ebebfab35/README.md",
@@ -24802,9 +25232,12 @@
           "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/README.md",
           "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/src/sqlcheck.rs",
           "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/src/rerun.rs",
-          "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/tests/live_pg.rs"
+          "https://github.com/genezhang/pipette/blob/e46849c94847f0ba99b80656cf83f0978ec1d90c/tests/live_pg.rs",
+          "https://github.com/genezhang/pipette/blob/1f1a2bb9b8afe494684b450be56768cdd066ccda/README.md",
+          "https://github.com/genezhang/pipette/blob/1f1a2bb9b8afe494684b450be56768cdd066ccda/src/compile.rs",
+          "https://github.com/genezhang/pipette/blob/1f1a2bb9b8afe494684b450be56768cdd066ccda/tests/enclosing_rows.rs"
         ],
-        "checked_on": "2026-12-24"
+        "checked_on": "2026-12-26"
       },
       "work_id": "pipette"
     },
@@ -25234,23 +25667,268 @@
         "checked_on": "2026-12-24"
       },
       "work_id": "sqlution"
+    },
+    {
+      "id": "intentguard-checker",
+      "name": "IntentGuard",
+      "kind": "tool",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "Checks a proposed SQL repair against requirements inferred from a question and schema. The checker can allow execution, block a change with a diagnostic or abstain.",
+      "tags": [
+        "abstention",
+        "agent",
+        "ambiguity",
+        "evaluation",
+        "query-rewriting",
+        "underspecification",
+        "verification"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "resource",
+      "status": "The public project contains the checker, benchmark definitions, evaluation scripts and saved outcomes. The source was inspected without running it.",
+      "sources": [
+        "https://github.com/kilianhuang/intentguard",
+        "https://arxiv.org/pdf/2612.38209v1",
+        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/README.md",
+        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/intent_guard_v5.py",
+        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/benchmark_checker_v5.py",
+        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/run_p12_v5_cohort6_and_7.py"
+      ],
+      "checked": "2026-12-26",
+      "added_on": null,
+      "url": "https://github.com/kilianhuang/intentguard",
+      "code_links": [
+        "https://github.com/kilianhuang/intentguard"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#intentguard-checker",
+      "original": {
+        "id": "intentguard-checker",
+        "name": "IntentGuard",
+        "kind": "tool",
+        "paper_ids": [
+          "intentguard"
+        ],
+        "url": "https://github.com/kilianhuang/intentguard",
+        "description": "Checks a proposed SQL repair against requirements inferred from a question and schema. The checker can allow execution, block a change with a diagnostic or abstain.",
+        "protocol": "A model first decides whether the request is specific enough. The checker then tests time ranges, required filters, grouping and whether joins multiply an entity’s contribution. A pass cannot certify the chosen measure or the initial interpretation.",
+        "availability": "The public project contains the checker, benchmark definitions, evaluation scripts and saved outcomes. The source was inspected without running it.",
+        "license_note": "No repository license was verified at the inspected revision. Upstream databases and models have separate terms.",
+        "evidence": [
+          "https://github.com/kilianhuang/intentguard",
+          "https://arxiv.org/pdf/2612.38209v1",
+          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/README.md",
+          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/intent_guard_v5.py",
+          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/benchmark_checker_v5.py",
+          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/run_p12_v5_cohort6_and_7.py"
+        ],
+        "checked_on": "2026-12-26"
+      },
+      "work_id": "intentguard"
+    },
+    {
+      "id": "valasql-generator",
+      "name": "VALASQL data generator",
+      "kind": "tool",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "Selects candidate categorical columns, synthesizes related values and updates databases and SQL predicates for value-grounding tests.",
+      "tags": [
+        "ambiguity",
+        "benchmark",
+        "evaluation",
+        "value-grounding"
+      ],
+      "categories": [
+        "ambiguity"
+      ],
+      "evidence": "resource",
+      "status": "The authors publish generation scripts, labels and setup instructions. A separate copy of the finished VALASQL splits and a runnable implementation of the paper’s full inference pipeline were not verified.",
+      "sources": [
+        "https://github.com/pminhtam/VALASQL",
+        "https://github.com/pminhtam/VALASQL/blob/5593c9a5175c06b4e70b18e9c65f05406a44a452/README.md",
+        "https://github.com/pminhtam/VALASQL/blob/5593c9a5175c06b4e70b18e9c65f05406a44a452/generate_data/README.md",
+        "https://github.com/pminhtam/VALASQL/tree/5593c9a5175c06b4e70b18e9c65f05406a44a452/generate_data",
+        "https://github.com/pminhtam/VALASQL/tree/5593c9a5175c06b4e70b18e9c65f05406a44a452/generate_data/labeled_column",
+        "https://github.com/pminhtam/VALASQL/blob/5593c9a5175c06b4e70b18e9c65f05406a44a452/generate_data/step3_2_update_sql_query_with_amb_value.py",
+        "https://github.com/pminhtam/VALASQL/blob/5593c9a5175c06b4e70b18e9c65f05406a44a452/LICENSE",
+        "https://github.com/pminhtam/RAQS-SQL/tree/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data",
+        "https://github.com/pminhtam/RAQS-SQL/tree/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data/labeled_column"
+      ],
+      "checked": "2026-12-26",
+      "added_on": null,
+      "url": "https://github.com/pminhtam/VALASQL/tree/5593c9a5175c06b4e70b18e9c65f05406a44a452/generate_data",
+      "code_links": [
+        "https://github.com/pminhtam/VALASQL/tree/5593c9a5175c06b4e70b18e9c65f05406a44a452/generate_data"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#valasql-generator",
+      "original": {
+        "id": "valasql-generator",
+        "name": "VALASQL data generator",
+        "kind": "tool",
+        "paper_ids": [
+          "valasql"
+        ],
+        "url": "https://github.com/pminhtam/VALASQL/tree/5593c9a5175c06b4e70b18e9c65f05406a44a452/generate_data",
+        "description": "Selects candidate categorical columns, synthesizes related values and updates databases and SQL predicates for value-grounding tests.",
+        "protocol": "The pipeline draws from Spider, BIRD and WikiSQL. The same nine scripts and six column-label CSVs also appear in the inspected RAQS-SQL project. See the AmbiVal comparison before combining results.",
+        "availability": "The authors publish generation scripts, labels and setup instructions. A separate copy of the finished VALASQL splits and a runnable implementation of the paper’s full inference pipeline were not verified.",
+        "license_note": "The VALASQL project includes an MIT license. Upstream database and model terms require separate checks.",
+        "evidence": [
+          "https://github.com/pminhtam/VALASQL",
+          "https://github.com/pminhtam/VALASQL/blob/5593c9a5175c06b4e70b18e9c65f05406a44a452/README.md",
+          "https://github.com/pminhtam/VALASQL/blob/5593c9a5175c06b4e70b18e9c65f05406a44a452/generate_data/README.md",
+          "https://github.com/pminhtam/VALASQL/tree/5593c9a5175c06b4e70b18e9c65f05406a44a452/generate_data",
+          "https://github.com/pminhtam/VALASQL/tree/5593c9a5175c06b4e70b18e9c65f05406a44a452/generate_data/labeled_column",
+          "https://github.com/pminhtam/VALASQL/blob/5593c9a5175c06b4e70b18e9c65f05406a44a452/generate_data/step3_2_update_sql_query_with_amb_value.py",
+          "https://github.com/pminhtam/VALASQL/blob/5593c9a5175c06b4e70b18e9c65f05406a44a452/LICENSE",
+          "https://github.com/pminhtam/RAQS-SQL/tree/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data",
+          "https://github.com/pminhtam/RAQS-SQL/tree/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data/labeled_column"
+        ],
+        "checked_on": "2026-12-26"
+      },
+      "work_id": "valasql"
+    },
+    {
+      "id": "intentguard-contract-semantics",
+      "name": "ContractSemantics-112",
+      "kind": "benchmark",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "A fixed suite of SQL candidates, schemas, supplied requirements and expected checker decisions. It separates 104 in-scope checks from eight probes outside the stated guarantees.",
+      "tags": [
+        "abstention",
+        "agent",
+        "ambiguity",
+        "evaluation",
+        "query-rewriting",
+        "underspecification",
+        "verification"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "resource",
+      "status": "The public benchmark script defines cases and expected outcomes. A separate audit file reports category totals and decisions on the boundary probes. The suite was not run.",
+      "sources": [
+        "https://arxiv.org/pdf/2612.38209v1",
+        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/README.md",
+        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/benchmark_checker_v5.py",
+        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/checker_v5_audit.json"
+      ],
+      "checked": "2026-12-26",
+      "added_on": null,
+      "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/benchmark_checker_v5.py",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#intentguard-contract-semantics",
+      "original": {
+        "id": "intentguard-contract-semantics",
+        "name": "ContractSemantics-112",
+        "kind": "dataset",
+        "paper_ids": [
+          "intentguard"
+        ],
+        "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/benchmark_checker_v5.py",
+        "description": "A fixed suite of SQL candidates, schemas, supplied requirements and expected checker decisions. It separates 104 in-scope checks from eight probes outside the stated guarantees.",
+        "protocol": "Two ambiguity cases supply an underspecified contract in advance. They test whether the checker respects the flag. They cannot measure whether a model detects ambiguity in a new question.",
+        "availability": "The public benchmark script defines cases and expected outcomes. A separate audit file reports category totals and decisions on the boundary probes. The suite was not run.",
+        "license_note": "No explicit reuse terms for the suite were verified.",
+        "evidence": [
+          "https://arxiv.org/pdf/2612.38209v1",
+          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/README.md",
+          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/benchmark_checker_v5.py",
+          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/checker_v5_audit.json"
+        ],
+        "checked_on": "2026-12-26"
+      },
+      "work_id": "intentguard"
+    },
+    {
+      "id": "intentguard-recovery",
+      "name": "IntentGuard recovery cohorts IV–VII",
+      "kind": "benchmark",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "Four PostgreSQL evaluation logs distinguish natural and induced timeouts, incorrect answers, abstention and recovery. The six ambiguous prompts in cohort VI are scored separately.",
+      "tags": [
+        "abstention",
+        "agent",
+        "ambiguity",
+        "evaluation",
+        "query-rewriting",
+        "underspecification",
+        "verification"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "resource",
+      "status": "The public release includes task definitions and archived outcomes. The files support a recount. Database reconstruction and fresh model calls were not attempted.",
+      "sources": [
+        "https://arxiv.org/pdf/2612.38209v1",
+        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/README.md",
+        "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results",
+        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort4_clean_ledger.jsonl",
+        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort5_bird_clean_ledger.jsonl",
+        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort6_clean_ledger.jsonl",
+        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort7_clean_ledger.jsonl",
+        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/run_p12_v5_cohort6_and_7.py",
+        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/recompute_all_p12_v5_tables.py"
+      ],
+      "checked": "2026-12-26",
+      "added_on": null,
+      "url": "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#intentguard-recovery",
+      "original": {
+        "id": "intentguard-recovery",
+        "name": "IntentGuard recovery cohorts IV–VII",
+        "kind": "dataset",
+        "paper_ids": [
+          "intentguard"
+        ],
+        "url": "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results",
+        "description": "Four PostgreSQL evaluation logs distinguish natural and induced timeouts, incorrect answers, abstention and recovery. The six ambiguous prompts in cohort VI are scored separately.",
+        "protocol": "Cohort VII tests 48 tasks with two models. Compare prompt-only and checked recovery on the same task and model. Separate timeout origins and query families before interpreting pooled accuracy.",
+        "availability": "The public release includes task definitions and archived outcomes. The files support a recount. Database reconstruction and fresh model calls were not attempted.",
+        "license_note": "No explicit license for the saved logs was verified. Upstream data have separate terms.",
+        "evidence": [
+          "https://arxiv.org/pdf/2612.38209v1",
+          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/README.md",
+          "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results",
+          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort4_clean_ledger.jsonl",
+          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort5_bird_clean_ledger.jsonl",
+          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort6_clean_ledger.jsonl",
+          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort7_clean_ledger.jsonl",
+          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/run_p12_v5_cohort6_and_7.py",
+          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/recompute_all_p12_v5_tables.py"
+        ],
+        "checked_on": "2026-12-26"
+      },
+      "work_id": "intentguard"
     }
   ],
   "themes": [
     {
       "id": "evaluation",
       "label": "Evaluation",
-      "count": 83
+      "count": 87
     },
     {
       "id": "ambiguity",
       "label": "Ambiguity",
-      "count": 71
+      "count": 74
     },
     {
       "id": "verification",
       "label": "Verification",
-      "count": 54
+      "count": 56
     },
     {
       "id": "clarification",
@@ -25265,7 +25943,7 @@
     {
       "id": "abstention",
       "label": "Abstention",
-      "count": 34
+      "count": 35
     },
     {
       "id": "uncertainty",
@@ -25275,7 +25953,7 @@
     {
       "id": "benchmark-quality",
       "label": "Benchmark quality",
-      "count": 19
+      "count": 20
     },
     {
       "id": "clinical",
@@ -25285,6 +25963,11 @@
     {
       "id": "schema-linking",
       "label": "Schema linking",
+      "count": 18
+    },
+    {
+      "id": "sql-equivalence",
+      "label": "SQL equivalence",
       "count": 17
     },
     {
@@ -25298,9 +25981,9 @@
       "count": 16
     },
     {
-      "id": "sql-equivalence",
-      "label": "SQL equivalence",
-      "count": 16
+      "id": "underspecification",
+      "label": "Underspecification",
+      "count": 14
     },
     {
       "id": "error-correction",
@@ -25310,11 +25993,6 @@
     {
       "id": "interactive-system",
       "label": "Interactive system",
-      "count": 13
-    },
-    {
-      "id": "underspecification",
-      "label": "Underspecification",
       "count": 13
     },
     {
@@ -25330,7 +26008,7 @@
     {
       "id": "agent",
       "label": "Agent",
-      "count": 9
+      "count": 10
     },
     {
       "id": "answerability",
@@ -25341,6 +26019,11 @@
       "id": "confidence",
       "label": "Confidence",
       "count": 9
+    },
+    {
+      "id": "error-detection",
+      "label": "Error detection",
+      "count": 8
     },
     {
       "id": "calibration",
@@ -25355,11 +26038,6 @@
     {
       "id": "database-retrieval",
       "label": "Database retrieval",
-      "count": 7
-    },
-    {
-      "id": "error-detection",
-      "label": "Error detection",
       "count": 7
     },
     {
@@ -25378,6 +26056,16 @@
       "count": 6
     },
     {
+      "id": "counterexample-generation",
+      "label": "Counterexample generation",
+      "count": 6
+    },
+    {
+      "id": "database-state",
+      "label": "Database state",
+      "count": 6
+    },
+    {
       "id": "explanation",
       "label": "Explanation",
       "count": 6
@@ -25393,16 +26081,6 @@
       "count": 6
     },
     {
-      "id": "counterexample-generation",
-      "label": "Counterexample generation",
-      "count": 5
-    },
-    {
-      "id": "database-state",
-      "label": "Database state",
-      "count": 5
-    },
-    {
       "id": "natural-language-feedback",
       "label": "Natural language feedback",
       "count": 5
@@ -25410,6 +26088,11 @@
     {
       "id": "query-planning",
       "label": "Query planning",
+      "count": 5
+    },
+    {
+      "id": "query-rewriting",
+      "label": "Query rewriting",
       "count": 5
     },
     {
@@ -25438,13 +26121,13 @@
       "count": 4
     },
     {
-      "id": "query-rewriting",
-      "label": "Query rewriting",
+      "id": "routing",
+      "label": "Routing",
       "count": 4
     },
     {
-      "id": "routing",
-      "label": "Routing",
+      "id": "value-grounding",
+      "label": "Value grounding",
       "count": 4
     },
     {
@@ -25470,11 +26153,6 @@
     {
       "id": "test-generation",
       "label": "Test generation",
-      "count": 3
-    },
-    {
-      "id": "value-grounding",
-      "label": "Value grounding",
       "count": 3
     },
     {
@@ -25840,7 +26518,7 @@
       "relevance": "direct",
       "ambiguity": {
         "status": "yes",
-        "detail": "Value ambiguity from Spider and BIRD."
+        "detail": "Mappings between expressions in questions and stored values. The authors’ WikiSQL lists account for 382 training and 1,568 test rows in the release."
       },
       "unanswerability": {
         "status": "not_reported",
@@ -25852,9 +26530,9 @@
       },
       "interaction": {
         "mode": "static",
-        "detail": "Ambiguous questions and database/value context."
+        "detail": "Fixed questions with schema context and paired ori_query and amb_query SQL fields."
       },
-      "domain": "Cross-domain; Spider and BIRD",
+      "domain": "Cross-domain inputs from Spider, BIRD and WikiSQL.",
       "evaluation": "Value-ambiguity resolution and SQL execution accuracy.",
       "data_access": "public_artifacts",
       "evidence": [
@@ -25876,9 +26554,52 @@
           "supports": [
             "data_access"
           ]
+        },
+        {
+          "url": "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/train.json",
+          "locator": "Training question, db_id and paired SQL fields",
+          "supports": [
+            "ambiguity",
+            "domain",
+            "interaction",
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/test.json",
+          "locator": "Test question, db_id and paired SQL fields",
+          "supports": [
+            "ambiguity",
+            "domain",
+            "interaction",
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data/labeled_column/wikisqltrain.csv",
+          "locator": "Training column labels, db field matched to 145 distinct IDs",
+          "supports": [
+            "domain",
+            "ambiguity"
+          ]
+        },
+        {
+          "url": "https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data/labeled_column/wikisqldev.csv",
+          "locator": "Development column labels, db field matched to 455 distinct test IDs",
+          "supports": [
+            "domain",
+            "ambiguity"
+          ]
+        },
+        {
+          "url": "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/dbschema_test.json",
+          "locator": "All 478 test IDs represented by schema keys",
+          "supports": [
+            "data_access"
+          ]
         }
       ],
-      "checked_on": "2026-10-22"
+      "checked_on": "2026-12-26"
     },
     {
       "resource_id": "ambrosia-data",
@@ -29369,6 +30090,147 @@
         }
       ],
       "checked_on": "2026-12-24"
+    },
+    {
+      "resource_id": "intentguard-contract-semantics",
+      "label": "ContractSemantics-112",
+      "relevance": "direct",
+      "ambiguity": {
+        "status": "yes",
+        "detail": "Two tests use a contract already marked underspecified. The eight C5 cases also include unrelated checks on unsupported SQL forms."
+      },
+      "unanswerability": {
+        "status": "not_targeted",
+        "detail": "Refusal can follow an unsupported SQL construct. There is no separate test of missing database facts."
+      },
+      "clarification": {
+        "mode": "not_targeted",
+        "detail": "A combined clarification or abstention verdict is recorded without a reply from a user."
+      },
+      "interaction": {
+        "mode": "static",
+        "detail": "The checker receives fixed schemas, contracts and candidate programs."
+      },
+      "domain": "PostgreSQL analytical queries covering date precision, filtering, joins and aggregation.",
+      "evaluation": "Compare the predicted action with the expected verdict. Report false accepts and false rejects within scope separately from the eight boundary probes.",
+      "data_access": "public_artifacts",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/pdf/2612.38209v1",
+          "locator": "Proposition 3, Section 4.3 and Table 2",
+          "supports": [
+            "ambiguity",
+            "unanswerability",
+            "clarification",
+            "interaction",
+            "domain",
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/benchmark_checker_v5.py",
+          "locator": "Supplied contract, C5 and C6 cases, and verdict scoring in run_benchmark",
+          "supports": [
+            "ambiguity",
+            "interaction",
+            "clarification",
+            "evaluation",
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/checker_v5_audit.json",
+          "locator": "v5_results, by_category and c6_out_of_scope_8",
+          "supports": [
+            "evaluation",
+            "data_access"
+          ]
+        }
+      ],
+      "checked_on": "2026-12-26"
+    },
+    {
+      "resource_id": "intentguard-recovery",
+      "label": "IntentGuard recovery cohorts",
+      "relevance": "direct",
+      "ambiguity": {
+        "status": "yes",
+        "detail": "Six cohort VI questions lack explicit business thresholds. Both contract methods use the same well_specified decision on them."
+      },
+      "unanswerability": {
+        "status": "not_targeted",
+        "detail": "Timeouts and missing thresholds are separate outcomes. Neither measures whether the database contains the requested facts."
+      },
+      "clarification": {
+        "mode": "not_targeted",
+        "detail": "The system can abstain. There is no conversation with a user to repair the question."
+      },
+      "interaction": {
+        "mode": "static",
+        "detail": "Fixed tasks and archived model runs with plan feedback, checks and possible repair attempts."
+      },
+      "domain": "PostgreSQL 16, including e-commerce, banking and projections of two BIRD databases.",
+      "evaluation": "Three-call, 15-second recovery after cancellation. Offline grading checks multiple database instances. Count exact recoveries and silent errors separately from the six ambiguous cases scored for fabrication.",
+      "data_access": "public_artifacts",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/pdf/2612.38209v1",
+          "locator": "Sections 2 and 5.1–5.4, Tables 3–7",
+          "supports": [
+            "ambiguity",
+            "unanswerability",
+            "clarification",
+            "interaction",
+            "domain",
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/run_p12_v5_cohort6_and_7.py",
+          "locator": "Lines 246–267, 611–646 and 868–978, separate ambiguity branch and paired recovery accounting",
+          "supports": [
+            "ambiguity",
+            "interaction",
+            "clarification",
+            "evaluation",
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort4_clean_ledger.jsonl",
+          "locator": "101 archived model runs with normalized and raw grading",
+          "supports": [
+            "evaluation",
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort5_bird_clean_ledger.jsonl",
+          "locator": "60 runs on 30 BIRD-derived tasks",
+          "supports": [
+            "domain",
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort6_clean_ledger.jsonl",
+          "locator": "30 recovery rows and six separate ambiguous rows",
+          "supports": [
+            "ambiguity",
+            "evaluation",
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort7_clean_ledger.jsonl",
+          "locator": "96 model runs with family, timeout_origin and per-method outcomes",
+          "supports": [
+            "evaluation",
+            "data_access"
+          ]
+        }
+      ],
+      "checked_on": "2026-12-26"
     }
   ]
 }

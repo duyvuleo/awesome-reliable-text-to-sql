@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-26
+
+- Added [IntentGuard](papers/notes/intentguard.md), its checker and two evaluation resources. The [paired comparison](docs/search-log/2026-12-26.md) locates all 15 additional correct recoveries in one time-window task family and separates them from the six ambiguity decisions shared by both methods.
+- Added the [BIRD column audit](papers/notes/column-error-audit.md), [WikiSQL filter tests](papers/notes/right-rows-wrong-rule.md) and [VALASQL](papers/notes/valasql.md) with its data generator. Updated AmbiVal and RAQS-SQL with verified WikiSQL coverage and documented shared generation files.
+- Reviewed [BAP-SQL v3](papers/notes/bap-sql.md) and updated Pipette’s handling of ambiguous references in nested queries.
+
 ## 2026-12-24
 
 - Added [SQLDriller](papers/notes/sqldriller.md) and its repaired Spider and BIRD data. The [file comparison](docs/search-log/2026-12-24.md) shows where to find alternative answers and why the BIRD change file alone cannot recover the original queries.

@@ -117,7 +117,7 @@
     "relevance": "direct",
     "ambiguity": {
       "status": "yes",
-      "detail": "Value ambiguity from Spider and BIRD."
+      "detail": "Mappings between expressions in questions and stored values. The authors’ WikiSQL lists account for 382 training and 1,568 test rows in the release."
     },
     "unanswerability": {
       "status": "not_reported",
@@ -129,9 +129,9 @@
     },
     "interaction": {
       "mode": "static",
-      "detail": "Ambiguous questions and database/value context."
+      "detail": "Fixed questions with schema context and paired ori_query and amb_query SQL fields."
     },
-    "domain": "Cross-domain; Spider and BIRD",
+    "domain": "Cross-domain inputs from Spider, BIRD and WikiSQL.",
     "evaluation": "Value-ambiguity resolution and SQL execution accuracy.",
     "data_access": "public_artifacts",
     "evidence": [
@@ -153,9 +153,52 @@
         "supports": [
           "data_access"
         ]
+      },
+      {
+        "url": "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/train.json",
+        "locator": "Training question, db_id and paired SQL fields",
+        "supports": [
+          "ambiguity",
+          "domain",
+          "interaction",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/test.json",
+        "locator": "Test question, db_id and paired SQL fields",
+        "supports": [
+          "ambiguity",
+          "domain",
+          "interaction",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data/labeled_column/wikisqltrain.csv",
+        "locator": "Training column labels, db field matched to 145 distinct IDs",
+        "supports": [
+          "domain",
+          "ambiguity"
+        ]
+      },
+      {
+        "url": "https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data/labeled_column/wikisqldev.csv",
+        "locator": "Development column labels, db field matched to 455 distinct test IDs",
+        "supports": [
+          "domain",
+          "ambiguity"
+        ]
+      },
+      {
+        "url": "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/dbschema_test.json",
+        "locator": "All 478 test IDs represented by schema keys",
+        "supports": [
+          "data_access"
+        ]
       }
     ],
-    "checked_on": "2026-10-22"
+    "checked_on": "2026-12-26"
   },
   {
     "resource_id": "ambrosia-data",
@@ -3646,5 +3689,146 @@
       }
     ],
     "checked_on": "2026-12-24"
+  },
+  {
+    "resource_id": "intentguard-contract-semantics",
+    "label": "ContractSemantics-112",
+    "relevance": "direct",
+    "ambiguity": {
+      "status": "yes",
+      "detail": "Two tests use a contract already marked underspecified. The eight C5 cases also include unrelated checks on unsupported SQL forms."
+    },
+    "unanswerability": {
+      "status": "not_targeted",
+      "detail": "Refusal can follow an unsupported SQL construct. There is no separate test of missing database facts."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "A combined clarification or abstention verdict is recorded without a reply from a user."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "The checker receives fixed schemas, contracts and candidate programs."
+    },
+    "domain": "PostgreSQL analytical queries covering date precision, filtering, joins and aggregation.",
+    "evaluation": "Compare the predicted action with the expected verdict. Report false accepts and false rejects within scope separately from the eight boundary probes.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/pdf/2612.38209v1",
+        "locator": "Proposition 3, Section 4.3 and Table 2",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/benchmark_checker_v5.py",
+        "locator": "Supplied contract, C5 and C6 cases, and verdict scoring in run_benchmark",
+        "supports": [
+          "ambiguity",
+          "interaction",
+          "clarification",
+          "evaluation",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/checker_v5_audit.json",
+        "locator": "v5_results, by_category and c6_out_of_scope_8",
+        "supports": [
+          "evaluation",
+          "data_access"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-26"
+  },
+  {
+    "resource_id": "intentguard-recovery",
+    "label": "IntentGuard recovery cohorts",
+    "relevance": "direct",
+    "ambiguity": {
+      "status": "yes",
+      "detail": "Six cohort VI questions lack explicit business thresholds. Both contract methods use the same well_specified decision on them."
+    },
+    "unanswerability": {
+      "status": "not_targeted",
+      "detail": "Timeouts and missing thresholds are separate outcomes. Neither measures whether the database contains the requested facts."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "The system can abstain. There is no conversation with a user to repair the question."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "Fixed tasks and archived model runs with plan feedback, checks and possible repair attempts."
+    },
+    "domain": "PostgreSQL 16, including e-commerce, banking and projections of two BIRD databases.",
+    "evaluation": "Three-call, 15-second recovery after cancellation. Offline grading checks multiple database instances. Count exact recoveries and silent errors separately from the six ambiguous cases scored for fabrication.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/pdf/2612.38209v1",
+        "locator": "Sections 2 and 5.1–5.4, Tables 3–7",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/run_p12_v5_cohort6_and_7.py",
+        "locator": "Lines 246–267, 611–646 and 868–978, separate ambiguity branch and paired recovery accounting",
+        "supports": [
+          "ambiguity",
+          "interaction",
+          "clarification",
+          "evaluation",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort4_clean_ledger.jsonl",
+        "locator": "101 archived model runs with normalized and raw grading",
+        "supports": [
+          "evaluation",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort5_bird_clean_ledger.jsonl",
+        "locator": "60 runs on 30 BIRD-derived tasks",
+        "supports": [
+          "domain",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort6_clean_ledger.jsonl",
+        "locator": "30 recovery rows and six separate ambiguous rows",
+        "supports": [
+          "ambiguity",
+          "evaluation",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort7_clean_ledger.jsonl",
+        "locator": "96 model runs with family, timeout_origin and per-method outcomes",
+        "supports": [
+          "evaluation",
+          "data_access"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-26"
   }
 ]

@@ -4,13 +4,13 @@
 
 [All reading notes](../reading-notes.md) · [Catalog entry](../README.md#bap-sql)
 
-**Full paper read · 2026-12-19**
+**Full paper read · 2026-12-26**
 
-[Original source](https://arxiv.org/pdf/2608.02876v2) · arXiv:2608.02876v2, revised 16 December 2026, nine pages. The arXiv comments report AAAI 2027 acceptance.
+[Original source](https://arxiv.org/pdf/2608.02876v3) · arXiv:2608.02876v3, revised 23 December 2026, nine pages. The authors report acceptance as an oral paper at AAAI 2027.
 
-**Reading coverage:** Read the budget accounting, pre-execution estimates, runtime limits, reward design, training and matched controls, Tables 1–4, Figures 1–3, transfer results, failure analysis and limitations. Checked the earlier title against v1.
+**Reading coverage:** Read the revised article through its conclusion, with all four tables and three figures, including the resource accounting, reward, matched training conditions, ablations and transfer experiments. Compared the earlier v2 report and the updated arXiv venue comment.
 
-**Additional inspected sources:** [Earlier version under the title Budget-Aware Observation Planning](https://arxiv.org/abs/2608.02876v1)
+**Additional inspected sources:** [Earlier version under the title Budget-Aware Observation Planning](https://arxiv.org/abs/2608.02876v1) · [Previous revision](https://arxiv.org/pdf/2608.02876v2)
 
 ## Research question
 
@@ -22,7 +22,7 @@ The agent sees estimates of rows, tokens and SQLite work and can change a propos
 
 ## Evaluation
 
-Four budget levels vary live context, query count, cumulative result tokens, SQLite virtual-machine steps and the turn limit. The primary comparison uses 1,523 executable BIRD-derived development tasks over 11 databases and three adapter seeds. The unbudgeted BIRD comparison uses all 1,534 records.
+Four budget levels vary live context, query count, cumulative result tokens, SQLite virtual-machine steps and the turn limit. The primary comparison uses 1,523 executable BIRD-derived development tasks over 11 databases and three adapter seeds. The unbudgeted BIRD comparison uses all 1,534 records. The tightest budget permits one result-producing query, 80 admitted result tokens, 250,000 virtual-machine steps, 2,400 live context tokens and five turns.
 
 ## What the results support
 
@@ -45,5 +45,7 @@ These are interpretations checked against the source, not verbatim quotations at
 | Must the rewrite preserve the original query’s result? | The policy may replace a proposed query with a different evidence-gathering operation. The primary endpoint checks a normalized final answer and budget compliance. | Problem Formulation and BAP-SQL, pages 2–3 | The gain concerns choosing evidence under a budget. The experiment leaves the cost of semantically equivalent alternative SQL queries open. |
 | Do the results establish reliable abstention on unsupported questions? | Removing the abstention action lowered success by 0.3 percentage points at both tight limits in a fixed-policy diagnostic. The error analysis combines unjustified abstention with terminal rejection. | Table 4B and the boundary conditions analysis on page 7 | This measures a change in task success. There is no separate estimate of detection accuracy for ambiguous or unanswerable requests. |
 | How much work does the method save? | The general model uses fewer total tokens at XS and S, but pooled database work rises. With FINER-SQL the policy spends about 4% more tokens than the frozen one-shot model at these budgets. | Table 3, Figure 3 and Results RQ2 and RQ4 | Report the baseline, model and resource being measured. Token savings alone give no evidence of a cheaper database execution. |
+| What consumes the single query allowance? | An estimate uses a plan, catalog statistics and a zero-row probe. Estimates and syntax checks consume context and database work without using a result-producing query. Preflight rejection costs a turn. Restoring stored rows incurs result tokens again. | Problem formulation, Table 1 and runtime shielding, page 3 | A one-query budget can still involve several database operations. Track the query counter, total database work and model tokens separately. |
+| How many tasks benefit on the specialist model? | At the tightest setting for the median FINER-SQL seed, 86 budget-sensitive tasks recover, 39 formerly correct tasks regress and five other tasks become correct. The net gain is 52 of 1,523 tasks. At the largest setting the net change is minus four. | Figure 3 and results for RQ4, pages 6–7 | These transitions compare with the frozen one-shot specialist. The frontier averages three seeds. The single-seed breakdown should not be substituted for the pooled effect. |
 
 Reading and source inspection do not establish independent reproduction. Artifact availability is recorded separately in the catalog.

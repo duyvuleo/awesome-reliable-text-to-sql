@@ -4,13 +4,13 @@
 
 [All reading notes](../reading-notes.md) · [Catalog entry](../README.md#raqs-sql)
 
-**Full text unavailable · 2026-11-09**
+**Full text unavailable · 2026-12-26**
 
-[Original source](https://ieeexplore.ieee.org/document/11720244) · IEEE TKDE Early Access record, DOI 10.1109/TKDE.2026.3740539; full article version not read
+[Original source](https://ieeexplore.ieee.org/document/11720244) · IEEE TKDE Early Access record, DOI 10.1109/TKDE.2026.3740539. The full article remains unavailable for review.
 
-**Reading coverage:** Publisher metadata/abstract, author-linked public repository README and author-group Hugging Face collection only. IEEE page requires browser verification; exact-title/DOI, arXiv and institutional-repository searches did not locate a readable public manuscript.
+**Reading coverage:** Checked the publisher metadata, the authors’ code and data links, both public AmbiVal question files, the test schemas and the WikiSQL column lists. The IEEE verification page prevented article-level review.
 
-**Additional inspected sources:** [Official source repository](https://github.com/pminhtam/RAQS-SQL)
+**Additional inspected sources:** [Official source repository](https://github.com/pminhtam/RAQS-SQL) · [Publisher metadata via Crossref](https://api.crossref.org/works/10.1109/TKDE.2026.3740539) · [Data instructions](https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/README.md) · [Training split](https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/train.json) · [Test split](https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/test.json) · [Test schema definitions](https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/dbschema_test.json) · [WikiSQL training labels](https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data/labeled_column/wikisqltrain.csv) · [WikiSQL development labels](https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data/labeled_column/wikisqldev.csv)
 
 **Unread or unavailable material:**
 
@@ -22,22 +22,22 @@ The primary record describes schema and value ambiguity, but the full technical 
 
 ## Method
 
-Not assessed from full text. Public code documentation describes alignment and value matching, which cannot substitute for the article.
+The project documentation describes aligning question terms to columns and resolving related values. The complete method and its experimental controls remain unverified.
 
 ## Evaluation
 
-The publisher abstract lists ambiguity benchmarks; experimental controls, splits, ablations and limitations remain unverified.
+The public release contains 5,655 training rows and 2,638 test rows. Database IDs were compared with the project’s WikiSQL column lists. The article’s own split definitions and ablations remain unverified.
 
 ## What the results support
 
-No full-text scientific finding is promoted. A previously missing official code link was established through a repository that names the exact paper and DOI.
+The test split contains 455 table IDs from the authors’ WikiSQL development list. The corresponding 1,568 rows account for more than half the test file. In training, 145 IDs match the WikiSQL training list, covering 382 rows.
 
 ## Limits and qualifications
 
-The full-paper audit is blocked by access. Search snippets, repository documentation and dataset cards do not satisfy the requested article-level reading.
+These observations describe the files. The database archives were not inspected. The shared formula_1 identifier has different schema text in the two splits, so its presence alone cannot establish database leakage.
 
 ## Relevance to reliable Text-to-SQL
 
-Keep the existing entry with explicit incomplete-reading status until a public full text is available.
+Separate value matching from the ability to ask a clarifying question. The public files provide SQL annotations, with no verified user dialogue protocol.
 
 Reading and source inspection do not establish independent reproduction. Artifact availability is recorded separately in the catalog.

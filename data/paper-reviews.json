@@ -572,14 +572,14 @@
   {
     "paper_id": "bap-sql",
     "status": "full-text-reviewed",
-    "reviewed_on": "2026-12-19",
-    "source_url": "https://arxiv.org/pdf/2608.02876v2",
-    "version": "arXiv:2608.02876v2, revised 16 December 2026, nine pages. The arXiv comments report AAAI 2027 acceptance.",
-    "coverage": "Read the budget accounting, pre-execution estimates, runtime limits, reward design, training and matched controls, Tables 1–4, Figures 1–3, transfer results, failure analysis and limitations. Checked the earlier title against v1.",
+    "reviewed_on": "2026-12-26",
+    "source_url": "https://arxiv.org/pdf/2608.02876v3",
+    "version": "arXiv:2608.02876v3, revised 23 December 2026, nine pages. The authors report acceptance as an oral paper at AAAI 2027.",
+    "coverage": "Read the revised article through its conclusion, with all four tables and three figures, including the resource accounting, reward, matched training conditions, ablations and transfer experiments. Compared the earlier v2 report and the updated arXiv venue comment.",
     "unread": [],
     "problem": "Can an agent avoid spending its remaining budget on an unhelpful result set by changing the SQL it plans to execute?",
     "method": "The agent sees estimates of rows, tokens and SQLite work and can change a proposed query before running it. For example, a grouped aggregate can replace a broad join that would return too many rows. A separate runtime component caps resource use. Training rewards efficient trajectories only when the answer is correct and within budget.",
-    "evaluation": "Four budget levels vary live context, query count, cumulative result tokens, SQLite virtual-machine steps and the turn limit. The primary comparison uses 1,523 executable BIRD-derived development tasks over 11 databases and three adapter seeds. The unbudgeted BIRD comparison uses all 1,534 records.",
+    "evaluation": "Four budget levels vary live context, query count, cumulative result tokens, SQLite virtual-machine steps and the turn limit. The primary comparison uses 1,523 executable BIRD-derived development tasks over 11 databases and three adapter seeds. The unbudgeted BIRD comparison uses all 1,534 records. The tightest budget permits one result-producing query, 80 admitted result tokens, 250,000 virtual-machine steps, 2,400 live context tokens and five turns.",
     "findings": "At the two tightest limits, the general 4B model gained 3.4 and 3.6 percentage points in budgeted success over matched supervised fine-tuning and used 4.5% and 5.0% fewer total tokens. Pooled database work increased by about 0.8%. At the largest budget, correctness-only reinforcement learning led by 1.4 points.",
     "limitations": "The training comparison bundles estimation with rewriting. Resource limits vary together, and the difference in normalized reward on BIRD-INTERACT-LITE has an interval spanning zero. A separate specialist model used more tokens than its one-shot baseline.",
     "relevance": "An agent may stop when further evidence costs too much. The experiments distinguish this budget decision from the separate question of whether the database supports the request at all.",
@@ -601,12 +601,28 @@
         "evidence": "The general model uses fewer total tokens at XS and S, but pooled database work rises. With FINER-SQL the policy spends about 4% more tokens than the frozen one-shot model at these budgets.",
         "locator": "Table 3, Figure 3 and Results RQ2 and RQ4",
         "disposition": "Report the baseline, model and resource being measured. Token savings alone give no evidence of a cheaper database execution."
+      },
+      {
+        "claim": "What consumes the single query allowance?",
+        "evidence": "An estimate uses a plan, catalog statistics and a zero-row probe. Estimates and syntax checks consume context and database work without using a result-producing query. Preflight rejection costs a turn. Restoring stored rows incurs result tokens again.",
+        "locator": "Problem formulation, Table 1 and runtime shielding, page 3",
+        "disposition": "A one-query budget can still involve several database operations. Track the query counter, total database work and model tokens separately."
+      },
+      {
+        "claim": "How many tasks benefit on the specialist model?",
+        "evidence": "At the tightest setting for the median FINER-SQL seed, 86 budget-sensitive tasks recover, 39 formerly correct tasks regress and five other tasks become correct. The net gain is 52 of 1,523 tasks. At the largest setting the net change is minus four.",
+        "locator": "Figure 3 and results for RQ4, pages 6–7",
+        "disposition": "These transitions compare with the frozen one-shot specialist. The frontier averages three seeds. The single-seed breakdown should not be substituted for the pooled effect."
       }
     ],
     "additional_sources": [
       {
         "label": "Earlier version under the title Budget-Aware Observation Planning",
         "url": "https://arxiv.org/abs/2608.02876v1"
+      },
+      {
+        "label": "Previous revision",
+        "url": "https://arxiv.org/pdf/2608.02876v2"
       }
     ]
   },
@@ -1248,6 +1264,57 @@
         "evidence": "Section 5.2 says a gold-matching interpretation plus three alternatives but then specifies 3×3=9 queries.",
         "locator": "Section 5.2",
         "disposition": "Unresolved reporting inconsistency; avoid a precise interpretation-count claim."
+      }
+    ]
+  },
+  {
+    "paper_id": "column-error-audit",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-26",
+    "source_url": "https://arxiv.org/pdf/2612.38201v1",
+    "version": "arXiv:2612.38201v1, 23 December 2026, 14 pages.",
+    "coverage": "Read Sections 1–5, limitations and Appendices A–G, including the judge prompts, database checks, sampling rules, seven tables and the comparison with planted ambiguity. Checked the denominators in Table 1 and the evidence-note comparison in Table 6.",
+    "unread": [],
+    "problem": "A model chooses a different column from the reference. Did it miss the request, use a second representation of the same information or follow another reasonable reading?",
+    "method": "The audit pairs columns serving the same role, screens out substitutions treated as equivalent and asks a judge to describe what each column stores. It checks which words of the question support each choice. Rules based on join matches, values, totals and repeated facts can override a judgment.",
+    "evaluation": "Three samples from GPT-4.1-mini per question cover 1,477 of 1,534 BIRD development questions without evidence notes. The main analysis considers 209 substitutions from 163 questions. Three people reviewed a stratified sample of 90. Further checks use two additional model judges and 383 reconstructed AmbiQT examples.",
+    "findings": "The main audit classified 37 substitutions as schema ambiguity, 72 as question ambiguity and 69 as model mistakes. It left 31 undecided. The share attributed to ambiguity is 109 of 178 decided cases (61.2%). Requiring sufficient detail in the alternative column lowers it to 97 of 178 (54.5%).",
+    "limitations": "The generator determines which substitutions enter the audit. All 57 uncovered questions are from one database. Two annotators are authors, replacements during sampling went unlogged and the human sample omitted undecided cases. Approximate matches in the database checks need not hold on other data.",
+    "relevance": "If popularity could mean views or score, a clarification could resolve the choice. If a second column merely changes units, a conversion may suffice. If it lacks the requested history, the system needs another source of evidence.",
+    "claims": [
+      {
+        "claim": "What does 61.2% describe?",
+        "evidence": "The initial 2,315 column differences contain 323 candidate substitutions. The authors remove 40 unclear matches and 74 treated as equivalent. Of the remaining 209, only 178 receive a cause.",
+        "locator": "Sections 3–4, Table 1 and Appendix F",
+        "disposition": "The denominator is decided substitutions from one generator. Applying the percentage to all benchmark questions or all failed queries would overstate the finding."
+      },
+      {
+        "claim": "Can the alternative column supply the requested detail?",
+        "evidence": "Only 25 of the 37 schema cases pass the stricter check. Nine failures involve four days of transactions that cannot supply the requested monthly or annual totals.",
+        "locator": "Section 4 and Appendix G",
+        "disposition": "Distinguish a plausible mapping from sufficient data coverage. Reclassifying all 12 failures as model mistakes gives the lower share."
+      },
+      {
+        "claim": "How much execution accuracy is at stake?",
+        "evidence": "Replacing the substituted column alone restored the reference result on 40 failing predictions. Seventeen involved an ambiguous substitution, equivalent to 0.38 percentage points across 4,431 predictions.",
+        "locator": "Section 4 and Appendix F, execution accuracy analysis",
+        "disposition": "A defensible column choice can coexist with an incorrect join or filter. This diagnostic does not rescore whole queries."
+      },
+      {
+        "claim": "Do evidence notes resolve the ambiguity?",
+        "evidence": "On the common parseable subset, the 50 ambiguous substitutions whose notes named the reference column recurred 70% of the time without notes and 22% with them. For 54 others the rate stayed at 74.1%.",
+        "locator": "Appendix G, Table 6",
+        "disposition": "Report whether the system received a column hint and how the comparison subset was selected."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "AmbiQT evaluation design",
+        "url": "https://aclanthology.org/2023.emnlp-main.436/"
+      },
+      {
+        "label": "PRACTIQ conversational benchmark",
+        "url": "https://aclanthology.org/2025.naacl-long.13/"
       }
     ]
   },
@@ -2621,6 +2688,99 @@
         "evidence": "Section 8 leaves integration into a full system handling joins/nesting as future work.",
         "locator": "Sections 5.4, 6.3 and 8",
         "disposition": "Component-level evidence; no demonstrated end-to-end user study."
+      }
+    ]
+  },
+  {
+    "paper_id": "intentguard",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-26",
+    "source_url": "https://arxiv.org/pdf/2612.38209v1",
+    "version": "arXiv:2612.38209v1, 23 December 2026, 10 pages.",
+    "coverage": "Read Sections 1–6, the recovery protocol, Algorithm 1, the structural arguments, Tables 1–9, figures and limitations. Inspected the checker and evaluation source. Recounted saved outcomes in the four prospective cohorts by model, task, timeout origin and query family.",
+    "unread": [],
+    "problem": "A faster rewrite can preserve a mistake already present in a timed-out query. Can a system catch that mistake before returning an answer while keeping the recovery within a deadline?",
+    "method": "The first model call infers the counted entity, grouping level, required filters, time range and whether the question is specific enough. The checker parses proposed rewrites, tracks keys across joins and tests date boundaries at the column’s precision. A rejected candidate can receive a repair attempt. An underspecified request can end in abstention.",
+    "evaluation": "Seven PostgreSQL cohorts cover three earlier implementations and four evaluations with a fixed checker. Recovery allows three model calls and 15 seconds after cancellation. Offline grading uses extra database instances to expose date, filter and join mistakes. A separate 112-case suite checks structural decisions on supplied contracts.",
+    "findings": "In cohort VII the checker improved exact recovery from 71 to 86 of 96 model runs. All 15 improvements occurred on timestamp questions with peer comparisons. They cover 11 task IDs, with 13 improvements on seeded timeouts and two on natural timeouts. In cohort V, which uses 30 constructed questions over BIRD tables without timestamps, both methods recovered 32 of 60 runs.",
+    "limitations": "The checker inherits errors in the inferred requirements. A wrong measure, an arithmetic change or a join that duplicates rows across multiple query blocks can pass. The smaller model rejected all six valid Olist questions in one clean join group. The experiments do not test a user answering a clarification request.",
+    "relevance": "The study separates two decisions a SQL agent faces after a timeout. It must decide whether the question supplies enough information and whether a faster query still respects that information. The released comparison makes it possible to examine which decision changed the answer.",
+    "claims": [
+      {
+        "claim": "Did structural checking improve decisions on the six ambiguous questions?",
+        "evidence": "Both contract-based methods abstained on all six. For these prompts, the cohort VI script derives both methods’ outcomes directly from the same well_specified flag and records no timeout origin.",
+        "locator": "Section 5.4, Table 6 and run_p12_v5_cohort6_and_7.py lines 611–646",
+        "disposition": "These examples test the shared interpretation step. They give no separate estimate of the checker’s effect on ambiguity detection."
+      },
+      {
+        "claim": "Where did the 15 additional correct recoveries occur?",
+        "evidence": "Cohort VII pairs two models on 48 tasks. Comparing the exact_4inst fields shows 15 gains and no losses. Every gain carries the altered_temporal_window diagnostic. The other three families have equal exact counts under both methods.",
+        "locator": "Table 7 and the cohort VII log, grouped by ID, family, timeout_origin and block_code",
+        "disposition": "These are paired model runs. The 15 changes span 11 distinct task IDs. The file does not establish a general accuracy gain across all types of rewrite."
+      },
+      {
+        "claim": "What does the recovery clock include?",
+        "evidence": "The deadline starts after the initial cancellation. Grading uses separate database instances. The comparison harness executes a shared candidate for the prompt-only method and charges its execution time to the checked method only if admitted.",
+        "locator": "Section 2, Algorithm 1 and run_p12_v5_cohort6_and_7.py lines 868–978",
+        "disposition": "The reported wait is specific to each method. It excludes the initial timeout and offline grading. Checker latency alone cannot measure user wait."
+      },
+      {
+        "claim": "How sensitive is the headline recovery count to empty sums?",
+        "evidence": "On cohort IV the saved exact count for GPT-4.1 falls from 59 to 46 of 59 under raw tuple equality. For GPT-4.1-mini it falls from 38 to 26 of 42. The main comparison accepts a null or zero for an empty scalar sum.",
+        "locator": "Section 5.2, Table 4 and cohort IV fields exact_4inst and exact_4inst_raw",
+        "disposition": "Choose the empty-result convention before comparing agents. The archived flags allow a recount without rerunning the database."
+      },
+      {
+        "claim": "Does a pass certify the entire query?",
+        "evidence": "The standalone suite reports all 104 in-scope decisions correct. Seven of the eight additional probes passed unchecked. Two ambiguous cases in category C5 supply an already underspecified contract.",
+        "locator": "Proposition 3, Table 2, benchmark_checker_v5.py and checker_v5_audit.json",
+        "disposition": "The suite tests enforcement of a supplied contract. It cannot establish that the compiler inferred the intended contract from a new question."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Author artifact overview",
+        "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/README.md"
+      },
+      {
+        "label": "Structural verifier",
+        "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/intent_guard_v5.py"
+      },
+      {
+        "label": "ContractSemantics cases",
+        "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/benchmark_checker_v5.py"
+      },
+      {
+        "label": "Standalone audit",
+        "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/checker_v5_audit.json"
+      },
+      {
+        "label": "Held-out evaluation and cost accounting",
+        "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/run_p12_v5_cohort6_and_7.py"
+      },
+      {
+        "label": "Cohort IV, natural timeouts",
+        "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort4_clean_ledger.jsonl"
+      },
+      {
+        "label": "Cohort V, BIRD-derived schemas",
+        "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort5_bird_clean_ledger.jsonl"
+      },
+      {
+        "label": "Cohort VI, ambiguous prompts",
+        "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort6_clean_ledger.jsonl"
+      },
+      {
+        "label": "Cohort VII, paired recoveries",
+        "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort7_clean_ledger.jsonl"
+      },
+      {
+        "label": "SQLens proceedings record",
+        "url": "https://papers.nips.cc/paper_files/paper/2025/hash/c57812dee8acade8c5e385260b2cde28-Abstract-Conference.html"
+      },
+      {
+        "label": "PVLDB comparison of verification methods",
+        "url": "https://www.vldb.org/pvldb/vol19/p3732-alrashed.pdf"
       }
     ]
   },
@@ -4996,24 +5156,52 @@
   {
     "paper_id": "raqs-sql",
     "status": "unavailable",
-    "reviewed_on": "2026-11-09",
+    "reviewed_on": "2026-12-26",
     "source_url": "https://ieeexplore.ieee.org/document/11720244",
-    "version": "IEEE TKDE Early Access record, DOI 10.1109/TKDE.2026.3740539; full article version not read",
-    "coverage": "Publisher metadata/abstract, author-linked public repository README and author-group Hugging Face collection only. IEEE page requires browser verification; exact-title/DOI, arXiv and institutional-repository searches did not locate a readable public manuscript.",
+    "version": "IEEE TKDE Early Access record, DOI 10.1109/TKDE.2026.3740539. The full article remains unavailable for review.",
+    "coverage": "Checked the publisher metadata, the authors’ code and data links, both public AmbiVal question files, the test schemas and the WikiSQL column lists. The IEEE verification page prevented article-level review.",
     "unread": [
       "Full 18-page article, methods, experiments, tables, figures and any supplement."
     ],
     "problem": "The primary record describes schema and value ambiguity, but the full technical formulation remains unread.",
-    "method": "Not assessed from full text. Public code documentation describes alignment and value matching, which cannot substitute for the article.",
-    "evaluation": "The publisher abstract lists ambiguity benchmarks; experimental controls, splits, ablations and limitations remain unverified.",
-    "findings": "No full-text scientific finding is promoted. A previously missing official code link was established through a repository that names the exact paper and DOI.",
-    "limitations": "The full-paper audit is blocked by access. Search snippets, repository documentation and dataset cards do not satisfy the requested article-level reading.",
-    "relevance": "Keep the existing entry with explicit incomplete-reading status until a public full text is available.",
+    "method": "The project documentation describes aligning question terms to columns and resolving related values. The complete method and its experimental controls remain unverified.",
+    "evaluation": "The public release contains 5,655 training rows and 2,638 test rows. Database IDs were compared with the project’s WikiSQL column lists. The article’s own split definitions and ablations remain unverified.",
+    "findings": "The test split contains 455 table IDs from the authors’ WikiSQL development list. The corresponding 1,568 rows account for more than half the test file. In training, 145 IDs match the WikiSQL training list, covering 382 rows.",
+    "limitations": "These observations describe the files. The database archives were not inspected. The shared formula_1 identifier has different schema text in the two splits, so its presence alone cannot establish database leakage.",
+    "relevance": "Separate value matching from the ability to ask a clarifying question. The public files provide SQL annotations, with no verified user dialogue protocol.",
     "claims": [],
     "additional_sources": [
       {
         "label": "Official source repository",
         "url": "https://github.com/pminhtam/RAQS-SQL"
+      },
+      {
+        "label": "Publisher metadata via Crossref",
+        "url": "https://api.crossref.org/works/10.1109/TKDE.2026.3740539"
+      },
+      {
+        "label": "Data instructions",
+        "url": "https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/README.md"
+      },
+      {
+        "label": "Training split",
+        "url": "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/train.json"
+      },
+      {
+        "label": "Test split",
+        "url": "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/test.json"
+      },
+      {
+        "label": "Test schema definitions",
+        "url": "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/dbschema_test.json"
+      },
+      {
+        "label": "WikiSQL training labels",
+        "url": "https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data/labeled_column/wikisqltrain.csv"
+      },
+      {
+        "label": "WikiSQL development labels",
+        "url": "https://github.com/pminhtam/RAQS-SQL/blob/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data/labeled_column/wikisqldev.csv"
       }
     ]
   },
@@ -5063,6 +5251,53 @@
       {
         "label": "Paired evaluation configurations",
         "url": "https://huggingface.co/datasets/uiuc-kang-lab/arcwise-plat/blob/8e6eb6e18487a9dabaf761bb9e62b1234e340301/README.md"
+      }
+    ]
+  },
+  {
+    "paper_id": "right-rows-wrong-rule",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-26",
+    "source_url": "https://arxiv.org/pdf/2612.41206v1",
+    "version": "arXiv:2612.41206v1, 24 December 2026, eight pages.",
+    "coverage": "Read Sections 1–6, the limitations, figures, four tables and Appendices A–E. Checked the minimum-test construction, sampling controls, numerical assignment results and the arXiv source file listing.",
+    "unread": [],
+    "problem": "A generated filter omits a condition, but every row that could expose the omission also fails a different condition. Which additional rows would distinguish that filter from the reference?",
+    "method": "The authors combine values already observed in individual columns. For filters formed by intersecting interval conditions, positive examples must cover each accepted endpoint. Negative examples sit just outside one endpoint while satisfying the other conditions. Existing table rows count toward both requirements.",
+    "evaluation": "The study compares two published parsers on 15,878 WikiSQL test questions and one parser on 8,421 development questions. It checks answers, then selected row IDs, then decisions on recombinations. A separate 517-question comparison changes only how numbers are assigned to columns.",
+    "findings": "Of 545 Transformer predictions with the same answer and selected rows but different bound conditions, 352 differ somewhere on recombined rows. The minimum suites expose 348 cases where the reference can accept a combination. Four more occur where it accepts none. The median cost across the 15,199 references with at least one qualifying combination is two added rows.",
+    "limitations": "Recombining columns can violate real relationships, and unseen values stay outside the main test domain. The guarantee assumes fixed single-table filters with access to row decisions. It does not cover joins, aggregation, projection or a model reparsing a changed table.",
+    "relevance": "An empty answer can be correct on the current data and still hide a missing restriction. Testing a row that violates just that restriction helps a reviewer distinguish the rules. The reference itself may still reflect only one reading of the question.",
+    "claims": [
+      {
+        "claim": "Why distinguish two kinds of empty result?",
+        "evidence": "Among 1,582 reference filters selecting no original row, 903 accept a recombination and 679 accept none. On the subset of matching predictions with different bound conditions, 202 of 204 and 4 of 184 respectively disagree under recombination.",
+        "locator": "Section 2, Table 1 and Appendix A",
+        "disposition": "The distinction is about what the filter can accept over observed values. Neither condition establishes that the question is unanswerable."
+      },
+      {
+        "claim": "When do two added rows suffice?",
+        "evidence": "Two is the median over nonempty reference regions. The 348 detectable disagreements in that group have median cost three. If the reference rejects every combination, an untested point could itself be the only point a competing filter accepts.",
+        "locator": "Theorem 1, Section 3 and Appendices B–C",
+        "disposition": "The minimum for testing all future filters in this class can exceed the cost of separating a particular pair. The median over empty regions is 39,995 rows."
+      },
+      {
+        "claim": "How strong is the random baseline?",
+        "evidence": "Among 80 overly permissive predictions, the boundary tests expose all 80. Sampling the same counts of positive and negative rows would detect 8.2 in expectation. Seventy-seven omit a reference field.",
+        "locator": "Section 4, Table 2 and Appendix C",
+        "disposition": "The random figure is a calculated expectation. Negative examples are most informative here when they isolate a single missing restriction."
+      },
+      {
+        "claim": "How much does the numerical linker comparison generalize?",
+        "evidence": "On 517 selected cases, the learned linker gains nine answer matches and 18 matches over all recombinations. Both systems receive the gold column names, projection and aggregate.",
+        "locator": "Table 3 and Appendices D–E",
+        "disposition": "These are controlled changes in number assignment. They do not estimate end-to-end gains on all of WikiSQL."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Distilled test suites for SQL evaluation",
+        "url": "https://aclanthology.org/2020.emnlp-main.29/"
       }
     ]
   },
@@ -7375,6 +7610,71 @@
       {
         "label": "Package license declaration",
         "url": "https://github.com/BHT-Math/text2sql-ambiguity-detection/blob/53c14a7cc491dde4349d6df263af860f851a55a6/pyproject.toml"
+      }
+    ]
+  },
+  {
+    "paper_id": "valasql",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-26",
+    "source_url": "https://www.researchgate.net/publication/400487831_An_Extensible_Benchmark_for_Value_Ambiguity_Resolution_in_Text-to-SQL",
+    "version": "ADC 2025 proceedings, Databases Theory and Applications, pages 124–138, Springer 2026. DOI 10.1007/978-981-95-6196-4_9.",
+    "coverage": "Read the author-posted full text, Sections 1–6, the examples, equations, four tables and six figure captions. Checked the proceedings entry, publisher metadata, generation code and column labels. Compared the public project trees and the split sizes reported for VALASQL with those in AmbiVal.",
+    "unread": [],
+    "problem": "A user can name a region while the database stores city names or abbreviations. How should an agent decide which stored values belong in the SQL predicate?",
+    "method": "The authors filter categorical columns in Spider, BIRD and WikiSQL, synthesize related terms and describe automated and human checks. At inference time, a draft query identifies a column and value. Embedding retrieval supplies candidates. A classifier distinguishes synonyms, narrower values, broader values and unrelated terms before the system rewrites the filter.",
+    "evaluation": "The chapter reports 5,655 training and 2,638 test questions. Four generators are evaluated by execution accuracy. Separate experiments vary the retrieval depth and compare candidate recall and relation classification accuracy.",
+    "findings": "In Table 2, execution accuracy ranges from 18% to 21% with schema-only three-shot prompting, 28% to 32% with embedding retrieval and 44% to 48% with the complete pipeline. The top-five setting in a separate retrieval experiment reaches 51%.",
+    "limitations": "The approach depends on the draft selecting the right column and on coverage of the retrieved values. A subgroup and its parent can denote different populations. Agreement with the reference on a single database cannot settle whether a particular expansion captures the user’s intended population.",
+    "relevance": "Mapping an abbreviation to a stored name and expanding a region into cities require different evidence. The latter can silently omit places. The chapter tests automatic grounding without asking the user to confirm the intended set.",
+    "claims": [
+      {
+        "claim": "Does one phrase mapping to several values imply several valid answers?",
+        "evidence": "The resolution step can expand one predicate to cover several stored values that jointly represent a single category. The reported metric compares the resulting execution with a reference.",
+        "locator": "Sections 3–4, Figure 2 and Section 5.1",
+        "disposition": "Distinguish coverage of a category from enumerating competing readings of the request."
+      },
+      {
+        "claim": "What does the reported 93% measure?",
+        "evidence": "Table 4 and Figure 6 report accuracy for classifying the relationship between two values. Table 2 measures the downstream SQL answers. The main setup uses ten candidates, while Figure 4 varies their number.",
+        "locator": "Sections 5.1–5.3, Tables 2–4 and Figures 4–6",
+        "disposition": "Relation classification, retrieval recall and final execution accuracy answer different questions. The best top-five ablation is separate from the main four-model comparison."
+      },
+      {
+        "claim": "Can VALASQL and AmbiVal be counted as independent evidence?",
+        "evidence": "The chapter’s split sizes match the public AmbiVal files. All six column-label CSVs and nine generation scripts in the two inspected project directories have matching Git blob IDs. The VALASQL tree contains generation material, with no separate final question files verified.",
+        "locator": "Section 4.1, VALASQL generate_data, RAQS-SQL synthetic_data and the AmbiVal split files",
+        "disposition": "Record the shared construction materials. The comparison cannot establish row-for-row identity of the two finished benchmarks or their independence."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "ADC 2025 proceedings contents",
+        "url": "https://link.springer.com/book/10.1007/978-981-95-6196-4"
+      },
+      {
+        "label": "Publisher record via Crossref",
+        "url": "https://api.crossref.org/works/10.1007/978-981-95-6196-4_9"
+      },
+      {
+        "label": "Author repository",
+        "url": "https://github.com/pminhtam/VALASQL/blob/5593c9a5175c06b4e70b18e9c65f05406a44a452/README.md"
+      },
+      {
+        "label": "Generation pipeline",
+        "url": "https://github.com/pminhtam/VALASQL/tree/5593c9a5175c06b4e70b18e9c65f05406a44a452/generate_data"
+      },
+      {
+        "label": "RAQS-SQL generation files",
+        "url": "https://github.com/pminhtam/RAQS-SQL/tree/ca90d0b3c91afc83028707f1fa0c8471af9a129e/synthetic_data"
+      },
+      {
+        "label": "AmbiVal training annotations",
+        "url": "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/train.json"
+      },
+      {
+        "label": "AmbiVal test annotations",
+        "url": "https://huggingface.co/datasets/griffith-bigdata/ambival/blob/352cc953aeef3d7c49ab2706e49dfbde0b792eb9/test.json"
       }
     ]
   },
