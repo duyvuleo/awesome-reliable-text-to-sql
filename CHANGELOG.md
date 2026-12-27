@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28
+
+- Added [SM3-Text-to-Query](papers/notes/sm3-text-to-query.md) and [Query Carefully revisited](papers/notes/query-carefully-revisited.md), their evaluation tools and the [SM3-NAQ extension](datasets/README.md#sm3-naq). The [split comparison](docs/search-log/2026-12-28.md#which-sm3-questions-repeat) shows why skipping a single nearest example may leave an identical refusal question available.
+- Added [TK-Boost](papers/notes/tk-boost.md) with its inference costs and checked all six [Living Context Graphs annotation files](datasets/README.md#living-context-graphs-splits). Updated [EntSQL](papers/notes/entsql.md) to flag changes in every long document across releases.
+
 ## 2026-12-27
 
 - Checked [MMSQL](papers/notes/mmsql.md) and [QDA-SQL](papers/notes/qda-sql.md) against the released dialogue files. Both projects distribute the same training JSON. Its 6,493 records contain 4,779 distinct conversations after removing only the record ID.

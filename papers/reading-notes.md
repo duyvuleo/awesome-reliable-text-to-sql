@@ -6,7 +6,7 @@
 
 Source-located reading notes and explicit full-text access gaps. Completed notes cover the paper body, methods, results and available appendices. These readings are not independent reproductions or guarantees that a paper's claims are correct.
 
-The collection has **184 full-paper readings**, **1 partial reading**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
+The collection has **186 full-paper readings**, **2 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
 
 Each note identifies the exact version, material read, remaining access gaps and source locations. Missing access is not evidence that a scientific claim is false.
 
@@ -20,6 +20,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [An Extensible Benchmark for Value Ambiguity Resolution in Text-to-SQL](notes/valasql.md) | Full paper read |
 | 2026 | [An OMOP-Based Open-Source Text-to-SQL Benchmark Dataset](notes/text-to-omop.md) | Full paper read |
 | 2026 | [ARCS: Towards Precise Text-to-SQL via Structured Disambiguation](notes/arcs.md) | Full paper read |
+| 2026 | [Arming Data Agents with Tribal Knowledge](notes/tk-boost.md) | Full paper read |
 | 2026 | [Asking What Matters: Disagreement-Guided Ambiguity Detection for Interactive Text-to-SQL](notes/disguad.md) | Full paper read |
 | 2026 | [AskWise: Execution-Guided Clarification of Intent and Data in Text-to-SQL](notes/askwise.md) | Full paper read |
 | 2026 | [AtomSQL: Interactive Disambiguation of NL-to-SQL via User-Guided Atom-Level Alignment](notes/atomsql.md) | Full paper read |
@@ -91,6 +92,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [Probing Ambiguity: Adversarial Intent Resolution for Robust Text-to-SQL](notes/air.md) | Full paper read |
 | 2026 | [PV-SQL: Synergizing Database Probing and Rule-based Verification for Text-to-SQL Agents](notes/pv-sql.md) | Full paper read |
 | 2026 | [QDA-SQL: Questions Enhanced Dialogue Augmentation for Multi-Turn Text-to-SQL](notes/qda-sql.md) | Full paper read |
+| 2026 | [Query Carefully revisited: Detecting unanswerable queries in text-to-SQL across datasets and models in biomedicine](notes/query-carefully-revisited.md) | Partial reading |
 | 2026 | [Query Carefully: Detecting the Unanswerables in Text-to-SQL Tasks](notes/query-carefully.md) | Full paper read |
 | 2026 | [RAQS-SQL: Schema and Value Ambiguity Resolution in Text-to-SQL](notes/raqs-sql.md) | Full text unavailable |
 | 2026 | [Reasoning about Intent for Ambiguous Requests](notes/intentrl.md) | Full paper read |
@@ -167,6 +169,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2024 | [Overview of the EHRSQL 2024 Shared Task on Reliable Text-to-SQL Modeling on Electronic Health Records](notes/ehrsql-2024.md) | Full paper read |
 | 2024 | [ProbGate at EHRSQL 2024: Enhancing SQL Query Generation Accuracy through Probabilistic Threshold Filtering and Error Handling](notes/probgate.md) | Full paper read |
 | 2024 | [PromptMind Team at EHRSQL-2024: Improving Reliability of SQL Generation using Ensemble LLMs](notes/promptmind-ehrsql.md) | Full paper read |
+| 2024 | [SM3-Text-to-Query: Synthetic Multi-Model Medical Text-to-Query Benchmark](notes/sm3-text-to-query.md) | Full paper read |
 | 2024 | [Sphinteract: Resolving Ambiguities in NL2SQL Through User Interaction](notes/sphinteract.md) | Full paper read |
 | 2024 | [SQLucid: Grounding Natural Language Database Queries with Interactive Explanations](notes/sqlucid.md) | Full paper read |
 | 2024 | [TrustSQL: Benchmarking Text-to-SQL Reliability with Penalty-Based Scoring](notes/trustsql.md) | Full paper read |

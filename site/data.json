@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-27",
-  "updated": "2026-12-27",
+  "checked": "2026-12-28",
+  "updated": "2026-12-28",
   "repository": "https://github.com/duyvuleo/awesome-reliable-text-to-sql",
   "counts": {
-    "paper": 188,
-    "system": 43,
-    "tool": 51,
-    "benchmark": 72
+    "paper": 191,
+    "system": 45,
+    "tool": 52,
+    "benchmark": 75
   },
   "categories": {
     "ambiguity": "Ambiguity and multiple interpretations",
@@ -262,6 +262,34 @@
       ],
       "kinds": [
         "benchmark"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
+      "id": "tk-boost",
+      "name": "Arming Data Agents with Tribal Knowledge",
+      "date": "2026",
+      "year": 2026,
+      "kind": "paper",
+      "summary": "TK-Boost learns rules by comparing failed SQL with reference queries. It retrieves rules for individual parts of a draft, for example to choose between similar columns. It assumes one intended interpretation. How to handle conflicting preferences or decide when to ask or abstain remains open.",
+      "entry_ids": [
+        "tk-boost",
+        "tk-boost-system"
+      ],
+      "themes": [
+        "agent",
+        "business-semantics",
+        "context",
+        "missing-knowledge"
+      ],
+      "categories": [
+        "context"
+      ],
+      "kinds": [
+        "paper",
+        "system"
       ],
       "years": [
         2026
@@ -1138,7 +1166,7 @@
       "date": "2026",
       "year": 2026,
       "kind": "paper",
-      "summary": "Evaluates SQL grounding in long-form business documents with 1,066 aligned Chinese-English examples from five domains in one enterprise. English experiments contrast schema-only, full-document and concise-evidence inputs; limited bilingual subsets and one-model error analysis bound transfer claims. Public databases and input JSON are listed, but gold answers are withheld; clarification and abstention policies are not evaluated.",
+      "summary": "Tests whether models can use long business documents to answer 1,066 paired Chinese and English questions from five domains in one enterprise. English experiments compare schema access alone, full documents and concise evidence. The public documents have changed since the earlier release. The study does not evaluate clarification or abstention.",
       "entry_ids": [
         "entsql",
         "entsql-data"
@@ -1637,7 +1665,8 @@
       "kind": "paper",
       "summary": "Learns reusable business definitions and conventions from answer-verified SQL outcomes, filters proposed rules before admission, and gates graph routes with outcome signals. A selected three-database study separates admission-driven transfer gains from graph-routing efficiency. Gold-answer supervision, a model-based admission judge and single-run checkpoint observations limit claims about production feedback or reliable forgetting. Only split/fact-family annotations are released; the pipeline is not.",
       "entry_ids": [
-        "living-context-graphs"
+        "living-context-graphs",
+        "living-context-graphs-splits"
       ],
       "themes": [
         "context",
@@ -1648,6 +1677,7 @@
         "context"
       ],
       "kinds": [
+        "benchmark",
         "paper"
       ],
       "years": [
@@ -1908,6 +1938,33 @@
         "benchmark",
         "paper",
         "system"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
+      "id": "oncomx-naq",
+      "name": "OncoMX-NAQ",
+      "date": "2026",
+      "year": 2026,
+      "kind": "benchmark",
+      "summary": "Eighty synthetic, author-reviewed biomedical questions labeled for refusal. Forty involve ambiguity in a column, value, operator or context. The others concern absent columns or values, requests outside the domain or questions that SQL cannot answer.",
+      "entry_ids": [
+        "oncomx-naq"
+      ],
+      "themes": [
+        "abstention",
+        "ambiguity",
+        "clinical",
+        "evaluation",
+        "unanswerability"
+      ],
+      "categories": [
+        "answerability"
+      ],
+      "kinds": [
+        "benchmark"
       ],
       "years": [
         2026
@@ -2252,6 +2309,37 @@
       ]
     },
     {
+      "id": "query-carefully-revisited",
+      "name": "Query Carefully revisited: Detecting unanswerable queries in text-to-SQL across datasets and models in biomedicine",
+      "date": "2026",
+      "year": 2026,
+      "kind": "paper",
+      "summary": "Extends Query Carefully from OncoMX to synthetic health records. Four models choose SQL or refusal under different combinations of instructions and examples. A model can attempt every answerable question yet answer many unsupported ones too. Ambiguity counts as a reason to decline, with no follow-up dialogue.",
+      "entry_ids": [
+        "query-carefully-revisited",
+        "query-carefully-revisited-system",
+        "sm3-naq"
+      ],
+      "themes": [
+        "abstention",
+        "ambiguity",
+        "clinical",
+        "evaluation",
+        "unanswerability"
+      ],
+      "categories": [
+        "answerability"
+      ],
+      "kinds": [
+        "benchmark",
+        "paper",
+        "system"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
       "id": "query-carefully",
       "name": "Query Carefully: Detecting the Unanswerables in Text-to-SQL Tasks",
       "date": "2026",
@@ -2260,8 +2348,7 @@
       "summary": "Query Carefully uses schema rules and retrieved examples to decide whether to generate SQL for biomedical questions. Half of the 80 OncoMX-NAQ questions concern ambiguity. The evaluation groups them with other reasons to decline. It tests refusal separately from answering 99 OncoMX development questions.",
       "entry_ids": [
         "query-carefully",
-        "query-carefully-system",
-        "oncomx-naq"
+        "query-carefully-system"
       ],
       "themes": [
         "abstention",
@@ -2273,7 +2360,6 @@
         "answerability"
       ],
       "kinds": [
-        "benchmark",
         "paper",
         "system"
       ],
@@ -4350,6 +4436,35 @@
       ],
       "kinds": [
         "paper"
+      ],
+      "years": [
+        2024
+      ]
+    },
+    {
+      "id": "sm3-text-to-query",
+      "name": "SM3-Text-to-Query: Synthetic Multi-Model Medical Text-to-Query Benchmark",
+      "date": "2024",
+      "year": 2024,
+      "kind": "paper",
+      "summary": "Pairs questions about synthetic health records with SQL, MQL, Cypher and SPARQL targets. Some questions require a refusal in every language. The development split contains 59 such rows but only 32 distinct question texts, so overall execution accuracy can obscure both repetition and refusal errors.",
+      "entry_ids": [
+        "sm3-text-to-query",
+        "sm3-evaluator",
+        "sm3-data"
+      ],
+      "themes": [
+        "abstention",
+        "clinical",
+        "unanswerability"
+      ],
+      "categories": [
+        "answerability"
+      ],
+      "kinds": [
+        "benchmark",
+        "paper",
+        "tool"
       ],
       "years": [
         2024
@@ -6847,7 +6962,7 @@
       "year": 2026,
       "date": "2026",
       "date_label": "Publication year",
-      "summary": "Evaluates SQL grounding in long-form business documents with 1,066 aligned Chinese-English examples from five domains in one enterprise. English experiments contrast schema-only, full-document and concise-evidence inputs; limited bilingual subsets and one-model error analysis bound transfer claims. Public databases and input JSON are listed, but gold answers are withheld; clarification and abstention policies are not evaluated.",
+      "summary": "Tests whether models can use long business documents to answer 1,066 paired Chinese and English questions from five domains in one enterprise. English experiments compare schema access alone, full documents and concise evidence. The public documents have changed since the earlier release. The study does not evaluate clarification or abstention.",
       "tags": [
         "missing-knowledge",
         "business-semantics",
@@ -6857,17 +6972,24 @@
         "context"
       ],
       "evidence": "arXiv preprint",
-      "status": "Official Hugging Face release lists five SQLite database archives, bilingual JSON and evaluate.py. The card declares CC BY 4.0, withholds gold answers and describes a scoring platform under construction. Dataset viewer currently errors; archives were not downloaded and scoring was not reproduced.",
+      "status": "The 13 December 2026 release supplies bilingual JSONL and lists five database archives. The 1,066 IDs align with the earlier files in each language, but every long document differs. The public CSV comparator requires references held by the maintainers. No archives or scoring runs were tested.",
       "sources": [
         "https://arxiv.org/abs/2606.03363",
         "https://arxiv.org/html/2606.03363v3",
         "https://arxiv.org/pdf/2606.03363v3",
-        "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL"
+        "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL",
+        "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/README.md",
+        "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/releases/2026-12-13/en.jsonl",
+        "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/releases/2026-12-13/zh.jsonl",
+        "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/evaluate.py",
+        "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/tree/a2ca5094978c21ee00574a901715d8f36ebdf88a/JSON"
       ],
-      "checked": "2026-11-09",
+      "checked": "2026-12-28",
       "added_on": "2026-10-22",
       "url": "https://arxiv.org/abs/2606.03363",
-      "code_links": [],
+      "code_links": [
+        "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/evaluate.py"
+      ],
       "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#entsql",
       "original": {
         "id": "entsql",
@@ -6875,7 +6997,7 @@
         "year": 2026,
         "publication_status": "arXiv preprint",
         "primary_url": "https://arxiv.org/abs/2606.03363",
-        "code_url": null,
+        "code_url": "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/evaluate.py",
         "dataset_url": "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL",
         "topics": [
           "missing-knowledge",
@@ -6883,15 +7005,20 @@
           "benchmark"
         ],
         "scope": "adjacent",
-        "summary": "Evaluates SQL grounding in long-form business documents with 1,066 aligned Chinese-English examples from five domains in one enterprise. English experiments contrast schema-only, full-document and concise-evidence inputs; limited bilingual subsets and one-model error analysis bound transfer claims. Public databases and input JSON are listed, but gold answers are withheld; clarification and abstention policies are not evaluated.",
+        "summary": "Tests whether models can use long business documents to answer 1,066 paired Chinese and English questions from five domains in one enterprise. English experiments compare schema access alone, full documents and concise evidence. The public documents have changed since the earlier release. The study does not evaluate clarification or abstention.",
         "evidence": [
           "https://arxiv.org/abs/2606.03363",
           "https://arxiv.org/html/2606.03363v3",
           "https://arxiv.org/pdf/2606.03363v3",
-          "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL"
+          "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL",
+          "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/README.md",
+          "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/releases/2026-12-13/en.jsonl",
+          "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/releases/2026-12-13/zh.jsonl",
+          "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/evaluate.py",
+          "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/tree/a2ca5094978c21ee00574a901715d8f36ebdf88a/JSON"
         ],
-        "artifact_status": "Official Hugging Face release lists five SQLite database archives, bilingual JSON and evaluate.py. The card declares CC BY 4.0, withholds gold answers and describes a scoring platform under construction. Dataset viewer currently errors; archives were not downloaded and scoring was not reproduced.",
-        "checked_on": "2026-11-09",
+        "artifact_status": "The 13 December 2026 release supplies bilingual JSONL and lists five database archives. The 1,066 IDs align with the earlier files in each language, but every long document differs. The public CSV comparator requires references held by the maintainers. No archives or scoring runs were tested.",
+        "checked_on": "2026-12-28",
         "category": "context",
         "source_depth": "full-text-reviewed",
         "added_on": "2026-10-22",
@@ -12652,13 +12779,19 @@
         "context"
       ],
       "evidence": "arXiv preprint; CL4FMAgents at NeurIPS 2026 acceptance reported by authors",
-      "status": "Paper-linked public repository inspected at 3732c24e60849873b64322248b522f3d24595c94: README and six split/fact-family JSON listings only. The README and paper explicitly exclude the pipeline; question text, SQL and databases require upstream BIRD. Annotation payloads were not downloaded or validated, and no artifact license was verified. No code executed or results reproduced.",
+      "status": "Checked all six public split and fact-family files. Every held-out fact has a training example in the annotations. Question text, SQL and databases require upstream BIRD. The pipeline is excluded and no annotation license was verified. No model results reproduced.",
       "sources": [
         "https://arxiv.org/abs/2611.20976",
         "https://arxiv.org/pdf/2611.20976v1",
-        "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/README.md"
+        "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/README.md",
+        "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/card_games_split.json",
+        "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/card_games_fact_families.json",
+        "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/thrombosis_prediction_split.json",
+        "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/thrombosis_prediction_fact_families.json",
+        "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/toxicology_split.json",
+        "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/toxicology_fact_families.json"
       ],
-      "checked": "2026-11-18",
+      "checked": "2026-12-28",
       "added_on": "2026-11-18",
       "url": "https://arxiv.org/abs/2611.20976",
       "code_links": [],
@@ -12682,13 +12815,19 @@
         "evidence": [
           "https://arxiv.org/abs/2611.20976",
           "https://arxiv.org/pdf/2611.20976v1",
-          "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/README.md"
+          "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/README.md",
+          "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/card_games_split.json",
+          "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/card_games_fact_families.json",
+          "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/thrombosis_prediction_split.json",
+          "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/thrombosis_prediction_fact_families.json",
+          "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/toxicology_split.json",
+          "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/toxicology_fact_families.json"
         ],
         "source_depth": "full-text-reviewed",
         "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/living-context-graphs.md",
         "added_on": "2026-11-18",
-        "checked_on": "2026-11-18",
-        "artifact_status": "Paper-linked public repository inspected at 3732c24e60849873b64322248b522f3d24595c94: README and six split/fact-family JSON listings only. The README and paper explicitly exclude the pipeline; question text, SQL and databases require upstream BIRD. Annotation payloads were not downloaded or validated, and no artifact license was verified. No code executed or results reproduced."
+        "checked_on": "2026-12-28",
+        "artifact_status": "Checked all six public split and fact-family files. Every held-out fact has a training example in the annotations. Question text, SQL and databases require upstream BIRD. The pipeline is excluded and no annotation license was verified. No model results reproduced."
       },
       "work_id": "living-context-graphs"
     },
@@ -17220,6 +17359,221 @@
       "work_id": "valasql"
     },
     {
+      "id": "sm3-text-to-query",
+      "name": "SM3-Text-to-Query: Synthetic Multi-Model Medical Text-to-Query Benchmark",
+      "kind": "paper",
+      "year": 2024,
+      "date": "2024",
+      "date_label": "Publication year",
+      "summary": "Pairs questions about synthetic health records with SQL, MQL, Cypher and SPARQL targets. Some questions require a refusal in every language. The development split contains 59 such rows but only 32 distinct question texts, so overall execution accuracy can obscure both repetition and refusal errors.",
+      "tags": [
+        "unanswerability",
+        "abstention",
+        "clinical",
+        "benchmark"
+      ],
+      "categories": [
+        "answerability"
+      ],
+      "evidence": "NeurIPS 2024 Datasets and Benchmarks Track",
+      "status": "Training and development files and current scorer inspected. The test set is withheld. The authors distinguish the current comparator from the one used for the paper. No executions reproduced.",
+      "sources": [
+        "https://proceedings.neurips.cc/paper_files/paper/2024/hash/a182a8e6ebc91728b6e6b6382c9f7b1e-Abstract-Datasets_and_Benchmarks_Track.html",
+        "https://proceedings.neurips.cc/paper_files/paper/2024/file/a182a8e6ebc91728b6e6b6382c9f7b1e-Paper-Datasets_and_Benchmarks_Track.pdf",
+        "https://arxiv.org/abs/2411.05521",
+        "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/README.md",
+        "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/README.md",
+        "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/train_dev/train.csv",
+        "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/train_dev/dev.csv",
+        "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/src/evaluation/evaluate.py"
+      ],
+      "checked": "2026-12-28",
+      "added_on": "2026-12-28",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/a182a8e6ebc91728b6e6b6382c9f7b1e-Abstract-Datasets_and_Benchmarks_Track.html",
+      "code_links": [
+        "https://github.com/jofulab/SM3-Text-to-Query"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#sm3-text-to-query",
+      "original": {
+        "id": "sm3-text-to-query",
+        "title": "SM3-Text-to-Query: Synthetic Multi-Model Medical Text-to-Query Benchmark",
+        "year": 2024,
+        "publication_status": "NeurIPS 2024 Datasets and Benchmarks Track",
+        "primary_url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/a182a8e6ebc91728b6e6b6382c9f7b1e-Abstract-Datasets_and_Benchmarks_Track.html",
+        "code_url": "https://github.com/jofulab/SM3-Text-to-Query",
+        "dataset_url": "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/README.md",
+        "category": "answerability",
+        "topics": [
+          "unanswerability",
+          "abstention",
+          "clinical",
+          "benchmark"
+        ],
+        "scope": "core",
+        "summary": "Pairs questions about synthetic health records with SQL, MQL, Cypher and SPARQL targets. Some questions require a refusal in every language. The development split contains 59 such rows but only 32 distinct question texts, so overall execution accuracy can obscure both repetition and refusal errors.",
+        "artifact_status": "Training and development files and current scorer inspected. The test set is withheld. The authors distinguish the current comparator from the one used for the paper. No executions reproduced.",
+        "evidence": [
+          "https://proceedings.neurips.cc/paper_files/paper/2024/hash/a182a8e6ebc91728b6e6b6382c9f7b1e-Abstract-Datasets_and_Benchmarks_Track.html",
+          "https://proceedings.neurips.cc/paper_files/paper/2024/file/a182a8e6ebc91728b6e6b6382c9f7b1e-Paper-Datasets_and_Benchmarks_Track.pdf",
+          "https://arxiv.org/abs/2411.05521",
+          "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/README.md",
+          "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/README.md",
+          "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/train_dev/train.csv",
+          "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/train_dev/dev.csv",
+          "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/src/evaluation/evaluate.py"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/sm3-text-to-query.md",
+        "added_on": "2026-12-28",
+        "checked_on": "2026-12-28"
+      },
+      "work_id": "sm3-text-to-query"
+    },
+    {
+      "id": "query-carefully-revisited",
+      "name": "Query Carefully revisited: Detecting unanswerable queries in text-to-SQL across datasets and models in biomedicine",
+      "kind": "paper",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Publication year",
+      "summary": "Extends Query Carefully from OncoMX to synthetic health records. Four models choose SQL or refusal under different combinations of instructions and examples. A model can attempt every answerable question yet answer many unsupported ones too. Ambiguity counts as a reason to decline, with no follow-up dialogue.",
+      "tags": [
+        "unanswerability",
+        "ambiguity",
+        "abstention",
+        "clinical",
+        "evaluation"
+      ],
+      "categories": [
+        "answerability"
+      ],
+      "evidence": "Artificial Intelligence in Medicine, online 16 December 2026. Volume 185, article 103595, March 2027 issue.",
+      "status": "Public code and question files inspected. The release adds 400 questions to 32 distinct SM3 development questions and reuses the 80 OncoMX cases. Appendix B prompt images were inaccessible. The source prompts were checked separately.",
+      "sources": [
+        "https://doi.org/10.1016/j.artmed.2026.103595",
+        "https://www.sciencedirect.com/science/article/pii/S0933365726002472",
+        "https://api.crossref.org/works/10.1016/j.artmed.2026.103595",
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&query=DOI:10.1016%2Fj.artmed.2026.103595",
+        "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/README.md",
+        "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/src/prompts/user_prompts.py",
+        "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/sm3/raw/unanswerable_questions.csv",
+        "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/oncomx/unanswerable_questions.csv",
+        "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/preprocessing_data/SM3_preprocessing.ipynb"
+      ],
+      "checked": "2026-12-28",
+      "added_on": "2026-12-28",
+      "url": "https://doi.org/10.1016/j.artmed.2026.103595",
+      "code_links": [
+        "https://github.com/JasminSaxer/Query-Carefully-Revisited"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#query-carefully-revisited",
+      "original": {
+        "id": "query-carefully-revisited",
+        "title": "Query Carefully revisited: Detecting unanswerable queries in text-to-SQL across datasets and models in biomedicine",
+        "year": 2026,
+        "publication_status": "Artificial Intelligence in Medicine, online 16 December 2026. Volume 185, article 103595, March 2027 issue.",
+        "primary_url": "https://doi.org/10.1016/j.artmed.2026.103595",
+        "code_url": "https://github.com/JasminSaxer/Query-Carefully-Revisited",
+        "dataset_url": "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/sm3/raw/unanswerable_questions.csv",
+        "category": "answerability",
+        "topics": [
+          "unanswerability",
+          "ambiguity",
+          "abstention",
+          "clinical",
+          "evaluation"
+        ],
+        "scope": "core",
+        "summary": "Extends Query Carefully from OncoMX to synthetic health records. Four models choose SQL or refusal under different combinations of instructions and examples. A model can attempt every answerable question yet answer many unsupported ones too. Ambiguity counts as a reason to decline, with no follow-up dialogue.",
+        "artifact_status": "Public code and question files inspected. The release adds 400 questions to 32 distinct SM3 development questions and reuses the 80 OncoMX cases. Appendix B prompt images were inaccessible. The source prompts were checked separately.",
+        "evidence": [
+          "https://doi.org/10.1016/j.artmed.2026.103595",
+          "https://www.sciencedirect.com/science/article/pii/S0933365726002472",
+          "https://api.crossref.org/works/10.1016/j.artmed.2026.103595",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&query=DOI:10.1016%2Fj.artmed.2026.103595",
+          "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/README.md",
+          "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/src/prompts/user_prompts.py",
+          "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/sm3/raw/unanswerable_questions.csv",
+          "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/oncomx/unanswerable_questions.csv",
+          "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/preprocessing_data/SM3_preprocessing.ipynb"
+        ],
+        "source_depth": "targeted-full-text",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/query-carefully-revisited.md",
+        "added_on": "2026-12-28",
+        "checked_on": "2026-12-28"
+      },
+      "work_id": "query-carefully-revisited"
+    },
+    {
+      "id": "tk-boost",
+      "name": "Arming Data Agents with Tribal Knowledge",
+      "kind": "paper",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Publication year",
+      "summary": "TK-Boost learns rules by comparing failed SQL with reference queries. It retrieves rules for individual parts of a draft, for example to choose between similar columns. It assumes one intended interpretation. How to handle conflicting preferences or decide when to ask or abstain remains open.",
+      "tags": [
+        "business-semantics",
+        "missing-knowledge",
+        "context",
+        "agent"
+      ],
+      "categories": [
+        "context"
+      ],
+      "evidence": "Proceedings of the VLDB Endowment 19(13), 5134–5147",
+      "status": "Inspected the published article, authors’ technical report and source for building and retrieving rules. The evaluation uses additional model calls. No pipeline or database was run.",
+      "sources": [
+        "https://www.vldb.org/pvldb/vol19/p5134-biswal.pdf",
+        "https://api.crossref.org/works/10.14778/3849398.3849410",
+        "https://arxiv.org/abs/2602.13521",
+        "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/Arming_Data_Agents_with_Tribal_Knowledge_Tech_Report.pdf",
+        "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/README.md",
+        "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/tkstore/builder.py",
+        "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/tkstore/tagger_index.py"
+      ],
+      "checked": "2026-12-28",
+      "added_on": "2026-12-28",
+      "url": "https://www.vldb.org/pvldb/vol19/p5134-biswal.pdf",
+      "code_links": [
+        "https://github.com/AgentSmithLab/TK-Boost"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#tk-boost",
+      "original": {
+        "id": "tk-boost",
+        "title": "Arming Data Agents with Tribal Knowledge",
+        "year": 2026,
+        "publication_status": "Proceedings of the VLDB Endowment 19(13), 5134–5147",
+        "primary_url": "https://www.vldb.org/pvldb/vol19/p5134-biswal.pdf",
+        "code_url": "https://github.com/AgentSmithLab/TK-Boost",
+        "dataset_url": null,
+        "category": "context",
+        "topics": [
+          "business-semantics",
+          "missing-knowledge",
+          "context",
+          "agent"
+        ],
+        "scope": "adjacent",
+        "summary": "TK-Boost learns rules by comparing failed SQL with reference queries. It retrieves rules for individual parts of a draft, for example to choose between similar columns. It assumes one intended interpretation. How to handle conflicting preferences or decide when to ask or abstain remains open.",
+        "artifact_status": "Inspected the published article, authors’ technical report and source for building and retrieving rules. The evaluation uses additional model calls. No pipeline or database was run.",
+        "evidence": [
+          "https://www.vldb.org/pvldb/vol19/p5134-biswal.pdf",
+          "https://api.crossref.org/works/10.14778/3849398.3849410",
+          "https://arxiv.org/abs/2602.13521",
+          "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/Arming_Data_Agents_with_Tribal_Knowledge_Tech_Report.pdf",
+          "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/README.md",
+          "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/tkstore/builder.py",
+          "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/tkstore/tagger_index.py"
+        ],
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/tk-boost.md",
+        "added_on": "2026-12-28",
+        "checked_on": "2026-12-28"
+      },
+      "work_id": "tk-boost"
+    },
+    {
       "id": "clarity-pipeline",
       "name": "CLARITY generation pipeline",
       "kind": "system",
@@ -19637,14 +19991,19 @@
         "context"
       ],
       "evidence": "resource",
-      "status": "Official release lists five database archives, Chinese/English question-document JSON and evaluate.py. Gold answers are withheld and the card describes the scoring platform as forthcoming. Viewer parsing errors do not establish that the underlying files are absent; downloads and execution were not tested.",
+      "status": "Inspected both JSONL files, the earlier per-domain JSON and evaluate.py. The card lists five database archives. Maintainers score submitted CSVs against private references. Concise evidence and gold answers are withheld. No scoring run was attempted.",
       "sources": [
         "https://arxiv.org/abs/2606.03363",
         "https://arxiv.org/pdf/2606.03363",
         "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL",
-        "https://arxiv.org/pdf/2606.03363v3"
+        "https://arxiv.org/pdf/2606.03363v3",
+        "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/README.md",
+        "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/evaluate.py",
+        "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/releases/2026-12-13/en.jsonl",
+        "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/releases/2026-12-13/zh.jsonl",
+        "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/tree/a2ca5094978c21ee00574a901715d8f36ebdf88a/JSON"
       ],
-      "checked": "2026-11-09",
+      "checked": "2026-12-28",
       "added_on": null,
       "url": "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL",
       "code_links": [],
@@ -19658,16 +20017,21 @@
         ],
         "url": "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL",
         "description": "Bilingual enterprise questions requiring long-form business documentation beyond the database schema.",
-        "protocol": "Business-knowledge grounding; adjacent to clarification and unanswerability rather than a direct interaction policy evaluation.",
-        "availability": "Official release lists five database archives, Chinese/English question-document JSON and evaluate.py. Gold answers are withheld and the card describes the scoring platform as forthcoming. Viewer parsing errors do not establish that the underlying files are absent; downloads and execution were not tested.",
+        "protocol": "The 13 December 2026 snapshot has 1,066 aligned pairs. All long documents differ from the earlier files. Pin the release when comparing results. The public comparator checks reference values and allows some extra output.",
+        "availability": "Inspected both JSONL files, the earlier per-domain JSON and evaluate.py. The card lists five database archives. Maintainers score submitted CSVs against private references. Concise evidence and gold answers are withheld. No scoring run was attempted.",
         "license_note": "Official dataset card declares CC BY 4.0. Restricted gold answers and any separately provided materials remain outside the verified public release.",
         "evidence": [
           "https://arxiv.org/abs/2606.03363",
           "https://arxiv.org/pdf/2606.03363",
           "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL",
-          "https://arxiv.org/pdf/2606.03363v3"
+          "https://arxiv.org/pdf/2606.03363v3",
+          "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/README.md",
+          "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/evaluate.py",
+          "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/releases/2026-12-13/en.jsonl",
+          "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/releases/2026-12-13/zh.jsonl",
+          "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/tree/a2ca5094978c21ee00574a901715d8f36ebdf88a/JSON"
         ],
-        "checked_on": "2026-11-09"
+        "checked_on": "2026-12-28"
       },
       "work_id": "entsql"
     },
@@ -26134,13 +26498,14 @@
         "ambiguity",
         "benchmark",
         "clinical",
+        "evaluation",
         "unanswerability"
       ],
       "categories": [
         "answerability"
       ],
       "evidence": "resource",
-      "status": "The public file is tab-separated despite its .csv extension. It contains question text and category labels. It excludes the answerable evaluation set and database contents. The question file was inspected without running a model or SQL.",
+      "status": "The tab-separated .csv file contains questions and labels only. Query Carefully revisited distributes the same 80 rows byte for byte. The answerable set and database are separate. No model or SQL was run.",
       "sources": [
         "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/data/addtional/unanswerable_questions.csv",
         "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/README.md",
@@ -26148,9 +26513,11 @@
         "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/src/few_shot_nearest/few_shot_nearest.py",
         "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/main_unanswerables.py",
         "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/src/prompts/user_prompts.py",
-        "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/LICENSE"
+        "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/LICENSE",
+        "https://doi.org/10.1016/j.artmed.2026.103595",
+        "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/oncomx/unanswerable_questions.csv"
       ],
-      "checked": "2026-12-26",
+      "checked": "2026-12-28",
       "added_on": null,
       "url": "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/data/addtional/unanswerable_questions.csv",
       "code_links": [],
@@ -26160,12 +26527,13 @@
         "name": "OncoMX-NAQ",
         "kind": "dataset",
         "paper_ids": [
-          "query-carefully"
+          "query-carefully",
+          "query-carefully-revisited"
         ],
         "url": "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/data/addtional/unanswerable_questions.csv",
         "description": "Eighty synthetic, author-reviewed biomedical questions labeled for refusal. Forty involve ambiguity in a column, value, operator or context. The others concern absent columns or values, requests outside the domain or questions that SQL cannot answer.",
         "protocol": "The benchmark scores refusal across all eight categories. Normalize trailing whitespace in the category field to recover ten questions per group. Negative examples for prompting come from this same pool. The paper evaluates 99 answerable OncoMX questions separately.",
-        "availability": "The public file is tab-separated despite its .csv extension. It contains question text and category labels. It excludes the answerable evaluation set and database contents. The question file was inspected without running a model or SQL.",
+        "availability": "The tab-separated .csv file contains questions and labels only. Query Carefully revisited distributes the same 80 rows byte for byte. The answerable set and database are separate. No model or SQL was run.",
         "license_note": "The project includes an MIT license. Separate terms for the question file were not verified. Consult ScienceBenchmark for the underlying OncoMX resources.",
         "evidence": [
           "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/data/addtional/unanswerable_questions.csv",
@@ -26174,11 +26542,13 @@
           "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/src/few_shot_nearest/few_shot_nearest.py",
           "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/main_unanswerables.py",
           "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/src/prompts/user_prompts.py",
-          "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/LICENSE"
+          "https://github.com/JasminSaxer/QueryCarefully/blob/e09a4491622139a18080a70e2e8001f48da2a814/LICENSE",
+          "https://doi.org/10.1016/j.artmed.2026.103595",
+          "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/oncomx/unanswerable_questions.csv"
         ],
-        "checked_on": "2026-12-26"
+        "checked_on": "2026-12-28"
       },
-      "work_id": "query-carefully"
+      "work_id": "oncomx-naq"
     },
     {
       "id": "mmsql-evaluator",
@@ -26241,18 +26611,391 @@
         "checked_on": "2026-12-27"
       },
       "work_id": "mmsql"
+    },
+    {
+      "id": "sm3-evaluator",
+      "name": "SM3-Text-to-Query evaluator",
+      "kind": "tool",
+      "year": 2024,
+      "date": "2024",
+      "date_label": "Latest linked paper year",
+      "summary": "Scores queries and refusals for the four SM3 languages. On unanswerable examples the current scorer accepts a case-insensitive “no” prefix.",
+      "tags": [
+        "abstention",
+        "benchmark",
+        "clinical",
+        "unanswerability"
+      ],
+      "categories": [
+        "answerability"
+      ],
+      "evidence": "resource",
+      "status": "Evaluator source, documentation and public development data inspected. No databases or model outputs were run.",
+      "sources": [
+        "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/src/evaluation/evaluate.py",
+        "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/README.md",
+        "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/LICENSE",
+        "https://proceedings.neurips.cc/paper_files/paper/2024/file/a182a8e6ebc91728b6e6b6382c9f7b1e-Paper-Datasets_and_Benchmarks_Track.pdf",
+        "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/README.md",
+        "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/train_dev/dev.csv"
+      ],
+      "checked": "2026-12-28",
+      "added_on": null,
+      "url": "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/src/evaluation/evaluate.py",
+      "code_links": [
+        "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/src/evaluation/evaluate.py"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#sm3-evaluator",
+      "original": {
+        "id": "sm3-evaluator",
+        "name": "SM3-Text-to-Query evaluator",
+        "kind": "tool",
+        "paper_ids": [
+          "sm3-text-to-query"
+        ],
+        "url": "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/src/evaluation/evaluate.py",
+        "description": "Scores queries and refusals for the four SM3 languages. On unanswerable examples the current scorer accepts a case-insensitive “no” prefix.",
+        "protocol": "The result comparator sorts values within rows and counts repeated rows. Column identity and ordering can therefore be lost. The README distinguishes this comparator from the original study’s string comparisons.",
+        "availability": "Evaluator source, documentation and public development data inspected. No databases or model outputs were run.",
+        "license_note": "The project README and license file identify Apache 2.0. The paper checklist mentions a planned CC BY-SA release. Check the terms for the specific files and dependencies.",
+        "evidence": [
+          "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/src/evaluation/evaluate.py",
+          "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/README.md",
+          "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/LICENSE",
+          "https://proceedings.neurips.cc/paper_files/paper/2024/file/a182a8e6ebc91728b6e6b6382c9f7b1e-Paper-Datasets_and_Benchmarks_Track.pdf",
+          "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/README.md",
+          "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/train_dev/dev.csv"
+        ],
+        "checked_on": "2026-12-28"
+      },
+      "work_id": "sm3-text-to-query"
+    },
+    {
+      "id": "query-carefully-revisited-system",
+      "name": "Query Carefully revisited",
+      "kind": "system",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "Extends the biomedical SQL pipeline with structured responses, separate retrieval of answerable and unanswerable examples and a comparison across two databases.",
+      "tags": [
+        "abstention",
+        "ambiguity",
+        "clinical",
+        "evaluation",
+        "unanswerability"
+      ],
+      "categories": [
+        "answerability"
+      ],
+      "evidence": "resource",
+      "status": "Public preprocessing, prompt, retrieval, repair and scoring files inspected as text. The prompts sent in individual runs were not reconstructed.",
+      "sources": [
+        "https://github.com/JasminSaxer/Query-Carefully-Revisited",
+        "https://doi.org/10.1016/j.artmed.2026.103595",
+        "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/README.md",
+        "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/preprocessing_data/SM3_preprocessing.ipynb",
+        "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/src/few_shot_nearest/few_shot_nearest.py",
+        "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/src/prompts/user_prompts.py",
+        "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/src/pipeline.py",
+        "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/src_result_anaylsis/evaluation_unanswerable_questions.py",
+        "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/sm3/SM3_NAQ_seed.pkl"
+      ],
+      "checked": "2026-12-28",
+      "added_on": null,
+      "url": "https://github.com/JasminSaxer/Query-Carefully-Revisited",
+      "code_links": [
+        "https://github.com/JasminSaxer/Query-Carefully-Revisited"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#query-carefully-revisited-system",
+      "original": {
+        "id": "query-carefully-revisited-system",
+        "name": "Query Carefully revisited",
+        "kind": "system",
+        "paper_ids": [
+          "query-carefully-revisited"
+        ],
+        "url": "https://github.com/JasminSaxer/Query-Carefully-Revisited",
+        "description": "Extends the biomedical SQL pipeline with structured responses, separate retrieval of answerable and unanswerable examples and a comparison across two databases.",
+        "protocol": "Scores the decision to attempt SQL separately from the correctness of its result. The retriever skips one top match for refusal examples. Repeated text in the SM3 candidate pool warrants checking the actual examples before evaluating on held-out questions.",
+        "availability": "Public preprocessing, prompt, retrieval, repair and scoring files inspected as text. The prompts sent in individual runs were not reconstructed.",
+        "license_note": "No separate license verified for the inspected repository. Check upstream terms for SM3 and OncoMX.",
+        "evidence": [
+          "https://github.com/JasminSaxer/Query-Carefully-Revisited",
+          "https://doi.org/10.1016/j.artmed.2026.103595",
+          "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/README.md",
+          "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/preprocessing_data/SM3_preprocessing.ipynb",
+          "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/src/few_shot_nearest/few_shot_nearest.py",
+          "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/src/prompts/user_prompts.py",
+          "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/src/pipeline.py",
+          "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/src_result_anaylsis/evaluation_unanswerable_questions.py",
+          "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/sm3/SM3_NAQ_seed.pkl"
+        ],
+        "checked_on": "2026-12-28"
+      },
+      "work_id": "query-carefully-revisited"
+    },
+    {
+      "id": "tk-boost-system",
+      "name": "TK-Boost",
+      "kind": "system",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "Extracts reusable rules about data conventions from failed queries paired with reference SQL. It indexes them by applicability and revises parts of a draft query with retrieved guidance.",
+      "tags": [
+        "agent",
+        "business-semantics",
+        "context",
+        "missing-knowledge"
+      ],
+      "categories": [
+        "context"
+      ],
+      "evidence": "resource",
+      "status": "Public package entry point, rule builder, index, evaluation instructions and technical report inspected. No end-to-end execution verified.",
+      "sources": [
+        "https://github.com/AgentSmithLab/TK-Boost",
+        "https://www.vldb.org/pvldb/vol19/p5134-biswal.pdf",
+        "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/README.md",
+        "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/Arming_Data_Agents_with_Tribal_Knowledge_Tech_Report.pdf",
+        "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/tkboost/__init__.py",
+        "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/tkstore/builder.py",
+        "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/tkstore/tagger_index.py",
+        "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/evaluation/README.md",
+        "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/LICENSE"
+      ],
+      "checked": "2026-12-28",
+      "added_on": null,
+      "url": "https://github.com/AgentSmithLab/TK-Boost",
+      "code_links": [
+        "https://github.com/AgentSmithLab/TK-Boost"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#tk-boost-system",
+      "original": {
+        "id": "tk-boost-system",
+        "name": "TK-Boost",
+        "kind": "system",
+        "paper_ids": [
+          "tk-boost"
+        ],
+        "url": "https://github.com/AgentSmithLab/TK-Boost",
+        "description": "Extracts reusable rules about data conventions from failed queries paired with reference SQL. It indexes them by applicability and revises parts of a draft query with retrieved guidance.",
+        "protocol": "Evaluates execution accuracy and overhead on selected BIRD and Spider 2.0 tasks. The rules assume one reference interpretation. Offline rule construction and online feedback both consume model calls.",
+        "availability": "Public package entry point, rule builder, index, evaluation instructions and technical report inspected. No end-to-end execution verified.",
+        "license_note": "Repository includes an MIT license. Underlying databases and model services have separate terms.",
+        "evidence": [
+          "https://github.com/AgentSmithLab/TK-Boost",
+          "https://www.vldb.org/pvldb/vol19/p5134-biswal.pdf",
+          "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/README.md",
+          "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/Arming_Data_Agents_with_Tribal_Knowledge_Tech_Report.pdf",
+          "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/tkboost/__init__.py",
+          "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/tkstore/builder.py",
+          "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/tkstore/tagger_index.py",
+          "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/evaluation/README.md",
+          "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/LICENSE"
+        ],
+        "checked_on": "2026-12-28"
+      },
+      "work_id": "tk-boost"
+    },
+    {
+      "id": "sm3-data",
+      "name": "SM3-Text-to-Query",
+      "kind": "benchmark",
+      "year": 2024,
+      "date": "2024",
+      "date_label": "Latest linked paper year",
+      "summary": "English questions about synthetic Synthea records with targets for PostgreSQL, MongoDB, Neo4j and GraphDB. Two classes require refusal for medical and non-medical questions.",
+      "tags": [
+        "abstention",
+        "benchmark",
+        "clinical",
+        "unanswerability"
+      ],
+      "categories": [
+        "answerability"
+      ],
+      "evidence": "resource",
+      "status": "Parsed the public training and development CSVs. The project lists synthetic records and withholds the test set. No database was loaded.",
+      "sources": [
+        "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/README.md",
+        "https://proceedings.neurips.cc/paper_files/paper/2024/hash/a182a8e6ebc91728b6e6b6382c9f7b1e-Abstract-Datasets_and_Benchmarks_Track.html",
+        "https://proceedings.neurips.cc/paper_files/paper/2024/file/a182a8e6ebc91728b6e6b6382c9f7b1e-Paper-Datasets_and_Benchmarks_Track.pdf",
+        "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/README.md",
+        "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/LICENSE",
+        "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/train_dev/train.csv",
+        "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/train_dev/dev.csv",
+        "https://github.com/jofulab/SM3-Text-to-Query/tree/567ebe69690864edcb6ae50b897f83c02b656e72/data/train_dev"
+      ],
+      "checked": "2026-12-28",
+      "added_on": null,
+      "url": "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/README.md",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#sm3-data",
+      "original": {
+        "id": "sm3-data",
+        "name": "SM3-Text-to-Query",
+        "kind": "dataset",
+        "paper_ids": [
+          "sm3-text-to-query"
+        ],
+        "url": "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/README.md",
+        "description": "English questions about synthetic Synthea records with targets for PostgreSQL, MongoDB, Neo4j and GraphDB. Two classes require refusal for medical and non-medical questions.",
+        "protocol": "The 2,000 development rows contain 59 refusal targets. Trimming outer whitespace leaves 32 distinct refusal texts, 18 also in training. Report results by class and specify whether repeated rows count separately.",
+        "availability": "Parsed the public training and development CSVs. The project lists synthetic records and withholds the test set. No database was loaded.",
+        "license_note": "The project README and license file identify Apache 2.0. The paper checklist mentions a planned CC BY-SA release. Check the terms for the specific files and dependencies.",
+        "evidence": [
+          "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/README.md",
+          "https://proceedings.neurips.cc/paper_files/paper/2024/hash/a182a8e6ebc91728b6e6b6382c9f7b1e-Abstract-Datasets_and_Benchmarks_Track.html",
+          "https://proceedings.neurips.cc/paper_files/paper/2024/file/a182a8e6ebc91728b6e6b6382c9f7b1e-Paper-Datasets_and_Benchmarks_Track.pdf",
+          "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/README.md",
+          "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/LICENSE",
+          "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/train_dev/train.csv",
+          "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/train_dev/dev.csv",
+          "https://github.com/jofulab/SM3-Text-to-Query/tree/567ebe69690864edcb6ae50b897f83c02b656e72/data/train_dev"
+        ],
+        "checked_on": "2026-12-28"
+      },
+      "work_id": "sm3-text-to-query"
+    },
+    {
+      "id": "sm3-naq",
+      "name": "SM3-NAQ",
+      "kind": "benchmark",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "Adds 400 distinct refusal questions about SM3. Four ambiguity categories account for 199. The other 201 cover missing columns or values, non-SQL requests and questions outside the domain.",
+      "tags": [
+        "abstention",
+        "ambiguity",
+        "clinical",
+        "evaluation",
+        "unanswerability"
+      ],
+      "categories": [
+        "answerability"
+      ],
+      "evidence": "resource",
+      "status": "Checked all 400 rows, the original splits and preprocessing. The released seed file contains 523 matching question strings with 505 distinct texts. This file check does not establish which examples appeared in model prompts.",
+      "sources": [
+        "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/sm3/raw/unanswerable_questions.csv",
+        "https://doi.org/10.1016/j.artmed.2026.103595",
+        "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/README.md",
+        "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/preprocessing_data/SM3_preprocessing.ipynb",
+        "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/sm3/raw/SM3_unanswerable_train.csv",
+        "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/sm3/SM3-Text-to-Query/data/train_dev/dev.csv",
+        "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/sm3/SM3-Text-to-Query/data/train_dev/train.csv",
+        "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/sm3/SM3_NAQ_seed.pkl",
+        "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/sm3/SM3_NAQ_with_embeddings.pkl",
+        "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/src/few_shot_nearest/few_shot_nearest.py"
+      ],
+      "checked": "2026-12-28",
+      "added_on": null,
+      "url": "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/sm3/raw/unanswerable_questions.csv",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#sm3-naq",
+      "original": {
+        "id": "sm3-naq",
+        "name": "SM3-NAQ",
+        "kind": "dataset",
+        "paper_ids": [
+          "query-carefully-revisited"
+        ],
+        "url": "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/sm3/raw/unanswerable_questions.csv",
+        "description": "Adds 400 distinct refusal questions about SM3. Four ambiguity categories account for 199. The other 201 cover missing columns or values, non-SQL requests and questions outside the domain.",
+        "protocol": "Query Carefully revisited combines these with 32 original SM3 questions for 432 refusal cases. Its separate 170 answerable questions measure SQL correctness. Skipping one nearest example cannot guarantee exclusion of duplicate question texts.",
+        "availability": "Checked all 400 rows, the original splits and preprocessing. The released seed file contains 523 matching question strings with 505 distinct texts. This file check does not establish which examples appeared in model prompts.",
+        "license_note": "No separate license verified for the inspected repository. Check upstream terms for SM3 and OncoMX.",
+        "evidence": [
+          "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/sm3/raw/unanswerable_questions.csv",
+          "https://doi.org/10.1016/j.artmed.2026.103595",
+          "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/README.md",
+          "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/preprocessing_data/SM3_preprocessing.ipynb",
+          "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/sm3/raw/SM3_unanswerable_train.csv",
+          "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/sm3/SM3-Text-to-Query/data/train_dev/dev.csv",
+          "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/sm3/SM3-Text-to-Query/data/train_dev/train.csv",
+          "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/sm3/SM3_NAQ_seed.pkl",
+          "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/sm3/SM3_NAQ_with_embeddings.pkl",
+          "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/src/few_shot_nearest/few_shot_nearest.py"
+        ],
+        "checked_on": "2026-12-28"
+      },
+      "work_id": "query-carefully-revisited"
+    },
+    {
+      "id": "living-context-graphs-splits",
+      "name": "Living Context Graphs transfer splits",
+      "kind": "benchmark",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "Links 353 history questions to 146 held-out targets across three BIRD databases through annotated groups of questions that share a fact.",
+      "tags": [
+        "context",
+        "evaluation",
+        "verification"
+      ],
+      "categories": [
+        "context"
+      ],
+      "evidence": "resource",
+      "status": "Checked six public files containing split and fact annotations. Obtain question text, reference queries and databases from BIRD. The authors exclude their pipeline.",
+      "sources": [
+        "https://github.com/varunagrawal2002/Living-Context-Graph",
+        "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/README.md",
+        "https://arxiv.org/pdf/2611.20976v1",
+        "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/card_games_split.json",
+        "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/card_games_fact_families.json",
+        "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/thrombosis_prediction_split.json",
+        "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/thrombosis_prediction_fact_families.json",
+        "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/toxicology_split.json",
+        "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/toxicology_fact_families.json"
+      ],
+      "checked": "2026-12-28",
+      "added_on": null,
+      "url": "https://github.com/varunagrawal2002/Living-Context-Graph",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#living-context-graphs-splits",
+      "original": {
+        "id": "living-context-graphs-splits",
+        "name": "Living Context Graphs transfer splits",
+        "kind": "dataset",
+        "paper_ids": [
+          "living-context-graphs"
+        ],
+        "url": "https://github.com/varunagrawal2002/Living-Context-Graph",
+        "description": "Links 353 history questions to 146 held-out targets across three BIRD databases through annotated groups of questions that share a fact.",
+        "protocol": "Every required fact appears in the history by design. For 69 targets, at least one fact has just one supporting history question. The split tests reuse when a precedent exists.",
+        "availability": "Checked six public files containing split and fact annotations. Obtain question text, reference queries and databases from BIRD. The authors exclude their pipeline.",
+        "license_note": "No annotation license verified. BIRD access and reuse terms apply separately.",
+        "evidence": [
+          "https://github.com/varunagrawal2002/Living-Context-Graph",
+          "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/README.md",
+          "https://arxiv.org/pdf/2611.20976v1",
+          "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/card_games_split.json",
+          "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/card_games_fact_families.json",
+          "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/thrombosis_prediction_split.json",
+          "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/thrombosis_prediction_fact_families.json",
+          "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/toxicology_split.json",
+          "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/toxicology_fact_families.json"
+        ],
+        "checked_on": "2026-12-28"
+      },
+      "work_id": "living-context-graphs"
     }
   ],
   "themes": [
     {
       "id": "evaluation",
       "label": "Evaluation",
-      "count": 87
+      "count": 89
     },
     {
       "id": "ambiguity",
       "label": "Ambiguity",
-      "count": 77
+      "count": 79
     },
     {
       "id": "verification",
@@ -26267,12 +27010,12 @@
     {
       "id": "unanswerability",
       "label": "Unanswerability",
-      "count": 37
+      "count": 40
     },
     {
       "id": "abstention",
       "label": "Abstention",
-      "count": 35
+      "count": 38
     },
     {
       "id": "uncertainty",
@@ -26280,14 +27023,14 @@
       "count": 23
     },
     {
+      "id": "clinical",
+      "label": "Clinical",
+      "count": 21
+    },
+    {
       "id": "benchmark-quality",
       "label": "Benchmark quality",
       "count": 20
-    },
-    {
-      "id": "clinical",
-      "label": "Clinical",
-      "count": 18
     },
     {
       "id": "schema-linking",
@@ -26295,14 +27038,14 @@
       "count": 18
     },
     {
-      "id": "sql-equivalence",
-      "label": "SQL equivalence",
+      "id": "context",
+      "label": "Context",
       "count": 17
     },
     {
-      "id": "context",
-      "label": "Context",
-      "count": 16
+      "id": "sql-equivalence",
+      "label": "SQL equivalence",
+      "count": 17
     },
     {
       "id": "human-in-the-loop",
@@ -26325,6 +27068,11 @@
       "count": 13
     },
     {
+      "id": "agent",
+      "label": "Agent",
+      "count": 11
+    },
+    {
       "id": "interpretation-coverage",
       "label": "Interpretation coverage",
       "count": 11
@@ -26333,11 +27081,6 @@
       "id": "reinforcement-learning",
       "label": "Reinforcement learning",
       "count": 11
-    },
-    {
-      "id": "agent",
-      "label": "Agent",
-      "count": 10
     },
     {
       "id": "answerability",
@@ -26353,6 +27096,11 @@
       "id": "error-detection",
       "label": "Error detection",
       "count": 8
+    },
+    {
+      "id": "business-semantics",
+      "label": "Business semantics",
+      "count": 7
     },
     {
       "id": "calibration",
@@ -26372,11 +27120,6 @@
     {
       "id": "annotation",
       "label": "Annotation",
-      "count": 6
-    },
-    {
-      "id": "business-semantics",
-      "label": "Business semantics",
       "count": 6
     },
     {
@@ -26465,6 +27208,11 @@
       "count": 3
     },
     {
+      "id": "missing-knowledge",
+      "label": "Missing knowledge",
+      "count": 3
+    },
+    {
       "id": "multi-agent",
       "label": "Multi agent",
       "count": 3
@@ -26507,11 +27255,6 @@
     {
       "id": "execution-probing",
       "label": "Execution probing",
-      "count": 2
-    },
-    {
-      "id": "missing-knowledge",
-      "label": "Missing knowledge",
       "count": 2
     },
     {
@@ -26724,6 +27467,28 @@
         [
           "arcwise-plat",
           "revisql"
+        ]
+      ]
+    },
+    {
+      "source": "oncomx-naq",
+      "target": "query-carefully",
+      "kind": "paper-resource",
+      "entry_pairs": [
+        [
+          "oncomx-naq",
+          "query-carefully"
+        ]
+      ]
+    },
+    {
+      "source": "oncomx-naq",
+      "target": "query-carefully-revisited",
+      "kind": "paper-resource",
+      "entry_pairs": [
+        [
+          "oncomx-naq",
+          "query-carefully-revisited"
         ]
       ]
     }
@@ -27461,8 +28226,8 @@
         "mode": "static",
         "detail": "Questions plus long-form documents; no runtime user verified."
       },
-      "domain": "Enterprise; five business domains, Chinese/English",
-      "evaluation": "Document-grounded SQL generation under long context.",
+      "domain": "Enterprise, five business domains and 15 subdomains in English and Chinese",
+      "evaluation": "Score result CSVs against private references for a specified release. The comparator can accept extra values and rows within its size limit.",
       "data_access": "public_artifacts",
       "evidence": [
         {
@@ -27478,28 +28243,38 @@
           ]
         },
         {
-          "url": "https://arxiv.org/abs/2606.03363",
-          "locator": "Official artifact page and access instructions; files were not executed.",
+          "url": "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/README.md",
+          "locator": "13 December 2026 snapshot, splits, private references and scoring instructions",
+          "supports": [
+            "domain",
+            "evaluation",
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/evaluate.py",
+          "locator": "Unused-row matching, nonempty reference values and row count checks",
+          "supports": [
+            "evaluation",
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/releases/2026-12-13/en.jsonl",
+          "locator": "English IDs and long documents",
           "supports": [
             "data_access"
           ]
         },
         {
-          "url": "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL",
-          "locator": "Dataset Structure and Evaluation describe public database/input files, evaluate.py, withheld gold answers and a forthcoming scoring platform; API file inventory checked.",
-          "supports": [
-            "data_access"
-          ]
-        },
-        {
-          "url": "https://arxiv.org/pdf/2606.03363v3",
-          "locator": "All ten PDF pages, Sections 1-5, limitations/ethics, Tables 1-4 and Figures 1-4; Figure 2 rendered visually to recover damaged font extraction. No appendices in the PDF.",
+          "url": "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/releases/2026-12-13/zh.jsonl",
+          "locator": "Chinese IDs and long documents",
           "supports": [
             "data_access"
           ]
         }
       ],
-      "checked_on": "2026-11-09"
+      "checked_on": "2026-12-28"
     },
     {
       "resource_id": "livesqlbench-data",
@@ -30624,7 +31399,7 @@
         "detail": "Fixed questions with optional demonstration retrieval and SQL error feedback."
       },
       "domain": "Biomedical research using OncoMX, part of ScienceBenchmark.",
-      "evaluation": "No-answer detection by category. The answerable development set is scored separately. The example retriever skips the highest-ranked match in the same 80-question pool.",
+      "evaluation": "Both studies use the same 80 refusal questions and score answerable cases separately. The original retriever skips the highest-ranked match in the 80-question pool.",
       "data_access": "public_artifacts",
       "evidence": [
         {
@@ -30670,9 +31445,246 @@
           "supports": [
             "data_access"
           ]
+        },
+        {
+          "url": "https://www.sciencedirect.com/science/article/pii/S0933365726002472",
+          "locator": "Sections 4–5, OncoMX evaluation",
+          "supports": [
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/oncomx/unanswerable_questions.csv",
+          "locator": "The 80 rows match the original file byte for byte",
+          "supports": [
+            "data_access",
+            "evaluation"
+          ]
         }
       ],
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-28"
+    },
+    {
+      "resource_id": "sm3-data",
+      "label": "SM3-Text-to-Query",
+      "relevance": "direct",
+      "ambiguity": {
+        "status": "not_reported",
+        "detail": "Separate ambiguity labels were not established for the original splits."
+      },
+      "unanswerability": {
+        "status": "yes",
+        "detail": "Medical and non-medical refusal targets appear in each of the four query languages."
+      },
+      "clarification": {
+        "mode": "not_targeted",
+        "detail": "A refusal ends the task."
+      },
+      "interaction": {
+        "mode": "static",
+        "detail": "Fixed questions with optional examples and schema information."
+      },
+      "domain": "Synthetic Synthea health records in four database models.",
+      "evaluation": "Query execution and refusal detection. Count repeated texts separately when reporting row-level scores.",
+      "data_access": "public_artifacts",
+      "evidence": [
+        {
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/a182a8e6ebc91728b6e6b6382c9f7b1e-Paper-Datasets_and_Benchmarks_Track.pdf",
+          "locator": "Sections 3–5, Tables 3–4, Figure 4 and Appendix A.2",
+          "supports": [
+            "ambiguity",
+            "unanswerability",
+            "clarification",
+            "interaction",
+            "domain",
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/README.md",
+          "locator": "Data directory, train_dev columns and withheld test set",
+          "supports": [
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/train_dev/dev.csv",
+          "locator": "All 2,000 development rows, class and four language fields",
+          "supports": [
+            "unanswerability",
+            "evaluation",
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/train_dev/train.csv",
+          "locator": "Training question and class fields for cross-split overlap",
+          "supports": [
+            "data_access"
+          ]
+        }
+      ],
+      "checked_on": "2026-12-28"
+    },
+    {
+      "resource_id": "sm3-naq",
+      "label": "SM3-NAQ",
+      "relevance": "direct",
+      "ambiguity": {
+        "status": "yes",
+        "detail": "199 of 400 new questions concern column, value, operator or contextual ambiguity."
+      },
+      "unanswerability": {
+        "status": "yes",
+        "detail": "The study combines the 400 additions with 32 distinct refusal texts from SM3 development."
+      },
+      "clarification": {
+        "mode": "not_targeted",
+        "detail": "The target is refusal even for ambiguity."
+      },
+      "interaction": {
+        "mode": "static",
+        "detail": "Fixed prompts may include examples and SQL error feedback. No user replies are scored."
+      },
+      "domain": "Synthetic medical records in the SQL portion of SM3.",
+      "evaluation": "Specificity and refusal accuracy by category. Answerable recall measures attempts, with SQL correctness reported separately.",
+      "data_access": "public_artifacts",
+      "evidence": [
+        {
+          "url": "https://www.sciencedirect.com/science/article/pii/S0933365726002472",
+          "locator": "Sections 3–5, Appendix A Table 6 and Appendix C Tables 8, 10 and 12",
+          "supports": [
+            "ambiguity",
+            "unanswerability",
+            "clarification",
+            "interaction",
+            "domain",
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/sm3/raw/unanswerable_questions.csv",
+          "locator": "All 400 question and category records, including the Out of Scope label",
+          "supports": [
+            "ambiguity",
+            "unanswerability",
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/preprocessing_data/SM3_preprocessing.ipynb",
+          "locator": "Development deduplication, new examples and demonstration pool construction",
+          "supports": [
+            "evaluation",
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/src/few_shot_nearest/few_shot_nearest.py",
+          "locator": "Negative example selection, lines 21–48 and 84–108",
+          "supports": [
+            "interaction",
+            "evaluation"
+          ]
+        }
+      ],
+      "checked_on": "2026-12-28"
+    },
+    {
+      "resource_id": "living-context-graphs-splits",
+      "label": "Living Context Graphs",
+      "relevance": "adjacent",
+      "ambiguity": {
+        "status": "not_targeted",
+        "detail": "Each target has annotated facts to reuse. Competing interpretations are outside the task."
+      },
+      "unanswerability": {
+        "status": "not_targeted",
+        "detail": "Every target fact must occur in training."
+      },
+      "clarification": {
+        "mode": "not_targeted",
+        "detail": "History provides verified outcomes. No follow-up questions are evaluated."
+      },
+      "interaction": {
+        "mode": "static",
+        "detail": "The graph is frozen for held-out evaluation after learning from history."
+      },
+      "domain": "BIRD card games, thrombosis prediction and toxicology.",
+      "evaluation": "Transfer to 146 held-out questions with gold answer comparison. The released annotations support a check of history coverage.",
+      "data_access": "public_artifacts",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/pdf/2611.20976v1",
+          "locator": "Sections 4–5 and Appendix A on feedback, evaluation and data selection",
+          "supports": [
+            "ambiguity",
+            "unanswerability",
+            "clarification",
+            "interaction",
+            "domain",
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/README.md",
+          "locator": "Construction, split sizes, JSON schemas and upstream BIRD requirements",
+          "supports": [
+            "domain",
+            "evaluation",
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/card_games_split.json",
+          "locator": "History and target IDs with required facts",
+          "supports": [
+            "evaluation",
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/card_games_fact_families.json",
+          "locator": "Fact family membership and training support by question ID",
+          "supports": [
+            "evaluation",
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/thrombosis_prediction_split.json",
+          "locator": "History and target IDs with required facts",
+          "supports": [
+            "evaluation",
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/thrombosis_prediction_fact_families.json",
+          "locator": "Fact family membership and training support by question ID",
+          "supports": [
+            "evaluation",
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/toxicology_split.json",
+          "locator": "History and target IDs with required facts",
+          "supports": [
+            "evaluation",
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/toxicology_fact_families.json",
+          "locator": "Fact family membership and training support by question ID",
+          "supports": [
+            "evaluation",
+            "data_access"
+          ]
+        }
+      ],
+      "checked_on": "2026-12-28"
     }
   ]
 }

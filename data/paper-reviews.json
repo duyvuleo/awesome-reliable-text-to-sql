@@ -2226,35 +2226,61 @@
   {
     "paper_id": "entsql",
     "status": "full-text-reviewed",
-    "reviewed_on": "2026-11-09",
+    "reviewed_on": "2026-12-28",
     "source_url": "https://arxiv.org/pdf/2606.03363v3",
     "version": "arXiv:2606.03363v3, 14 July 2026",
-    "coverage": "All ten PDF pages, Sections 1-5, limitations/ethics, Tables 1-4 and Figures 1-4; Figure 2 rendered visually to recover damaged font extraction. No appendices in the PDF.",
+    "coverage": "The full reading on 2026-11-09 covered all ten PDF pages, Sections 1–5, limitations and ethics, Tables 1–4 and Figures 1–4. Figure 2 was inspected visually because of damaged font extraction. There are no appendices. The 28 December update compares the two bilingual releases and inspects the current public scoring source.",
     "unread": [],
     "problem": "Enterprise SQL depends on metric definitions, fiscal conventions and organizational rules that cannot be inferred from schemas alone.",
     "method": "EntSQL assembles anonymized enterprise questions, SQL, concise expert evidence, synthesized long documents and SQLite databases. Chinese-English pairs share semantic targets; difficulty is a coarse SQL-token-length grouping.",
     "evaluation": "The full English set has 1,066 examples across five domains from one enterprise. Seven standalone LLMs and Claude Code are evaluated with schema-only, long-document and concise-evidence inputs. The agent uses its default framework without a matched turn budget. Additional expert and bilingual subset analyses are reported.",
     "findings": "Best full-document execution accuracy is 15.9%, versus 6.8% schema-only and 21.4% with concise evidence. Expert gains and domain breakdowns indicate both knowledge selection and SQL composition difficulties.",
     "limitations": "Results are not matched-budget comparisons of agent and single-call systems. Bilingual analysis covers two domains, error analysis one model, and execution agreement is instance-bound. Multi-turn clarification, access control and broader enterprise transfer are future work.",
-    "relevance": "Provides missing-context evaluation distinct from the BAR-SQL Ent-SQL-Bench. The previously unverified artifact is now located: public database archives and bilingual JSON exist, but gold answers are withheld.",
+    "relevance": "EntSQL tests business context that a schema cannot supply. It is distinct from BAR-SQL’s Ent-SQL-Bench. Record the dataset revision when comparing models because the same IDs now lead to different input documents.",
     "claims": [
       {
-        "claim": "A public benchmark is released.",
-        "evidence": "The PDF abstract links the author HF repository; its API lists five database ZIPs, bilingual JSON and evaluate.py. The card withholds gold answers and describes the scoring platform as forthcoming.",
-        "locator": "Abstract; official HF card Evaluation and License sections; file inventory",
-        "disposition": "Upgrade artifact availability, while preserving restricted scoring/reproduction boundaries."
+        "claim": "The current inputs can be compared directly with the earlier public release by ID.",
+        "evidence": "All 1,066 IDs align in each language. After collapsing whitespace, 129 English questions, 19 Chinese questions and every long document in both languages differ. Within each new language file, 47 HR questions share 14 document texts. The same IDs form the repeated groups in both languages.",
+        "locator": "Earlier per-domain JSON files and 13 December 2026 en.jsonl and zh.jsonl, joined on id and compared on question and long_doc.",
+        "disposition": "Record the revision and group repeated documents before defining splits. String differences alone cannot establish changes in meaning."
       },
       {
         "claim": "Long-document grounding is difficult.",
         "evidence": "Table 2 distinguishes full documents from expert-selected evidence; Table 4 bilingual testing is restricted to two domains.",
         "locator": "Sections 3.2-3.5; Tables 2-4",
         "disposition": "Supported for the studied enterprise and settings, not a universal multilingual or agentic benchmark ranking."
+      },
+      {
+        "claim": "The scoring source makes the benchmark independently scorable from the public files.",
+        "evidence": "Maintainers hold reference CSVs. The comparator assigns each reference row with nonempty values to an unused output row that contains those values, allowing extra cells. For nonempty references, outputs with more than twice as many rows fail. An empty reference requires an empty output.",
+        "locator": "Dataset card, scoring section. Public evaluate.py, row matching and size checks.",
+        "disposition": "The comparison rule is inspectable. The private reference results still constrain independent scoring."
       }
     ],
     "additional_sources": [
       {
         "label": "Official dataset card and file listing",
         "url": "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL"
+      },
+      {
+        "label": "Earlier domain files",
+        "url": "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/tree/a2ca5094978c21ee00574a901715d8f36ebdf88a/JSON"
+      },
+      {
+        "label": "December release card",
+        "url": "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/README.md"
+      },
+      {
+        "label": "English inputs",
+        "url": "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/releases/2026-12-13/en.jsonl"
+      },
+      {
+        "label": "Chinese inputs",
+        "url": "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/releases/2026-12-13/zh.jsonl"
+      },
+      {
+        "label": "CSV comparison source",
+        "url": "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/evaluate.py"
       }
     ]
   },
@@ -3089,10 +3115,10 @@
   {
     "paper_id": "living-context-graphs",
     "status": "full-text-reviewed",
-    "reviewed_on": "2026-11-18",
+    "reviewed_on": "2026-12-28",
     "source_url": "https://arxiv.org/pdf/2611.20976v1",
     "version": "arXiv:2611.20976v1, 16 November 2026; author-reported acceptance at the non-archival CL4FMAgents workshop at NeurIPS 2026",
-    "coverage": "All 22 PDF pages: Sections 1–6, limitations, references, Appendices A–C, all state/score/update equations, Figures 1–5 and Tables 1–11. Visually inspected workflow, worked retrieval, admission ablation, incremental plots, serving-path plots and checkpoint/recovery tables on PDF pages 4, 16–20. Separately checked the official workshop website and public annotation-release README/inventory.",
+    "coverage": "The full reading on 2026-11-18 covered all 22 PDF pages, Sections 1–6, limitations, references, Appendices A–C, the state, score and update equations, Figures 1–5 and Tables 1–11. Visual checks covered the workflow, retrieval example, admission ablation, incremental and serving plots and checkpoint tables on pages 4 and 16–20. The workshop website and public release inventory were also checked. The 28 December update checks the contents of all six public split and fact-family files.",
     "unread": [],
     "problem": "Persisted business definitions can improve SQL generation but also spread erroneous or stale conventions across later requests.",
     "method": "Bootstraps semantic objects, writes reusable rule revisions from verified outcomes, and requires model-judged admission before they serve. A separate concept graph routes context using outcome-based allow-list states, freshness checks and a heuristic recovery score; invalidation withdraws routes rather than deleting stored knowledge.",
@@ -3118,6 +3144,12 @@
         "evidence": "Each condition uses a single run. The endpoints agree on two databases and differ by one on the third, but no repeated-run equivalence analysis is supplied. Section 5.3 says declines are one to two questions; Table 8 and Figure 3 show card_games falling from 16 to 13 correct between t=40 and t=60.",
         "locator": "Section 5.3 and Limitations, pages 7–8; Appendix B/Figure 3 and Table 8, pages 18 and 20",
         "disposition": "Describe near-matching observed endpoints, retain the three-question reporting discrepancy, and avoid a tested-equivalence or replicated-noise conclusion."
+      },
+      {
+        "claim": "Every held-out fact has a training example from which it could be learned.",
+        "evidence": "Across three databases, 353 history and 146 target questions have disjoint IDs within each database. All 227 target-to-fact links have training support. For 69 targets at least one required fact has only one supporting training question.",
+        "locator": "Released split and fact-family JSON pairs for card_games, thrombosis_prediction and toxicology. Joined question IDs and family membership within database.",
+        "disposition": "The files satisfy the stated coverage condition. This checks the annotations without testing the underlying facts, the model’s access to them or its ability to learn them."
       }
     ],
     "additional_sources": [
@@ -3128,6 +3160,30 @@
       {
         "label": "Official workshop identity and non-archival status",
         "url": "https://neurips26-cl4fmagents.github.io/"
+      },
+      {
+        "label": "card games split",
+        "url": "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/card_games_split.json"
+      },
+      {
+        "label": "card games fact families",
+        "url": "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/card_games_fact_families.json"
+      },
+      {
+        "label": "thrombosis prediction split",
+        "url": "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/thrombosis_prediction_split.json"
+      },
+      {
+        "label": "thrombosis prediction fact families",
+        "url": "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/thrombosis_prediction_fact_families.json"
+      },
+      {
+        "label": "toxicology split",
+        "url": "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/toxicology_split.json"
+      },
+      {
+        "label": "toxicology fact families",
+        "url": "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/toxicology_fact_families.json"
       }
     ]
   },
@@ -5296,6 +5352,77 @@
     ]
   },
   {
+    "paper_id": "query-carefully-revisited",
+    "status": "partial",
+    "reviewed_on": "2026-12-28",
+    "source_url": "https://www.sciencedirect.com/science/article/pii/S0933365726002472",
+    "version": "Artificial Intelligence in Medicine, article 103595. First published online in December 2026 and assigned to the March 2027 issue.",
+    "coverage": "Reviewed the publisher’s article text, Sections 1–6, figure captions, Appendix A and the detailed tables in Appendix C. Checked the authors’ prompt and retrieval source, preprocessing notebook and released question files separately.",
+    "unread": [
+      "The publisher’s Appendix B prompt images were inaccessible. The repository prompts do not establish the exact contents of those images."
+    ],
+    "problem": "Does prompting a model to refuse unsupported biomedical requests trade away its ability to answer valid ones? The journal extension adds a second database and tests multiple models against the earlier OncoMX setting.",
+    "method": "The pipeline requests structured SQL or a refusal. It retrieves answerable and unanswerable examples separately and can retry failed queries. The authors used Claude Haiku 4.5 to propose 400 new SM3 questions, then had a domain expert check and revise them against the schema and target categories.",
+    "evaluation": "Four models face 11 prompting conditions. OncoMX has 99 answerable and 80 refusal cases. SM3 has 170 answerable cases and 432 refusal cases, including 32 from the original development set. The study reports three runs per condition except for a single Qwen3.5-27B run. Binary metrics treat answerable questions as positive and omit missing responses, which count as errors for direct detection.",
+    "findings": "With five examples of each class and the refusal rule on SM3, Llama-3.3-70B-Instruct and Apertus-v1.5-70B both reach 1.000 answerable recall. Their specificities are 0.928 and 0.579 respectively, despite higher answer correctness for Apertus (98.2% versus 94.1%). A model’s willingness to produce SQL can mask poor refusal behavior.",
+    "limitations": "Ambiguity and missing values receive refusal targets. A user might instead clarify the request or accept an empty result. The demonstration pool includes evaluation text and contains duplicates. The files alone cannot establish which prompts contained matching examples or how this affected scores.",
+    "relevance": "Compare the accuracy of the returned answer, the decision to try SQL and the refusal rate separately. Stratify by reason for refusal before attributing an improvement to better handling of ambiguity.",
+    "claims": [
+      {
+        "claim": "Perfect answerable recall means all answerable questions were solved.",
+        "evidence": "A SQL attempt counts as a positive prediction even if the result is wrong. Under the same five-plus-five setting, the two models with perfect recall have different answer accuracies and refusal rates.",
+        "locator": "Section 4 metric definitions, Section 5.4 and Tables 5, 8 and 12.",
+        "disposition": "Report recall alongside answer correctness and specificity, with the denominator for missing responses."
+      },
+      {
+        "claim": "Removing the nearest example guarantees a demonstration with different wording.",
+        "evidence": "The notebook pools 91 training and 432 evaluation refusal examples. The seed file contains 523 matching question strings but only 505 distinct texts after trimming. The retriever skips one highest-ranked match. Eighteen texts occur twice.",
+        "locator": "Section 3.2, Appendix A Table 6, SM3_preprocessing.ipynb, SM3_NAQ_seed.pkl and few_shot_nearest.py lines 21–48 and 84–108.",
+        "disposition": "Exclude every normalized match and inspect the actual prompts to test this risk. The overlap alone cannot establish exposure during inference."
+      },
+      {
+        "claim": "Repairing a database error also corrects the decision to answer.",
+        "evidence": "On SM3, Apertus returned SQL after retries on an average of 19 requests that required refusal in the five-plus-five setting.",
+        "locator": "Section 5.6 and Table 14, SM3 unanswerable rows.",
+        "disposition": "Count transitions from execution error to unsupported answer separately from useful repairs."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Journal DOI",
+        "url": "https://doi.org/10.1016/j.artmed.2026.103595"
+      },
+      {
+        "label": "Publication record",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&query=DOI:10.1016%2Fj.artmed.2026.103595"
+      },
+      {
+        "label": "New questions",
+        "url": "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/sm3/raw/unanswerable_questions.csv"
+      },
+      {
+        "label": "SM3 preprocessing",
+        "url": "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/preprocessing_data/SM3_preprocessing.ipynb"
+      },
+      {
+        "label": "Demonstration pool",
+        "url": "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/sm3/SM3_NAQ_seed.pkl"
+      },
+      {
+        "label": "Example selection",
+        "url": "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/src/few_shot_nearest/few_shot_nearest.py"
+      },
+      {
+        "label": "Prompt source",
+        "url": "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/src/prompts/user_prompts.py"
+      },
+      {
+        "label": "Pipeline source",
+        "url": "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/src/pipeline.py"
+      }
+    ]
+  },
+  {
     "paper_id": "raqad",
     "status": "unavailable",
     "reviewed_on": "2026-11-09",
@@ -6229,6 +6356,63 @@
       {
         "label": "Original SPLASH release",
         "url": "https://github.com/MSR-LIT/Splash/blob/ce6f552b426f973a313d71604fdc06eb23f98069/README.md"
+      }
+    ]
+  },
+  {
+    "paper_id": "sm3-text-to-query",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-28",
+    "source_url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/a182a8e6ebc91728b6e6b6382c9f7b1e-Paper-Datasets_and_Benchmarks_Track.pdf",
+    "version": "NeurIPS 2024 Datasets and Benchmarks Track, proceedings PDF",
+    "coverage": "Reviewed the 37-page paper, including the main experiments, figures, checklist and Appendix A.1–A.6. Separately checked the public training and development files, release documentation and current scorer.",
+    "unread": [],
+    "problem": "Can a model handle the same requests across four database representations and recognize when synthetic records cannot answer a question?",
+    "method": "The authors write 408 English templates for Synthea records, including 10 medical and five non-medical templates that require refusal. They instantiate questions and supply targets in SQL, MQL, Cypher and SPARQL. A refusal occupies all four target fields for an unsupported question.",
+    "evaluation": "The split assigns 6,000 instances to training and 2,000 each to development and test, stratifying by entity type. The study varies schema access and example selection, measures execution accuracy and examines refusals by language. The efficiency analysis times database execution. Some model comparisons use smaller samples.",
+    "findings": "With the schema provided, GPT-3.5’s SQL execution accuracy rises from 56.30% with fixed five-shot examples to 88.55% with BM25 selection. Refusal performance varies by language and is generally stronger on non-medical requests. The overall gain alone cannot establish better refusal decisions.",
+    "limitations": "Template reuse limits conclusions about novel requests. After trimming outer whitespace, 18 of the 32 distinct development refusal texts also occur in training. The public files cannot establish the overlap in the withheld test set. Synthetic records provide no clinical safety assessment.",
+    "relevance": "The four targets let researchers hold wording fixed when comparing abstention across query languages. Report refusal by class alongside execution accuracy, and separate unseen texts from repeated ones.",
+    "claims": [
+      {
+        "claim": "The four query languages provide 40,000 independent questions.",
+        "evidence": "The benchmark instantiates 10,000 questions with four target fields each. The public development data has 40 medical and 19 non-medical refusal rows, representing 26 and 6 distinct trimmed texts respectively.",
+        "locator": "Sections 3–4 and data/README.md. Development CSV class, question and language fields.",
+        "disposition": "Use question instances as the unit when comparing languages. Count distinct texts separately."
+      },
+      {
+        "claim": "The published efficiency comparison captures the total cost of answering.",
+        "evidence": "The timing protocol repeats database execution three times. Retrieval and language model inference are outside that measurement.",
+        "locator": "Appendix A.2, Tables 6–7 and the execution timing protocol.",
+        "disposition": "Report generation and retrieval costs separately when comparing agents."
+      },
+      {
+        "claim": "Running today’s scorer recovers the paper’s exact metric.",
+        "evidence": "The project documents a change from string comparisons. The inspected source accepts a case-insensitive “no” prefix for refusals and compares normalized row multisets, sorting values within a row. A swap of column roles can escape that check.",
+        "locator": "Sections 5.1–5.4, Tables 3–4 and Figure 4. Project README and src/evaluation/evaluate.py lines 17–20, 46–74 and 181–194.",
+        "disposition": "Pin the comparator version. A matching output need not prove that the selected columns have the intended roles."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Proceedings record",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/a182a8e6ebc91728b6e6b6382c9f7b1e-Abstract-Datasets_and_Benchmarks_Track.html"
+      },
+      {
+        "label": "Project documentation",
+        "url": "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/README.md"
+      },
+      {
+        "label": "Training questions",
+        "url": "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/train_dev/train.csv"
+      },
+      {
+        "label": "Development questions",
+        "url": "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/train_dev/dev.csv"
+      },
+      {
+        "label": "Current evaluation source",
+        "url": "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/src/evaluation/evaluate.py"
       }
     ]
   },
@@ -7626,6 +7810,59 @@
         "evidence": "Definition and algorithm require Wpre=Wpost, but compressed generation prompt permits target_change with WHERE column changes and Table 12 shows mean predicate change −0.03.",
         "locator": "Section 2.2, Algorithm 1, Appendix G/Table 12, Figure 7",
         "disposition": "Unresolved construction-description mismatch; actual released records are needed to reconcile the boundary."
+      }
+    ]
+  },
+  {
+    "paper_id": "tk-boost",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-28",
+    "source_url": "https://www.vldb.org/pvldb/vol19/p5134-biswal.pdf",
+    "version": "Proceedings of the VLDB Endowment 19(13), 2026, pages 5134–5147",
+    "coverage": "Reviewed Sections 1–8, figures and tables of the published article and the authors’ longer technical report including Appendices A–C. Separately inspected the rule builder, index and evaluation documentation.",
+    "unread": [],
+    "problem": "Two plausible columns can encode different business conventions. Can a SQL agent recover a useful convention from an earlier mistake and apply it to a new question?",
+    "method": "TK-Boost compares unsuccessful SQL with a reference, edits clauses and uses execution feedback to isolate errors. It stores natural-language rules with conditions on keywords, tables, columns and types. At query time it retrieves feedback for each common table expression or for the whole statement when there are no such expressions.",
+    "evaluation": "The authors evaluate on filtered BIRD Mini-Dev and Spider 2.0 tasks using SQLite, BigQuery and Snowflake. The reported comparisons keep the agent turn limit fixed but add model calls for rule generation and feedback. The technical report gives the database-specific split sizes.",
+    "findings": "On Spider 2.0 SQLite with GPT-4.1, execution accuracy rises from 27.7% to 44.6%. The online comparison also moves from 12.0 to 15.9 model calls and 29.6 to 37.0 seconds per question. Offline rule construction averages another 8.4 calls per training example.",
+    "limitations": "The reference defines one interpretation. Different users may apply incompatible conventions to the same words. The authors discuss separate knowledge stores, but do not measure when to elicit a choice or refuse. Extra feedback calls and selected tasks limit comparisons at fixed cost.",
+    "relevance": "Useful for testing when previously learned business rules resolve a column choice. A separate evaluation would need conflicting conventions, a clarification option and a budget covering both retrieval and generation.",
+    "claims": [
+      {
+        "claim": "The performance gain isolates knowledge quality at equal inference cost.",
+        "evidence": "The SQLite comparison gains 16.9 percentage points with more online calls and longer latency. Store construction also has an upfront cost.",
+        "locator": "Sections 6.1–6.4, Tables 2, 4 and 5. Technical report Appendix B, Table 11.",
+        "disposition": "Equal agent turn ceilings leave different total costs. Report offline amortization and online calls separately."
+      },
+      {
+        "claim": "The rules settle conflicts between users’ interpretations.",
+        "evidence": "The motivating example uses an unreliable brand field. The method learns a convention relative to reference SQL. The technical report explicitly assumes a single ground truth.",
+        "locator": "Figure 1, Section 4.1.2 and technical report Appendix C.",
+        "disposition": "Evidence supports reuse of a known convention. Conflicting preferences still require a separate decision."
+      },
+      {
+        "claim": "The noisy-data comparison isolates the effect of a fixed rate of label noise.",
+        "evidence": "The BIRD analysis adds 55 noisy examples to 72 clean ones. Accuracy changes from 79.2% to 77.4% on the same 211 evaluation questions.",
+        "locator": "Section 6.6.2 and technical report Appendix B.",
+        "disposition": "Both the training size and its composition change. Treat this as a sensitivity check."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Authors’ extended technical report",
+        "url": "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/Arming_Data_Agents_with_Tribal_Knowledge_Tech_Report.pdf"
+      },
+      {
+        "label": "Rule builder",
+        "url": "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/tkstore/builder.py"
+      },
+      {
+        "label": "Retrieval index",
+        "url": "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/tkstore/tagger_index.py"
+      },
+      {
+        "label": "Evaluation instructions",
+        "url": "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/evaluation/README.md"
       }
     ]
   },

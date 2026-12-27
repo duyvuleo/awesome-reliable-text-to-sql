@@ -4,13 +4,13 @@
 
 [All reading notes](../reading-notes.md) · [Catalog entry](../README.md#entsql)
 
-**Full paper read · 2026-11-09**
+**Full paper read · 2026-12-28**
 
 [Original source](https://arxiv.org/pdf/2606.03363v3) · arXiv:2606.03363v3, 14 July 2026
 
-**Reading coverage:** All ten PDF pages, Sections 1-5, limitations/ethics, Tables 1-4 and Figures 1-4; Figure 2 rendered visually to recover damaged font extraction. No appendices in the PDF.
+**Reading coverage:** The full reading on 2026-11-09 covered all ten PDF pages, Sections 1–5, limitations and ethics, Tables 1–4 and Figures 1–4. Figure 2 was inspected visually because of damaged font extraction. There are no appendices. The 28 December update compares the two bilingual releases and inspects the current public scoring source.
 
-**Additional inspected sources:** [Official dataset card and file listing](https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL)
+**Additional inspected sources:** [Official dataset card and file listing](https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL) · [Earlier domain files](https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/tree/a2ca5094978c21ee00574a901715d8f36ebdf88a/JSON) · [December release card](https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/README.md) · [English inputs](https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/releases/2026-12-13/en.jsonl) · [Chinese inputs](https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/releases/2026-12-13/zh.jsonl) · [CSV comparison source](https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/evaluate.py)
 
 ## Research question
 
@@ -34,7 +34,7 @@ Results are not matched-budget comparisons of agent and single-call systems. Bil
 
 ## Relevance to reliable Text-to-SQL
 
-Provides missing-context evaluation distinct from the BAR-SQL Ent-SQL-Bench. The previously unverified artifact is now located: public database archives and bilingual JSON exist, but gold answers are withheld.
+EntSQL tests business context that a schema cannot supply. It is distinct from BAR-SQL’s Ent-SQL-Bench. Record the dataset revision when comparing models because the same IDs now lead to different input documents.
 
 ## Checks against the paper
 
@@ -42,7 +42,8 @@ These are interpretations checked against the source, not verbatim quotations at
 
 | Claim or inference examined | Original evidence | Location | Assessment |
 | --- | --- | --- | --- |
-| A public benchmark is released. | The PDF abstract links the author HF repository; its API lists five database ZIPs, bilingual JSON and evaluate.py. The card withholds gold answers and describes the scoring platform as forthcoming. | Abstract; official HF card Evaluation and License sections; file inventory | Upgrade artifact availability, while preserving restricted scoring/reproduction boundaries. |
+| The current inputs can be compared directly with the earlier public release by ID. | All 1,066 IDs align in each language. After collapsing whitespace, 129 English questions, 19 Chinese questions and every long document in both languages differ. Within each new language file, 47 HR questions share 14 document texts. The same IDs form the repeated groups in both languages. | Earlier per-domain JSON files and 13 December 2026 en.jsonl and zh.jsonl, joined on id and compared on question and long_doc. | Record the revision and group repeated documents before defining splits. String differences alone cannot establish changes in meaning. |
 | Long-document grounding is difficult. | Table 2 distinguishes full documents from expert-selected evidence; Table 4 bilingual testing is restricted to two domains. | Sections 3.2-3.5; Tables 2-4 | Supported for the studied enterprise and settings, not a universal multilingual or agentic benchmark ranking. |
+| The scoring source makes the benchmark independently scorable from the public files. | Maintainers hold reference CSVs. The comparator assigns each reference row with nonempty values to an unused output row that contains those values, allowing extra cells. For nonempty references, outputs with more than twice as many rows fail. An empty reference requires an empty output. | Dataset card, scoring section. Public evaluate.py, row matching and size checks. | The comparison rule is inspectable. The private reference results still constrain independent scoring. |
 
 Reading and source inspection do not establish independent reproduction. Artifact availability is recorded separately in the catalog.

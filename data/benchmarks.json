@@ -731,8 +731,8 @@
       "mode": "static",
       "detail": "Questions plus long-form documents; no runtime user verified."
     },
-    "domain": "Enterprise; five business domains, Chinese/English",
-    "evaluation": "Document-grounded SQL generation under long context.",
+    "domain": "Enterprise, five business domains and 15 subdomains in English and Chinese",
+    "evaluation": "Score result CSVs against private references for a specified release. The comparator can accept extra values and rows within its size limit.",
     "data_access": "public_artifacts",
     "evidence": [
       {
@@ -748,28 +748,38 @@
         ]
       },
       {
-        "url": "https://arxiv.org/abs/2606.03363",
-        "locator": "Official artifact page and access instructions; files were not executed.",
+        "url": "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/README.md",
+        "locator": "13 December 2026 snapshot, splits, private references and scoring instructions",
+        "supports": [
+          "domain",
+          "evaluation",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/evaluate.py",
+        "locator": "Unused-row matching, nonempty reference values and row count checks",
+        "supports": [
+          "evaluation",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/releases/2026-12-13/en.jsonl",
+        "locator": "English IDs and long documents",
         "supports": [
           "data_access"
         ]
       },
       {
-        "url": "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL",
-        "locator": "Dataset Structure and Evaluation describe public database/input files, evaluate.py, withheld gold answers and a forthcoming scoring platform; API file inventory checked.",
-        "supports": [
-          "data_access"
-        ]
-      },
-      {
-        "url": "https://arxiv.org/pdf/2606.03363v3",
-        "locator": "All ten PDF pages, Sections 1-5, limitations/ethics, Tables 1-4 and Figures 1-4; Figure 2 rendered visually to recover damaged font extraction. No appendices in the PDF.",
+        "url": "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/releases/2026-12-13/zh.jsonl",
+        "locator": "Chinese IDs and long documents",
         "supports": [
           "data_access"
         ]
       }
     ],
-    "checked_on": "2026-11-09"
+    "checked_on": "2026-12-28"
   },
   {
     "resource_id": "livesqlbench-data",
@@ -3894,7 +3904,7 @@
       "detail": "Fixed questions with optional demonstration retrieval and SQL error feedback."
     },
     "domain": "Biomedical research using OncoMX, part of ScienceBenchmark.",
-    "evaluation": "No-answer detection by category. The answerable development set is scored separately. The example retriever skips the highest-ranked match in the same 80-question pool.",
+    "evaluation": "Both studies use the same 80 refusal questions and score answerable cases separately. The original retriever skips the highest-ranked match in the 80-question pool.",
     "data_access": "public_artifacts",
     "evidence": [
       {
@@ -3940,8 +3950,245 @@
         "supports": [
           "data_access"
         ]
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S0933365726002472",
+        "locator": "Sections 4–5, OncoMX evaluation",
+        "supports": [
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/oncomx/unanswerable_questions.csv",
+        "locator": "The 80 rows match the original file byte for byte",
+        "supports": [
+          "data_access",
+          "evaluation"
+        ]
       }
     ],
-    "checked_on": "2026-12-26"
+    "checked_on": "2026-12-28"
+  },
+  {
+    "resource_id": "sm3-data",
+    "label": "SM3-Text-to-Query",
+    "relevance": "direct",
+    "ambiguity": {
+      "status": "not_reported",
+      "detail": "Separate ambiguity labels were not established for the original splits."
+    },
+    "unanswerability": {
+      "status": "yes",
+      "detail": "Medical and non-medical refusal targets appear in each of the four query languages."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "A refusal ends the task."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "Fixed questions with optional examples and schema information."
+    },
+    "domain": "Synthetic Synthea health records in four database models.",
+    "evaluation": "Query execution and refusal detection. Count repeated texts separately when reporting row-level scores.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/a182a8e6ebc91728b6e6b6382c9f7b1e-Paper-Datasets_and_Benchmarks_Track.pdf",
+        "locator": "Sections 3–5, Tables 3–4, Figure 4 and Appendix A.2",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/README.md",
+        "locator": "Data directory, train_dev columns and withheld test set",
+        "supports": [
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/train_dev/dev.csv",
+        "locator": "All 2,000 development rows, class and four language fields",
+        "supports": [
+          "unanswerability",
+          "evaluation",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/train_dev/train.csv",
+        "locator": "Training question and class fields for cross-split overlap",
+        "supports": [
+          "data_access"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-28"
+  },
+  {
+    "resource_id": "sm3-naq",
+    "label": "SM3-NAQ",
+    "relevance": "direct",
+    "ambiguity": {
+      "status": "yes",
+      "detail": "199 of 400 new questions concern column, value, operator or contextual ambiguity."
+    },
+    "unanswerability": {
+      "status": "yes",
+      "detail": "The study combines the 400 additions with 32 distinct refusal texts from SM3 development."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "The target is refusal even for ambiguity."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "Fixed prompts may include examples and SQL error feedback. No user replies are scored."
+    },
+    "domain": "Synthetic medical records in the SQL portion of SM3.",
+    "evaluation": "Specificity and refusal accuracy by category. Answerable recall measures attempts, with SQL correctness reported separately.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S0933365726002472",
+        "locator": "Sections 3–5, Appendix A Table 6 and Appendix C Tables 8, 10 and 12",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/sm3/raw/unanswerable_questions.csv",
+        "locator": "All 400 question and category records, including the Out of Scope label",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/preprocessing_data/SM3_preprocessing.ipynb",
+        "locator": "Development deduplication, new examples and demonstration pool construction",
+        "supports": [
+          "evaluation",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/src/few_shot_nearest/few_shot_nearest.py",
+        "locator": "Negative example selection, lines 21–48 and 84–108",
+        "supports": [
+          "interaction",
+          "evaluation"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-28"
+  },
+  {
+    "resource_id": "living-context-graphs-splits",
+    "label": "Living Context Graphs",
+    "relevance": "adjacent",
+    "ambiguity": {
+      "status": "not_targeted",
+      "detail": "Each target has annotated facts to reuse. Competing interpretations are outside the task."
+    },
+    "unanswerability": {
+      "status": "not_targeted",
+      "detail": "Every target fact must occur in training."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "History provides verified outcomes. No follow-up questions are evaluated."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "The graph is frozen for held-out evaluation after learning from history."
+    },
+    "domain": "BIRD card games, thrombosis prediction and toxicology.",
+    "evaluation": "Transfer to 146 held-out questions with gold answer comparison. The released annotations support a check of history coverage.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/pdf/2611.20976v1",
+        "locator": "Sections 4–5 and Appendix A on feedback, evaluation and data selection",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/README.md",
+        "locator": "Construction, split sizes, JSON schemas and upstream BIRD requirements",
+        "supports": [
+          "domain",
+          "evaluation",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/card_games_split.json",
+        "locator": "History and target IDs with required facts",
+        "supports": [
+          "evaluation",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/card_games_fact_families.json",
+        "locator": "Fact family membership and training support by question ID",
+        "supports": [
+          "evaluation",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/thrombosis_prediction_split.json",
+        "locator": "History and target IDs with required facts",
+        "supports": [
+          "evaluation",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/thrombosis_prediction_fact_families.json",
+        "locator": "Fact family membership and training support by question ID",
+        "supports": [
+          "evaluation",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/toxicology_split.json",
+        "locator": "History and target IDs with required facts",
+        "supports": [
+          "evaluation",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/toxicology_fact_families.json",
+        "locator": "Fact family membership and training support by question ID",
+        "supports": [
+          "evaluation",
+          "data_access"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-28"
   }
 ]

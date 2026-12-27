@@ -676,7 +676,7 @@
     "year": 2026,
     "publication_status": "arXiv preprint",
     "primary_url": "https://arxiv.org/abs/2606.03363",
-    "code_url": null,
+    "code_url": "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/evaluate.py",
     "dataset_url": "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL",
     "topics": [
       "missing-knowledge",
@@ -684,15 +684,20 @@
       "benchmark"
     ],
     "scope": "adjacent",
-    "summary": "Evaluates SQL grounding in long-form business documents with 1,066 aligned Chinese-English examples from five domains in one enterprise. English experiments contrast schema-only, full-document and concise-evidence inputs; limited bilingual subsets and one-model error analysis bound transfer claims. Public databases and input JSON are listed, but gold answers are withheld; clarification and abstention policies are not evaluated.",
+    "summary": "Tests whether models can use long business documents to answer 1,066 paired Chinese and English questions from five domains in one enterprise. English experiments compare schema access alone, full documents and concise evidence. The public documents have changed since the earlier release. The study does not evaluate clarification or abstention.",
     "evidence": [
       "https://arxiv.org/abs/2606.03363",
       "https://arxiv.org/html/2606.03363v3",
       "https://arxiv.org/pdf/2606.03363v3",
-      "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL"
+      "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL",
+      "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/README.md",
+      "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/releases/2026-12-13/en.jsonl",
+      "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/releases/2026-12-13/zh.jsonl",
+      "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/blob/3953e3e7e2e9c109221aeaa78b96245d567ec2ec/evaluate.py",
+      "https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL/tree/a2ca5094978c21ee00574a901715d8f36ebdf88a/JSON"
     ],
-    "artifact_status": "Official Hugging Face release lists five SQLite database archives, bilingual JSON and evaluate.py. The card declares CC BY 4.0, withholds gold answers and describes a scoring platform under construction. Dataset viewer currently errors; archives were not downloaded and scoring was not reproduced.",
-    "checked_on": "2026-11-09",
+    "artifact_status": "The 13 December 2026 release supplies bilingual JSONL and lists five database archives. The 1,066 IDs align with the earlier files in each language, but every long document differs. The public CSV comparator requires references held by the maintainers. No archives or scoring runs were tested.",
+    "checked_on": "2026-12-28",
     "category": "context",
     "source_depth": "full-text-reviewed",
     "added_on": "2026-10-22",
@@ -3396,13 +3401,19 @@
     "evidence": [
       "https://arxiv.org/abs/2611.20976",
       "https://arxiv.org/pdf/2611.20976v1",
-      "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/README.md"
+      "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/README.md",
+      "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/card_games_split.json",
+      "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/card_games_fact_families.json",
+      "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/thrombosis_prediction_split.json",
+      "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/thrombosis_prediction_fact_families.json",
+      "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/toxicology_split.json",
+      "https://github.com/varunagrawal2002/Living-Context-Graph/blob/3732c24e60849873b64322248b522f3d24595c94/toxicology_fact_families.json"
     ],
     "source_depth": "full-text-reviewed",
     "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/living-context-graphs.md",
     "added_on": "2026-11-18",
-    "checked_on": "2026-11-18",
-    "artifact_status": "Paper-linked public repository inspected at 3732c24e60849873b64322248b522f3d24595c94: README and six split/fact-family JSON listings only. The README and paper explicitly exclude the pipeline; question text, SQL and databases require upstream BIRD. Annotation payloads were not downloaded or validated, and no artifact license was verified. No code executed or results reproduced."
+    "checked_on": "2026-12-28",
+    "artifact_status": "Checked all six public split and fact-family files. Every held-out fact has a training example in the annotations. Question text, SQL and databases require upstream BIRD. The pipeline is excluded and no annotation license was verified. No model results reproduced."
   },
   {
     "id": "decoval",
@@ -5521,5 +5532,105 @@
     "checked_on": "2026-12-26",
     "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/valasql.md",
     "artifact_status": "The authors released generation scripts and column labels. The public AmbiVal files match the reported split sizes. Both projects share nine generation scripts and six label files. Identity of the final examples was not established, so the catalog does not count another independent dataset."
+  },
+  {
+    "id": "sm3-text-to-query",
+    "title": "SM3-Text-to-Query: Synthetic Multi-Model Medical Text-to-Query Benchmark",
+    "year": 2024,
+    "publication_status": "NeurIPS 2024 Datasets and Benchmarks Track",
+    "primary_url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/a182a8e6ebc91728b6e6b6382c9f7b1e-Abstract-Datasets_and_Benchmarks_Track.html",
+    "code_url": "https://github.com/jofulab/SM3-Text-to-Query",
+    "dataset_url": "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/README.md",
+    "category": "answerability",
+    "topics": [
+      "unanswerability",
+      "abstention",
+      "clinical",
+      "benchmark"
+    ],
+    "scope": "core",
+    "summary": "Pairs questions about synthetic health records with SQL, MQL, Cypher and SPARQL targets. Some questions require a refusal in every language. The development split contains 59 such rows but only 32 distinct question texts, so overall execution accuracy can obscure both repetition and refusal errors.",
+    "artifact_status": "Training and development files and current scorer inspected. The test set is withheld. The authors distinguish the current comparator from the one used for the paper. No executions reproduced.",
+    "evidence": [
+      "https://proceedings.neurips.cc/paper_files/paper/2024/hash/a182a8e6ebc91728b6e6b6382c9f7b1e-Abstract-Datasets_and_Benchmarks_Track.html",
+      "https://proceedings.neurips.cc/paper_files/paper/2024/file/a182a8e6ebc91728b6e6b6382c9f7b1e-Paper-Datasets_and_Benchmarks_Track.pdf",
+      "https://arxiv.org/abs/2411.05521",
+      "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/README.md",
+      "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/README.md",
+      "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/train_dev/train.csv",
+      "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/data/train_dev/dev.csv",
+      "https://github.com/jofulab/SM3-Text-to-Query/blob/c4292d9aa040702aa84c6973ff523c2f63f92901/src/evaluation/evaluate.py"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/sm3-text-to-query.md",
+    "added_on": "2026-12-28",
+    "checked_on": "2026-12-28"
+  },
+  {
+    "id": "query-carefully-revisited",
+    "title": "Query Carefully revisited: Detecting unanswerable queries in text-to-SQL across datasets and models in biomedicine",
+    "year": 2026,
+    "publication_status": "Artificial Intelligence in Medicine, online 16 December 2026. Volume 185, article 103595, March 2027 issue.",
+    "primary_url": "https://doi.org/10.1016/j.artmed.2026.103595",
+    "code_url": "https://github.com/JasminSaxer/Query-Carefully-Revisited",
+    "dataset_url": "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/sm3/raw/unanswerable_questions.csv",
+    "category": "answerability",
+    "topics": [
+      "unanswerability",
+      "ambiguity",
+      "abstention",
+      "clinical",
+      "evaluation"
+    ],
+    "scope": "core",
+    "summary": "Extends Query Carefully from OncoMX to synthetic health records. Four models choose SQL or refusal under different combinations of instructions and examples. A model can attempt every answerable question yet answer many unsupported ones too. Ambiguity counts as a reason to decline, with no follow-up dialogue.",
+    "artifact_status": "Public code and question files inspected. The release adds 400 questions to 32 distinct SM3 development questions and reuses the 80 OncoMX cases. Appendix B prompt images were inaccessible. The source prompts were checked separately.",
+    "evidence": [
+      "https://doi.org/10.1016/j.artmed.2026.103595",
+      "https://www.sciencedirect.com/science/article/pii/S0933365726002472",
+      "https://api.crossref.org/works/10.1016/j.artmed.2026.103595",
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&query=DOI:10.1016%2Fj.artmed.2026.103595",
+      "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/README.md",
+      "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/src/prompts/user_prompts.py",
+      "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/sm3/raw/unanswerable_questions.csv",
+      "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/data/input/oncomx/unanswerable_questions.csv",
+      "https://github.com/JasminSaxer/Query-Carefully-Revisited/blob/ae6045dc50097c2a586b902d0db2628d1267a016/preprocessing_data/SM3_preprocessing.ipynb"
+    ],
+    "source_depth": "targeted-full-text",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/query-carefully-revisited.md",
+    "added_on": "2026-12-28",
+    "checked_on": "2026-12-28"
+  },
+  {
+    "id": "tk-boost",
+    "title": "Arming Data Agents with Tribal Knowledge",
+    "year": 2026,
+    "publication_status": "Proceedings of the VLDB Endowment 19(13), 5134–5147",
+    "primary_url": "https://www.vldb.org/pvldb/vol19/p5134-biswal.pdf",
+    "code_url": "https://github.com/AgentSmithLab/TK-Boost",
+    "dataset_url": null,
+    "category": "context",
+    "topics": [
+      "business-semantics",
+      "missing-knowledge",
+      "context",
+      "agent"
+    ],
+    "scope": "adjacent",
+    "summary": "TK-Boost learns rules by comparing failed SQL with reference queries. It retrieves rules for individual parts of a draft, for example to choose between similar columns. It assumes one intended interpretation. How to handle conflicting preferences or decide when to ask or abstain remains open.",
+    "artifact_status": "Inspected the published article, authors’ technical report and source for building and retrieving rules. The evaluation uses additional model calls. No pipeline or database was run.",
+    "evidence": [
+      "https://www.vldb.org/pvldb/vol19/p5134-biswal.pdf",
+      "https://api.crossref.org/works/10.14778/3849398.3849410",
+      "https://arxiv.org/abs/2602.13521",
+      "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/Arming_Data_Agents_with_Tribal_Knowledge_Tech_Report.pdf",
+      "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/README.md",
+      "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/tkstore/builder.py",
+      "https://github.com/AgentSmithLab/TK-Boost/blob/12539f72eeb5abcc0adeb9eee3292b29d13d5165/tkstore/tagger_index.py"
+    ],
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/tk-boost.md",
+    "added_on": "2026-12-28",
+    "checked_on": "2026-12-28"
   }
 ]
