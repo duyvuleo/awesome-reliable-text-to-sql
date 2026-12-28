@@ -4,13 +4,13 @@
 
 [All reading notes](../reading-notes.md) · [Catalog entry](../README.md#oracle-abstention)
 
-**Full paper read · 2026-11-09**
+**Full paper read · 2026-12-29**
 
 [Original source](https://arxiv.org/pdf/2609.25938v1) · arXiv:2609.25938v1, 22 September 2026
 
-**Reading coverage:** All 34 pages: sections 1–9, references, Appendices A–H, every audit/robustness table, registration history and artifact disclosure; key risk, alignment and frontier plots visually inspected.
+**Reading coverage:** The 9 November reading covered all 34 pages, Sections 1–9, Appendices A–H, the registration and release history, tables and key plots. The 29 December check covered the panel statistics, both completed expert sheets, item key, public rubric and analysis source.
 
-**Additional inspected sources:** [Official analysis artifacts](https://github.com/yahiko-l/text-to-sql-oracle-certificates)
+**Additional inspected sources:** [Official analysis artifacts](https://github.com/yahiko-l/text-to-sql-oracle-certificates) · [Release inventory](https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/README.md) · [Expert rubric](https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/alignment-audit/PROTOCOL.md) · [Question and candidate key](https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/experiments/c15_alignment_audit_key.json) · [First expert’s verdicts](https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/experiments/alignment-audit/RESPONSES_E1.csv) · [Second expert’s verdicts](https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/experiments/alignment-audit/RESPONSES_E2.csv) · [Agreement counts](https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/experiments/c21_expert_agreement.json) · [Comparison filters](https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/experiments/c15_alignment_audit_analyse.py) · [Panel analysis](https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/experiments/c4_recompute.py)
 
 ## Research question
 
@@ -44,6 +44,7 @@ These are interpretations checked against the source, not verbatim quotations at
 | --- | --- | --- | --- |
 | The 0.10 certificate controls error among answered questions and unseen databases. | Abstention receives zero loss; Section 3.1 explicitly distinguishes marginal from selective risk and calls database splits non-exchangeable stress tests. | Section 3.1 | Correct guarantee scope. |
 | All five census labels and all checkpoint risks are independently expert-validated. | Reference audit tests one question-level label; answer audit covers two checkpoints at seed 101. Other census labels remain AI-only. | Sections 3.6, 7, 8.2; Appendices G–H | Qualify audit coverage. |
-| No public study artifacts exist. | Paper Appendix F links official repository; public README now lists expanded released outputs, and c4_recompute.py plus c4_panel_summary.json were retrieved successfully. This is newer than the PDF statement that study data were not public. | Appendix F; https://github.com/yahiko-l/text-to-sql-oracle-certificates | Update code and verified-results availability; no reproduction claim. |
+| Do the two expert sheets identify the same underspecified requests? | The first expert marked 46 pairs and the second marked 56. They agreed on 33 of the 69 pairs that either marked. Those 69 pairs cover 41 question IDs, with 19 IDs marked by both. The 958 pairs with two binary judgments omit all 69 and one further pair that an expert could not judge. | Appendix H, alignment-audit/PROTOCOL.md, completed E1 and E2 sheets, c15_alignment_audit_key.json and c21_expert_agreement.json | Keep both reviewers’ labels and specify whether the unit is a question or a question paired with one SQL candidate. Binary agreement omits the very cases that test underspecification. |
+| Which analysis can be checked using released files? | The 24 official per-question files cover four checkpoints, three seeds and two split protocols. Each contains the same 508 question and database ID pairs. Only two checkpoints at seed 101 have the independent answer audit. Its primary comparison also requires the two methods to select the same SQL. | Appendix F and Appendix H, c4_recompute.py lines 44–98 and 146–153, c15_alignment_audit_analyse.py lines 111–133 | The release goes beyond the paper’s availability statement. Counts and coverage were checked directly. The reported risk estimates and judgments were not independently reproduced. |
 
 Reading and source inspection do not establish independent reproduction. Artifact availability is recorded separately in the catalog.

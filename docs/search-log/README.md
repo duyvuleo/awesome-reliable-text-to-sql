@@ -1,5 +1,7 @@
 # Search records
 
+- [2026-12-29: expert disagreement and verifier threshold precision](2026-12-29.md)
+
 - [2026-12-28: biomedical refusal examples and enterprise context](2026-12-28.md)
 
 - [2026-12-27: shared dialogue data and clarification scoring](2026-12-27.md)

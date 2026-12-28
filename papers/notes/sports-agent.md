@@ -4,11 +4,13 @@
 
 [All reading notes](../reading-notes.md) · [Catalog entry](../README.md#sports-agent)
 
-**Full paper read · 2026-11-27**
+**Full paper read · 2026-12-29**
 
-[Original source](https://arxiv.org/pdf/2611.33700v1) · arXiv:2611.33700v1, 25 November 2026, 48 pages.
+[Original source](https://arxiv.org/pdf/2611.33700v2) · arXiv:2611.33700v2, 30 November 2026, 48 pages.
 
-**Reading coverage:** Read the 48-page paper through Sections 1–9 and Appendices A–B, including Algorithm 1, 17 figures, 11 tables and the two worked policy/skill changes. The public evaluation protocols in Appendix A were checked against Table 3.
+**Reading coverage:** The 27 November reading of v1 covered all 48 pages, Sections 1–9, Appendices A–B, Algorithm 1, 17 figures and 11 tables. On 29 December, a comparison of the complete extracted texts found changes only to front matter. Grayscale renderings of pages 2–48 matched at a 920-pixel long edge. The evaluation claims carry over to v2.
+
+**Additional inspected sources:** [Earlier version checked for changes](https://arxiv.org/pdf/2611.33700v1) · [arXiv revision history](https://arxiv.org/abs/2611.33700)
 
 ## Research question
 

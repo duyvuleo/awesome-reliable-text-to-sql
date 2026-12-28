@@ -377,11 +377,17 @@
       "https://github.com/runnerup96/error-detection-in-text2sql",
       "https://ojs.aaai.org/index.php/AAAI/article/download/34699/36854",
       "https://arxiv.org/abs/2501.09527",
-      "https://arxiv.org/pdf/2501.09527v1"
+      "https://arxiv.org/pdf/2501.09527v1",
+      "https://github.com/runnerup96/error-detection-in-text2sql/blob/528772d86ab6a81286f41957d5120178e7e7e726/README.md",
+      "https://github.com/runnerup96/error-detection-in-text2sql/blob/528772d86ab6a81286f41957d5120178e7e7e726/uncertainty_data_path_consts.py",
+      "https://github.com/runnerup96/error-detection-in-text2sql/blob/528772d86ab6a81286f41957d5120178e7e7e726/support_functions.py",
+      "https://github.com/runnerup96/error-detection-in-text2sql/blob/528772d86ab6a81286f41957d5120178e7e7e726/1.%20Error%20detection%20%28CS%231%29.ipynb",
+      "https://github.com/runnerup96/error-detection-in-text2sql/blob/528772d86ab6a81286f41957d5120178e7e7e726/2.%20Prediction%20calibration%20%28CS%232%29.ipynb",
+      "https://github.com/runnerup96/error-detection-in-text2sql/blob/528772d86ab6a81286f41957d5120178e7e7e726/3.%20Connection%20to%20query%20characteristics%20%28CS%233%29.ipynb"
     ],
-    "checked_on": "2026-11-09",
+    "checked_on": "2026-12-29",
     "source_depth": "full-text-reviewed",
-    "artifact_status": "Official artifact link inspected or linked by the primary source; no execution reproduced.",
+    "artifact_status": "Three public analysis notebooks contain saved outputs. The loader expects external prediction files for each seed, gold splits and databases. The inspected repository contains no prediction pickle files. No notebook, model or SQL was run.",
     "added_on": "2026-10-22",
     "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/confidence-error.md"
   },
@@ -1007,7 +1013,7 @@
     "publication_status": "arXiv preprint",
     "primary_url": "https://arxiv.org/abs/2609.25938",
     "code_url": "https://github.com/yahiko-l/text-to-sql-oracle-certificates",
-    "dataset_url": null,
+    "dataset_url": "https://github.com/yahiko-l/text-to-sql-oracle-certificates/tree/72db547867d982ff0cc7b600dee9e01cf519929a/experiments/alignment-audit",
     "category": "verification",
     "scope": "core",
     "topics": [
@@ -1015,15 +1021,24 @@
       "calibration",
       "evaluation"
     ],
-    "summary": "Crosses candidate-clustering and calibration oracles to audit marginal-risk abstention on Spider-Realistic. Suite-based labels change reported risk, while blinded expert judgments show that neither execution oracle is a semantic gold standard. Risk reduction mainly changes which questions are answered; schema-disjoint tests are empirical, and independent expert coverage is limited to two checkpoints at one seed.",
+    "summary": "Tests how changing the databases used to group SQL candidates and label answers affects conformal abstention on Spider-Realistic. The marginal error rate divides wrong answers by all requests, so a deferral adds no error. An expert audit also allows ambiguous readings, but covers only two checkpoints at one seed.",
     "evidence": [
       "https://arxiv.org/abs/2609.25938",
       "https://arxiv.org/pdf/2609.25938v1",
-      "https://github.com/yahiko-l/text-to-sql-oracle-certificates"
+      "https://github.com/yahiko-l/text-to-sql-oracle-certificates",
+      "https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/README.md",
+      "https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/experiments/c4_recompute.py",
+      "https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/experiments/c4_panel_summary.json",
+      "https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/alignment-audit/PROTOCOL.md",
+      "https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/experiments/c15_alignment_audit_key.json",
+      "https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/experiments/alignment-audit/RESPONSES_E1.csv",
+      "https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/experiments/alignment-audit/RESPONSES_E2.csv",
+      "https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/experiments/c15_alignment_audit_analyse.py",
+      "https://github.com/yahiko-l/text-to-sql-oracle-certificates/tree/72db547867d982ff0cc7b600dee9e01cf519929a/experiments"
     ],
-    "checked_on": "2026-11-09",
+    "checked_on": "2026-12-29",
     "source_depth": "full-text-reviewed",
-    "artifact_status": "Public analysis code and panel-results JSON verified in the official repository. Its current README lists additional pools and audit artifacts, extending the PDF’s older code-only availability statement; complete package reproduction was not performed.",
+    "artifact_status": "The authors release analysis code, 24 per-question panel files and two completed verdict sheets alongside blank forms. Each expert judged 1,028 question–SQL pairs from 508 questions. The analysis excludes underspecified and unjudgeable pairs from its binary comparison. File contents checked without rerunning SQL or models.",
     "added_on": "2026-10-22",
     "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/oracle-abstention.md"
   },
@@ -2167,7 +2182,7 @@
     "publication_status": "ORACLE workshop at EMNLP 2026",
     "primary_url": "https://aclanthology.org/2026.oracle-main.6/",
     "code_url": "https://github.com/tokenledger/same-sql-different-decision",
-    "dataset_url": "https://github.com/tokenledger/same-sql-different-decision/tree/main/data/big",
+    "dataset_url": "https://github.com/tokenledger/same-sql-different-decision/tree/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/data/big",
     "category": "verification",
     "scope": "core",
     "topics": [
@@ -2177,16 +2192,24 @@
       "multilingual",
       "evaluation"
     ],
-    "summary": "Audits English-calibrated execute/defer thresholds while holding SQL, schema and execution labels fixed across seven question languages. Aggregate risk can hide unsafe promotions and lost automation. Score transport restores coverage more easily than individual decisions; English pivot translation helps unevenly. Results are verifier/threshold-dependent and conditional on imperfect translations and instance-based labels, not end-to-end multilingual generation.",
+    "summary": "Tests whether changing the question language changes a verifier’s decision to execute the same SQL. Incorrect queries can move in both directions across a threshold, leaving the overall error rate nearly unchanged. The study fixes English-generated SQL and execution labels across seven languages. It does not test multilingual generation.",
     "evidence": [
       "https://aclanthology.org/2026.oracle-main.6/",
       "https://aclanthology.org/2026.oracle-main.6.pdf",
       "https://github.com/tokenledger/same-sql-different-decision",
-      "https://github.com/tokenledger/same-sql-different-decision/tree/main/data/big"
+      "https://github.com/tokenledger/same-sql-different-decision/tree/main/data/big",
+      "https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/README.md",
+      "https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/data/big/items.jsonl",
+      "https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/data/big/candidates.jsonl",
+      "https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/data/big/scores_big-qwen7b.jsonl",
+      "https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/data/big/scores_big-llama8b.jsonl",
+      "https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/src/xsql/metrics.py",
+      "https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/results/final_numbers.md",
+      "https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/results/decision_analysis.md"
     ],
-    "artifact_status": "Official repository lists analysis code, candidate SQL, execution labels and verifier-score files. Artifacts were inspected by description and file inventory, not downloaded or independently reproduced; source datasets and model weights have separate terms.",
+    "artifact_status": "Verified 1,200 questions, 6,000 candidates and 42,000 scores per verifier. The full-precision thresholds are in the final results. Rounding Qwen’s cutoff to four decimals would reject every released English candidate. The file check did not refit the threshold or execute SQL.",
     "source_depth": "full-text-reviewed",
-    "checked_on": "2026-11-09",
+    "checked_on": "2026-12-29",
     "added_on": "2026-10-30",
     "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/same-sql-different-decision.md"
   },
@@ -3961,7 +3984,7 @@
     "id": "sports-agent",
     "title": "Sports Agent: A Self-Evolving System for Conversational Data Analytics",
     "year": 2026,
-    "publication_status": "arXiv preprint",
+    "publication_status": "arXiv preprint, v2",
     "primary_url": "https://arxiv.org/abs/2611.33700",
     "code_url": null,
     "dataset_url": null,
@@ -3976,12 +3999,13 @@
     "summary": "A sports analytics agent revises its model and instructions using feedback on tool traces. One prompt revision asks it to retrieve evidence, answer the supported part of a question and disclose gaps. The authors evaluate the combined edit and also report BIRD-Interact task rewards. Neither result isolates clarification quality or accuracy in recognizing unanswerable requests.",
     "evidence": [
       "https://arxiv.org/abs/2611.33700",
-      "https://arxiv.org/pdf/2611.33700v1"
+      "https://arxiv.org/pdf/2611.33700v1",
+      "https://arxiv.org/pdf/2611.33700v2"
     ],
     "source_depth": "full-text-reviewed",
     "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/sports-agent.md",
     "added_on": "2026-11-27",
-    "checked_on": "2026-11-27",
+    "checked_on": "2026-12-29",
     "artifact_status": "Public paper and appendices describe the system. The BIRD-Interact and LiveSQLBench evaluation harnesses belong to upstream projects. A release of the authors’ own evolved agent or sports evaluation data was not independently verified."
   },
   {

@@ -4190,5 +4190,178 @@
       }
     ],
     "checked_on": "2026-12-28"
+  },
+  {
+    "resource_id": "oracle-answer-audit",
+    "label": "Spider-Realistic expert audit",
+    "relevance": "direct",
+    "ambiguity": {
+      "status": "yes",
+      "detail": "The rubric allows two faithful readings of a question. The judgment concerns the supplied candidate, and reviewers can disagree."
+    },
+    "unanswerability": {
+      "status": "not_targeted",
+      "detail": "A wrong candidate or a reviewer unable to judge does not establish that the database cannot answer."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "Reviewers judge an existing SQL answer without eliciting user intent."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "Independent expert judgments on fixed question–SQL pairs. Reviewers are asked to execute SQL."
+    },
+    "domain": "Spider-Realistic, 508 questions across 19 databases.",
+    "evaluation": "Agreement on four verdicts and binary judgments. The main score comparison uses candidates where the two methods return the same SQL.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/pdf/2609.25938v1",
+        "locator": "Sections 3 and 8 and Appendix H on the independent answer audit",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/alignment-audit/PROTOCOL.md",
+        "locator": "Four verdicts, execution instructions and exclusion of nonbinary judgments",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "evaluation",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/experiments/c15_alignment_audit_key.json",
+        "locator": "Mapping from 1,028 item IDs to question IDs, database IDs, checkpoints and scoring conditions",
+        "supports": [
+          "domain",
+          "evaluation",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/experiments/alignment-audit/RESPONSES_E1.csv",
+        "locator": "First expert’s completed verdict column",
+        "supports": [
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/experiments/alignment-audit/RESPONSES_E2.csv",
+        "locator": "Second expert’s completed verdict column",
+        "supports": [
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/experiments/c15_alignment_audit_analyse.py",
+        "locator": "Lines 111–133 on matching SQL and omitting nonbinary verdicts",
+        "supports": [
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/experiments/c21_expert_agreement.json",
+        "locator": "Four-way and binary agreement denominators",
+        "supports": [
+          "evaluation"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-29"
+  },
+  {
+    "resource_id": "cross-lingual-verifier-scores",
+    "label": "Same SQL, Different Decision",
+    "relevance": "direct",
+    "ambiguity": {
+      "status": "not_targeted",
+      "detail": "The audit measures decisions across translations without assigning ambiguity labels."
+    },
+    "unanswerability": {
+      "status": "not_targeted",
+      "detail": "A deferral concerns a candidate query. The benchmark does not label the underlying request unanswerable."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "No follow-up question or user response is scored."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "Vary the question language while holding SQL, database and label fixed."
+    },
+    "domain": "MultiSpider and Spider, seven languages and 163 databases.",
+    "evaluation": "Execute or defer at an English-calibrated threshold. Report coverage, error among accepted candidates and paired decision changes by execution label.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://aclanthology.org/2026.oracle-main.6.pdf",
+        "locator": "Sections 3–5 and Tables 1–3 on paired decisions and label transitions",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/README.md",
+        "locator": "Main sample, split, execution labels and repeated candidates",
+        "supports": [
+          "domain",
+          "evaluation",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/data/big/items.jsonl",
+        "locator": "Question IDs and seven renderings per ID",
+        "supports": [
+          "domain",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/data/big/candidates.jsonl",
+        "locator": "Five samples per question and execution labels",
+        "supports": [
+          "evaluation",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/data/big/scores_big-qwen7b.jsonl",
+        "locator": "Qwen verifier scores by language and candidate ID",
+        "supports": [
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/data/big/scores_big-llama8b.jsonl",
+        "locator": "Llama verifier scores by language and candidate ID",
+        "supports": [
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/results/final_numbers.md",
+        "locator": "Section 5, full-precision thresholds and test split",
+        "supports": [
+          "evaluation"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-29"
   }
 ]

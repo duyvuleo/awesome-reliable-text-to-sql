@@ -34,3 +34,20 @@ Suppose a user asks for the “top store” and the database tracks both revenue
 | [MMSQL’s released TDEX script](https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/TDEX_eval.py) | The matching label earns a point immediately. A separate check examines proposed SQL rewrites. |
 
 The [response judge](https://github.com/mcxiaoxiao/MMSQL/blob/72a4d9f354930cb92059d8a8ecadc5302692772d/RQS_eval.py) can see the reference type and answer when it labels a reply. A type match by itself cannot tell us whether the clarification separates the two meanings or whether the next SQL uses the user’s choice. Report those outcomes separately and [check which conversations each result file covers](search-log/2026-12-27.md#are-the-archived-responses-paired).
+
+## When rounding changes the decision
+
+Suppose a verifier gives a proposed query a score of `0.99999709`. The [decision rule](https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/src/xsql/metrics.py) accepts a query when its score is at least the cutoff. The score falls just below the [full Qwen cutoff](https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/results/final_numbers.md) of `0.9999970976890127`. Copying `0.999997` from a rounded table would accept it.
+
+The effect is visible in the [released Qwen scores](https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/data/big/scores_big-qwen7b.jsonl). These counts use **all 6,000 English candidate rows**, including calibration and test databases, with the same scores and labels throughout.
+
+| Cutoff used | Accepted | Accepted candidates labeled wrong |
+| --- | ---: | ---: |
+| `0.9999970976890127` · [full value, Section 5](https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/results/final_numbers.md) | 3,759 | 345 |
+| `0.9999971` · [worked example, Section 6](https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/results/final_numbers.md) | 3,735 | 341 |
+| `0.999997` · [paper, Appendix G](https://aclanthology.org/2026.oracle-main.6.pdf) | 3,770 | 353 |
+| `1.0000` · [four-decimal display](https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/results/decision_analysis.md) | 0 | 0 |
+
+The [analysis script](https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/scripts/12_decision_analysis.py) uses the fitted threshold before formatting it. The table illustrates the cost of reusing a display value. The study’s held-out evaluation uses only 3,005 candidates. Save the exact threshold with the comparison operator and split IDs.
+
+A second choice is **which errors to count**. With the full cutoff, 345 candidates labeled wrong among 3,759 accepted candidates give a selective error rate of 9.18%. Dividing by all 6,000 candidates gives a marginal error rate of 5.75%. At zero coverage, the marginal rate is zero and the selective rate is undefined. [See the file checks](search-log/2026-12-29.md#which-candidates-change-when-the-threshold-is-rounded) and the [two risk definitions](https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/experiments/c4_recompute.py).

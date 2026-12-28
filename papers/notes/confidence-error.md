@@ -4,13 +4,13 @@
 
 [All reading notes](../reading-notes.md) · [Catalog entry](../README.md#confidence-error)
 
-**Full paper read · 2026-11-09**
+**Full paper read · 2026-12-29**
 
 [Original source](https://ojs.aaai.org/index.php/AAAI/article/download/34699/36854) · AAAI 2025 proceedings; linked arXiv:2501.09527v1 supplies Appendices A-H
 
-**Reading coverage:** All nine proceedings PDF pages and experimental Appendices A-H in the 15-page extended version, including tables and plot captions. Extended Figures 7–10 visually inspected.
+**Reading coverage:** The 9 November reading covered the nine proceedings pages and Appendices A–H of the extended version, with a visual check of Figures 7–10. The 29 December update inspected the three analysis notebooks, path configuration, input loader and scoring functions.
 
-**Additional inspected sources:** [Extended manuscript, Appendices A–H](https://arxiv.org/pdf/2501.09527v1)
+**Additional inspected sources:** [Extended arXiv version, Appendices A–H](https://arxiv.org/pdf/2501.09527v1) · [Inspected repository tree](https://github.com/runnerup96/error-detection-in-text2sql/tree/528772d86ab6a81286f41957d5120178e7e7e726) · [Input configuration](https://github.com/runnerup96/error-detection-in-text2sql/blob/528772d86ab6a81286f41957d5120178e7e7e726/uncertainty_data_path_consts.py) · [Analysis helpers](https://github.com/runnerup96/error-detection-in-text2sql/blob/528772d86ab6a81286f41957d5120178e7e7e726/support_functions.py) · [Error detection](https://github.com/runnerup96/error-detection-in-text2sql/blob/528772d86ab6a81286f41957d5120178e7e7e726/1.%20Error%20detection%20%28CS%231%29.ipynb) · [Calibration](https://github.com/runnerup96/error-detection-in-text2sql/blob/528772d86ab6a81286f41957d5120178e7e7e726/2.%20Prediction%20calibration%20%28CS%232%29.ipynb) · [Query characteristics](https://github.com/runnerup96/error-detection-in-text2sql/blob/528772d86ab6a81286f41957d5120178e7e7e726/3.%20Connection%20to%20query%20characteristics%20%28CS%233%29.ipynb)
 
 ## Research question
 
@@ -44,5 +44,6 @@ These are interpretations checked against the source, not verbatim quotations at
 | --- | --- | --- | --- |
 | Rejection improves reliability. | Section 4 and Appendix D show reduced returned errors alongside substantial correct-answer rejection under template and length shifts. | Proceedings Section 4; extended Tables 1, 4-5 | Supported as a trade-off, not a free accuracy improvement. |
 | The classifier detects unsupported questions better than wrong SQL. | Appendix F/Figure 8 separates NULL and SQL error classes; their detection behavior differs across models. | Extended Appendix F, Figure 8 | Retain the distinction and evaluated-model scope. |
+| Can the analysis notebooks be rerun from the repository alone? | The configuration names four gold JSON files and 20 prediction path patterns for seed-specific pickle files. The eight-file tree includes notebooks with saved output, but lacks those prediction files. The helper splits score and label arrays with a 0.66 test fraction and a fixed random state. | uncertainty_data_path_consts.py lines 1–42 and 76–77, support_functions.py lines 20–51 and 127–148, and the three case study notebooks | Obtain compatible predictions, gold data and databases before attempting a rerun. A saved plot alone cannot establish that the input arrays are available. |
 
 Reading and source inspection do not establish independent reproduction. Artifact availability is recorded separately in the catalog.

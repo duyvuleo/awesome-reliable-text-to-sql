@@ -1370,10 +1370,10 @@
   {
     "paper_id": "confidence-error",
     "status": "full-text-reviewed",
-    "reviewed_on": "2026-11-09",
+    "reviewed_on": "2026-12-29",
     "source_url": "https://ojs.aaai.org/index.php/AAAI/article/download/34699/36854",
     "version": "AAAI 2025 proceedings; linked arXiv:2501.09527v1 supplies Appendices A-H",
-    "coverage": "All nine proceedings PDF pages and experimental Appendices A-H in the 15-page extended version, including tables and plot captions. Extended Figures 7–10 visually inspected.",
+    "coverage": "The 9 November reading covered the nine proceedings pages and Appendices A–H of the extended version, with a visual check of Figures 7–10. The 29 December update inspected the three analysis notebooks, path configuration, input loader and scoring functions.",
     "unread": [],
     "problem": "Detect erroneous SQL and unsupported requests under domain, compositional and answerability shifts.",
     "method": "Uses token-entropy or sequence-probability scores with thresholding, logistic regression or Gaussian-mixture selection, and compares post-hoc Platt/isotonic calibration. A known portion of shifted data is used for fitting.",
@@ -1393,12 +1393,42 @@
         "evidence": "Appendix F/Figure 8 separates NULL and SQL error classes; their detection behavior differs across models.",
         "locator": "Extended Appendix F, Figure 8",
         "disposition": "Retain the distinction and evaluated-model scope."
+      },
+      {
+        "claim": "Can the analysis notebooks be rerun from the repository alone?",
+        "evidence": "The configuration names four gold JSON files and 20 prediction path patterns for seed-specific pickle files. The eight-file tree includes notebooks with saved output, but lacks those prediction files. The helper splits score and label arrays with a 0.66 test fraction and a fixed random state.",
+        "locator": "uncertainty_data_path_consts.py lines 1–42 and 76–77, support_functions.py lines 20–51 and 127–148, and the three case study notebooks",
+        "disposition": "Obtain compatible predictions, gold data and databases before attempting a rerun. A saved plot alone cannot establish that the input arrays are available."
       }
     ],
     "additional_sources": [
       {
-        "label": "Extended manuscript, Appendices A–H",
+        "label": "Extended arXiv version, Appendices A–H",
         "url": "https://arxiv.org/pdf/2501.09527v1"
+      },
+      {
+        "label": "Inspected repository tree",
+        "url": "https://github.com/runnerup96/error-detection-in-text2sql/tree/528772d86ab6a81286f41957d5120178e7e7e726"
+      },
+      {
+        "label": "Input configuration",
+        "url": "https://github.com/runnerup96/error-detection-in-text2sql/blob/528772d86ab6a81286f41957d5120178e7e7e726/uncertainty_data_path_consts.py"
+      },
+      {
+        "label": "Analysis helpers",
+        "url": "https://github.com/runnerup96/error-detection-in-text2sql/blob/528772d86ab6a81286f41957d5120178e7e7e726/support_functions.py"
+      },
+      {
+        "label": "Error detection",
+        "url": "https://github.com/runnerup96/error-detection-in-text2sql/blob/528772d86ab6a81286f41957d5120178e7e7e726/1.%20Error%20detection%20%28CS%231%29.ipynb"
+      },
+      {
+        "label": "Calibration",
+        "url": "https://github.com/runnerup96/error-detection-in-text2sql/blob/528772d86ab6a81286f41957d5120178e7e7e726/2.%20Prediction%20calibration%20%28CS%232%29.ipynb"
+      },
+      {
+        "label": "Query characteristics",
+        "url": "https://github.com/runnerup96/error-detection-in-text2sql/blob/528772d86ab6a81286f41957d5120178e7e7e726/3.%20Connection%20to%20query%20characteristics%20%28CS%233%29.ipynb"
       }
     ]
   },
@@ -4300,10 +4330,10 @@
   {
     "paper_id": "oracle-abstention",
     "status": "full-text-reviewed",
-    "reviewed_on": "2026-11-09",
+    "reviewed_on": "2026-12-29",
     "source_url": "https://arxiv.org/pdf/2609.25938v1",
     "version": "arXiv:2609.25938v1, 22 September 2026",
-    "coverage": "All 34 pages: sections 1–9, references, Appendices A–H, every audit/robustness table, registration history and artifact disclosure; key risk, alignment and frontier plots visually inspected.",
+    "coverage": "The 9 November reading covered all 34 pages, Sections 1–9, Appendices A–H, the registration and release history, tables and key plots. The 29 December check covered the panel statistics, both completed expert sheets, item key, public rubric and analysis source.",
     "unread": [],
     "problem": "Execution-based calibration labels and the database used to cluster candidates can jointly determine an abstention system’s reported risk, without reliably measuring semantic correctness.",
     "method": "A two-by-two intervention crosses shipped-database versus multi-instance partitions with calibration labels, holding sampled candidates and answer selection fixed. The study audits rejected outputs with AI and separately obtains blinded expert labels for reference defects and both accepted/rejected outputs.",
@@ -4325,16 +4355,54 @@
         "disposition": "Qualify audit coverage."
       },
       {
-        "claim": "No public study artifacts exist.",
-        "evidence": "Paper Appendix F links official repository; public README now lists expanded released outputs, and c4_recompute.py plus c4_panel_summary.json were retrieved successfully. This is newer than the PDF statement that study data were not public.",
-        "locator": "Appendix F; https://github.com/yahiko-l/text-to-sql-oracle-certificates",
-        "disposition": "Update code and verified-results availability; no reproduction claim."
+        "claim": "Do the two expert sheets identify the same underspecified requests?",
+        "evidence": "The first expert marked 46 pairs and the second marked 56. They agreed on 33 of the 69 pairs that either marked. Those 69 pairs cover 41 question IDs, with 19 IDs marked by both. The 958 pairs with two binary judgments omit all 69 and one further pair that an expert could not judge.",
+        "locator": "Appendix H, alignment-audit/PROTOCOL.md, completed E1 and E2 sheets, c15_alignment_audit_key.json and c21_expert_agreement.json",
+        "disposition": "Keep both reviewers’ labels and specify whether the unit is a question or a question paired with one SQL candidate. Binary agreement omits the very cases that test underspecification."
+      },
+      {
+        "claim": "Which analysis can be checked using released files?",
+        "evidence": "The 24 official per-question files cover four checkpoints, three seeds and two split protocols. Each contains the same 508 question and database ID pairs. Only two checkpoints at seed 101 have the independent answer audit. Its primary comparison also requires the two methods to select the same SQL.",
+        "locator": "Appendix F and Appendix H, c4_recompute.py lines 44–98 and 146–153, c15_alignment_audit_analyse.py lines 111–133",
+        "disposition": "The release goes beyond the paper’s availability statement. Counts and coverage were checked directly. The reported risk estimates and judgments were not independently reproduced."
       }
     ],
     "additional_sources": [
       {
         "label": "Official analysis artifacts",
         "url": "https://github.com/yahiko-l/text-to-sql-oracle-certificates"
+      },
+      {
+        "label": "Release inventory",
+        "url": "https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/README.md"
+      },
+      {
+        "label": "Expert rubric",
+        "url": "https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/alignment-audit/PROTOCOL.md"
+      },
+      {
+        "label": "Question and candidate key",
+        "url": "https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/experiments/c15_alignment_audit_key.json"
+      },
+      {
+        "label": "First expert’s verdicts",
+        "url": "https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/experiments/alignment-audit/RESPONSES_E1.csv"
+      },
+      {
+        "label": "Second expert’s verdicts",
+        "url": "https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/experiments/alignment-audit/RESPONSES_E2.csv"
+      },
+      {
+        "label": "Agreement counts",
+        "url": "https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/experiments/c21_expert_agreement.json"
+      },
+      {
+        "label": "Comparison filters",
+        "url": "https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/experiments/c15_alignment_audit_analyse.py"
+      },
+      {
+        "label": "Panel analysis",
+        "url": "https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/experiments/c4_recompute.py"
       }
     ]
   },
@@ -5796,10 +5864,10 @@
   {
     "paper_id": "same-sql-different-decision",
     "status": "full-text-reviewed",
-    "reviewed_on": "2026-11-09",
+    "reviewed_on": "2026-12-29",
     "source_url": "https://aclanthology.org/2026.oracle-main.6.pdf",
     "version": "ORACLE workshop at EMNLP 2026 proceedings, printed pages 84–98",
-    "coverage": "All 15 pages: sections 1–9, limitations, appendices A–H, threshold/transport formulas, 23 tables, risk-coverage figure and worked candidate example.",
+    "coverage": "The 9 November reading covered all 15 pages, Sections 1–9, limitations, Appendices A–H, formulas, 23 tables, the risk–coverage figure and worked example. The 29 December check compared all four main JSONL files with the threshold and labeling code and published tables.",
     "unread": [],
     "problem": "An English-calibrated verifier may execute different SQL candidates when only the question language changes, even if aggregate risk remains similar.",
     "method": "Generate SQL in English, hold candidate SQL/schema/database/execution label fixed and vary seven-language question renderings. Compare raw thresholds, language-aware score transport and translation-to-English while tracking candidate-level promotions and demotions.",
@@ -5819,6 +5887,52 @@
         "evidence": "Section 7.3/Table 13 retain flips, include nonsignificant reductions and a French-Llama unsafe-promotion increase; Appendix F shows Qwen split dependence.",
         "locator": "Section 7.3; Table 13; Appendix F",
         "disposition": "A conditional mitigation, not full recovery or universal improvement."
+      },
+      {
+        "claim": "Can a displayed threshold be copied directly into a decision rule?",
+        "evidence": "Applying the published full-precision Qwen cutoff to all 6,000 English scores accepts 3,759 candidates. Using the seven-decimal example accepts 3,735. The four-decimal display reads 1.0000 and accepts none. The source compares scores with the fitted value before formatting it.",
+        "locator": "results/final_numbers.md Sections 5–6, results/decision_analysis.md, src/xsql/metrics.py lines 55–85 and the main Qwen scores",
+        "disposition": "Retain the unrounded cutoff and the inclusive comparison. These counts include calibration and test rows together. They illustrate display precision and do not revise the paper’s held-out scores."
+      },
+      {
+        "claim": "Do the 6,000 candidates represent 6,000 different queries?",
+        "evidence": "Grouping by database ID, question ID and exact SQL text gives 3,138 groups. On 365 questions, all five samples are identical. Repeated rows in each group have consistent execution labels and identical scores within each verifier and language.",
+        "locator": "README on repeated samples, data/big/items.jsonl, candidates.jsonl and both score files",
+        "disposition": "Weighting by generated samples and weighting each distinct question–SQL pair once answer different questions. Keep repeated samples for the study’s sampling protocol."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Release and scoring assumptions",
+        "url": "https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/README.md"
+      },
+      {
+        "label": "Question variants",
+        "url": "https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/data/big/items.jsonl"
+      },
+      {
+        "label": "Candidates and labels",
+        "url": "https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/data/big/candidates.jsonl"
+      },
+      {
+        "label": "Llama scores",
+        "url": "https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/data/big/scores_big-llama8b.jsonl"
+      },
+      {
+        "label": "Qwen scores",
+        "url": "https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/data/big/scores_big-qwen7b.jsonl"
+      },
+      {
+        "label": "Decision rule",
+        "url": "https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/src/xsql/metrics.py"
+      },
+      {
+        "label": "Full thresholds",
+        "url": "https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/results/final_numbers.md"
+      },
+      {
+        "label": "Formatted thresholds",
+        "url": "https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/results/decision_analysis.md"
       }
     ]
   },
@@ -6717,10 +6831,10 @@
   {
     "paper_id": "sports-agent",
     "status": "full-text-reviewed",
-    "reviewed_on": "2026-11-27",
-    "source_url": "https://arxiv.org/pdf/2611.33700v1",
-    "version": "arXiv:2611.33700v1, 25 November 2026, 48 pages.",
-    "coverage": "Read the 48-page paper through Sections 1–9 and Appendices A–B, including Algorithm 1, 17 figures, 11 tables and the two worked policy/skill changes. The public evaluation protocols in Appendix A were checked against Table 3.",
+    "reviewed_on": "2026-12-29",
+    "source_url": "https://arxiv.org/pdf/2611.33700v2",
+    "version": "arXiv:2611.33700v2, 30 November 2026, 48 pages.",
+    "coverage": "The 27 November reading of v1 covered all 48 pages, Sections 1–9, Appendices A–B, Algorithm 1, 17 figures and 11 tables. On 29 December, a comparison of the complete extracted texts found changes only to front matter. Grayscale renderings of pages 2–48 matched at a 920-pixel long edge. The evaluation claims carry over to v2.",
     "unread": [],
     "problem": "A conversational analytics agent may fill in facts the available sources do not establish, or return a correct statistic for only part of the period or population a user requested.",
     "method": "The feedback engine assesses answers and traces, identifies failures and proposes scoped changes to prompts or skills for replay and evaluation. Model training uses generated questions, filtered trajectories, supervised fine-tuning and a subsequent RL stage. The paper distinguishes verifiable SQL stages from open analytical tasks scored by judges.",
@@ -6752,6 +6866,16 @@
         "evidence": "In a separate skill revision, the original trajectory retrieved regular-season data alone for an overall career-statistics question. The revised query included playoff data and reported both categories. This comparison started with the evidence-grounding prompt already in place.",
         "locator": "Section 4.5.2 and Figure 9, pp. 21–24",
         "disposition": "The replay illustrates a coverage problem that the global grounding instruction did not fix. The two case studies used different held-out comparisons; their gains cannot be added."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Earlier version checked for changes",
+        "url": "https://arxiv.org/pdf/2611.33700v1"
+      },
+      {
+        "label": "arXiv revision history",
+        "url": "https://arxiv.org/abs/2611.33700"
       }
     ]
   },

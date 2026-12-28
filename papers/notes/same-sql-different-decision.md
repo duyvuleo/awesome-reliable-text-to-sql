@@ -4,11 +4,13 @@
 
 [All reading notes](../reading-notes.md) · [Catalog entry](../README.md#same-sql-different-decision)
 
-**Full paper read · 2026-11-09**
+**Full paper read · 2026-12-29**
 
 [Original source](https://aclanthology.org/2026.oracle-main.6.pdf) · ORACLE workshop at EMNLP 2026 proceedings, printed pages 84–98
 
-**Reading coverage:** All 15 pages: sections 1–9, limitations, appendices A–H, threshold/transport formulas, 23 tables, risk-coverage figure and worked candidate example.
+**Reading coverage:** The 9 November reading covered all 15 pages, Sections 1–9, limitations, Appendices A–H, formulas, 23 tables, the risk–coverage figure and worked example. The 29 December check compared all four main JSONL files with the threshold and labeling code and published tables.
+
+**Additional inspected sources:** [Release and scoring assumptions](https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/README.md) · [Question variants](https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/data/big/items.jsonl) · [Candidates and labels](https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/data/big/candidates.jsonl) · [Llama scores](https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/data/big/scores_big-llama8b.jsonl) · [Qwen scores](https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/data/big/scores_big-qwen7b.jsonl) · [Decision rule](https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/src/xsql/metrics.py) · [Full thresholds](https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/results/final_numbers.md) · [Formatted thresholds](https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/results/decision_analysis.md)
 
 ## Research question
 
@@ -42,5 +44,7 @@ These are interpretations checked against the source, not verbatim quotations at
 | --- | --- | --- | --- |
 | Stable aggregate risk demonstrates stable multilingual safety decisions. | Tables 2–3/15 decompose offsetting correct and incorrect candidate transitions at similar aggregate risk. | Sections 4–5; Tables 2–3 and 15 | Rejected for this protocol; report transitions and fixed denominators. |
 | Pivot translation uniformly eliminates cross-language harm. | Section 7.3/Table 13 retain flips, include nonsignificant reductions and a French-Llama unsafe-promotion increase; Appendix F shows Qwen split dependence. | Section 7.3; Table 13; Appendix F | A conditional mitigation, not full recovery or universal improvement. |
+| Can a displayed threshold be copied directly into a decision rule? | Applying the published full-precision Qwen cutoff to all 6,000 English scores accepts 3,759 candidates. Using the seven-decimal example accepts 3,735. The four-decimal display reads 1.0000 and accepts none. The source compares scores with the fitted value before formatting it. | results/final_numbers.md Sections 5–6, results/decision_analysis.md, src/xsql/metrics.py lines 55–85 and the main Qwen scores | Retain the unrounded cutoff and the inclusive comparison. These counts include calibration and test rows together. They illustrate display precision and do not revise the paper’s held-out scores. |
+| Do the 6,000 candidates represent 6,000 different queries? | Grouping by database ID, question ID and exact SQL text gives 3,138 groups. On 365 questions, all five samples are identical. Repeated rows in each group have consistent execution labels and identical scores within each verifier and language. | README on repeated samples, data/big/items.jsonl, candidates.jsonl and both score files | Weighting by generated samples and weighting each distinct question–SQL pair once answer different questions. Keep repeated samples for the study’s sampling protocol. |
 
 Reading and source inspection do not establish independent reproduction. Artifact availability is recorded separately in the catalog.

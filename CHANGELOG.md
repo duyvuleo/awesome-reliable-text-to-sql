@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29
+
+- Added the [Spider-Realistic expert verdicts](datasets/README.md#oracle-answer-audit) and [risk analysis tool](systems/README.md#oracle-risk-tool). The two reviewers agreed on 33 of the 69 question–SQL pairs that either marked as underspecified. The [file comparison](docs/search-log/2026-12-29.md#when-do-reviewers-agree-on-underspecification) separates pairs from distinct questions.
+- Added [multilingual verifier scores](datasets/README.md#cross-lingual-verifier-scores) and a [worked example](docs/evaluation.md#when-rounding-changes-the-decision) showing how copying a rounded cutoff can change which queries run. Clarified the [confidence toolkit’s input requirements](papers/notes/confidence-error.md) and verified that [Sports Agent v2](papers/notes/sports-agent.md) leaves the evaluated policy unchanged.
+
 ## 2026-12-28
 
 - Added [SM3-Text-to-Query](papers/notes/sm3-text-to-query.md) and [Query Carefully revisited](papers/notes/query-carefully-revisited.md), their evaluation tools and the [SM3-NAQ extension](datasets/README.md#sm3-naq). The [split comparison](docs/search-log/2026-12-28.md#which-sm3-questions-repeat) shows why skipping a single nearest example may leave an identical refusal question available.
