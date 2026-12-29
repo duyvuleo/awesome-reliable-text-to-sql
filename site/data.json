@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-29",
-  "updated": "2026-12-29",
+  "checked": "2026-12-30",
+  "updated": "2026-12-30",
   "repository": "https://github.com/duyvuleo/awesome-reliable-text-to-sql",
   "counts": {
-    "paper": 191,
+    "paper": 192,
     "system": 45,
     "tool": 53,
-    "benchmark": 77
+    "benchmark": 78
   },
   "categories": {
     "ambiguity": "Ambiguity and multiple interpretations",
@@ -100,6 +100,36 @@
         "benchmark",
         "paper",
         "tool"
+      ],
+      "years": [
+        2026
+      ]
+    },
+    {
+      "id": "active-rule-discovery",
+      "name": "Active Rule Discovery for Data Agents via Equality Queries",
+      "date": "2026",
+      "year": 2026,
+      "kind": "paper",
+      "summary": "Tests whether several SQL drafts share the same mistake about a business rule. An agent changes records so all drafts predict equal totals, then asks a service whether the totals match. The agent gains most over resampling when all five drafts fail the hidden tests. The service supplies exact comparisons, and the experiment scores predictions about totals without a user dialogue.",
+      "entry_ids": [
+        "active-rule-discovery",
+        "equality-rule-tests"
+      ],
+      "themes": [
+        "agent",
+        "business-semantics",
+        "counterexample-generation",
+        "database-state",
+        "evaluation",
+        "verification"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "kinds": [
+        "benchmark",
+        "paper"
       ],
       "years": [
         2026
@@ -1417,7 +1447,7 @@
       "date": "2026",
       "year": 2026,
       "kind": "paper",
-      "summary": "After a timeout, IntentGuard checks rewritten SQL against requirements inferred from the question and schema. All 15 extra correct answers over prompting alone in cohort VII came from time-window checks. On six ambiguous prompts in cohort VI, both methods abstained using the same initial decision.",
+      "summary": "Checks SQL rewrites against requirements inferred from the question and schema after a timeout. In a separate three-model trial, deterministic date repair saved a model call on six requests. One model abstained on 34 of 48 tasks before checking any rewrite, showing how the initial interpretation can limit recovery.",
       "entry_ids": [
         "intentguard",
         "intentguard-checker",
@@ -2485,7 +2515,7 @@
       "date": "2026",
       "year": 2026,
       "kind": "paper",
-      "summary": "Two filters can return the same rows even if one omits a condition. Recombining observed values exposed 348 disagreements for a WikiSQL parser on cases where at least one combination met the reference filter. The guarantee covers fixed conjunctions of single-column intervals. Synthetic rows can violate real-world constraints.",
+      "summary": "Two SQL filters can select the same rows for different reasons. Recombining values already present in each column exposes 352 disagreements in one WikiSQL test file. For 348 of these, a fixed set of at most ten extra rows per question suffices. The guarantee covers interval filters and leaves the intended interpretation open.",
       "entry_ids": [
         "right-rows-wrong-rule"
       ],
@@ -6054,13 +6084,15 @@
       "categories": [
         "ambiguity"
       ],
-      "evidence": "arXiv preprint",
+      "evidence": "NeurIPS 2026 Workshop on Linguistic Principles for Foundation Models (LP4FM), non-archival oral",
       "status": "Full public preprint reviewed, including the SQL answer-set experiment and complete prompts. No official implementation or new dataset release independently verified; no experiments reproduced.",
       "sources": [
         "https://arxiv.org/abs/2610.20052",
-        "https://arxiv.org/pdf/2610.20052v1"
+        "https://arxiv.org/pdf/2610.20052v1",
+        "https://lp4fm.github.io/",
+        "https://lp4fm.github.io/invitations/"
       ],
-      "checked": "2026-11-09",
+      "checked": "2026-12-30",
       "added_on": "2026-10-22",
       "url": "https://arxiv.org/abs/2610.20052",
       "code_links": [],
@@ -6069,7 +6101,7 @@
         "id": "circleclar",
         "title": "What Is a Clarification? Estimating Model-Dependent Input Ambiguity",
         "year": 2026,
-        "publication_status": "arXiv preprint",
+        "publication_status": "NeurIPS 2026 Workshop on Linguistic Principles for Foundation Models (LP4FM), non-archival oral",
         "primary_url": "https://arxiv.org/abs/2610.20052",
         "code_url": null,
         "dataset_url": null,
@@ -6083,9 +6115,11 @@
         "summary": "Estimates model-accessible answer sets through answer–clarification–answer consistency. Four-model evaluation includes 96 AMBROSIA requests, with best set-F1 in two SQL settings; response-policy experiments are QA-only. Recovery shares a semantic judge with reference construction and can preserve confident errors. A singleton accessible answer does not establish that the user’s request has only one valid interpretation.",
         "evidence": [
           "https://arxiv.org/abs/2610.20052",
-          "https://arxiv.org/pdf/2610.20052v1"
+          "https://arxiv.org/pdf/2610.20052v1",
+          "https://lp4fm.github.io/",
+          "https://lp4fm.github.io/invitations/"
         ],
-        "checked_on": "2026-11-09",
+        "checked_on": "2026-12-30",
         "source_depth": "full-text-reviewed",
         "artifact_status": "Full public preprint reviewed, including the SQL answer-set experiment and complete prompts. No official implementation or new dataset release independently verified; no experiments reproduced.",
         "added_on": "2026-10-22",
@@ -17141,7 +17175,7 @@
       "year": 2026,
       "date": "2026",
       "date_label": "Publication year",
-      "summary": "After a timeout, IntentGuard checks rewritten SQL against requirements inferred from the question and schema. All 15 extra correct answers over prompting alone in cohort VII came from time-window checks. On six ambiguous prompts in cohort VI, both methods abstained using the same initial decision.",
+      "summary": "Checks SQL rewrites against requirements inferred from the question and schema after a timeout. In a separate three-model trial, deterministic date repair saved a model call on six requests. One model abstained on 34 of 48 tasks before checking any rewrite, showing how the initial interpretation can limit recovery.",
       "tags": [
         "query-rewriting",
         "verification",
@@ -17154,8 +17188,8 @@
       "categories": [
         "verification"
       ],
-      "evidence": "arXiv preprint, v1",
-      "status": "The checker, benchmark cases and evaluation logs are public. The comparison here counts archived outcomes without rerunning PostgreSQL or the models. The repository names a conference track, but publication was not independently verified.",
+      "evidence": "arXiv preprint, v2",
+      "status": "The 13-page v2 PDF adds a hybrid repair policy, a check for repeated source rows and a targeted eighth cohort. The pinned public repository documents the base checker and cohorts IV–VII. Matching files for the additional experiments were not verified.",
       "sources": [
         "https://arxiv.org/abs/2612.38209",
         "https://arxiv.org/pdf/2612.38209v1",
@@ -17166,9 +17200,11 @@
         "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results",
         "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/run_p12_v5_cohort6_and_7.py",
         "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort6_clean_ledger.jsonl",
-        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort7_clean_ledger.jsonl"
+        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort7_clean_ledger.jsonl",
+        "https://arxiv.org/pdf/2612.38209v2",
+        "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25"
       ],
-      "checked": "2026-12-26",
+      "checked": "2026-12-30",
       "added_on": "2026-12-26",
       "url": "https://arxiv.org/abs/2612.38209",
       "code_links": [
@@ -17179,7 +17215,7 @@
         "id": "intentguard",
         "title": "IntentGuard: SQL Recovery When the Initial Query Is Wrong",
         "year": 2026,
-        "publication_status": "arXiv preprint, v1",
+        "publication_status": "arXiv preprint, v2",
         "primary_url": "https://arxiv.org/abs/2612.38209",
         "code_url": "https://github.com/kilianhuang/intentguard",
         "dataset_url": "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results",
@@ -17194,7 +17230,7 @@
           "evaluation"
         ],
         "scope": "core",
-        "summary": "After a timeout, IntentGuard checks rewritten SQL against requirements inferred from the question and schema. All 15 extra correct answers over prompting alone in cohort VII came from time-window checks. On six ambiguous prompts in cohort VI, both methods abstained using the same initial decision.",
+        "summary": "Checks SQL rewrites against requirements inferred from the question and schema after a timeout. In a separate three-model trial, deterministic date repair saved a model call on six requests. One model abstained on 34 of 48 tasks before checking any rewrite, showing how the initial interpretation can limit recovery.",
         "evidence": [
           "https://arxiv.org/abs/2612.38209",
           "https://arxiv.org/pdf/2612.38209v1",
@@ -17205,13 +17241,15 @@
           "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results",
           "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/run_p12_v5_cohort6_and_7.py",
           "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort6_clean_ledger.jsonl",
-          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort7_clean_ledger.jsonl"
+          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort7_clean_ledger.jsonl",
+          "https://arxiv.org/pdf/2612.38209v2",
+          "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25"
         ],
         "source_depth": "full-text-reviewed",
         "added_on": "2026-12-26",
-        "checked_on": "2026-12-26",
+        "checked_on": "2026-12-30",
         "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/intentguard.md",
-        "artifact_status": "The checker, benchmark cases and evaluation logs are public. The comparison here counts archived outcomes without rerunning PostgreSQL or the models. The repository names a conference track, but publication was not independently verified."
+        "artifact_status": "The 13-page v2 PDF adds a hybrid repair policy, a check for repeated source rows and a targeted eighth cohort. The pinned public repository documents the base checker and cohorts IV–VII. Matching files for the additional experiments were not verified."
       },
       "work_id": "intentguard"
     },
@@ -17285,7 +17323,7 @@
       "year": 2026,
       "date": "2026",
       "date_label": "Publication year",
-      "summary": "Two filters can return the same rows even if one omits a condition. Recombining observed values exposed 348 disagreements for a WikiSQL parser on cases where at least one combination met the reference filter. The guarantee covers fixed conjunctions of single-column intervals. Synthetic rows can violate real-world constraints.",
+      "summary": "Two SQL filters can select the same rows for different reasons. Recombining values already present in each column exposes 352 disagreements in one WikiSQL test file. For 348 of these, a fixed set of at most ten extra rows per question suffices. The guarantee covers interval filters and leaves the intended interpretation open.",
       "tags": [
         "verification",
         "counterexample-generation",
@@ -17296,14 +17334,16 @@
       "categories": [
         "verification"
       ],
-      "evidence": "arXiv preprint, v1",
-      "status": "The article describes supplementary code and measurements. The inspected arXiv source archive contains LaTeX sources and a bibliography. A separate public release of the implementation and generated tests remains unverified.",
+      "evidence": "arXiv preprint, v2",
+      "status": "The authors describe supplementary code and measurements. The v2 arXiv source package contains paper files. A separate release of the implementation and generated tests remains unverified.",
       "sources": [
         "https://arxiv.org/abs/2612.41206",
         "https://arxiv.org/pdf/2612.41206v1",
-        "https://aclanthology.org/2020.emnlp-main.29/"
+        "https://aclanthology.org/2020.emnlp-main.29/",
+        "https://arxiv.org/pdf/2612.41206v2",
+        "https://arxiv.org/src/2612.41206v2"
       ],
-      "checked": "2026-12-26",
+      "checked": "2026-12-30",
       "added_on": "2026-12-26",
       "url": "https://arxiv.org/abs/2612.41206",
       "code_links": [],
@@ -17312,7 +17352,7 @@
         "id": "right-rows-wrong-rule",
         "title": "Right Rows, Wrong Rule? Testing Text-to-SQL Filters by Recombining Observed Values",
         "year": 2026,
-        "publication_status": "arXiv preprint, v1",
+        "publication_status": "arXiv preprint, v2",
         "primary_url": "https://arxiv.org/abs/2612.41206",
         "code_url": null,
         "dataset_url": null,
@@ -17325,17 +17365,19 @@
           "sql-equivalence"
         ],
         "scope": "adjacent",
-        "summary": "Two filters can return the same rows even if one omits a condition. Recombining observed values exposed 348 disagreements for a WikiSQL parser on cases where at least one combination met the reference filter. The guarantee covers fixed conjunctions of single-column intervals. Synthetic rows can violate real-world constraints.",
+        "summary": "Two SQL filters can select the same rows for different reasons. Recombining values already present in each column exposes 352 disagreements in one WikiSQL test file. For 348 of these, a fixed set of at most ten extra rows per question suffices. The guarantee covers interval filters and leaves the intended interpretation open.",
         "evidence": [
           "https://arxiv.org/abs/2612.41206",
           "https://arxiv.org/pdf/2612.41206v1",
-          "https://aclanthology.org/2020.emnlp-main.29/"
+          "https://aclanthology.org/2020.emnlp-main.29/",
+          "https://arxiv.org/pdf/2612.41206v2",
+          "https://arxiv.org/src/2612.41206v2"
         ],
         "source_depth": "full-text-reviewed",
         "added_on": "2026-12-26",
-        "checked_on": "2026-12-26",
+        "checked_on": "2026-12-30",
         "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/right-rows-wrong-rule.md",
-        "artifact_status": "The article describes supplementary code and measurements. The inspected arXiv source archive contains LaTeX sources and a bibliography. A separate public release of the implementation and generated tests remains unverified."
+        "artifact_status": "The authors describe supplementary code and measurements. The v2 arXiv source package contains paper files. A separate release of the implementation and generated tests remains unverified."
       },
       "work_id": "right-rows-wrong-rule"
     },
@@ -17626,6 +17668,69 @@
         "checked_on": "2026-12-28"
       },
       "work_id": "tk-boost"
+    },
+    {
+      "id": "active-rule-discovery",
+      "name": "Active Rule Discovery for Data Agents via Equality Queries",
+      "kind": "paper",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Publication year",
+      "summary": "Tests whether several SQL drafts share the same mistake about a business rule. An agent changes records so all drafts predict equal totals, then asks a service whether the totals match. The agent gains most over resampling when all five drafts fail the hidden tests. The service supplies exact comparisons, and the experiment scores predictions about totals without a user dialogue.",
+      "tags": [
+        "business-semantics",
+        "verification",
+        "database-state",
+        "counterexample-generation",
+        "agent",
+        "evaluation"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "arXiv preprint, v1",
+      "status": "The paper describes adaptations of FDABench2 and BIRD-Interact Lite. The public arXiv source archive contains paper sources and figures. A separate release of the adapted tasks, code and trial records was not verified.",
+      "sources": [
+        "https://arxiv.org/abs/2612.43406",
+        "https://arxiv.org/pdf/2612.43406v1",
+        "https://arxiv.org/src/2612.43406v1"
+      ],
+      "checked": "2026-12-30",
+      "added_on": "2026-12-30",
+      "url": "https://arxiv.org/abs/2612.43406",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/README.md#active-rule-discovery",
+      "original": {
+        "id": "active-rule-discovery",
+        "title": "Active Rule Discovery for Data Agents via Equality Queries",
+        "year": 2026,
+        "publication_status": "arXiv preprint, v1",
+        "primary_url": "https://arxiv.org/abs/2612.43406",
+        "code_url": null,
+        "dataset_url": null,
+        "category": "verification",
+        "topics": [
+          "business-semantics",
+          "verification",
+          "database-state",
+          "counterexample-generation",
+          "agent",
+          "evaluation"
+        ],
+        "scope": "adjacent",
+        "summary": "Tests whether several SQL drafts share the same mistake about a business rule. An agent changes records so all drafts predict equal totals, then asks a service whether the totals match. The agent gains most over resampling when all five drafts fail the hidden tests. The service supplies exact comparisons, and the experiment scores predictions about totals without a user dialogue.",
+        "evidence": [
+          "https://arxiv.org/abs/2612.43406",
+          "https://arxiv.org/pdf/2612.43406v1",
+          "https://arxiv.org/src/2612.43406v1"
+        ],
+        "artifact_status": "The paper describes adaptations of FDABench2 and BIRD-Interact Lite. The public arXiv source archive contains paper sources and figures. A separate release of the adapted tasks, code and trial records was not verified.",
+        "source_depth": "full-text-reviewed",
+        "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/active-rule-discovery.md",
+        "added_on": "2026-12-30",
+        "checked_on": "2026-12-30"
+      },
+      "work_id": "active-rule-discovery"
     },
     {
       "id": "clarity-pipeline",
@@ -26284,16 +26389,18 @@
         "verification"
       ],
       "evidence": "resource",
-      "status": "The public project contains the checker, benchmark definitions, evaluation scripts and saved outcomes. The source was inspected without running it.",
+      "status": "The pinned repository documents the v5 checker, ContractSemantics-112 and the earlier cohort logs. The v2 paper also describes deterministic date repair and a per-source analysis. A corresponding release of those extensions was not verified.",
       "sources": [
         "https://github.com/kilianhuang/intentguard",
         "https://arxiv.org/pdf/2612.38209v1",
         "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/README.md",
         "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/intent_guard_v5.py",
         "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/benchmark_checker_v5.py",
-        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/run_p12_v5_cohort6_and_7.py"
+        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/run_p12_v5_cohort6_and_7.py",
+        "https://arxiv.org/pdf/2612.38209v2",
+        "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25"
       ],
-      "checked": "2026-12-26",
+      "checked": "2026-12-30",
       "added_on": null,
       "url": "https://github.com/kilianhuang/intentguard",
       "code_links": [
@@ -26310,7 +26417,7 @@
         "url": "https://github.com/kilianhuang/intentguard",
         "description": "Checks a proposed SQL repair against requirements inferred from a question and schema. The checker can allow execution, block a change with a diagnostic or abstain.",
         "protocol": "A model first decides whether the request is specific enough. The checker then tests time ranges, required filters, grouping and whether joins multiply an entity’s contribution. A pass cannot certify the chosen measure or the initial interpretation.",
-        "availability": "The public project contains the checker, benchmark definitions, evaluation scripts and saved outcomes. The source was inspected without running it.",
+        "availability": "The pinned repository documents the v5 checker, ContractSemantics-112 and the earlier cohort logs. The v2 paper also describes deterministic date repair and a per-source analysis. A corresponding release of those extensions was not verified.",
         "license_note": "No repository license was verified at the inspected revision. Upstream databases and models have separate terms.",
         "evidence": [
           "https://github.com/kilianhuang/intentguard",
@@ -26318,9 +26425,11 @@
           "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/README.md",
           "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/intent_guard_v5.py",
           "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/benchmark_checker_v5.py",
-          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/run_p12_v5_cohort6_and_7.py"
+          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/run_p12_v5_cohort6_and_7.py",
+          "https://arxiv.org/pdf/2612.38209v2",
+          "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25"
         ],
-        "checked_on": "2026-12-26"
+        "checked_on": "2026-12-30"
       },
       "work_id": "intentguard"
     },
@@ -26414,9 +26523,11 @@
         "https://arxiv.org/pdf/2612.38209v1",
         "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/README.md",
         "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/benchmark_checker_v5.py",
-        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/checker_v5_audit.json"
+        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/checker_v5_audit.json",
+        "https://arxiv.org/pdf/2612.38209v2",
+        "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25"
       ],
-      "checked": "2026-12-26",
+      "checked": "2026-12-30",
       "added_on": null,
       "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/benchmark_checker_v5.py",
       "code_links": [],
@@ -26430,16 +26541,18 @@
         ],
         "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/benchmark_checker_v5.py",
         "description": "A fixed suite of SQL candidates, schemas, supplied requirements and expected checker decisions. It separates 104 in-scope checks from eight probes outside the stated guarantees.",
-        "protocol": "Two ambiguity cases supply an underspecified contract in advance. They test whether the checker respects the flag. They cannot measure whether a model detects ambiguity in a new question.",
+        "protocol": "Two ambiguity cases supply an underspecified contract. They test whether the checker respects that flag. The new per-source analysis in v2 applies to 23 of the 112 cases, so the combined checker’s score also reflects the base checker.",
         "availability": "The public benchmark script defines cases and expected outcomes. A separate audit file reports category totals and decisions on the boundary probes. The suite was not run.",
         "license_note": "No explicit reuse terms for the suite were verified.",
         "evidence": [
           "https://arxiv.org/pdf/2612.38209v1",
           "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/README.md",
           "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/benchmark_checker_v5.py",
-          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/checker_v5_audit.json"
+          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/checker_v5_audit.json",
+          "https://arxiv.org/pdf/2612.38209v2",
+          "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25"
         ],
-        "checked_on": "2026-12-26"
+        "checked_on": "2026-12-30"
       },
       "work_id": "intentguard"
     },
@@ -26464,7 +26577,7 @@
         "verification"
       ],
       "evidence": "resource",
-      "status": "The public release includes task definitions and archived outcomes. The files support a recount. Database reconstruction and fresh model calls were not attempted.",
+      "status": "The public v5 files include task definitions and archived outcomes for cohorts IV–VII. The 144-run comparison and cohort VIII in the revised paper are outside the verified log coverage. No PostgreSQL or model runs were repeated.",
       "sources": [
         "https://arxiv.org/pdf/2612.38209v1",
         "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/README.md",
@@ -26474,9 +26587,11 @@
         "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort6_clean_ledger.jsonl",
         "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort7_clean_ledger.jsonl",
         "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/run_p12_v5_cohort6_and_7.py",
-        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/recompute_all_p12_v5_tables.py"
+        "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/recompute_all_p12_v5_tables.py",
+        "https://arxiv.org/pdf/2612.38209v2",
+        "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25"
       ],
-      "checked": "2026-12-26",
+      "checked": "2026-12-30",
       "added_on": null,
       "url": "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results",
       "code_links": [],
@@ -26490,8 +26605,8 @@
         ],
         "url": "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results",
         "description": "Four PostgreSQL evaluation logs distinguish natural and induced timeouts, incorrect answers, abstention and recovery. The six ambiguous prompts in cohort VI are scored separately.",
-        "protocol": "Cohort VII tests 48 tasks with two models. Compare prompt-only and checked recovery on the same task and model. Separate timeout origins and query families before interpreting pooled accuracy.",
-        "availability": "The public release includes task definitions and archived outcomes. The files support a recount. Database reconstruction and fresh model calls were not attempted.",
+        "protocol": "Cohort VII pairs 48 tasks across two models in the released log. Of 15 extra correct recoveries with checking, two occur among 37 natural timeouts and 13 among 59 induced timeouts. The later three-model trial uses fresh calls on the same tasks.",
+        "availability": "The public v5 files include task definitions and archived outcomes for cohorts IV–VII. The 144-run comparison and cohort VIII in the revised paper are outside the verified log coverage. No PostgreSQL or model runs were repeated.",
         "license_note": "No explicit license for the saved logs was verified. Upstream data have separate terms.",
         "evidence": [
           "https://arxiv.org/pdf/2612.38209v1",
@@ -26502,9 +26617,11 @@
           "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort6_clean_ledger.jsonl",
           "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort7_clean_ledger.jsonl",
           "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/run_p12_v5_cohort6_and_7.py",
-          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/recompute_all_p12_v5_tables.py"
+          "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/recompute_all_p12_v5_tables.py",
+          "https://arxiv.org/pdf/2612.38209v2",
+          "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25"
         ],
-        "checked_on": "2026-12-26"
+        "checked_on": "2026-12-30"
       },
       "work_id": "intentguard"
     },
@@ -27275,13 +27392,69 @@
         "checked_on": "2026-12-29"
       },
       "work_id": "same-sql-different-decision"
+    },
+    {
+      "id": "equality-rule-tests",
+      "name": "Equality tests for hidden business rules (paper-described benchmark)",
+      "kind": "benchmark",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "Adapts FDABench2 and BIRD-Interact Lite to test whether an agent can infer when two tables produce equal totals under a hidden rule. A service reports only whether its totals match.",
+      "tags": [
+        "agent",
+        "business-semantics",
+        "counterexample-generation",
+        "database-state",
+        "evaluation",
+        "verification"
+      ],
+      "categories": [
+        "verification"
+      ],
+      "evidence": "resource",
+      "status": "The preprint describes the construction and reports aggregate results. The original BIRD user simulator is replaced. A public release of these specific comparisons, scorer and trial logs was not verified.",
+      "sources": [
+        "https://arxiv.org/abs/2612.43406",
+        "https://arxiv.org/pdf/2612.43406v1",
+        "https://arxiv.org/src/2612.43406v1",
+        "https://arxiv.org/abs/2612.16865",
+        "https://bird-interact.github.io/"
+      ],
+      "checked": "2026-12-30",
+      "added_on": null,
+      "url": "https://arxiv.org/abs/2612.43406",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#equality-rule-tests",
+      "original": {
+        "id": "equality-rule-tests",
+        "name": "Equality tests for hidden business rules (paper-described benchmark)",
+        "kind": "dataset",
+        "paper_ids": [
+          "active-rule-discovery"
+        ],
+        "url": "https://arxiv.org/abs/2612.43406",
+        "description": "Adapts FDABench2 and BIRD-Interact Lite to test whether an agent can infer when two tables produce equal totals under a hidden rule. A service reports only whether its totals match.",
+        "protocol": "Each trial allows 24 calls to the service, 48 copies of table comparisons and 512 local draft executions. A pass requires all 96 hidden comparisons to be correct. The evaluator separately identifies trials in which every initial draft fails.",
+        "availability": "The preprint describes the construction and reports aggregate results. The original BIRD user simulator is replaced. A public release of these specific comparisons, scorer and trial logs was not verified.",
+        "license_note": "Reuse terms for the adapted tests were not verified. Check upstream sources separately.",
+        "evidence": [
+          "https://arxiv.org/abs/2612.43406",
+          "https://arxiv.org/pdf/2612.43406v1",
+          "https://arxiv.org/src/2612.43406v1",
+          "https://arxiv.org/abs/2612.16865",
+          "https://bird-interact.github.io/"
+        ],
+        "checked_on": "2026-12-30"
+      },
+      "work_id": "active-rule-discovery"
     }
   ],
   "themes": [
     {
       "id": "evaluation",
       "label": "Evaluation",
-      "count": 89
+      "count": 90
     },
     {
       "id": "ambiguity",
@@ -27291,7 +27464,7 @@
     {
       "id": "verification",
       "label": "Verification",
-      "count": 56
+      "count": 57
     },
     {
       "id": "clarification",
@@ -27361,7 +27534,7 @@
     {
       "id": "agent",
       "label": "Agent",
-      "count": 11
+      "count": 12
     },
     {
       "id": "interpretation-coverage",
@@ -27384,14 +27557,14 @@
       "count": 9
     },
     {
-      "id": "error-detection",
-      "label": "Error detection",
+      "id": "business-semantics",
+      "label": "Business semantics",
       "count": 8
     },
     {
-      "id": "business-semantics",
-      "label": "Business semantics",
-      "count": 7
+      "id": "error-detection",
+      "label": "Error detection",
+      "count": 8
     },
     {
       "id": "calibration",
@@ -27404,8 +27577,18 @@
       "count": 7
     },
     {
+      "id": "counterexample-generation",
+      "label": "Counterexample generation",
+      "count": 7
+    },
+    {
       "id": "database-retrieval",
       "label": "Database retrieval",
+      "count": 7
+    },
+    {
+      "id": "database-state",
+      "label": "Database state",
       "count": 7
     },
     {
@@ -27416,16 +27599,6 @@
     {
       "id": "conversation",
       "label": "Conversation",
-      "count": 6
-    },
-    {
-      "id": "counterexample-generation",
-      "label": "Counterexample generation",
-      "count": 6
-    },
-    {
-      "id": "database-state",
-      "label": "Database state",
       "count": 6
     },
     {
@@ -31549,7 +31722,7 @@
         "detail": "The checker receives fixed schemas, contracts and candidate programs."
       },
       "domain": "PostgreSQL analytical queries covering date precision, filtering, joins and aggregation.",
-      "evaluation": "Compare the predicted action with the expected verdict. Report false accepts and false rejects within scope separately from the eight boundary probes.",
+      "evaluation": "Check decisions on 104 in-scope cases separately from eight boundary probes. Only 23 cases are within the added per-source analysis.",
       "data_access": "public_artifacts",
       "evidence": [
         {
@@ -31582,9 +31755,23 @@
             "evaluation",
             "data_access"
           ]
+        },
+        {
+          "url": "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25",
+          "locator": "Public v5 file inventory and documented experiment coverage",
+          "supports": [
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.38209v2",
+          "locator": "Section 4.4, Tables 3 and 13 on the standalone suite and the subset covered by the extension",
+          "supports": [
+            "evaluation"
+          ]
         }
       ],
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-30"
     },
     {
       "resource_id": "intentguard-recovery",
@@ -31607,7 +31794,7 @@
         "detail": "Fixed tasks and archived model runs with plan feedback, checks and possible repair attempts."
       },
       "domain": "PostgreSQL 16, including e-commerce, banking and projections of two BIRD databases.",
-      "evaluation": "Three-call, 15-second recovery after cancellation. Offline grading checks multiple database instances. Count exact recoveries and silent errors separately from the six ambiguous cases scored for fabrication.",
+      "evaluation": "Three recovery calls at most within 15 seconds after cancellation. Keep the 96 paired runs separate from the later 144-run comparison. Report silent errors and missed deliveries alongside exact answers.",
       "data_access": "public_artifacts",
       "evidence": [
         {
@@ -31665,9 +31852,27 @@
             "evaluation",
             "data_access"
           ]
+        },
+        {
+          "url": "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25",
+          "locator": "Public v5 file inventory and documented experiment coverage",
+          "supports": [
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.38209v2",
+          "locator": "Sections 2 and 5.4, Tables 7–9 and 15 on separate recovery trials and the shared first decision",
+          "supports": [
+            "ambiguity",
+            "clarification",
+            "interaction",
+            "domain",
+            "evaluation"
+          ]
         }
       ],
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-30"
     },
     {
       "resource_id": "oncomx-naq",
@@ -32149,6 +32354,60 @@
         }
       ],
       "checked_on": "2026-12-29"
+    },
+    {
+      "resource_id": "equality-rule-tests",
+      "label": "Hidden business rule equality tests",
+      "relevance": "adjacent",
+      "ambiguity": {
+        "status": "not_targeted",
+        "detail": "A hidden rule determines each answer. Several drafts may share an error, but there are no user-intent labels."
+      },
+      "unanswerability": {
+        "status": "not_targeted",
+        "detail": "A missing prediction or abstention fails the trial. No separate class rewards refusal."
+      },
+      "clarification": {
+        "mode": "not_targeted",
+        "detail": "A comparison service replaces the user simulator."
+      },
+      "interaction": {
+        "mode": "static",
+        "detail": "Fixed hidden tests with adaptive calls to a service that compares totals. There is no dialogue."
+      },
+      "domain": "Masked business metrics adapted from FDABench2 and BIRD-Interact Lite.",
+      "evaluation": "Distinguish individual comparison accuracy from passing all 96 comparisons. Report calls and copies consumed, including failures.",
+      "data_access": "release_unverified",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/pdf/2612.43406v1",
+          "locator": "Sections 4–5, Tables 1–2 and Appendix C on agent inputs, feedback, limits and scoring",
+          "supports": [
+            "ambiguity",
+            "unanswerability",
+            "clarification",
+            "interaction",
+            "domain",
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://arxiv.org/src/2612.43406v1",
+          "locator": "The arXiv package contains paper sources and figures. No separate adapted benchmark was verified.",
+          "supports": [
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://bird-interact.github.io/",
+          "locator": "Original interactive task and feedback setting, prior to adaptation",
+          "supports": [
+            "domain",
+            "clarification"
+          ]
+        }
+      ],
+      "checked_on": "2026-12-30"
     }
   ]
 }

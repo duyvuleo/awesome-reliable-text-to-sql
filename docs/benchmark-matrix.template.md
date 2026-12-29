@@ -16,6 +16,7 @@ Compare **{{BENCHMARK_COUNT}} dataset and benchmark entries** by the question yo
 | SQL after receiving clarification | [PRACTIQ](#practiq-data), [CLARITY](#clarity-data), [CLAMBSQL](#clambsql-data) | Supplied clarification evaluates a different step from choosing what to ask. |
 | An agent that conducts clarification | [ABISS](#abiss-data), [ARCS](#arcs-data), [BIRD-Interact](#bird-interact-data), [TIDE-Bench](#tide-bench-data) | Pin the user simulator, interaction budget, protocol and available release. |
 | Continued interaction as requests or database state change | [DySQL-Bench](#dysql-data), [BIRD-Interact](#bird-interact-data), [TIDE-Bench](#tide-bench-data) | Request revisions, SQL writes and clarification dependencies are different test conditions. |
+| Testing a rule that every candidate may have misread | [Hidden business rule equality tests](#equality-rule-tests) | A service compares totals on edited tables. [See an example](evaluation.md#when-all-the-drafts-agree). These tests measure rule discovery without a user dialogue. |
 | Business context or larger SQL workflows | [EntSQL](#entsql-data), [Spider 2.0](#spider2-data), [LiveSQLBench](#livesqlbench-data) | These adjacent tasks do not establish ambiguity detection or unanswerability coverage. |
 
 These are starting options, not rankings. Match the task and access conditions to your experiment before comparing reported results.

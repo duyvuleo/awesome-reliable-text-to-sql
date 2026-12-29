@@ -51,3 +51,16 @@ The effect is visible in the [released Qwen scores](https://github.com/tokenledg
 The [analysis script](https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/scripts/12_decision_analysis.py) uses the fitted threshold before formatting it. The table illustrates the cost of reusing a display value. The study’s held-out evaluation uses only 3,005 candidates. Save the exact threshold with the comparison operator and split IDs.
 
 A second choice is **which errors to count**. With the full cutoff, 345 candidates labeled wrong among 3,759 accepted candidates give a selective error rate of 9.18%. Dividing by all 6,000 candidates gives a marginal error rate of 5.75%. At zero coverage, the marginal rate is zero and the selective rate is undefined. [See the file checks](search-log/2026-12-29.md#which-candidates-change-when-the-threshold-is-rounded) and the [two risk definitions](https://github.com/yahiko-l/text-to-sql-oracle-certificates/blob/72db547867d982ff0cc7b600dee9e01cf519929a/experiments/c4_recompute.py).
+
+## When all the drafts agree
+
+Suppose a retailer charges a handling fee once per parcel containing a fragile item. Every proposed query counts fragile items instead. A service can compare two invoice totals without revealing either amount.
+
+| Packing plan | Fragile items in parcel 1 | Fragile items in parcel 2 | Fees predicted by every draft | Fees under the stated rule |
+| --- | ---: | ---: | ---: | ---: |
+| Together | 2 | 0 | 2 | 1 |
+| Apart | 1 | 1 | 2 | 2 |
+
+Keep both parcels and their other charges fixed. Moving one fragile item changes how many parcels incur a fee. The service reports unequal totals, ruling out every draft in one call. That reply alone cannot identify the correct fee rule. If the business has yet to decide how to charge, the agent needs a person to specify the policy.
+
+[AskWise](https://arxiv.org/abs/2611.27474) looks for a choice between interpretations or data repairs that changes an answer. [Active Rule Discovery](https://arxiv.org/pdf/2612.43406v1) also tests a prediction that every draft shares. Its benchmark replaces conversational feedback with equality checks. [Compare the results by initial draft quality](search-log/2026-12-30.md#when-does-testing-agreement-help) and record both the number of calls and how many comparisons each call uses.

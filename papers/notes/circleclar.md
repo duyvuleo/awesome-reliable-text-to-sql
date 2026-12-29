@@ -4,11 +4,13 @@
 
 [All reading notes](../reading-notes.md) · [Catalog entry](../README.md#circleclar)
 
-**Full paper read · 2026-11-09**
+**Full paper read · 2026-12-30**
 
-[Original source](https://arxiv.org/pdf/2610.20052v1) · arXiv:2610.20052v1, 14 October 2026
+[Original source](https://arxiv.org/pdf/2610.20052v1) · arXiv:2610.20052v1, 14 October 2026. Listed as a contributed oral at the non-archival LP4FM workshop at NeurIPS 2026.
 
-**Reading coverage:** All 26 PDF pages, including proof, curation examples, sensitivity analyses, content-aware policy criteria, and all QA/SQL generation and judging prompts in Appendices A-E. Figure 4 visually inspected.
+**Reading coverage:** The 9 November reading covered all 26 PDF pages, including the proof, curation examples, sensitivity analyses, policy criteria and QA and SQL prompts in Appendices A–E. Figure 4 was inspected visually. The 30 December check matched the paper and speaker to the workshop schedule and verified the non-archival status.
+
+**Additional inspected sources:** [LP4FM schedule and publication policy](https://lp4fm.github.io/) · [Oral session listing](https://lp4fm.github.io/invitations/)
 
 ## Research question
 

@@ -244,7 +244,7 @@
     "id": "circleclar",
     "title": "What Is a Clarification? Estimating Model-Dependent Input Ambiguity",
     "year": 2026,
-    "publication_status": "arXiv preprint",
+    "publication_status": "NeurIPS 2026 Workshop on Linguistic Principles for Foundation Models (LP4FM), non-archival oral",
     "primary_url": "https://arxiv.org/abs/2610.20052",
     "code_url": null,
     "dataset_url": null,
@@ -258,9 +258,11 @@
     "summary": "Estimates model-accessible answer sets through answer–clarification–answer consistency. Four-model evaluation includes 96 AMBROSIA requests, with best set-F1 in two SQL settings; response-policy experiments are QA-only. Recovery shares a semantic judge with reference construction and can preserve confident errors. A singleton accessible answer does not establish that the user’s request has only one valid interpretation.",
     "evidence": [
       "https://arxiv.org/abs/2610.20052",
-      "https://arxiv.org/pdf/2610.20052v1"
+      "https://arxiv.org/pdf/2610.20052v1",
+      "https://lp4fm.github.io/",
+      "https://lp4fm.github.io/invitations/"
     ],
-    "checked_on": "2026-11-09",
+    "checked_on": "2026-12-30",
     "source_depth": "full-text-reviewed",
     "artifact_status": "Full public preprint reviewed, including the SQL answer-set experiment and complete prompts. No official implementation or new dataset release independently verified; no experiments reproduced.",
     "added_on": "2026-10-22",
@@ -5430,7 +5432,7 @@
     "id": "intentguard",
     "title": "IntentGuard: SQL Recovery When the Initial Query Is Wrong",
     "year": 2026,
-    "publication_status": "arXiv preprint, v1",
+    "publication_status": "arXiv preprint, v2",
     "primary_url": "https://arxiv.org/abs/2612.38209",
     "code_url": "https://github.com/kilianhuang/intentguard",
     "dataset_url": "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results",
@@ -5445,7 +5447,7 @@
       "evaluation"
     ],
     "scope": "core",
-    "summary": "After a timeout, IntentGuard checks rewritten SQL against requirements inferred from the question and schema. All 15 extra correct answers over prompting alone in cohort VII came from time-window checks. On six ambiguous prompts in cohort VI, both methods abstained using the same initial decision.",
+    "summary": "Checks SQL rewrites against requirements inferred from the question and schema after a timeout. In a separate three-model trial, deterministic date repair saved a model call on six requests. One model abstained on 34 of 48 tasks before checking any rewrite, showing how the initial interpretation can limit recovery.",
     "evidence": [
       "https://arxiv.org/abs/2612.38209",
       "https://arxiv.org/pdf/2612.38209v1",
@@ -5456,13 +5458,15 @@
       "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results",
       "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/run_p12_v5_cohort6_and_7.py",
       "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort6_clean_ledger.jsonl",
-      "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort7_clean_ledger.jsonl"
+      "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort7_clean_ledger.jsonl",
+      "https://arxiv.org/pdf/2612.38209v2",
+      "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25"
     ],
     "source_depth": "full-text-reviewed",
     "added_on": "2026-12-26",
-    "checked_on": "2026-12-26",
+    "checked_on": "2026-12-30",
     "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/intentguard.md",
-    "artifact_status": "The checker, benchmark cases and evaluation logs are public. The comparison here counts archived outcomes without rerunning PostgreSQL or the models. The repository names a conference track, but publication was not independently verified."
+    "artifact_status": "The 13-page v2 PDF adds a hybrid repair policy, a check for repeated source rows and a targeted eighth cohort. The pinned public repository documents the base checker and cohorts IV–VII. Matching files for the additional experiments were not verified."
   },
   {
     "id": "column-error-audit",
@@ -5498,7 +5502,7 @@
     "id": "right-rows-wrong-rule",
     "title": "Right Rows, Wrong Rule? Testing Text-to-SQL Filters by Recombining Observed Values",
     "year": 2026,
-    "publication_status": "arXiv preprint, v1",
+    "publication_status": "arXiv preprint, v2",
     "primary_url": "https://arxiv.org/abs/2612.41206",
     "code_url": null,
     "dataset_url": null,
@@ -5511,17 +5515,19 @@
       "sql-equivalence"
     ],
     "scope": "adjacent",
-    "summary": "Two filters can return the same rows even if one omits a condition. Recombining observed values exposed 348 disagreements for a WikiSQL parser on cases where at least one combination met the reference filter. The guarantee covers fixed conjunctions of single-column intervals. Synthetic rows can violate real-world constraints.",
+    "summary": "Two SQL filters can select the same rows for different reasons. Recombining values already present in each column exposes 352 disagreements in one WikiSQL test file. For 348 of these, a fixed set of at most ten extra rows per question suffices. The guarantee covers interval filters and leaves the intended interpretation open.",
     "evidence": [
       "https://arxiv.org/abs/2612.41206",
       "https://arxiv.org/pdf/2612.41206v1",
-      "https://aclanthology.org/2020.emnlp-main.29/"
+      "https://aclanthology.org/2020.emnlp-main.29/",
+      "https://arxiv.org/pdf/2612.41206v2",
+      "https://arxiv.org/src/2612.41206v2"
     ],
     "source_depth": "full-text-reviewed",
     "added_on": "2026-12-26",
-    "checked_on": "2026-12-26",
+    "checked_on": "2026-12-30",
     "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/right-rows-wrong-rule.md",
-    "artifact_status": "The article describes supplementary code and measurements. The inspected arXiv source archive contains LaTeX sources and a bibliography. A separate public release of the implementation and generated tests remains unverified."
+    "artifact_status": "The authors describe supplementary code and measurements. The v2 arXiv source package contains paper files. A separate release of the implementation and generated tests remains unverified."
   },
   {
     "id": "valasql",
@@ -5656,5 +5662,35 @@
     "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/tk-boost.md",
     "added_on": "2026-12-28",
     "checked_on": "2026-12-28"
+  },
+  {
+    "id": "active-rule-discovery",
+    "title": "Active Rule Discovery for Data Agents via Equality Queries",
+    "year": 2026,
+    "publication_status": "arXiv preprint, v1",
+    "primary_url": "https://arxiv.org/abs/2612.43406",
+    "code_url": null,
+    "dataset_url": null,
+    "category": "verification",
+    "topics": [
+      "business-semantics",
+      "verification",
+      "database-state",
+      "counterexample-generation",
+      "agent",
+      "evaluation"
+    ],
+    "scope": "adjacent",
+    "summary": "Tests whether several SQL drafts share the same mistake about a business rule. An agent changes records so all drafts predict equal totals, then asks a service whether the totals match. The agent gains most over resampling when all five drafts fail the hidden tests. The service supplies exact comparisons, and the experiment scores predictions about totals without a user dialogue.",
+    "evidence": [
+      "https://arxiv.org/abs/2612.43406",
+      "https://arxiv.org/pdf/2612.43406v1",
+      "https://arxiv.org/src/2612.43406v1"
+    ],
+    "artifact_status": "The paper describes adaptations of FDABench2 and BIRD-Interact Lite. The public arXiv source archive contains paper sources and figures. A separate release of the adapted tasks, code and trial records was not verified.",
+    "source_depth": "full-text-reviewed",
+    "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/active-rule-discovery.md",
+    "added_on": "2026-12-30",
+    "checked_on": "2026-12-30"
   }
 ]

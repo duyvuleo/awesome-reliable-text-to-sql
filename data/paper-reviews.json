@@ -123,6 +123,77 @@
     ]
   },
   {
+    "paper_id": "active-rule-discovery",
+    "status": "full-text-reviewed",
+    "reviewed_on": "2026-12-30",
+    "source_url": "https://arxiv.org/pdf/2612.43406v1",
+    "version": "arXiv:2612.43406v1, 27 December 2026, 21 pages",
+    "coverage": "Reviewed Sections 1–6, Algorithm 1, Figures 1–8, Tables 1–9 and Appendices A–C, including the assumptions for exact recovery and the resource limits. Visually checked the main results, budget comparisons and conditional counts on pages 5, 8 and 20.",
+    "unread": [],
+    "problem": "If all proposed SQL queries implement the same wrong business rule, asking only about disagreements among drafts can miss the error. What can an agent learn if a service reports only whether two totals are equal?",
+    "method": "The agent swaps values across records to preserve each field’s frequency. It keeps legal swaps on which every draft predicts a tie. A contrary reply rules out every draft. It then compares combinations of swaps and single-field edits to estimate their relative effects. It can predict new ties for covered combinations under the paper’s assumptions.",
+    "evaluation": "Five drafts per trial and five seeds per rule yield 400 FDABench2 and 500 BIRD-Interact Lite trials per backbone. The agent receives a masked SQL template and either a set of edits or a choice of fields. It can make 24 service calls using 48 copies of table comparisons in total, plus up to 512 local draft executions. All 96 hidden comparisons must be correct. Abstention fails the trial.",
+    "findings": "Across six blind settings, discovery gains 0.75–4.40 percentage points over resampling overall. When all drafts fail, the gains are 34.22–52.38 points. When at least one passes, resampling wins in every setting. On FDABench2 with the 30B-A3B model, 132 extra passes in the first group and 129 fewer in the second leave three extra passes in 400 trials.",
+    "limitations": "Only the evaluator knows which drafts pass the hidden suite. Equality alone leaves the absolute scale and offset unknown. Exact prediction relies on additive rules, bounded integer effects up to scale, legal edits and exact feedback. The experiment replaces the BIRD user simulator with a comparison service, and the adapted baselines use that service too.",
+    "relevance": "An agent can test a shared assumption even when every draft agrees. This complements asking about a difference in user intent. The experiment measures comparison accuracy under a budget and does not establish when a person would need to clarify a request.",
+    "claims": [
+      {
+        "claim": "Does a broken tie identify the correct SQL?",
+        "evidence": "A negative reply contradicts every draft predicting equality. Different underlying prices can still imply the same ties. In the numerical evaluation, the authors disclose an additional reference value and, when available, a signed difference after predictions are fixed.",
+        "locator": "Sections 4.1–4.3, Figure 3 and Appendices A and C.3",
+        "disposition": "Distinguish rejecting the candidate set, predicting equality and recovering the actual amount."
+      },
+      {
+        "claim": "Can the agent decide up front when to switch to discovery?",
+        "evidence": "The split between a passing pool and five failed drafts depends on hidden results. In the 30B-A3B BIRD adaptation, discovery passes 205 of 338 trials where all drafts fail, but just one of 162 where a draft passes.",
+        "locator": "Section 5.2, Figure 4 and Table 8(c), using five trials per rule",
+        "disposition": "The split explains the observed gains. It is unavailable to the agent at decision time."
+      },
+      {
+        "claim": "Do fewer calls mean a better policy under the same budget?",
+        "evidence": "For four effects bounded by four, prefix sharing solves 58.1% of directions under 24 calls versus 47.6% for the fixed reference. Also limiting the total to 48 comparison copies changes the rates to 21.7% and 26.0%.",
+        "locator": "Section 5.5, Figure 8, Table 6 and Appendix C.3",
+        "disposition": "Report the amount of work per call as well as the number of calls. This result comes from a controlled search over effect directions."
+      },
+      {
+        "claim": "Does the AskWise comparison measure clarification with a user?",
+        "evidence": "The adaptation chooses an affordable comparison that separates drafts. The original method asks about alternative interpretations or data repairs that change an answer. The adapted task supplies binary equality feedback instead.",
+        "locator": "Section 2 and Appendix C.2, alongside the AskWise paper and project overview",
+        "disposition": "Keep the comparison within the modified task. It cannot rank the original agents on conversational clarification."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Paper source archive",
+        "url": "https://arxiv.org/src/2612.43406v1"
+      },
+      {
+        "label": "Original AskWise setting",
+        "url": "https://arxiv.org/abs/2611.27474"
+      },
+      {
+        "label": "AskWise project overview",
+        "url": "https://github.com/fmh1art/AskWise/blob/fce577f91188c82766def7c7fbe0235dd7fc2818/README.md"
+      },
+      {
+        "label": "PlanPool",
+        "url": "https://arxiv.org/abs/2610.02739"
+      },
+      {
+        "label": "Cubes",
+        "url": "https://www.ricardobrancas.com/files/cubes24.pdf"
+      },
+      {
+        "label": "FDABench2",
+        "url": "https://arxiv.org/abs/2612.16865"
+      },
+      {
+        "label": "Original BIRD-Interact task",
+        "url": "https://bird-interact.github.io/"
+      }
+    ]
+  },
+  {
     "paper_id": "air",
     "status": "full-text-reviewed",
     "reviewed_on": "2026-11-09",
@@ -1094,10 +1165,10 @@
   {
     "paper_id": "circleclar",
     "status": "full-text-reviewed",
-    "reviewed_on": "2026-11-09",
+    "reviewed_on": "2026-12-30",
     "source_url": "https://arxiv.org/pdf/2610.20052v1",
-    "version": "arXiv:2610.20052v1, 14 October 2026",
-    "coverage": "All 26 PDF pages, including proof, curation examples, sensitivity analyses, content-aware policy criteria, and all QA/SQL generation and judging prompts in Appendices A-E. Figure 4 visually inspected.",
+    "version": "arXiv:2610.20052v1, 14 October 2026. Listed as a contributed oral at the non-archival LP4FM workshop at NeurIPS 2026.",
+    "coverage": "The 9 November reading covered all 26 PDF pages, including the proof, curation examples, sensitivity analyses, policy criteria and QA and SQL prompts in Appendices A–E. Figure 4 was inspected visually. The 30 December check matched the paper and speaker to the workshop schedule and verified the non-archival status.",
     "unread": [],
     "problem": "Separate ambiguity admitted by an input from valid answers accessible to a particular model.",
     "method": "Enumerates candidate answers, generates an answer-conditioned clarification for each, and retains candidates consistently recovered when re-answering. The formal clarification-answer bijection assumes faithful, unique clarifications exist for every valid answer.",
@@ -1123,6 +1194,16 @@
         "evidence": "The model-dependent direct-policy prompt chooses ANSWER even when other plausible readings exist but cannot be answered by the model.",
         "locator": "Section 3; Appendix E.3, PDF pages 25-26",
         "disposition": "Model-accessible support does not exhaust user intent or world ambiguity."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "LP4FM schedule and publication policy",
+        "url": "https://lp4fm.github.io/"
+      },
+      {
+        "label": "Oral session listing",
+        "url": "https://lp4fm.github.io/invitations/"
       }
     ]
   },
@@ -2774,28 +2855,28 @@
   {
     "paper_id": "intentguard",
     "status": "full-text-reviewed",
-    "reviewed_on": "2026-12-26",
-    "source_url": "https://arxiv.org/pdf/2612.38209v1",
-    "version": "arXiv:2612.38209v1, 23 December 2026, 10 pages.",
-    "coverage": "Read Sections 1–6, the recovery protocol, Algorithm 1, the structural arguments, Tables 1–9, figures and limitations. Inspected the checker and evaluation source. Recounted saved outcomes in the four prospective cohorts by model, task, timeout origin and query family.",
+    "reviewed_on": "2026-12-30",
+    "source_url": "https://arxiv.org/pdf/2612.38209v2",
+    "version": "arXiv:2612.38209v2, 25 December 2026. The revised PDF has 13 pages and 15 tables.",
+    "coverage": "Read the revised Sections 1–6, Algorithm 1, the structural arguments, three figures, Tables 1–15 and limitations. Visually checked the comparisons on pages 9–12. Rechecked the public v5 repository and the paired recovery flags in the 96-run cohort VII file.",
     "unread": [],
     "problem": "A faster rewrite can preserve a mistake already present in a timed-out query. Can a system catch that mistake before returning an answer while keeping the recovery within a deadline?",
-    "method": "The first model call infers the counted entity, grouping level, required filters, time range and whether the question is specific enough. The checker parses proposed rewrites, tracks keys across joins and tests date boundaries at the column’s precision. A rejected candidate can receive a repair attempt. An underspecified request can end in abstention.",
-    "evaluation": "Seven PostgreSQL cohorts cover three earlier implementations and four evaluations with a fixed checker. Recovery allows three model calls and 15 seconds after cancellation. Offline grading uses extra database instances to expose date, filter and join mistakes. A separate 112-case suite checks structural decisions on supplied contracts.",
-    "findings": "In cohort VII the checker improved exact recovery from 71 to 86 of 96 model runs. All 15 improvements occurred on timestamp questions with peer comparisons. They cover 11 task IDs, with 13 improvements on seeded timeouts and two on natural timeouts. In cohort V, which uses 30 constructed questions over BIRD tables without timestamps, both methods recovered 32 of 60 runs.",
-    "limitations": "The checker inherits errors in the inferred requirements. A wrong measure, an arithmetic change or a join that duplicates rows across multiple query blocks can pass. The smaller model rejected all six valid Olist questions in one clean join group. The experiments do not test a user answering a clarification request.",
-    "relevance": "The study separates two decisions a SQL agent faces after a timeout. It must decide whether the question supplies enough information and whether a faster query still respects that information. The released comparison makes it possible to examine which decision changed the answer.",
+    "method": "A first model call infers the entity, aggregation, time range, required filters and whether the request is sufficiently specified. The base checker examines a rewrite before execution. The hybrid variant can correct certain date bounds without another model call. A separate extension tracks whether each source row can contribute more than once, even if its key is absent from a projected result.",
+    "evaluation": "Recovery allows three model calls and 15 seconds after PostgreSQL cancels the initial query. The original 96-run comparison and a separate 144-run experiment both use the 48 tasks in cohort VII. Cohort VIII adds 60 targeted tasks with two models and 118 confirmed timeouts. Offline grading uses additional database instances. The 112-case structural test and the controlled feedback trials have different units.",
+    "findings": "In the 96-run comparison, checking improves exact recoveries from 71 to 86, all 15 gains on timestamp and peer comparisons. In the separate 144-run trial, hybrid and base checking both recover 102. Six deterministic date repairs save one call each. On 48 Qwen3-Next-80B tasks, the first call abstains 34 times, leaving 13 exact recoveries among 14 attempted.",
+    "limitations": "The checker can preserve a wrong interpretation. An upper bound of one contribution per source row allows omissions. The new analysis covers 485 of 1,113 archived candidates. The targeted eighth cohort does not measure how often joins inflate totals in ordinary workloads. The public v5 files support the earlier recount. The new hybrid and eighth-cohort outcomes are paper reports.",
+    "relevance": "Separate the decision to attempt recovery, the structural check and the repair itself. Report time saved on affected requests alongside the number of valid requests that the system declines before generating a rewrite.",
     "claims": [
       {
         "claim": "Did structural checking improve decisions on the six ambiguous questions?",
         "evidence": "Both contract-based methods abstained on all six. For these prompts, the cohort VI script derives both methods’ outcomes directly from the same well_specified flag and records no timeout origin.",
-        "locator": "Section 5.4, Table 6 and run_p12_v5_cohort6_and_7.py lines 611–646",
+        "locator": "Section 5.4, Table 7 and run_p12_v5_cohort6_and_7.py lines 611–646",
         "disposition": "These examples test the shared interpretation step. They give no separate estimate of the checker’s effect on ambiguity detection."
       },
       {
         "claim": "Where did the 15 additional correct recoveries occur?",
         "evidence": "Cohort VII pairs two models on 48 tasks. Comparing the exact_4inst fields shows 15 gains and no losses. Every gain carries the altered_temporal_window diagnostic. The other three families have equal exact counts under both methods.",
-        "locator": "Table 7 and the cohort VII log, grouped by ID, family, timeout_origin and block_code",
+        "locator": "Section 5.4, Table 8 and the cohort VII log grouped by task, family, timeout origin and diagnostic",
         "disposition": "These are paired model runs. The 15 changes span 11 distinct task IDs. The file does not establish a general accuracy gain across all types of rewrite."
       },
       {
@@ -2807,14 +2888,26 @@
       {
         "claim": "How sensitive is the headline recovery count to empty sums?",
         "evidence": "On cohort IV the saved exact count for GPT-4.1 falls from 59 to 46 of 59 under raw tuple equality. For GPT-4.1-mini it falls from 38 to 26 of 42. The main comparison accepts a null or zero for an empty scalar sum.",
-        "locator": "Section 5.2, Table 4 and cohort IV fields exact_4inst and exact_4inst_raw",
+        "locator": "Section 5.2, Table 5 and cohort IV fields exact_4inst and exact_4inst_raw",
         "disposition": "Choose the empty-result convention before comparing agents. The archived flags allow a recount without rerunning the database."
       },
       {
         "claim": "Does a pass certify the entire query?",
         "evidence": "The standalone suite reports all 104 in-scope decisions correct. Seven of the eight additional probes passed unchecked. Two ambiguous cases in category C5 supply an already underspecified contract.",
-        "locator": "Proposition 3, Table 2, benchmark_checker_v5.py and checker_v5_audit.json",
+        "locator": "Remark 1, Section 4.4, Table 3, benchmark_checker_v5.py and checker_v5_audit.json",
         "disposition": "The suite tests enforcement of a supplied contract. It cannot establish that the compiler inferred the intended contract from a new question."
+      },
+      {
+        "claim": "Can the two cohort VII results be pooled?",
+        "evidence": "Table 8 covers two models. Table 9 reuses the tasks with fresh initial calls, adds a third model and changes the comparison arms. Six date repairs save 2.02–5.99 seconds each in that later trial.",
+        "locator": "Section 5.4 and Tables 8–9",
+        "disposition": "Keep the trials separate. The latency range covers those six repairs only."
+      },
+      {
+        "claim": "Did a more precise diagnostic detect additional errors in cohort VIII?",
+        "evidence": "The base checker already caught all 22 observed Qwen fanout errors. On the 118 confirmed timeouts the base and extended systems recovered 112 and 118 respectively. In a separate feedback test, a general deduplication instruction and the two versions adding structured guidance each yielded 66 correct repairs in 66 attempts.",
+        "locator": "Sections 5.6–6, Tables 12–15 and Figure 3",
+        "disposition": "Detection and repair are different outcomes. The controlled trials use 22 fixed errors across three batches. They do not show an additional repair gain from the detailed location once the general instruction is present."
       }
     ],
     "additional_sources": [
@@ -2861,6 +2954,14 @@
       {
         "label": "PVLDB comparison of verification methods",
         "url": "https://www.vldb.org/pvldb/vol19/p3732-alrashed.pdf"
+      },
+      {
+        "label": "Earlier 10-page version",
+        "url": "https://arxiv.org/pdf/2612.38209v1"
+      },
+      {
+        "label": "Inspected v5 repository",
+        "url": "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25"
       }
     ]
   },
@@ -5612,10 +5713,10 @@
   {
     "paper_id": "right-rows-wrong-rule",
     "status": "full-text-reviewed",
-    "reviewed_on": "2026-12-26",
-    "source_url": "https://arxiv.org/pdf/2612.41206v1",
-    "version": "arXiv:2612.41206v1, 24 December 2026, eight pages.",
-    "coverage": "Read Sections 1–6, the limitations, figures, four tables and Appendices A–E. Checked the minimum-test construction, sampling controls, numerical assignment results and the arXiv source file listing.",
+    "reviewed_on": "2026-12-30",
+    "source_url": "https://arxiv.org/pdf/2612.41206v2",
+    "version": "arXiv:2612.41206v2, 28 December 2026, eight pages",
+    "coverage": "Read revised Sections 1–6, Figures 1–2, Tables 1–4, limitations and Appendices A–E. Compared the two public source packages and checked the revised examples, distinctions between test domains and numerical linker analysis.",
     "unread": [],
     "problem": "A generated filter omits a condition, but every row that could expose the omission also fails a different condition. Which additional rows would distinguish that filter from the reference?",
     "method": "The authors combine values already observed in individual columns. For filters formed by intersecting interval conditions, positive examples must cover each accepted endpoint. Negative examples sit just outside one endpoint while satisfying the other conditions. Existing table rows count toward both requirements.",
@@ -5647,12 +5748,26 @@
         "evidence": "On 517 selected cases, the learned linker gains nine answer matches and 18 matches over all recombinations. Both systems receive the gold column names, projection and aggregate.",
         "locator": "Table 3 and Appendices D–E",
         "disposition": "These are controlled changes in number assignment. They do not estimate end-to-end gains on all of WikiSQL."
+      },
+      {
+        "claim": "Does one edit suffice to test all future predictions?",
+        "evidence": "After seeing the prediction, one cell change exposes 349 of the 352 Transformer disagreements and two changes suffice for the other three. A suite chosen before seeing the prediction must guard against every rival in the class. On 15,199 references with a qualifying combination, using the original rows reduces the total additions from 63,675 to 39,153.",
+        "locator": "Sections 2–4 and Appendices B–C",
+        "disposition": "A witness separating a particular pair and a reusable suite testing any future prediction solve different problems. The 348 errors found with the small suites exclude four cases with no qualifying reference combination."
       }
     ],
     "additional_sources": [
       {
         "label": "Distilled test suites for SQL evaluation",
         "url": "https://aclanthology.org/2020.emnlp-main.29/"
+      },
+      {
+        "label": "Earlier version",
+        "url": "https://arxiv.org/pdf/2612.41206v1"
+      },
+      {
+        "label": "Revised paper source inventory",
+        "url": "https://arxiv.org/src/2612.41206v2"
       }
     ]
   },

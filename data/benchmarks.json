@@ -3763,7 +3763,7 @@
       "detail": "The checker receives fixed schemas, contracts and candidate programs."
     },
     "domain": "PostgreSQL analytical queries covering date precision, filtering, joins and aggregation.",
-    "evaluation": "Compare the predicted action with the expected verdict. Report false accepts and false rejects within scope separately from the eight boundary probes.",
+    "evaluation": "Check decisions on 104 in-scope cases separately from eight boundary probes. Only 23 cases are within the added per-source analysis.",
     "data_access": "public_artifacts",
     "evidence": [
       {
@@ -3796,9 +3796,23 @@
           "evaluation",
           "data_access"
         ]
+      },
+      {
+        "url": "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25",
+        "locator": "Public v5 file inventory and documented experiment coverage",
+        "supports": [
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://arxiv.org/pdf/2612.38209v2",
+        "locator": "Section 4.4, Tables 3 and 13 on the standalone suite and the subset covered by the extension",
+        "supports": [
+          "evaluation"
+        ]
       }
     ],
-    "checked_on": "2026-12-26"
+    "checked_on": "2026-12-30"
   },
   {
     "resource_id": "intentguard-recovery",
@@ -3821,7 +3835,7 @@
       "detail": "Fixed tasks and archived model runs with plan feedback, checks and possible repair attempts."
     },
     "domain": "PostgreSQL 16, including e-commerce, banking and projections of two BIRD databases.",
-    "evaluation": "Three-call, 15-second recovery after cancellation. Offline grading checks multiple database instances. Count exact recoveries and silent errors separately from the six ambiguous cases scored for fabrication.",
+    "evaluation": "Three recovery calls at most within 15 seconds after cancellation. Keep the 96 paired runs separate from the later 144-run comparison. Report silent errors and missed deliveries alongside exact answers.",
     "data_access": "public_artifacts",
     "evidence": [
       {
@@ -3879,9 +3893,27 @@
           "evaluation",
           "data_access"
         ]
+      },
+      {
+        "url": "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25",
+        "locator": "Public v5 file inventory and documented experiment coverage",
+        "supports": [
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://arxiv.org/pdf/2612.38209v2",
+        "locator": "Sections 2 and 5.4, Tables 7–9 and 15 on separate recovery trials and the shared first decision",
+        "supports": [
+          "ambiguity",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
       }
     ],
-    "checked_on": "2026-12-26"
+    "checked_on": "2026-12-30"
   },
   {
     "resource_id": "oncomx-naq",
@@ -4363,5 +4395,59 @@
       }
     ],
     "checked_on": "2026-12-29"
+  },
+  {
+    "resource_id": "equality-rule-tests",
+    "label": "Hidden business rule equality tests",
+    "relevance": "adjacent",
+    "ambiguity": {
+      "status": "not_targeted",
+      "detail": "A hidden rule determines each answer. Several drafts may share an error, but there are no user-intent labels."
+    },
+    "unanswerability": {
+      "status": "not_targeted",
+      "detail": "A missing prediction or abstention fails the trial. No separate class rewards refusal."
+    },
+    "clarification": {
+      "mode": "not_targeted",
+      "detail": "A comparison service replaces the user simulator."
+    },
+    "interaction": {
+      "mode": "static",
+      "detail": "Fixed hidden tests with adaptive calls to a service that compares totals. There is no dialogue."
+    },
+    "domain": "Masked business metrics adapted from FDABench2 and BIRD-Interact Lite.",
+    "evaluation": "Distinguish individual comparison accuracy from passing all 96 comparisons. Report calls and copies consumed, including failures.",
+    "data_access": "release_unverified",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/pdf/2612.43406v1",
+        "locator": "Sections 4–5, Tables 1–2 and Appendix C on agent inputs, feedback, limits and scoring",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://arxiv.org/src/2612.43406v1",
+        "locator": "The arXiv package contains paper sources and figures. No separate adapted benchmark was verified.",
+        "supports": [
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://bird-interact.github.io/",
+        "locator": "Original interactive task and feedback setting, prior to adaptation",
+        "supports": [
+          "domain",
+          "clarification"
+        ]
+      }
+    ],
+    "checked_on": "2026-12-30"
   }
 ]

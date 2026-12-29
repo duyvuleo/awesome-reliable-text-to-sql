@@ -3279,7 +3279,7 @@
     "url": "https://github.com/kilianhuang/intentguard",
     "description": "Checks a proposed SQL repair against requirements inferred from a question and schema. The checker can allow execution, block a change with a diagnostic or abstain.",
     "protocol": "A model first decides whether the request is specific enough. The checker then tests time ranges, required filters, grouping and whether joins multiply an entity’s contribution. A pass cannot certify the chosen measure or the initial interpretation.",
-    "availability": "The public project contains the checker, benchmark definitions, evaluation scripts and saved outcomes. The source was inspected without running it.",
+    "availability": "The pinned repository documents the v5 checker, ContractSemantics-112 and the earlier cohort logs. The v2 paper also describes deterministic date repair and a per-source analysis. A corresponding release of those extensions was not verified.",
     "license_note": "No repository license was verified at the inspected revision. Upstream databases and models have separate terms.",
     "evidence": [
       "https://github.com/kilianhuang/intentguard",
@@ -3287,9 +3287,11 @@
       "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/README.md",
       "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/intent_guard_v5.py",
       "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/benchmark_checker_v5.py",
-      "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/run_p12_v5_cohort6_and_7.py"
+      "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/run_p12_v5_cohort6_and_7.py",
+      "https://arxiv.org/pdf/2612.38209v2",
+      "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25"
     ],
-    "checked_on": "2026-12-26"
+    "checked_on": "2026-12-30"
   },
   {
     "id": "valasql-generator",
@@ -3325,16 +3327,18 @@
     ],
     "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/benchmark_checker_v5.py",
     "description": "A fixed suite of SQL candidates, schemas, supplied requirements and expected checker decisions. It separates 104 in-scope checks from eight probes outside the stated guarantees.",
-    "protocol": "Two ambiguity cases supply an underspecified contract in advance. They test whether the checker respects the flag. They cannot measure whether a model detects ambiguity in a new question.",
+    "protocol": "Two ambiguity cases supply an underspecified contract. They test whether the checker respects that flag. The new per-source analysis in v2 applies to 23 of the 112 cases, so the combined checker’s score also reflects the base checker.",
     "availability": "The public benchmark script defines cases and expected outcomes. A separate audit file reports category totals and decisions on the boundary probes. The suite was not run.",
     "license_note": "No explicit reuse terms for the suite were verified.",
     "evidence": [
       "https://arxiv.org/pdf/2612.38209v1",
       "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/README.md",
       "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/benchmark_checker_v5.py",
-      "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/checker_v5_audit.json"
+      "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/checker_v5_audit.json",
+      "https://arxiv.org/pdf/2612.38209v2",
+      "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25"
     ],
-    "checked_on": "2026-12-26"
+    "checked_on": "2026-12-30"
   },
   {
     "id": "intentguard-recovery",
@@ -3345,8 +3349,8 @@
     ],
     "url": "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results",
     "description": "Four PostgreSQL evaluation logs distinguish natural and induced timeouts, incorrect answers, abstention and recovery. The six ambiguous prompts in cohort VI are scored separately.",
-    "protocol": "Cohort VII tests 48 tasks with two models. Compare prompt-only and checked recovery on the same task and model. Separate timeout origins and query families before interpreting pooled accuracy.",
-    "availability": "The public release includes task definitions and archived outcomes. The files support a recount. Database reconstruction and fresh model calls were not attempted.",
+    "protocol": "Cohort VII pairs 48 tasks across two models in the released log. Of 15 extra correct recoveries with checking, two occur among 37 natural timeouts and 13 among 59 induced timeouts. The later three-model trial uses fresh calls on the same tasks.",
+    "availability": "The public v5 files include task definitions and archived outcomes for cohorts IV–VII. The 144-run comparison and cohort VIII in the revised paper are outside the verified log coverage. No PostgreSQL or model runs were repeated.",
     "license_note": "No explicit license for the saved logs was verified. Upstream data have separate terms.",
     "evidence": [
       "https://arxiv.org/pdf/2612.38209v1",
@@ -3357,9 +3361,11 @@
       "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort6_clean_ledger.jsonl",
       "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort7_clean_ledger.jsonl",
       "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/run_p12_v5_cohort6_and_7.py",
-      "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/recompute_all_p12_v5_tables.py"
+      "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/scripts/recompute_all_p12_v5_tables.py",
+      "https://arxiv.org/pdf/2612.38209v2",
+      "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25"
     ],
-    "checked_on": "2026-12-26"
+    "checked_on": "2026-12-30"
   },
   {
     "id": "query-carefully-system",
@@ -3664,5 +3670,26 @@
       "https://github.com/tokenledger/same-sql-different-decision/blob/bf74cfef5c1c13a9a13a22705f2b3c5a1ddc065c/LICENSE"
     ],
     "checked_on": "2026-12-29"
+  },
+  {
+    "id": "equality-rule-tests",
+    "name": "Equality tests for hidden business rules (paper-described benchmark)",
+    "kind": "dataset",
+    "paper_ids": [
+      "active-rule-discovery"
+    ],
+    "url": "https://arxiv.org/abs/2612.43406",
+    "description": "Adapts FDABench2 and BIRD-Interact Lite to test whether an agent can infer when two tables produce equal totals under a hidden rule. A service reports only whether its totals match.",
+    "protocol": "Each trial allows 24 calls to the service, 48 copies of table comparisons and 512 local draft executions. A pass requires all 96 hidden comparisons to be correct. The evaluator separately identifies trials in which every initial draft fails.",
+    "availability": "The preprint describes the construction and reports aggregate results. The original BIRD user simulator is replaced. A public release of these specific comparisons, scorer and trial logs was not verified.",
+    "license_note": "Reuse terms for the adapted tests were not verified. Check upstream sources separately.",
+    "evidence": [
+      "https://arxiv.org/abs/2612.43406",
+      "https://arxiv.org/pdf/2612.43406v1",
+      "https://arxiv.org/src/2612.43406v1",
+      "https://arxiv.org/abs/2612.16865",
+      "https://bird-interact.github.io/"
+    ],
+    "checked_on": "2026-12-30"
   }
 ]

@@ -6,7 +6,7 @@
 
 Source-located reading notes and explicit full-text access gaps. Completed notes cover the paper body, methods, results and available appendices. These readings are not independent reproductions or guarantees that a paper's claims are correct.
 
-The collection has **186 full-paper readings**, **2 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
+The collection has **187 full-paper readings**, **2 partial readings**, **3 unavailable full texts**, and **0 papers awaiting this audit**.
 
 Each note identifies the exact version, material read, remaining access gaps and source locations. Missing access is not evidence that a scientific claim is false.
 
@@ -15,6 +15,7 @@ Each note identifies the exact version, material read, remaining access gaps and
 | 2026 | [A Model of Diverse Sampling from Language Models](notes/pooldpp.md) | Full paper read |
 | 2026 | [A Text-to-SQL Benchmark for Official Statistics](notes/locust.md) | Full paper read |
 | 2026 | [ABISS: Evaluating Text-to-SQL Systems Through Agent Interaction](notes/abiss.md) | Full paper read |
+| 2026 | [Active Rule Discovery for Data Agents via Equality Queries](notes/active-rule-discovery.md) | Full paper read |
 | 2026 | [AI-Powered Text-to-SQL System for Large Databases](notes/erp-vocabulary.md) | Full paper read |
 | 2026 | [AmbiSQL: Interactive Ambiguity Detection and Resolution for Text-to-SQL](notes/ambisql.md) | Full paper read |
 | 2026 | [An Extensible Benchmark for Value Ambiguity Resolution in Text-to-SQL](notes/valasql.md) | Full paper read |

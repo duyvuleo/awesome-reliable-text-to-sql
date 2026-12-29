@@ -4,13 +4,13 @@
 
 [All reading notes](../reading-notes.md) · [Catalog entry](../README.md#right-rows-wrong-rule)
 
-**Full paper read · 2026-12-26**
+**Full paper read · 2026-12-30**
 
-[Original source](https://arxiv.org/pdf/2612.41206v1) · arXiv:2612.41206v1, 24 December 2026, eight pages.
+[Original source](https://arxiv.org/pdf/2612.41206v2) · arXiv:2612.41206v2, 28 December 2026, eight pages
 
-**Reading coverage:** Read Sections 1–6, the limitations, figures, four tables and Appendices A–E. Checked the minimum-test construction, sampling controls, numerical assignment results and the arXiv source file listing.
+**Reading coverage:** Read revised Sections 1–6, Figures 1–2, Tables 1–4, limitations and Appendices A–E. Compared the two public source packages and checked the revised examples, distinctions between test domains and numerical linker analysis.
 
-**Additional inspected sources:** [Distilled test suites for SQL evaluation](https://aclanthology.org/2020.emnlp-main.29/)
+**Additional inspected sources:** [Distilled test suites for SQL evaluation](https://aclanthology.org/2020.emnlp-main.29/) · [Earlier version](https://arxiv.org/pdf/2612.41206v1) · [Revised paper source inventory](https://arxiv.org/src/2612.41206v2)
 
 ## Research question
 
@@ -46,5 +46,6 @@ These are interpretations checked against the source, not verbatim quotations at
 | When do two added rows suffice? | Two is the median over nonempty reference regions. The 348 detectable disagreements in that group have median cost three. If the reference rejects every combination, an untested point could itself be the only point a competing filter accepts. | Theorem 1, Section 3 and Appendices B–C | The minimum for testing all future filters in this class can exceed the cost of separating a particular pair. The median over empty regions is 39,995 rows. |
 | How strong is the random baseline? | Among 80 overly permissive predictions, the boundary tests expose all 80. Sampling the same counts of positive and negative rows would detect 8.2 in expectation. Seventy-seven omit a reference field. | Section 4, Table 2 and Appendix C | The random figure is a calculated expectation. Negative examples are most informative here when they isolate a single missing restriction. |
 | How much does the numerical linker comparison generalize? | On 517 selected cases, the learned linker gains nine answer matches and 18 matches over all recombinations. Both systems receive the gold column names, projection and aggregate. | Table 3 and Appendices D–E | These are controlled changes in number assignment. They do not estimate end-to-end gains on all of WikiSQL. |
+| Does one edit suffice to test all future predictions? | After seeing the prediction, one cell change exposes 349 of the 352 Transformer disagreements and two changes suffice for the other three. A suite chosen before seeing the prediction must guard against every rival in the class. On 15,199 references with a qualifying combination, using the original rows reduces the total additions from 63,675 to 39,153. | Sections 2–4 and Appendices B–C | A witness separating a particular pair and a reusable suite testing any future prediction solve different problems. The 348 errors found with the small suites exclude four cases with no qualifying reference combination. |
 
 Reading and source inspection do not establish independent reproduction. Artifact availability is recorded separately in the catalog.

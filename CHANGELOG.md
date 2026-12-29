@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30
+
+- Added [Active Rule Discovery](papers/notes/active-rule-discovery.md) and its [paper-described tests](datasets/README.md#equality-rule-tests). A [worked example](docs/evaluation.md#when-all-the-drafts-agree) shows how to expose a shared mistake. The [six comparisons](docs/search-log/2026-12-30.md#when-does-testing-agreement-help) separate trials with a passing draft from trials where all five fail.
+- Updated [IntentGuard](papers/notes/intentguard.md) and its resources to separate the released recovery logs from newer experiments in v2. Revised [Right Rows, Wrong Rule?](papers/notes/right-rows-wrong-rule.md) to distinguish a single counterexample from a reusable test suite. Confirmed [What Is a Clarification?](papers/notes/circleclar.md) as a non-archival LP4FM oral.
+
 ## 2026-12-29
 
 - Added the [Spider-Realistic expert verdicts](datasets/README.md#oracle-answer-audit) and [risk analysis tool](systems/README.md#oracle-risk-tool). The two reviewers agreed on 33 of the 69 question–SQL pairs that either marked as underspecified. The [file comparison](docs/search-log/2026-12-29.md#when-do-reviewers-agree-on-underspecification) separates pairs from distinct questions.
