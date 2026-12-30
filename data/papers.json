@@ -193,7 +193,7 @@
       "structured-interaction"
     ],
     "scope": "core",
-    "summary": "Combines multiple-choice interpretation selection with numeric-threshold adjustment over six existing databases. Generated questions are author-curated and evaluated through a two-stage user simulator, separate disambiguation/SQL metrics and an eight-person interface study. Global conventions, annotation-relative coverage, non-empty intended outputs and permissive extra-column scoring bound the results; manuscript task counts are inconsistent.",
+    "summary": "ARCS asks agents to resolve multiple choices and numeric thresholds before writing SQL. The public test split pairs 101 questions with 311 intended resolutions. Some choices produce identical results, so the study measures interpretation recovery separately from execution. Its simulator and eight-person study provide different evidence about user effort.",
     "evidence": [
       "https://arxiv.org/abs/2610.09396",
       "https://arxiv.org/html/2610.09396v2",
@@ -201,12 +201,22 @@
       "https://github.com/megagonlabs/tabulaflow/blob/main/tabulaflow/research/ARCS.md",
       "https://huggingface.co/datasets/megagonlabs/arcs",
       "https://arxiv.org/pdf/2610.09396v2",
-      "https://github.com/megagonlabs/tabulaflow"
+      "https://github.com/megagonlabs/tabulaflow",
+      "https://github.com/megagonlabs/tabulaflow/blob/f8d150694621e4b567d9483765189b70847330f8/tabulaflow/research/ARCS.md",
+      "https://github.com/megagonlabs/tabulaflow/blob/f8d150694621e4b567d9483765189b70847330f8/tabulaflow/research/benchmarks/arcs.py",
+      "https://github.com/megagonlabs/tabulaflow/blob/f8d150694621e4b567d9483765189b70847330f8/tabulaflow/research/agents/ambig_structured.py",
+      "https://huggingface.co/datasets/megagonlabs/arcs/blob/bfea08609aeda18d12b31190ae3fb0a25a73ae19/tasks/base_tasks.json",
+      "https://huggingface.co/datasets/megagonlabs/arcs/blob/bfea08609aeda18d12b31190ae3fb0a25a73ae19/tasks/intended_query_ids.json",
+      "https://huggingface.co/datasets/megagonlabs/arcs/blob/bfea08609aeda18d12b31190ae3fb0a25a73ae19/tasks.jsonl",
+      "https://huggingface.co/datasets/megagonlabs/arcs/blob/bfea08609aeda18d12b31190ae3fb0a25a73ae19/README.md",
+      "https://huggingface.co/datasets/megagonlabs/arcs/blob/7fabdb9df6ec18c51ed42519b03f9dea8dee20d3/tasks/base_tasks.json",
+      "https://huggingface.co/datasets/megagonlabs/arcs/blob/7fabdb9df6ec18c51ed42519b03f9dea8dee20d3/tasks/intended_query_ids.json",
+      "https://huggingface.co/datasets/megagonlabs/arcs/blob/7fabdb9df6ec18c51ed42519b03f9dea8dee20d3/tasks.jsonl"
     ],
-    "checked_on": "2026-11-09",
+    "checked_on": "2026-12-31",
     "category": "ambiguity",
     "source_depth": "full-text-reviewed",
-    "artifact_status": "Official TabulaFlow implementation and a public Hugging Face release with task files and SQLite databases are available. Dataset card declares CC BY 4.0; release and paper instance counts differ, so pin the selected snapshot. Artifacts were not executed.",
+    "artifact_status": "The loader’s pinned revision and the current dataset snapshot contain byte-identical base questions, intended IDs and expanded test files. All 311 intended IDs and SQL texts align with the base records. Section 4.4 reports 331, while the introduction and Appendix B report 311. No model or SQL was run.",
     "added_on": "2026-10-22",
     "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/arcs.md"
   },
@@ -2539,7 +2549,7 @@
     "publication_status": "arXiv preprint",
     "primary_url": "https://arxiv.org/abs/2611.04318",
     "code_url": "https://github.com/Xyc-arch/specbridge-artifact",
-    "dataset_url": "https://github.com/Xyc-arch/specbridge-artifact/tree/main/benchmark",
+    "dataset_url": "https://github.com/Xyc-arch/specbridge-artifact/tree/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/benchmark",
     "category": "ambiguity",
     "scope": "core",
     "topics": [
@@ -2548,17 +2558,25 @@
       "clarification",
       "evaluation"
     ],
-    "summary": "Builds 204 controlled request triples on 12 existing databases to separate computing an interpretation from disclosing a calculation choice. Models often compute both specific versions but return one for the open request; deciding before separate generation and preserving wording improve coverage. Tests cover one choice/two references, score precision on clear requests, and use simulated users and reconstructed product baselines.",
+    "summary": "SpecBridge pairs each open request with two specific versions to distinguish computing a reading from communicating it. Models often answer both specific requests correctly yet present only one reading when the choice is open. The study evaluates 204 accepted sets, one choice per set, and uses a simulated user for the follow-up.",
     "evidence": [
       "https://arxiv.org/abs/2611.04318",
       "https://arxiv.org/html/2611.04318v1",
       "https://github.com/Xyc-arch/specbridge-artifact",
       "https://arxiv.org/pdf/2611.04318v1",
-      "https://github.com/Xyc-arch/specbridge-artifact/tree/main/benchmark"
+      "https://github.com/Xyc-arch/specbridge-artifact/tree/main/benchmark",
+      "https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/benchmark/README.md",
+      "https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/benchmark/request_sets.jsonl",
+      "https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/out/transfer/all/render/eval/frozen.json",
+      "https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/benchmark/score.py",
+      "https://github.com/Xyc-arch/specbridge-artifact/tree/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/out/transfer/all/render/disclose",
+      "https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/specbridge/report/accepted.py",
+      "https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/specbridge/report/catalogue_tex.py",
+      "https://github.com/Xyc-arch/specbridge-artifact/tree/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/benchmark/examples"
     ],
-    "artifact_status": "Official benchmark, scoring and method files are listed publicly; no data or experiments were downloaded or run. Repository describes a PVLDB paper, but an independent proceedings record was not verified, so publication status remains preprint.",
+    "artifact_status": "The four example files each cover the 161 accepted main sets after filtering. The 43 accepted filter sets appear in the separate run archive. Seventeen accepted sets have different category labels in the benchmark and frozen evaluation files. The repository names PVLDB, but a proceedings record was not verified.",
     "source_depth": "full-text-reviewed",
-    "checked_on": "2026-11-09",
+    "checked_on": "2026-12-31",
     "added_on": "2026-11-06",
     "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/specbridge.md"
   },

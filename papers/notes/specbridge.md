@@ -4,11 +4,13 @@
 
 [All reading notes](../reading-notes.md) · [Catalog entry](../README.md#specbridge)
 
-**Full paper read · 2026-11-09**
+**Full paper read · 2026-12-31**
 
 [Original source](https://arxiv.org/pdf/2611.04318v1) · arXiv:2611.04318v1, 3 November 2026
 
-**Reading coverage:** All 22 pages, main sections 1–10, limitations, references, Appendices A–G and all example rows; plotted main results and generator/rewrite figures visually inspected.
+**Reading coverage:** The 9 November reading covered all 22 pages, Sections 1–10, Appendices A–G, example rows and figures. The 31 December check revisited Figure 8 and Table S2, compared all 307 request records with the frozen cases, inspected four example files and checked the separate run inventory and scoring source.
+
+**Additional inspected sources:** [Request sets](https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/benchmark/request_sets.jsonl) · [Frozen evaluation cases](https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/out/transfer/all/render/eval/frozen.json) · [Accepted verdicts](https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/human_supervision/verdicts.json) · [Example answers](https://github.com/Xyc-arch/specbridge-artifact/tree/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/benchmark/examples) · [Scoring rules](https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/benchmark/score.py) · [Disclosure archive](https://github.com/Xyc-arch/specbridge-artifact/tree/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/out/transfer/all/render/disclose) · [Complementary specific requests](https://github.com/Xyc-arch/specbridge-artifact/tree/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/out/transfer/all/render/disclose/complement) · [Population and outcomes](https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/specbridge/report/accepted.py) · [Published category mapping](https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/specbridge/report/catalogue_tex.py) · [Figure construction](https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/specbridge/report/figures_col.py)
 
 ## Research question
 
@@ -32,7 +34,7 @@ Tests cover one controlled choice and two references, not all interpretations or
 
 ## Relevance to reliable Text-to-SQL
 
-A useful mechanism-focused benchmark for separating SQL capability from disclosure and for testing clarification edits that preserve all other intent constraints.
+The benchmark separates interpretation coverage from the ability to write SQL for a specified choice. Use the complete accepted set for comparisons across choice types. The example files alone omit the filter family.
 
 ## Checks against the paper
 
@@ -43,5 +45,7 @@ These are interpretations checked against the source, not verbatim quotations at
 | The 15–58% range describes all requests and proves complete interpretation coverage. | The denominator is sets where both specific versions are answered correctly; additional valid interpretations are unscored. | Sections 3, 5; Figure 6 | Qualify conditional coverage and two-reference scope. |
 | The method was shown to outperform deployed products with real users. | Product baselines are rebuilt from documentation; the two-turn user always recognizes the intended interpretation. | Sections 4.1, 7.2; Limitations | Reject; simulated interaction and behavior baselines only. |
 | All rewrite comparisons were pre-specified. | Appendix F says comparisons with the edited request were added after an interim look at half the interpretations. | Appendix F, Rewrite comparison | Retain exploratory boundary. |
+| Do the single-call examples cover all 204 open requests in Figure 8? | Each of four files has 645 rows covering three wordings of 215 main sets. The default acceptance filter leaves 483 rows for 161 sets. The scorer skips omitted requests. Separate disclosure and complement directories list all 612 accepted request keys per model, including 129 for the 43 filter sets. | Figure 8 and Appendix D. Benchmark README, examples, score.py lines 22–26 and 64–80, report/accepted.py and the disclosure archive. | The example files support a main-family check. Figure 8 uses the broader population and distinguishes naming a choice from returning both readings. Archive coverage was checked by filename with one filter set inspected across models. |
+| Which category field matches the paper’s breakdown? | The request file has 41 accepted sets labeled tie and 30 labeled counting_unit. The frozen case file has 24 and 47 respectively, matching Table S2. All 17 changed labels concern counting rows versus distinct entities. Both files give identical A and B SQL strings for every accepted ID. | Table S2, page 17. Compare request_sets.jsonl choice_type with eval/frozen.json type using the case ID suffix. See report/catalogue_tex.py lines 60–65. | Use the frozen type for the published breakdown. This is a category difference. It does not establish a change in query correctness or overall performance. |
 
 Reading and source inspection do not establish independent reproduction. Artifact availability is recorded separately in the catalog.

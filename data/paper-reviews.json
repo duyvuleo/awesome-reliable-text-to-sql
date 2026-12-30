@@ -530,17 +530,17 @@
   {
     "paper_id": "arcs",
     "status": "full-text-reviewed",
-    "reviewed_on": "2026-11-09",
+    "reviewed_on": "2026-12-31",
     "source_url": "https://arxiv.org/pdf/2610.09396v2",
     "version": "arXiv:2610.09396v2, 14 October 2026",
-    "coverage": "All 29 pages: sections 1–6 and appendices A–E, annotation guidelines, schemas, query/data examples, agent/simulator prompts, model tables and eight-person user study; rendered taxonomy/statistics/schema figures inspected.",
+    "coverage": "The 9 November reading covered all 29 pages, Sections 1–6 and Appendices A–E, including the figures, annotation guidelines, simulator prompts and interface study. The 31 December check revisited Section 4.4 and Appendix B, compared the task files at two revisions and inspected TabulaFlow’s loader, agent, simulator and metrics.",
     "unread": [],
     "problem": "Database questions can contain several interacting semantic, syntactic, schema and computation choices that conversational clarification handles inefficiently.",
     "method": "Structured disambiguation decomposes choices into multiple-choice selectors and threshold sliders. GPT-4.1 proposes questions over six existing databases; authors select, revise and annotate interpretations. A two-stage user simulator identifies relevant ambiguity points before answering.",
     "evaluation": "Separate tasks measure ambiguity coverage, exact disambiguation and SQL accuracy with supplied resolutions. End-to-end scoring permits extra output columns and conditions intended queries on non-empty results. The main comparison uses simulator token-based effort; eight participants provide a separate, small within-subject interface evaluation.",
     "findings": "Structured interaction achieves similar execution performance with lower simulated effort; participants report lower workload. Incorrect SQL and missed/wrong interpretations remain common. More reasoning helps some configurations but not uniformly.",
-    "limitations": "Questions are generated and author-curated, not a natural user-log sample. Global conventions remove some choices from ambiguity scoring. Completeness is relative to annotations and LLM alignment. The manuscript inconsistently states 331 versus 311 task instances; benchmark releases must be pinned.",
-    "relevance": "A useful multi-ambiguity and interface benchmark whose finite choices, numeric vagueness, simulator assumptions and modest human evidence should remain explicit.",
+    "limitations": "The questions were generated and curated. Global conventions exclude some choices and evaluation relies on the annotated alternatives and model-based alignment. Multiple resolutions of one question give it more weight in a per-instance average. The release contains 311 intended instances. Section 4.4 reports 331.",
+    "relevance": "The released answers make it possible to ask whether execution alone distinguishes two intended readings. On 14 base questions, different selected query IDs have byte-identical saved results. Report the user’s selected interpretation alongside execution accuracy.",
     "claims": [
       {
         "claim": "All ambiguity is resolved through finite alternatives.",
@@ -555,10 +555,68 @@
         "disposition": "Scope to authored and adjudicated choices over the six selected databases."
       },
       {
-        "claim": "The corpus has one consistent task count.",
-        "evidence": "Section 4.4 says 331 instances, whereas introduction and Appendix B.1/Table 3 say 311.",
-        "locator": "PDF pages 2, 6, 18",
-        "disposition": "Record the discrepancy and pin release versions rather than silently selecting a count."
+        "claim": "What should count as an ARCS test case?",
+        "evidence": "There are 101 base questions and 413 annotated query records. The loader expands the intended ID list to 311 instances, one to seven per question. All 311 instance IDs and intended SQL strings match the published test file. This agrees with the introduction and Appendix B. Section 4.4 twice states 331.",
+        "locator": "PDF pages 2, 6 and 18. Loader lines 16–40 and 197–231, base_tasks.json, intended_query_ids.json and tasks.jsonl.",
+        "disposition": "Report the source revision and unit of averaging. The files establish the released population, without identifying which rows were used for each published result."
+      },
+      {
+        "claim": "Can distinct choices yield the same saved answer?",
+        "evidence": "Within each question, grouping selected references by identical serialized result tables gives 292 groups for 311 instances. Eighteen groups contain multiple IDs. All 37 corresponding CSV exports also match within each group. Seventeen groups contain different SQL strings. For question 005, two choices for the highest listed price have identical SQL as well.",
+        "locator": "Base tasks and intended IDs, exec_result.df payloads, readable CSV exports and the two listed-price references for question 005.",
+        "disposition": "Matching bytes are sufficient to demonstrate a shared stored result. Different bytes need not imply different answers. Neither result establishes equivalence on other databases."
+      },
+      {
+        "claim": "Does a successful SQL result show that the agent selected the intended reading?",
+        "evidence": "TabulaFlow’s simple_ex compares the predicted result to the intended query. The found_one metric tries every annotated query. When row order is optional, the comparator sorts each column independently, so it can accept the right values paired with the wrong entities.",
+        "locator": "TabulaFlow metrics/utils.py, simple_ex.py lines 66–135, found_one.py and ambig_point_stats.py.",
+        "disposition": "Distinguish these execution checks from matching ambiguity points and interpretation options. A synthetic example illustrates the comparison rule without estimating the effect on model rankings."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Current dataset card",
+        "url": "https://huggingface.co/datasets/megagonlabs/arcs/blob/bfea08609aeda18d12b31190ae3fb0a25a73ae19/README.md"
+      },
+      {
+        "label": "Base questions and saved results",
+        "url": "https://huggingface.co/datasets/megagonlabs/arcs/blob/bfea08609aeda18d12b31190ae3fb0a25a73ae19/tasks/base_tasks.json"
+      },
+      {
+        "label": "Intended query IDs",
+        "url": "https://huggingface.co/datasets/megagonlabs/arcs/blob/bfea08609aeda18d12b31190ae3fb0a25a73ae19/tasks/intended_query_ids.json"
+      },
+      {
+        "label": "Expanded test split",
+        "url": "https://huggingface.co/datasets/megagonlabs/arcs/blob/bfea08609aeda18d12b31190ae3fb0a25a73ae19/tasks.jsonl"
+      },
+      {
+        "label": "TabulaFlow loader",
+        "url": "https://github.com/megagonlabs/tabulaflow/blob/f8d150694621e4b567d9483765189b70847330f8/tabulaflow/research/benchmarks/arcs.py"
+      },
+      {
+        "label": "Task 005",
+        "url": "https://huggingface.co/datasets/megagonlabs/arcs/blob/bfea08609aeda18d12b31190ae3fb0a25a73ae19/tasks/readable/005/task_readable.md"
+      },
+      {
+        "label": "First listed-price output",
+        "url": "https://huggingface.co/datasets/megagonlabs/arcs/blob/bfea08609aeda18d12b31190ae3fb0a25a73ae19/tasks/readable/005/gold_csv/GQRY-A.0-B.1.csv"
+      },
+      {
+        "label": "Second listed-price output",
+        "url": "https://huggingface.co/datasets/megagonlabs/arcs/blob/bfea08609aeda18d12b31190ae3fb0a25a73ae19/tasks/readable/005/gold_csv/GQRY-A.1-B.1.csv"
+      },
+      {
+        "label": "Intended result metric",
+        "url": "https://github.com/megagonlabs/tabulaflow/blob/f8d150694621e4b567d9483765189b70847330f8/tabulaflow/research/metrics/simple_ex.py"
+      },
+      {
+        "label": "Any-reference metric",
+        "url": "https://github.com/megagonlabs/tabulaflow/blob/f8d150694621e4b567d9483765189b70847330f8/tabulaflow/research/metrics/found_one.py"
+      },
+      {
+        "label": "Ambiguity matching",
+        "url": "https://github.com/megagonlabs/tabulaflow/blob/f8d150694621e4b567d9483765189b70847330f8/tabulaflow/research/metrics/ambig_point_stats.py"
       }
     ]
   },
@@ -6712,17 +6770,17 @@
   {
     "paper_id": "specbridge",
     "status": "full-text-reviewed",
-    "reviewed_on": "2026-11-09",
+    "reviewed_on": "2026-12-31",
     "source_url": "https://arxiv.org/pdf/2611.04318v1",
     "version": "arXiv:2611.04318v1, 3 November 2026",
-    "coverage": "All 22 pages, main sections 1–10, limitations, references, Appendices A–G and all example rows; plotted main results and generator/rewrite figures visually inspected.",
+    "coverage": "The 9 November reading covered all 22 pages, Sections 1–10, Appendices A–G, example rows and figures. The 31 December check revisited Figure 8 and Table S2, compared all 307 request records with the frozen cases, inspected four example files and checked the separate run inventory and scoring source.",
     "unread": [],
     "problem": "Executable answers can silently settle consequential calculation choices. Single-reference evaluation cannot distinguish an inability to compute an interpretation from failure to disclose or return an interpretation the model can compute.",
     "method": "SpecBridge constructs matched open/A-specific/B-specific requests on existing databases, holding other requirements fixed. Executed references distinguish the two interpretations; reviewers and two authors screen the triples. Decide-then-answer enumerates choices before separate generation calls and preserves the original request when adding a user’s choice.",
     "evaluation": "The main study uses 204 accepted triples across 12 databases, four models, AMBROSIA and selected BIRD cases. Computation uses execution matching; explanation labels use a model judge. The method comparison uses two models and includes a simulated two-turn user.",
     "findings": "Among triples where both specific requests are computable, models return both interpretations for only 15–58% of open requests. Deciding first improves coverage over a single-answer baseline; preserving wording reduces losses caused by rewriting unrelated formulas, columns or joins.",
     "limitations": "Tests cover one controlled choice and two references, not all interpretations or natural traffic. Open-request outputs outside those references are not penalized; precision is measured on clear requests. Product behavior is reconstructed from documentation, not tested live. User simulation assumes reliable interpretation recognition, and the clause-addition comparison was added after an interim look.",
-    "relevance": "A useful mechanism-focused benchmark for separating SQL capability from disclosure and for testing clarification edits that preserve all other intent constraints.",
+    "relevance": "The benchmark separates interpretation coverage from the ability to write SQL for a specified choice. Use the complete accepted set for comparisons across choice types. The example files alone omit the filter family.",
     "claims": [
       {
         "claim": "The 15–58% range describes all requests and proves complete interpretation coverage.",
@@ -6741,6 +6799,60 @@
         "evidence": "Appendix F says comparisons with the edited request were added after an interim look at half the interpretations.",
         "locator": "Appendix F, Rewrite comparison",
         "disposition": "Retain exploratory boundary."
+      },
+      {
+        "claim": "Do the single-call examples cover all 204 open requests in Figure 8?",
+        "evidence": "Each of four files has 645 rows covering three wordings of 215 main sets. The default acceptance filter leaves 483 rows for 161 sets. The scorer skips omitted requests. Separate disclosure and complement directories list all 612 accepted request keys per model, including 129 for the 43 filter sets.",
+        "locator": "Figure 8 and Appendix D. Benchmark README, examples, score.py lines 22–26 and 64–80, report/accepted.py and the disclosure archive.",
+        "disposition": "The example files support a main-family check. Figure 8 uses the broader population and distinguishes naming a choice from returning both readings. Archive coverage was checked by filename with one filter set inspected across models."
+      },
+      {
+        "claim": "Which category field matches the paper’s breakdown?",
+        "evidence": "The request file has 41 accepted sets labeled tie and 30 labeled counting_unit. The frozen case file has 24 and 47 respectively, matching Table S2. All 17 changed labels concern counting rows versus distinct entities. Both files give identical A and B SQL strings for every accepted ID.",
+        "locator": "Table S2, page 17. Compare request_sets.jsonl choice_type with eval/frozen.json type using the case ID suffix. See report/catalogue_tex.py lines 60–65.",
+        "disposition": "Use the frozen type for the published breakdown. This is a category difference. It does not establish a change in query correctness or overall performance."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Request sets",
+        "url": "https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/benchmark/request_sets.jsonl"
+      },
+      {
+        "label": "Frozen evaluation cases",
+        "url": "https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/out/transfer/all/render/eval/frozen.json"
+      },
+      {
+        "label": "Accepted verdicts",
+        "url": "https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/human_supervision/verdicts.json"
+      },
+      {
+        "label": "Example answers",
+        "url": "https://github.com/Xyc-arch/specbridge-artifact/tree/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/benchmark/examples"
+      },
+      {
+        "label": "Scoring rules",
+        "url": "https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/benchmark/score.py"
+      },
+      {
+        "label": "Disclosure archive",
+        "url": "https://github.com/Xyc-arch/specbridge-artifact/tree/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/out/transfer/all/render/disclose"
+      },
+      {
+        "label": "Complementary specific requests",
+        "url": "https://github.com/Xyc-arch/specbridge-artifact/tree/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/out/transfer/all/render/disclose/complement"
+      },
+      {
+        "label": "Population and outcomes",
+        "url": "https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/specbridge/report/accepted.py"
+      },
+      {
+        "label": "Published category mapping",
+        "url": "https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/specbridge/report/catalogue_tex.py"
+      },
+      {
+        "label": "Figure construction",
+        "url": "https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/specbridge/report/figures_col.py"
       }
     ]
   },

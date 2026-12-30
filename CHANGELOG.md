@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31
+
+- Added the [TabulaFlow agent](systems/README.md#arcs-agent) and checked the [ARCS release](papers/notes/arcs.md). Its 311 test instances come from 101 questions. For 14 questions, different intended readings share a saved result. A [worked example](docs/evaluation.md#when-the-right-values-belong-to-the-wrong-rows) explains what the execution check can miss.
+- Checked [SpecBridge](papers/notes/specbridge.md) against its [archived answers](docs/search-log/2026-12-31.md#which-specbridge-requests-do-the-examples-cover). The example files cover 161 of 204 accepted sets. The full archive includes the filter cases, and its frozen labels resolve a 17-set difference in the category counts.
+
 ## 2026-12-30
 
 - Added [Active Rule Discovery](papers/notes/active-rule-discovery.md) and its [paper-described tests](datasets/README.md#equality-rule-tests). A [worked example](docs/evaluation.md#when-all-the-drafts-agree) shows how to expose a shared mistake. The [six comparisons](docs/search-log/2026-12-30.md#when-does-testing-agreement-help) separate trials with a passing draft from trials where all five fail.

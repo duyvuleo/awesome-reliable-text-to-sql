@@ -1,5 +1,7 @@
 # Search records
 
+- [2026-12-31: intended answers in ARCS and request coverage in SpecBridge](2026-12-31.md)
+
 - [2026-12-30: when every SQL draft makes the same mistake](2026-12-30.md)
 
 - [2026-12-29: expert disagreement and verifier threshold precision](2026-12-29.md)

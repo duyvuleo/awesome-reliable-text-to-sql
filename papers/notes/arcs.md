@@ -4,11 +4,13 @@
 
 [All reading notes](../reading-notes.md) · [Catalog entry](../README.md#arcs)
 
-**Full paper read · 2026-11-09**
+**Full paper read · 2026-12-31**
 
 [Original source](https://arxiv.org/pdf/2610.09396v2) · arXiv:2610.09396v2, 14 October 2026
 
-**Reading coverage:** All 29 pages: sections 1–6 and appendices A–E, annotation guidelines, schemas, query/data examples, agent/simulator prompts, model tables and eight-person user study; rendered taxonomy/statistics/schema figures inspected.
+**Reading coverage:** The 9 November reading covered all 29 pages, Sections 1–6 and Appendices A–E, including the figures, annotation guidelines, simulator prompts and interface study. The 31 December check revisited Section 4.4 and Appendix B, compared the task files at two revisions and inspected TabulaFlow’s loader, agent, simulator and metrics.
+
+**Additional inspected sources:** [Current dataset card](https://huggingface.co/datasets/megagonlabs/arcs/blob/bfea08609aeda18d12b31190ae3fb0a25a73ae19/README.md) · [Base questions and saved results](https://huggingface.co/datasets/megagonlabs/arcs/blob/bfea08609aeda18d12b31190ae3fb0a25a73ae19/tasks/base_tasks.json) · [Intended query IDs](https://huggingface.co/datasets/megagonlabs/arcs/blob/bfea08609aeda18d12b31190ae3fb0a25a73ae19/tasks/intended_query_ids.json) · [Expanded test split](https://huggingface.co/datasets/megagonlabs/arcs/blob/bfea08609aeda18d12b31190ae3fb0a25a73ae19/tasks.jsonl) · [TabulaFlow loader](https://github.com/megagonlabs/tabulaflow/blob/f8d150694621e4b567d9483765189b70847330f8/tabulaflow/research/benchmarks/arcs.py) · [Task 005](https://huggingface.co/datasets/megagonlabs/arcs/blob/bfea08609aeda18d12b31190ae3fb0a25a73ae19/tasks/readable/005/task_readable.md) · [First listed-price output](https://huggingface.co/datasets/megagonlabs/arcs/blob/bfea08609aeda18d12b31190ae3fb0a25a73ae19/tasks/readable/005/gold_csv/GQRY-A.0-B.1.csv) · [Second listed-price output](https://huggingface.co/datasets/megagonlabs/arcs/blob/bfea08609aeda18d12b31190ae3fb0a25a73ae19/tasks/readable/005/gold_csv/GQRY-A.1-B.1.csv) · [Intended result metric](https://github.com/megagonlabs/tabulaflow/blob/f8d150694621e4b567d9483765189b70847330f8/tabulaflow/research/metrics/simple_ex.py) · [Any-reference metric](https://github.com/megagonlabs/tabulaflow/blob/f8d150694621e4b567d9483765189b70847330f8/tabulaflow/research/metrics/found_one.py) · [Ambiguity matching](https://github.com/megagonlabs/tabulaflow/blob/f8d150694621e4b567d9483765189b70847330f8/tabulaflow/research/metrics/ambig_point_stats.py)
 
 ## Research question
 
@@ -28,11 +30,11 @@ Structured interaction achieves similar execution performance with lower simulat
 
 ## Limits and qualifications
 
-Questions are generated and author-curated, not a natural user-log sample. Global conventions remove some choices from ambiguity scoring. Completeness is relative to annotations and LLM alignment. The manuscript inconsistently states 331 versus 311 task instances; benchmark releases must be pinned.
+The questions were generated and curated. Global conventions exclude some choices and evaluation relies on the annotated alternatives and model-based alignment. Multiple resolutions of one question give it more weight in a per-instance average. The release contains 311 intended instances. Section 4.4 reports 331.
 
 ## Relevance to reliable Text-to-SQL
 
-A useful multi-ambiguity and interface benchmark whose finite choices, numeric vagueness, simulator assumptions and modest human evidence should remain explicit.
+The released answers make it possible to ask whether execution alone distinguishes two intended readings. On 14 base questions, different selected query IDs have byte-identical saved results. Report the user’s selected interpretation alongside execution accuracy.
 
 ## Checks against the paper
 
@@ -42,6 +44,8 @@ These are interpretations checked against the source, not verbatim quotations at
 | --- | --- | --- | --- |
 | All ambiguity is resolved through finite alternatives. | Section 2 explicitly handles unbounded thresholds with values/operators; Appendix D provides value-selection simulator prompts. | Section 2; Appendix D/Tables 8, 12 | Include numeric parameter selection as well as finite choices. |
 | Realistic unconstrained questions and exhaustive annotations imply universal ambiguity coverage. | Sections 4.2–4.3 use generated candidates; Appendix B excludes overly vague/unanswerable questions and imposes global conventions. | Sections 4.2–4.3; Appendix B.1/Table 4 | Scope to authored and adjudicated choices over the six selected databases. |
-| The corpus has one consistent task count. | Section 4.4 says 331 instances, whereas introduction and Appendix B.1/Table 3 say 311. | PDF pages 2, 6, 18 | Record the discrepancy and pin release versions rather than silently selecting a count. |
+| What should count as an ARCS test case? | There are 101 base questions and 413 annotated query records. The loader expands the intended ID list to 311 instances, one to seven per question. All 311 instance IDs and intended SQL strings match the published test file. This agrees with the introduction and Appendix B. Section 4.4 twice states 331. | PDF pages 2, 6 and 18. Loader lines 16–40 and 197–231, base_tasks.json, intended_query_ids.json and tasks.jsonl. | Report the source revision and unit of averaging. The files establish the released population, without identifying which rows were used for each published result. |
+| Can distinct choices yield the same saved answer? | Within each question, grouping selected references by identical serialized result tables gives 292 groups for 311 instances. Eighteen groups contain multiple IDs. All 37 corresponding CSV exports also match within each group. Seventeen groups contain different SQL strings. For question 005, two choices for the highest listed price have identical SQL as well. | Base tasks and intended IDs, exec_result.df payloads, readable CSV exports and the two listed-price references for question 005. | Matching bytes are sufficient to demonstrate a shared stored result. Different bytes need not imply different answers. Neither result establishes equivalence on other databases. |
+| Does a successful SQL result show that the agent selected the intended reading? | TabulaFlow’s simple_ex compares the predicted result to the intended query. The found_one metric tries every annotated query. When row order is optional, the comparator sorts each column independently, so it can accept the right values paired with the wrong entities. | TabulaFlow metrics/utils.py, simple_ex.py lines 66–135, found_one.py and ambig_point_stats.py. | Distinguish these execution checks from matching ambiguity points and interpretation options. A synthetic example illustrates the comparison rule without estimating the effect on model rankings. |
 
 Reading and source inspection do not establish independent reproduction. Artifact availability is recorded separately in the catalog.

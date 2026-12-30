@@ -273,27 +273,27 @@
     "relevance": "direct",
     "ambiguity": {
       "status": "yes",
-      "detail": "Multiple ambiguity points; finite choices and vague values."
+      "detail": "130 finite choices and 43 open-ended ambiguity points across 101 questions."
     },
     "unanswerability": {
       "status": "not_targeted",
-      "detail": "Evaluated intended SQL is constrained to non-empty output."
+      "detail": "The authors select intended resolutions with nonempty outputs."
     },
     "clarification": {
       "mode": "generated",
-      "detail": "Structured choices/value selection; conversational baseline."
+      "detail": "An agent can ask for an interpretation or a numeric threshold. A conversational baseline is also evaluated."
     },
     "interaction": {
       "mode": "simulated",
-      "detail": "LLM user simulator; a separate interface user study is reported."
+      "detail": "A two-stage simulator supplies answers. A separate eight-person study evaluates the interface."
     },
-    "domain": "Cross-domain; six SQLite databases",
-    "evaluation": "End-to-end execution, ambiguity-point/interpretation recovery, user effort and cost.",
+    "domain": "Six SQLite databases with 311 intended test instances.",
+    "evaluation": "Compare intended execution, matching any reference, interpretation recovery and interaction effort. Identical stored results occur across multiple selected IDs for 14 questions.",
     "data_access": "public_artifacts",
     "evidence": [
       {
-        "url": "https://arxiv.org/html/2610.09396v2",
-        "locator": "Sections 2, 4.4-4.5; Appendix E; use release-specific task counts",
+        "url": "https://arxiv.org/pdf/2610.09396v2",
+        "locator": "Sections 2, 4.3–4.5, Appendix B and the interface study. Section 4.4 and Table 3 disagree on the task count.",
         "supports": [
           "ambiguity",
           "unanswerability",
@@ -304,21 +304,79 @@
         ]
       },
       {
-        "url": "https://huggingface.co/datasets/megagonlabs/arcs",
-        "locator": "Official artifact page and access instructions; files were not executed.",
+        "url": "https://huggingface.co/datasets/megagonlabs/arcs/blob/bfea08609aeda18d12b31190ae3fb0a25a73ae19/README.md",
+        "locator": "Release card with task counts, public files and license",
         "supports": [
           "data_access"
         ]
       },
       {
-        "url": "https://github.com/megagonlabs/tabulaflow/blob/main/tabulaflow/research/ARCS.md",
-        "locator": "Official implementation guide; benchmark installation, task loading and evaluation modules.",
+        "url": "https://github.com/megagonlabs/tabulaflow/blob/f8d150694621e4b567d9483765189b70847330f8/tabulaflow/research/benchmarks/arcs.py",
+        "locator": "Dataset revision and intended ID expansion, lines 16–40 and 197–231",
         "supports": [
+          "domain",
+          "data_access",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://huggingface.co/datasets/megagonlabs/arcs/blob/bfea08609aeda18d12b31190ae3fb0a25a73ae19/tasks/base_tasks.json",
+        "locator": "101 question records with ambiguity points, reference queries and saved outputs",
+        "supports": [
+          "ambiguity",
+          "domain",
+          "evaluation",
           "data_access"
+        ]
+      },
+      {
+        "url": "https://huggingface.co/datasets/megagonlabs/arcs/blob/bfea08609aeda18d12b31190ae3fb0a25a73ae19/tasks/intended_query_ids.json",
+        "locator": "Selected reference IDs per question",
+        "supports": [
+          "evaluation",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://huggingface.co/datasets/megagonlabs/arcs/blob/bfea08609aeda18d12b31190ae3fb0a25a73ae19/tasks.jsonl",
+        "locator": "311 expanded instances checked against the selection map",
+        "supports": [
+          "evaluation",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/megagonlabs/tabulaflow/blob/f8d150694621e4b567d9483765189b70847330f8/tabulaflow/research/agents/ambig_structured.py",
+        "locator": "Structured agent defaults and choice handling, lines 119–121, 264–291 and 311–349",
+        "supports": [
+          "clarification",
+          "interaction"
+        ]
+      },
+      {
+        "url": "https://github.com/megagonlabs/tabulaflow/blob/f8d150694621e4b567d9483765189b70847330f8/tabulaflow/research/agents/user_simulator.py",
+        "locator": "Question handling and token-based effort, lines 200–228",
+        "supports": [
+          "interaction",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/megagonlabs/tabulaflow/blob/f8d150694621e4b567d9483765189b70847330f8/tabulaflow/research/metrics/simple_ex.py",
+        "locator": "Intended query result comparison, lines 66–135",
+        "supports": [
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/megagonlabs/tabulaflow/blob/f8d150694621e4b567d9483765189b70847330f8/tabulaflow/research/metrics/found_one.py",
+        "locator": "Comparison against all gold query results",
+        "supports": [
+          "evaluation"
         ]
       }
     ],
-    "checked_on": "2026-10-22"
+    "checked_on": "2026-12-31"
   },
   {
     "resource_id": "bird-interact-data",
@@ -1664,45 +1722,93 @@
     "relevance": "direct",
     "ambiguity": {
       "status": "yes",
-      "detail": "One open calculation choice with two scored readings; further valid readings are unscored."
+      "detail": "Each set varies one calculation choice with two scored readings. Other valid readings are outside the target."
     },
     "unanswerability": {
       "status": "not_targeted",
-      "detail": "Requests select or leave open valid interpretations; no refusal task."
+      "detail": "The specific requests each have a reference query. The open request calls for disclosure of choices."
     },
     "clarification": {
       "mode": "supplied",
-      "detail": "Specific A/B requests and intended-reading picks are supplied; the companion method generates interpretation options."
+      "detail": "Specific requests and intended readings are supplied. The companion method generates interpretation options."
     },
     "interaction": {
       "mode": "simulated",
-      "detail": "Main request triples are static; the two-turn comparison assumes a user who always recognizes the intended interpretation."
+      "detail": "The request triples are static. A separate two-turn experiment assumes a simulated user who recognizes the intended reading."
     },
-    "domain": "Cross-domain SQLite databases from Spider, BIRD and LiveSQLBench",
-    "evaluation": "Execution correctness, coverage of both readings, judged disclosure and false alarms; simulated turn cost in the companion comparison.",
+    "domain": "204 accepted sets across 12 SQLite databases from Spider, BIRD and LiveSQLBench.",
+    "evaluation": "Score both readings and report coverage conditional on correct specific answers. Example files omit the 43 accepted filter sets. The paper’s category counts use the frozen evaluation labels.",
     "data_access": "public_artifacts",
     "evidence": [
       {
-        "url": "https://arxiv.org/html/2611.04318v1",
-        "locator": "Sections 2-4, 7.2-7.3 and limitations: paired request construction, scoring and idealized two-turn protocol.",
+        "url": "https://arxiv.org/pdf/2611.04318v1",
+        "locator": "Sections 2–5, 7.2–7.3, Figure 8, Table S2 and limitations",
         "supports": [
           "ambiguity",
           "unanswerability",
           "clarification",
           "interaction",
+          "domain",
           "evaluation"
         ]
       },
       {
-        "url": "https://github.com/Xyc-arch/specbridge-artifact/blob/main/benchmark/README.md",
-        "locator": "Benchmark README describes request_sets.jsonl, accepted subset, 12 SQLite databases and source benchmarks.",
+        "url": "https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/benchmark/request_sets.jsonl",
+        "locator": "Accepted flags, families, database IDs, requests and paired SQL for all 307 sets",
         "supports": [
-          "data_access",
-          "domain"
+          "ambiguity",
+          "domain",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/benchmark/README.md",
+        "locator": "Benchmark file definitions, schema sources and example instructions",
+        "supports": [
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/benchmark/score.py",
+        "locator": "Accepted population and missing answer handling, lines 22–26 and 64–80",
+        "supports": [
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/Xyc-arch/specbridge-artifact/tree/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/benchmark/examples",
+        "locator": "All four single-call example files, each covering 215 main sets before filtering",
+        "supports": [
+          "evaluation",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/out/transfer/all/render/eval/frozen.json",
+        "locator": "Case labels matched to request sets by ID and database",
+        "supports": [
+          "evaluation",
+          "domain",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/specbridge/report/catalogue_tex.py",
+        "locator": "Category selection in set_rows",
+        "supports": [
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/specbridge/report/accepted.py",
+        "locator": "Full disclosure archive and reporting population in per_set and main",
+        "supports": [
+          "evaluation",
+          "data_access"
         ]
       }
     ],
-    "checked_on": "2026-11-06"
+    "checked_on": "2026-12-31"
   },
   {
     "resource_id": "splash-data",

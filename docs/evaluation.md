@@ -64,3 +64,18 @@ Suppose a retailer charges a handling fee once per parcel containing a fragile i
 Keep both parcels and their other charges fixed. Moving one fragile item changes how many parcels incur a fee. The service reports unequal totals, ruling out every draft in one call. That reply alone cannot identify the correct fee rule. If the business has yet to decide how to charge, the agent needs a person to specify the policy.
 
 [AskWise](https://arxiv.org/abs/2611.27474) looks for a choice between interpretations or data repairs that changes an answer. [Active Rule Discovery](https://arxiv.org/pdf/2612.43406v1) also tests a prediction that every draft shares. Its benchmark replaces conversational feedback with equality checks. [Compare the results by initial draft quality](search-log/2026-12-30.md#when-does-testing-agreement-help) and record both the number of calls and how many comparisons each call uses.
+
+## When the right values belong to the wrong rows
+
+Suppose a user asks for sales by store. Both store and sales columns are required, and row order is irrelevant.
+
+| Store | Reference sales | Predicted sales |
+| --- | ---: | ---: |
+| North | 40 | 90 |
+| South | 90 | 40 |
+
+The prediction assigns each amount to the wrong store. Sorting the **rows** preserves those assignments and exposes the error. Sorting each **column** independently leaves the same two lists on both sides.
+
+The inspected [TabulaFlow comparator](https://github.com/megagonlabs/tabulaflow/blob/f8d150694621e4b567d9483765189b70847330f8/tabulaflow/research/metrics/simple_ex.py) checks each required column independently when sorting is optional. It would accept this example. The [SpecBridge grader](https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/specbridge/pd/spec/render.py) compares complete rows in its unordered branch. With exact values, it would reject the same prediction. This example follows the source logic. It gives no estimate of the effect on published scores.
+
+Even exact row matching cannot always reveal whether an agent understood the question. In [ARCS task 005](https://huggingface.co/datasets/megagonlabs/arcs/blob/bfea08609aeda18d12b31190ae3fb0a25a73ae19/tasks/readable/005/task_readable.md), two choices about how to aggregate a part’s listed price lead to the same SQL. A result alone cannot show which choice the agent made. Report interpretation recovery separately from execution and [check how often saved answers coincide](search-log/2026-12-31.md#when-do-arcs-readings-share-an-answer).
