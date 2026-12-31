@@ -4,11 +4,13 @@
 
 [All reading notes](../reading-notes.md) · [Catalog entry](../README.md#triagesql)
 
-**Full paper read · 2026-11-09**
+**Full paper read · 2027-01-01**
 
 [Original source](https://arxiv.org/pdf/2010.12634v1) · arXiv:2010.12634v1, 23 October 2020
 
-**Reading coverage:** All substantive text on PDF pages 1-5, Tables 1-5 and figure descriptions; remaining pages contain references, with no appendices.
+**Reading coverage:** The 9 November 2026 reading covered the substantive paper on pages 1–5, Tables 1–5 and the figure descriptions. The 1 January 2027 check revisited Tables 3–4 and compared the public test records, model inputs, label map and training and evaluation source.
+
+**Additional inspected sources:** [Workshop program](https://intex-sempar.github.io/) · [Dataset description](https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/README.md) · [Raw test records](https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/testset/test.json) · [Serialized test inputs](https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/dataset/final_new_testset.json) · [Preparation logic](https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/dataset/dataset_preprocess.py) · [Label mapping](https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/config.py) · [Evaluation code](https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/eval.py)
 
 ## Research question
 
@@ -20,7 +22,7 @@ TriageSQL combines existing SQL, question-answering and table-to-text corpora in
 
 ## Evaluation
 
-Schemas are disjoint across splits. SQL-knowledgeable annotators select and check 2,500 balanced test examples. A RoBERTa-base classifier receives question and serialized schema; training is capped at 10,000 examples per class.
+The paper describes a split by schema and a manually selected test set of 2,500 examples, 500 per class. The classifier receives the question and a serialized schema. The public model inputs were checked separately from the paper’s reported experiments.
 
 ## What the results support
 
@@ -28,7 +30,7 @@ Macro F1 is 0.60, with ambiguous-question F1 0.17 and confusion between answerab
 
 ## Limits and qualifications
 
-Most training examples are transformed from heterogeneous corpora, and the paper identifies train/test mismatch and naturally occurring questions as future work. Non-SQL includes limitations of then-common parser grammar, not only logically impossible SQL questions. No generated SQL or recovery dialogue is evaluated.
+A question can be answerable under one visible schema and unsupported under another. The paper’s non-SQL class is relative to then-common parser grammar. Repeated strings in the public files do not establish that the underlying database instances or historical training inputs were identical. Neither SQL generation nor a recovery dialogue is evaluated.
 
 ## Relevance to reliable Text-to-SQL
 
@@ -40,7 +42,8 @@ These are interpretations checked against the source, not verbatim quotations at
 
 | Claim or inference examined | Original evidence | Location | Assessment |
 | --- | --- | --- | --- |
-| Four classes are unanswerable. | Section 2 includes ambiguity and queries beyond then-common grammar; these may become answerable after clarification or capability changes. | Section 2; Table 1 | Use the paper&#x27;s operational class definitions, not universal impossibility. |
-| Model performance is about 60% F1. | Table 4 average macro F1 is 0.60; ambiguous-class recall is 0.09. | Section 4.2; Table 4 | Supported for the balanced manually selected test set, not downstream SQL reliability. |
+| Four classes are unanswerable. | Section 2 includes ambiguity and queries outside then-common grammar. Some become answerable after clarification or a change of parser. | Section 2 and Table 1 | Use the paper’s operational definitions. A different parser or a clarification can change the answerability decision. |
+| Which classifier scores are tied to the paper? | Table 4 reports average F1 of 0.60 and ambiguous-class F1 of 0.17. The repository summary lists 0.66 and 0.43 respectively. The checked files do not establish a shared run for those figures. | Paper Table 4 and repository README, Dataset table | Keep the paper and README results separate. Neither is a measure of SQL execution accuracy. |
+| Can test examples be deduplicated on question text alone? | There are 2,470 question strings and 2,490 distinct question and schema pairs among 2,500 classifier inputs. Eleven question strings have both answerable and missing-data labels. For seven, the missing-data schema exposes a strict subset of the columns. No identical question and schema pair has conflicting test labels. | testset/test.json, model/dataset/final_new_testset.json, model/config.py and dataset_preprocess.py lines 43–56 | Retain the schema and the label. For a test of schema removal, distinguish strict subsets from cases in which both versions have exclusive columns. |
 
 Reading and source inspection do not establish independent reproduction. Artifact availability is recorded separately in the catalog.

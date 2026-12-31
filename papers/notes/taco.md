@@ -4,11 +4,13 @@
 
 [All reading notes](../reading-notes.md) · [Catalog entry](../README.md#taco)
 
-**Full paper read · 2026-11-09**
+**Full paper read · 2027-01-01**
 
-[Original source](https://www.vldb.org/pvldb/vol19/p1386-fan.pdf) · PVLDB 19(6), 2026, pages 1386-1399
+[Original source](https://www.vldb.org/pvldb/vol19/p1386-fan.pdf) · PVLDB 19(6), 2026, pages 1386–1399. Human evaluation checked against arXiv:2606.14201v2, 30 December 2026.
 
-**Reading coverage:** All fourteen PDF pages, Sections 1-6, synthesis and expert annotation procedures, equations, Tables 1-6 and Figures 1-12; Table 2 visually checked on PDF page 7. No appendices in this version.
+**Reading coverage:** The 9 November 2026 reading covered the full 14-page PVLDB article, including all tables and figures. On 1 January 2027 the two preprint texts were compared, the revised Table 2 was checked visually and the public release inventory, example fields and ablation code were inspected.
+
+**Additional inspected sources:** [Revised human evaluation](https://arxiv.org/pdf/2606.14201v2) · [Original preprint](https://arxiv.org/pdf/2606.14201v1) · [Public dataset card](https://huggingface.co/datasets/Akanezora/TACO-Benchmark/blob/68432cbd9fea4002f9b553a093a7ac2515a6e228/README.md) · [Pinned file inventory](https://huggingface.co/api/datasets/Akanezora/TACO-Benchmark/revision/68432cbd9fea4002f9b553a093a7ac2515a6e228) · [Example with a question](https://huggingface.co/datasets/Akanezora/TACO-Benchmark/blob/68432cbd9fea4002f9b553a093a7ac2515a6e228/beijing/natural_language_queries/cross_database/cross_db_nl_query_0.json) · [Example without the question field](https://huggingface.co/datasets/Akanezora/TACO-Benchmark/blob/68432cbd9fea4002f9b553a093a7ac2515a6e228/beijing/natural_language_queries/cross_database/cross_db_nl_query_999.json) · [Ablation documentation](https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/experiments/taco_sql_exp/README.md) · [Runner source](https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/experiments/taco_sql_exp/experiment_runner.py)
 
 ## Research question
 
@@ -28,11 +30,11 @@ Retrieval and planning improve several tested models, though gains vary by model
 
 ## Limits and qualifications
 
-Rewriting infers an intended reading without user confirmation. Synthetic examples remain reference-conditioned; the quality-control prose and table report inconsistent scores. SmartCity access requires a data-use agreement or author-run evaluation, and the released public snapshot differs from the paper's total.
+Rewriting can silently choose a reading. The labels reflect reference SQL, and the quality audit covers a sample. Access to SmartCity requires an agreement or author-run evaluation. The public query files do not establish coverage of all paper tasks or a runnable baseline.
 
 ## Relevance to reliable Text-to-SQL
 
-Useful for studying table discovery and cross-database planning under underspecified requests, with explicit protocol and access boundaries.
+A wrong answer may start with choosing the wrong database, retrieving the wrong tables or silently choosing the wrong meaning. The oracle-table comparison removes one of these sources of error.
 
 ## Checks against the paper
 
@@ -40,8 +42,10 @@ These are interpretations checked against the source, not verbatim quotations at
 
 | Claim or inference examined | Original evidence | Location | Assessment |
 | --- | --- | --- | --- |
-| TACO measures interactive ambiguity resolution. | Section 2.1 explicitly excludes multi-turn dialogue; Section 5 evaluates final execution agreement. | Section 2.1; Section 5 | Describe single-turn rewriting/grounding, not elicited user intent. |
-| The TL ablation is learned retrieval. | Section 5.4 defines TL as oracle gold-table input, unlike QR+TL retrieval. | Section 5.4; Table 4 caption | Keep oracle and retrieved-table conditions separate. |
-| Synthetic-quality figures are internally consistent. | Section 3.2.4 says 4.57/5 semantic correctness and 4.61/5 fluency; Table 2 instead reports 80.5% Correct, 14% Minor Fix, 5.5% Incorrect and fluency 4.25/5. | Section 3.2.4 and Table 2, PDF p. 7 | Unresolved reporting mismatch; avoid precise quality headline. |
+| TACO measures interactive ambiguity resolution. | Section 2.1 explicitly excludes multi-turn dialogue. Section 5 evaluates final execution agreement. | Section 2.1 and Section 5 | Interpret the results as single-turn rewriting and grounding. The user does not confirm the chosen reading. |
+| The TL ablation is learned retrieval. | Section 5.4 defines TL as oracle gold-table input, unlike QR+TL retrieval. | Section 5.4 and Table 4 caption | Keep oracle and retrieved-table conditions separate. |
+| What did the human quality check count? | The proceedings prose and Table 2 give inconsistent values. The revised preprint says the authors sampled 300 synthetic pairs, excluded 60 with duplicate SQL and retained 120 from each region. The revised text and table agree on 193 of 240 correct without edits (80.4%) and mean fluency of 4.25 out of 5. | PVLDB and arXiv v2, Section 3.2.4 and Table 2, page 7 | Use the revised figures for this sample. The human judgments do not measure TACO-SQL accuracy or cover every released question. |
+| Does the dataset card’s count of 12,422 correspond to that many questions? | The manifest has 12,422 JSON files. Of these, 46 are beside same-named database files and 12,376 are in query directories. One Beijing cross-database file inspected contains SQL and results but lacks the natural_language_query field. | Dataset card, pinned Hugging Face file inventory, Beijing cross-database files 0 and 999 | Count query paths separately from usable questions. The spot check cannot determine the total number of complete records. |
+| Does the public full-setting runner implement the evaluated TACO-SQL pipeline? | The entry point calls the experiment runner. Its rewrite returns the input unchanged, retrieval returns an empty list, planning returns a default step and SQL generation returns a fixed example. The experiment README documents the placeholders. | experiments/taco_sql_exp/README.md, qr_tl_qp/run_qr_tl_qp.py and experiment_runner.py lines 145–243 and 291–340 | The public runner demonstrates the interfaces. The inspected revision alone cannot substantiate an end-to-end reproduction. |
 
 Reading and source inspection do not establish independent reproduction. Artifact availability is recorded separately in the catalog.

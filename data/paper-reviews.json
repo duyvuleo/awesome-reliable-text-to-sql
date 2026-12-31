@@ -7707,29 +7707,69 @@
   {
     "paper_id": "squab",
     "status": "full-text-reviewed",
-    "reviewed_on": "2026-11-09",
+    "reviewed_on": "2027-01-01",
     "source_url": "https://aclanthology.org/2025.emnlp-main.906.pdf",
     "version": "EMNLP 2025 proceedings pp. 17926-17946",
-    "coverage": "All 21 pages, Sections 1-6 and limitations, Appendices A-E, all category examples, Tables 1-15, prompts and figure captions.",
+    "coverage": "The 9 November 2026 reading covered all 21 pages, Sections 1–6, limitations, Appendices A–E, Tables 1–15 and prompts. The 1 January 2027 check compared the scoring description with the author repository’s evaluator, generator entry point and three unanswerable case generators.",
     "unread": [],
     "problem": "Static public tests underrepresent schema-specific ambiguity and unsupported requests encountered on enterprise tables.",
     "method": "Identifies table patterns, generates relational metadata such as hypernyms or missing functions, transforms SQL templates, and verbalizes the resulting cases. Six implemented categories cover column/scope/attachment ambiguity and missing-column/calculation/out-of-scope refusal.",
     "evaluation": "Four LLMs on AMBROSIA-derived and 33 sampled BEAVER tables, with single-table tests and up to 10 BEAVER rows shown. Measures interpretation F1, refusal accuracy, generation cost and model-ranking agreement; one domain expert rates enterprise examples.",
     "findings": "Structured synthesis yields cheaper tests and can expose failures missed by an all-LLM generator. The manual audit’s aggregate quality is high, but calculation-unanswerability correctness is rated low for 9 of 24 cases. Cost comparisons use estimated mean human annotation cost.",
     "limitations": "Single-table patterns do not test join reasoning. Out-of-scope functions are not programmatically proved inexpressible; failed generated SQL does not establish that no valid alternative exists. Six predefined categories require manual extension, and validation is small and single-rater.",
-    "relevance": "Useful generator for tailored ambiguity/refusal evaluation, provided generated labels are audited rather than treated as ground-truth certificates.",
+    "relevance": "The benchmark separates covering several SQL readings from recognizing an unsupported question. Record the refusal marker and duplicate handling before comparing implementations.",
     "claims": [
       {
         "claim": "Generation ensures unanswerability.",
-        "evidence": "Section 3.2 discards executable queries, but limitations state out-of-scope UDF absence/inexpressibility is manually assessed or deferred.",
+        "evidence": "Section 3.2 screens out queries that execute successfully. The limitations discuss the difficulty of establishing whether an alternative expression exists for an out-of-scope function.",
         "locator": "Section 3.2 and Limitations p. 17934",
-        "disposition": "Operational filtering, not proof of request-level unanswerability."
+        "disposition": "This checks a generated query. Other ways to answer the underlying request may exist."
       },
       {
         "claim": "High aggregate annotation quality implies uniformly valid categories.",
         "evidence": "Table 14 reports 9/24 calculation-unanswerability cases with low correctness despite 88% high aggregate judgments.",
         "locator": "Appendix B/Table 14 p. 17937",
         "disposition": "Retain category-level validity caveat."
+      },
+      {
+        "claim": "Does refusal accuracy validate an explanation of why the request is unsupported?",
+        "evidence": "For an unanswerable test the evaluator searches only the first prediction for a configurable, case-insensitive substring. The paper instructs models to use a refusal marker. The evaluator does not inspect evidence for a refusal.",
+        "locator": "Evaluation Metrics and experimental setup, page 17931. BaseEvaluator.evaluate and evaluate_unanswerable, lines 58–60 and 101–115",
+        "disposition": "Report this as marker detection. A correct marker alone cannot establish that the agent identified the missing evidence."
+      },
+      {
+        "claim": "How does a repeated prediction affect ambiguity scoring?",
+        "evidence": "The evaluator marks matches in dictionaries keyed by SQL strings but divides by the original list lengths. Each pair with execution accuracy above 0.5 can mark both strings as matched.",
+        "locator": "evaluate_datasets/evaluate.py lines 64–99",
+        "disposition": "An exact repeated prediction increases the denominator without adding another matching key. Document any deduplication before comparing precision."
+      },
+      {
+        "claim": "Are all six generator paths ready to run as published?",
+        "evidence": "The calculation check declares four required parameters, including a function name and a connector. Its call in tests_generator supplies only three arguments. The column and out-of-scope paths each pass the two arguments their respective helpers require.",
+        "locator": "main_generate_datasets.py and calculation_unanswerable.py lines 23 and 154",
+        "disposition": "This is a static mismatch in one public revision. It does not establish which code produced the paper’s results."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Generator entry point",
+        "url": "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/main_generate_datasets.py"
+      },
+      {
+        "label": "Column cases",
+        "url": "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/generate_datasets/generators/unanswerable_generators/column_unanswerable.py"
+      },
+      {
+        "label": "Calculation cases",
+        "url": "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/generate_datasets/generators/unanswerable_generators/calculation_unanswerable.py"
+      },
+      {
+        "label": "Out-of-scope cases",
+        "url": "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/generate_datasets/generators/unanswerable_generators/out_of_scope.py"
+      },
+      {
+        "label": "Evaluator",
+        "url": "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/evaluate_datasets/evaluate.py"
       }
     ]
   },
@@ -7953,35 +7993,81 @@
   {
     "paper_id": "taco",
     "status": "full-text-reviewed",
-    "reviewed_on": "2026-11-09",
+    "reviewed_on": "2027-01-01",
     "source_url": "https://www.vldb.org/pvldb/vol19/p1386-fan.pdf",
-    "version": "PVLDB 19(6), 2026, pages 1386-1399",
-    "coverage": "All fourteen PDF pages, Sections 1-6, synthesis and expert annotation procedures, equations, Tables 1-6 and Figures 1-12; Table 2 visually checked on PDF page 7. No appendices in this version.",
+    "version": "PVLDB 19(6), 2026, pages 1386–1399. Human evaluation checked against arXiv:2606.14201v2, 30 December 2026.",
+    "coverage": "The 9 November 2026 reading covered the full 14-page PVLDB article, including all tables and figures. On 1 January 2027 the two preprint texts were compared, the revised Table 2 was checked visually and the public release inventory, example fields and ablation code were inspected.",
     "unread": [],
     "problem": "Users may omit database identities and precise constraints while requesting information spanning heterogeneous data sources.",
     "method": "TACO combines a restricted expert-curated smart-city set with synthetic open-data queries. TACO-SQL rewrites questions, retrieves tables with a trained dual encoder, and plans SQL-only execution pipelines with error repair.",
     "evaluation": "Execution accuracy is reported across real/synthetic subsets. The TL ablation supplies gold relevant tables, whereas QR+TL performs retrieval after rewriting. A 240-example human sample evaluates synthetic quality. Public and controlled-access subsets must be distinguished.",
     "findings": "Retrieval and planning improve several tested models, though gains vary by model/configuration. Larger schemas and cross-database queries remain difficult. These are single-turn reference-result scores, not measurement of all interpretations or user clarification success.",
-    "limitations": "Rewriting infers an intended reading without user confirmation. Synthetic examples remain reference-conditioned; the quality-control prose and table report inconsistent scores. SmartCity access requires a data-use agreement or author-run evaluation, and the released public snapshot differs from the paper's total.",
-    "relevance": "Useful for studying table discovery and cross-database planning under underspecified requests, with explicit protocol and access boundaries.",
+    "limitations": "Rewriting can silently choose a reading. The labels reflect reference SQL, and the quality audit covers a sample. Access to SmartCity requires an agreement or author-run evaluation. The public query files do not establish coverage of all paper tasks or a runnable baseline.",
+    "relevance": "A wrong answer may start with choosing the wrong database, retrieving the wrong tables or silently choosing the wrong meaning. The oracle-table comparison removes one of these sources of error.",
     "claims": [
       {
         "claim": "TACO measures interactive ambiguity resolution.",
-        "evidence": "Section 2.1 explicitly excludes multi-turn dialogue; Section 5 evaluates final execution agreement.",
-        "locator": "Section 2.1; Section 5",
-        "disposition": "Describe single-turn rewriting/grounding, not elicited user intent."
+        "evidence": "Section 2.1 explicitly excludes multi-turn dialogue. Section 5 evaluates final execution agreement.",
+        "locator": "Section 2.1 and Section 5",
+        "disposition": "Interpret the results as single-turn rewriting and grounding. The user does not confirm the chosen reading."
       },
       {
         "claim": "The TL ablation is learned retrieval.",
         "evidence": "Section 5.4 defines TL as oracle gold-table input, unlike QR+TL retrieval.",
-        "locator": "Section 5.4; Table 4 caption",
+        "locator": "Section 5.4 and Table 4 caption",
         "disposition": "Keep oracle and retrieved-table conditions separate."
       },
       {
-        "claim": "Synthetic-quality figures are internally consistent.",
-        "evidence": "Section 3.2.4 says 4.57/5 semantic correctness and 4.61/5 fluency; Table 2 instead reports 80.5% Correct, 14% Minor Fix, 5.5% Incorrect and fluency 4.25/5.",
-        "locator": "Section 3.2.4 and Table 2, PDF p. 7",
-        "disposition": "Unresolved reporting mismatch; avoid precise quality headline."
+        "claim": "What did the human quality check count?",
+        "evidence": "The proceedings prose and Table 2 give inconsistent values. The revised preprint says the authors sampled 300 synthetic pairs, excluded 60 with duplicate SQL and retained 120 from each region. The revised text and table agree on 193 of 240 correct without edits (80.4%) and mean fluency of 4.25 out of 5.",
+        "locator": "PVLDB and arXiv v2, Section 3.2.4 and Table 2, page 7",
+        "disposition": "Use the revised figures for this sample. The human judgments do not measure TACO-SQL accuracy or cover every released question."
+      },
+      {
+        "claim": "Does the dataset card’s count of 12,422 correspond to that many questions?",
+        "evidence": "The manifest has 12,422 JSON files. Of these, 46 are beside same-named database files and 12,376 are in query directories. One Beijing cross-database file inspected contains SQL and results but lacks the natural_language_query field.",
+        "locator": "Dataset card, pinned Hugging Face file inventory, Beijing cross-database files 0 and 999",
+        "disposition": "Count query paths separately from usable questions. The spot check cannot determine the total number of complete records."
+      },
+      {
+        "claim": "Does the public full-setting runner implement the evaluated TACO-SQL pipeline?",
+        "evidence": "The entry point calls the experiment runner. Its rewrite returns the input unchanged, retrieval returns an empty list, planning returns a default step and SQL generation returns a fixed example. The experiment README documents the placeholders.",
+        "locator": "experiments/taco_sql_exp/README.md, qr_tl_qp/run_qr_tl_qp.py and experiment_runner.py lines 145–243 and 291–340",
+        "disposition": "The public runner demonstrates the interfaces. The inspected revision alone cannot substantiate an end-to-end reproduction."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Revised human evaluation",
+        "url": "https://arxiv.org/pdf/2606.14201v2"
+      },
+      {
+        "label": "Original preprint",
+        "url": "https://arxiv.org/pdf/2606.14201v1"
+      },
+      {
+        "label": "Public dataset card",
+        "url": "https://huggingface.co/datasets/Akanezora/TACO-Benchmark/blob/68432cbd9fea4002f9b553a093a7ac2515a6e228/README.md"
+      },
+      {
+        "label": "Pinned file inventory",
+        "url": "https://huggingface.co/api/datasets/Akanezora/TACO-Benchmark/revision/68432cbd9fea4002f9b553a093a7ac2515a6e228"
+      },
+      {
+        "label": "Example with a question",
+        "url": "https://huggingface.co/datasets/Akanezora/TACO-Benchmark/blob/68432cbd9fea4002f9b553a093a7ac2515a6e228/beijing/natural_language_queries/cross_database/cross_db_nl_query_0.json"
+      },
+      {
+        "label": "Example without the question field",
+        "url": "https://huggingface.co/datasets/Akanezora/TACO-Benchmark/blob/68432cbd9fea4002f9b553a093a7ac2515a6e228/beijing/natural_language_queries/cross_database/cross_db_nl_query_999.json"
+      },
+      {
+        "label": "Ablation documentation",
+        "url": "https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/experiments/taco_sql_exp/README.md"
+      },
+      {
+        "label": "Runner source",
+        "url": "https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/experiments/taco_sql_exp/experiment_runner.py"
       }
     ]
   },
@@ -8249,29 +8335,65 @@
   {
     "paper_id": "triagesql",
     "status": "full-text-reviewed",
-    "reviewed_on": "2026-11-09",
+    "reviewed_on": "2027-01-01",
     "source_url": "https://arxiv.org/pdf/2010.12634v1",
     "version": "arXiv:2010.12634v1, 23 October 2020",
-    "coverage": "All substantive text on PDF pages 1-5, Tables 1-5 and figure descriptions; remaining pages contain references, with no appendices.",
+    "coverage": "The 9 November 2026 reading covered the substantive paper on pages 1–5, Tables 1–5 and the figure descriptions. The 1 January 2027 check revisited Tables 3–4 and compared the public test records, model inputs, label map and training and evaluation source.",
     "unread": [],
     "problem": "A text-to-SQL interface must distinguish queries it should translate from unrelated, underspecified or unsupported inputs.",
     "method": "TriageSQL combines existing SQL, question-answering and table-to-text corpora into five intention classes: answerable, improper, missing external knowledge, ambiguous and outside common SQL grammar. Schema ablation creates missing-knowledge cases; removing irrelevant columns also creates answerable controls.",
-    "evaluation": "Schemas are disjoint across splits. SQL-knowledgeable annotators select and check 2,500 balanced test examples. A RoBERTa-base classifier receives question and serialized schema; training is capped at 10,000 examples per class.",
+    "evaluation": "The paper describes a split by schema and a manually selected test set of 2,500 examples, 500 per class. The classifier receives the question and a serialized schema. The public model inputs were checked separately from the paper’s reported experiments.",
     "findings": "Macro F1 is 0.60, with ambiguous-question F1 0.17 and confusion between answerable and missing-knowledge cases. Irrelevant-column-removal controls materially increase difficulty.",
-    "limitations": "Most training examples are transformed from heterogeneous corpora, and the paper identifies train/test mismatch and naturally occurring questions as future work. Non-SQL includes limitations of then-common parser grammar, not only logically impossible SQL questions. No generated SQL or recovery dialogue is evaluated.",
+    "limitations": "A question can be answerable under one visible schema and unsupported under another. The paper’s non-SQL class is relative to then-common parser grammar. Repeated strings in the public files do not establish that the underlying database instances or historical training inputs were identical. Neither SQL generation nor a recovery dialogue is evaluated.",
     "relevance": "A foundational input-triage benchmark whose labels should not be treated as timeless proofs of unanswerability.",
     "claims": [
       {
         "claim": "Four classes are unanswerable.",
-        "evidence": "Section 2 includes ambiguity and queries beyond then-common grammar; these may become answerable after clarification or capability changes.",
-        "locator": "Section 2; Table 1",
-        "disposition": "Use the paper's operational class definitions, not universal impossibility."
+        "evidence": "Section 2 includes ambiguity and queries outside then-common grammar. Some become answerable after clarification or a change of parser.",
+        "locator": "Section 2 and Table 1",
+        "disposition": "Use the paper’s operational definitions. A different parser or a clarification can change the answerability decision."
       },
       {
-        "claim": "Model performance is about 60% F1.",
-        "evidence": "Table 4 average macro F1 is 0.60; ambiguous-class recall is 0.09.",
-        "locator": "Section 4.2; Table 4",
-        "disposition": "Supported for the balanced manually selected test set, not downstream SQL reliability."
+        "claim": "Which classifier scores are tied to the paper?",
+        "evidence": "Table 4 reports average F1 of 0.60 and ambiguous-class F1 of 0.17. The repository summary lists 0.66 and 0.43 respectively. The checked files do not establish a shared run for those figures.",
+        "locator": "Paper Table 4 and repository README, Dataset table",
+        "disposition": "Keep the paper and README results separate. Neither is a measure of SQL execution accuracy."
+      },
+      {
+        "claim": "Can test examples be deduplicated on question text alone?",
+        "evidence": "There are 2,470 question strings and 2,490 distinct question and schema pairs among 2,500 classifier inputs. Eleven question strings have both answerable and missing-data labels. For seven, the missing-data schema exposes a strict subset of the columns. No identical question and schema pair has conflicting test labels.",
+        "locator": "testset/test.json, model/dataset/final_new_testset.json, model/config.py and dataset_preprocess.py lines 43–56",
+        "disposition": "Retain the schema and the label. For a test of schema removal, distinguish strict subsets from cases in which both versions have exclusive columns."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Workshop program",
+        "url": "https://intex-sempar.github.io/"
+      },
+      {
+        "label": "Dataset description",
+        "url": "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/README.md"
+      },
+      {
+        "label": "Raw test records",
+        "url": "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/testset/test.json"
+      },
+      {
+        "label": "Serialized test inputs",
+        "url": "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/dataset/final_new_testset.json"
+      },
+      {
+        "label": "Preparation logic",
+        "url": "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/dataset/dataset_preprocess.py"
+      },
+      {
+        "label": "Label mapping",
+        "url": "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/config.py"
+      },
+      {
+        "label": "Evaluation code",
+        "url": "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/eval.py"
       }
     ]
   },

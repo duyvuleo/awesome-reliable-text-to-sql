@@ -1406,7 +1406,7 @@
     "relevance": "direct",
     "ambiguity": {
       "status": "yes",
-      "detail": "Noisy phrasing, unspecified databases and cross-database grounding."
+      "detail": "The question may leave the target database or constraints implicit. Execution uses one reference reading."
     },
     "unanswerability": {
       "status": "not_reported",
@@ -1414,37 +1414,76 @@
     },
     "clarification": {
       "mode": "not_targeted",
-      "detail": "Baseline rewrites the question without a runtime user."
+      "detail": "The system rewrites the request without a user reply."
     },
     "interaction": {
       "mode": "static",
-      "detail": "Open-domain question, table retrieval and SQL planning."
+      "detail": "Single-turn table retrieval, planning and execution."
     },
-    "domain": "Cross-domain; Smart City and constructed cross-database tasks",
-    "evaluation": "SQL execution over selected databases; pin released versus paper data.",
+    "domain": "Restricted SmartCity questions and synthetic open-data queries across domains.",
+    "evaluation": "Separate oracle-table input from retrieval. The public query directory count does not establish a complete evaluation split.",
     "data_access": "public_artifacts",
     "evidence": [
       {
-        "url": "https://arxiv.org/html/2606.14201v1",
-        "locator": "Sections 3-4: task construction and question rewriting",
+        "url": "https://www.vldb.org/pvldb/vol19/p1386-fan.pdf",
+        "locator": "Sections 2.1, 3 and 5.4, including SmartCity access and the oracle-table ablation",
         "supports": [
           "ambiguity",
           "unanswerability",
           "clarification",
           "interaction",
           "domain",
-          "evaluation"
+          "evaluation",
+          "data_access"
         ]
       },
       {
-        "url": "https://huggingface.co/datasets/Akanezora/TACO-Benchmark",
-        "locator": "Official artifact page and access instructions; files were not executed.",
+        "url": "https://arxiv.org/pdf/2606.14201v2",
+        "locator": "Sections 3.2.4 and 3.3 and Tables 2 and 4, revised audit and evaluation conditions",
         "supports": [
+          "evaluation",
+          "domain"
+        ]
+      },
+      {
+        "url": "https://huggingface.co/datasets/Akanezora/TACO-Benchmark/blob/68432cbd9fea4002f9b553a093a7ac2515a6e228/README.md",
+        "locator": "Release statistics and directory conventions",
+        "supports": [
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://huggingface.co/api/datasets/Akanezora/TACO-Benchmark/revision/68432cbd9fea4002f9b553a093a7ac2515a6e228",
+        "locator": "All 12,470 paths grouped by directory and file extension",
+        "supports": [
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://huggingface.co/datasets/Akanezora/TACO-Benchmark/blob/68432cbd9fea4002f9b553a093a7ac2515a6e228/beijing/natural_language_queries/cross_database/cross_db_nl_query_999.json",
+        "locator": "Sampled query file without the natural language field",
+        "supports": [
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/experiments/taco_sql_exp/README.md",
+        "locator": "Implementation status in Notes",
+        "supports": [
+          "evaluation",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/experiments/taco_sql_exp/experiment_runner.py",
+        "locator": "Placeholder stages and default test-data path, lines 145–243 and 326–334",
+        "supports": [
+          "evaluation",
           "data_access"
         ]
       }
     ],
-    "checked_on": "2026-10-22"
+    "checked_on": "2027-01-01"
   },
   {
     "resource_id": "tide-bench-data",
@@ -1512,27 +1551,27 @@
     "relevance": "direct",
     "ambiguity": {
       "status": "yes",
-      "detail": "Ambiguous input is one intention class."
+      "detail": "500 manually checked test cases carry the ambiguous label."
     },
     "unanswerability": {
       "status": "yes",
-      "detail": "Missing data, non-SQL requests and improper input."
+      "detail": "Missing data, unsupported SQL and improper requests have separate labels."
     },
     "clarification": {
       "mode": "not_targeted",
-      "detail": "Input classification rather than dialogue or SQL generation."
+      "detail": "The classifier supplies a label without asking a follow-up."
     },
     "interaction": {
       "mode": "static",
-      "detail": "Question/schema classification; no runtime user."
+      "detail": "Fixed question and schema pairs."
     },
-    "domain": "Cross-domain; aggregated question/schema sources",
-    "evaluation": "Five-way intention classification and per-class detection.",
+    "domain": "Cross-domain classification with 1,470 distinct serialized schemas in the public test input.",
+    "evaluation": "Five-way classification. The paper and repository report different F1 values. Compare by class and record which model inputs were used.",
     "data_access": "public_artifacts",
     "evidence": [
       {
-        "url": "https://arxiv.org/abs/2010.12634",
-        "locator": "Primary abstract and official README class definitions",
+        "url": "https://arxiv.org/pdf/2010.12634v1",
+        "locator": "Sections 2–4, Tables 1, 3 and 4 on category definitions, test selection and evaluation",
         "supports": [
           "ambiguity",
           "unanswerability",
@@ -1543,26 +1582,49 @@
         ]
       },
       {
-        "url": "https://github.com/yszh8/TriageSQL",
-        "locator": "Official artifact page and access instructions; files were not executed.",
+        "url": "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/README.md",
+        "locator": "Dataset and Model sections, including a separate F1 table",
         "supports": [
+          "evaluation",
           "data_access"
         ]
       },
       {
-        "url": "https://github.com/yszh8/TriageSQL",
-        "locator": "Dataset types and RoBERTa classification task.",
+        "url": "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/testset/test.json",
+        "locator": "All 2,500 raw test records and intention labels",
         "supports": [
           "ambiguity",
           "unanswerability",
-          "clarification",
-          "interaction",
           "domain",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/dataset/final_new_testset.json",
+        "locator": "All question, schema and label arrays",
+        "supports": [
+          "domain",
+          "evaluation",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/config.py",
+        "locator": "Numeric label assignments in label_dict",
+        "supports": [
           "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/eval.py",
+        "locator": "Five-class prediction and reporting, lines 16–35",
+        "supports": [
+          "evaluation",
+          "interaction"
         ]
       }
     ],
-    "checked_on": "2026-10-22"
+    "checked_on": "2027-01-01"
   },
   {
     "resource_id": "trustsql-data",

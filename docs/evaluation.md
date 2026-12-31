@@ -79,3 +79,18 @@ The prediction assigns each amount to the wrong store. Sorting the **rows** pres
 The inspected [TabulaFlow comparator](https://github.com/megagonlabs/tabulaflow/blob/f8d150694621e4b567d9483765189b70847330f8/tabulaflow/research/metrics/simple_ex.py) checks each required column independently when sorting is optional. It would accept this example. The [SpecBridge grader](https://github.com/Xyc-arch/specbridge-artifact/blob/a51be850a113a6b7c0ada57ad3c7806c6c3f25a4/specbridge/pd/spec/render.py) compares complete rows in its unordered branch. With exact values, it would reject the same prediction. This example follows the source logic. It gives no estimate of the effect on published scores.
 
 Even exact row matching cannot always reveal whether an agent understood the question. In [ARCS task 005](https://huggingface.co/datasets/megagonlabs/arcs/blob/bfea08609aeda18d12b31190ae3fb0a25a73ae19/tasks/readable/005/task_readable.md), two choices about how to aggregate a part’s listed price lead to the same SQL. A result alone cannot show which choice the agent made. Report interpretation recovery separately from execution and [check how often saved answers coincide](search-log/2026-12-31.md#when-do-arcs-readings-share-an-answer).
+
+## When the schema changes the answer
+
+A user asks, “How many orders were returned in March 2026?” Assume each order has a unique ID and the reporting period refers to the return date.
+
+| What the agent can establish | Appropriate response |
+| --- | --- |
+| The returns table is complete and has order IDs and return dates. | Count distinct orders returned in March. Zero is a valid result. |
+| The first search found only orders, but the catalog lists a returns table. | Retrieve the missing table before deciding whether to answer. |
+| Two documented return dates refer to different events, and neither is the default. | Ask whether to use the request date or the warehouse receipt date. |
+| The complete available database records only order dates and has no return information. | Explain that the requested count cannot be determined. |
+
+[TriageSQL](../datasets/README.md#triagesql-data) tests classification with a supplied schema. [TACO](../datasets/README.md#taco-data) tests whether a system can find relevant tables when the user leaves the database implicit. Record which tables the agent saw and which it could have retrieved. Otherwise a retrieval error can look like a justified refusal.
+
+The [SQUAB evaluator](https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/evaluate_datasets/evaluate.py) checks for a refusal marker in the first prediction on unanswerable cases. Score the reason separately if it matters whether the agent identified the missing facts. The [release checks](search-log/2027-01-01.md) explain which files support these distinctions.

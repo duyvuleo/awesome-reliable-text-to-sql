@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "checked": "2026-12-31",
-  "updated": "2026-12-31",
+  "checked": "2027-01-01",
+  "updated": "2027-01-01",
   "repository": "https://github.com/duyvuleo/awesome-reliable-text-to-sql",
   "counts": {
     "paper": 192,
     "system": 46,
-    "tool": 53,
+    "tool": 55,
     "benchmark": 78
   },
   "categories": {
@@ -3035,7 +3035,7 @@
       "date": "2026",
       "year": 2026,
       "kind": "paper",
-      "summary": "Combines restricted smart-city examples and synthetic public-data queries to test table discovery and cross-database SQL planning. TACO-SQL rewrites requests without user confirmation; evaluation is single-turn execution agreement. Oracle-table and retrieved-table ablations differ, public release coverage differs from the paper total, and no all-interpretation or clarification-dialogue guarantee is established.",
+      "summary": "Tests whether a system can locate the right tables and plan SQL when a question leaves the database or a constraint implicit. TACO-SQL infers a reading without asking the user. The paper reports execution agreement for one reading and separates retrieval from experiments that supply the relevant tables.",
       "entry_ids": [
         "taco",
         "taco-sql-system",
@@ -4108,7 +4108,8 @@
       "summary": "Combines table-pattern detection, SQL transformations and LLM verbalization to generate ambiguity and refusal tests. Its evaluation is single-table; cost savings use estimated annotation costs. Out-of-scope unanswerability is not programmatically proved, and the small expert audit identifies category-specific failures. Generated tests therefore need semantic review before being treated as reliable evaluation labels.",
       "entry_ids": [
         "squab",
-        "squab-generator"
+        "squab-generator",
+        "squab-evaluator"
       ],
       "themes": [
         "ambiguity",
@@ -4993,10 +4994,11 @@
       "date": "2020",
       "year": 2020,
       "kind": "paper",
-      "summary": "Classifies schema-question pairs into answerable, improper, missing-knowledge, ambiguous and Non-SQL categories using transformed corpora and a balanced, manually checked cross-schema test set. Non-SQL partly reflects the grammar supported by contemporary parsers, not absolute SQL impossibility. Evaluation concerns input triage only; SQL correctness and recovery dialogues are not tested.",
+      "summary": "Classifies a question with its schema into one of five intentions before SQL generation. In the public test data, 11 questions appear under both answerable and missing-data labels with different visible columns. The non-SQL class reflects the parser capabilities considered in the study. The task does not test a follow-up dialogue.",
       "entry_ids": [
         "triagesql",
-        "triagesql-data"
+        "triagesql-data",
+        "triagesql-classifier"
       ],
       "themes": [
         "detection",
@@ -5007,7 +5009,8 @@
       ],
       "kinds": [
         "benchmark",
-        "paper"
+        "paper",
+        "tool"
       ],
       "years": [
         2020
@@ -9229,14 +9232,20 @@
         "answerability"
       ],
       "evidence": "EMNLP 2025",
-      "status": "Published PDF gives the named author repository; Anthology abstract still contains an anonymous URL. Repository is a generator, not proof that every evaluated dataset is publicly released.",
+      "status": "The public release contains a generator and a separate evaluator. In the inspected calculation generator, a call supplies three arguments to a helper requiring four. The evaluator checks a refusal marker in the first prediction. Code was inspected without executing it or reproducing the paper’s measurements.",
       "sources": [
         "https://aclanthology.org/2025.emnlp-main.906/",
         "https://aclanthology.org/anthology-files/pdf/emnlp/2025.emnlp-main.906.pdf",
         "https://github.com/spapicchio/squab",
-        "https://aclanthology.org/2025.emnlp-main.906.pdf"
+        "https://aclanthology.org/2025.emnlp-main.906.pdf",
+        "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/README.md",
+        "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/main_generate_datasets.py",
+        "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/generate_datasets/generators/unanswerable_generators/calculation_unanswerable.py",
+        "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/generate_datasets/generators/unanswerable_generators/column_unanswerable.py",
+        "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/generate_datasets/generators/unanswerable_generators/out_of_scope.py",
+        "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/evaluate_datasets/evaluate.py"
       ],
-      "checked": "2026-11-09",
+      "checked": "2027-01-01",
       "added_on": "2026-10-22",
       "url": "https://aclanthology.org/2025.emnlp-main.906/",
       "code_links": [
@@ -9263,12 +9272,18 @@
           "https://aclanthology.org/2025.emnlp-main.906/",
           "https://aclanthology.org/anthology-files/pdf/emnlp/2025.emnlp-main.906.pdf",
           "https://github.com/spapicchio/squab",
-          "https://aclanthology.org/2025.emnlp-main.906.pdf"
+          "https://aclanthology.org/2025.emnlp-main.906.pdf",
+          "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/README.md",
+          "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/main_generate_datasets.py",
+          "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/generate_datasets/generators/unanswerable_generators/calculation_unanswerable.py",
+          "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/generate_datasets/generators/unanswerable_generators/column_unanswerable.py",
+          "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/generate_datasets/generators/unanswerable_generators/out_of_scope.py",
+          "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/evaluate_datasets/evaluate.py"
         ],
-        "checked_on": "2026-11-09",
+        "checked_on": "2027-01-01",
         "category": "answerability",
         "source_depth": "full-text-reviewed",
-        "artifact_status": "Published PDF gives the named author repository; Anthology abstract still contains an anonymous URL. Repository is a generator, not proof that every evaluated dataset is publicly released.",
+        "artifact_status": "The public release contains a generator and a separate evaluator. In the inspected calculation generator, a call supplies three arguments to a helper requiring four. The evaluator checks a refusal marker in the first prediction. Code was inspected without executing it or reproducing the paper’s measurements.",
         "added_on": "2026-10-22",
         "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/squab.md"
       },
@@ -9338,7 +9353,7 @@
       "year": 2026,
       "date": "2026",
       "date_label": "Publication year",
-      "summary": "Combines restricted smart-city examples and synthetic public-data queries to test table discovery and cross-database SQL planning. TACO-SQL rewrites requests without user confirmation; evaluation is single-turn execution agreement. Oracle-table and retrieved-table ablations differ, public release coverage differs from the paper total, and no all-interpretation or clarification-dialogue guarantee is established.",
+      "summary": "Tests whether a system can locate the right tables and plan SQL when a question leaves the database or a constraint implicit. TACO-SQL infers a reading without asking the user. The paper reports execution agreement for one reading and separates retrieval from experiments that supply the relevant tables.",
       "tags": [
         "ambiguity",
         "open-domain",
@@ -9349,14 +9364,22 @@
         "ambiguity"
       ],
       "evidence": "PVLDB 19(6), 2026",
-      "status": "Public code and official linked dataset card verified; not downloaded or executed. Both repository and dataset card declare MIT. Paper describes 14,500 examples, while the current Hugging Face card reports 12,422 JSON examples and 46 SQLite databases; distinguish the described benchmark from the released snapshot.",
+      "status": "The revised preprint clarifies the human audit. The public Hugging Face snapshot lists 12,376 query-directory JSON files and 46 schema JSON files. The paper describes 13,000 synthetic and 1,500 restricted SmartCity cases. The public ablation runner contains placeholders. Model results were not reproduced.",
       "sources": [
         "https://arxiv.org/abs/2606.14201",
         "https://github.com/Akanezora0/TACO-Benchmark",
         "https://huggingface.co/datasets/Akanezora/TACO-Benchmark",
-        "https://www.vldb.org/pvldb/vol19/p1386-fan.pdf"
+        "https://www.vldb.org/pvldb/vol19/p1386-fan.pdf",
+        "https://arxiv.org/pdf/2606.14201v2",
+        "https://huggingface.co/datasets/Akanezora/TACO-Benchmark/blob/68432cbd9fea4002f9b553a093a7ac2515a6e228/README.md",
+        "https://huggingface.co/api/datasets/Akanezora/TACO-Benchmark/revision/68432cbd9fea4002f9b553a093a7ac2515a6e228",
+        "https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/experiments/taco_sql_exp/README.md",
+        "https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/experiments/taco_sql_exp/experiment_runner.py",
+        "https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/taco/core/dataset.py",
+        "https://huggingface.co/datasets/Akanezora/TACO-Benchmark/blob/68432cbd9fea4002f9b553a093a7ac2515a6e228/beijing/natural_language_queries/cross_database/cross_db_nl_query_999.json",
+        "https://github.com/ruc-datalab/TACO-Benchmark"
       ],
-      "checked": "2026-11-09",
+      "checked": "2027-01-01",
       "added_on": "2026-10-22",
       "url": "https://www.vldb.org/pvldb/vol19/p1386-fan.pdf",
       "code_links": [
@@ -9378,15 +9401,23 @@
           "benchmark"
         ],
         "scope": "core",
-        "summary": "Combines restricted smart-city examples and synthetic public-data queries to test table discovery and cross-database SQL planning. TACO-SQL rewrites requests without user confirmation; evaluation is single-turn execution agreement. Oracle-table and retrieved-table ablations differ, public release coverage differs from the paper total, and no all-interpretation or clarification-dialogue guarantee is established.",
+        "summary": "Tests whether a system can locate the right tables and plan SQL when a question leaves the database or a constraint implicit. TACO-SQL infers a reading without asking the user. The paper reports execution agreement for one reading and separates retrieval from experiments that supply the relevant tables.",
         "evidence": [
           "https://arxiv.org/abs/2606.14201",
           "https://github.com/Akanezora0/TACO-Benchmark",
           "https://huggingface.co/datasets/Akanezora/TACO-Benchmark",
-          "https://www.vldb.org/pvldb/vol19/p1386-fan.pdf"
+          "https://www.vldb.org/pvldb/vol19/p1386-fan.pdf",
+          "https://arxiv.org/pdf/2606.14201v2",
+          "https://huggingface.co/datasets/Akanezora/TACO-Benchmark/blob/68432cbd9fea4002f9b553a093a7ac2515a6e228/README.md",
+          "https://huggingface.co/api/datasets/Akanezora/TACO-Benchmark/revision/68432cbd9fea4002f9b553a093a7ac2515a6e228",
+          "https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/experiments/taco_sql_exp/README.md",
+          "https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/experiments/taco_sql_exp/experiment_runner.py",
+          "https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/taco/core/dataset.py",
+          "https://huggingface.co/datasets/Akanezora/TACO-Benchmark/blob/68432cbd9fea4002f9b553a093a7ac2515a6e228/beijing/natural_language_queries/cross_database/cross_db_nl_query_999.json",
+          "https://github.com/ruc-datalab/TACO-Benchmark"
         ],
-        "checked_on": "2026-11-09",
-        "artifact_status": "Public code and official linked dataset card verified; not downloaded or executed. Both repository and dataset card declare MIT. Paper describes 14,500 examples, while the current Hugging Face card reports 12,422 JSON examples and 46 SQLite databases; distinguish the described benchmark from the released snapshot.",
+        "checked_on": "2027-01-01",
+        "artifact_status": "The revised preprint clarifies the human audit. The public Hugging Face snapshot lists 12,376 query-directory JSON files and 46 schema JSON files. The paper describes 13,000 synthetic and 1,500 restricted SmartCity cases. The public ablation runner contains placeholders. Model results were not reproduced.",
         "category": "ambiguity",
         "source_depth": "full-text-reviewed",
         "added_on": "2026-10-22",
@@ -9588,7 +9619,7 @@
       "year": 2020,
       "date": "2020",
       "date_label": "Publication year",
-      "summary": "Classifies schema-question pairs into answerable, improper, missing-knowledge, ambiguous and Non-SQL categories using transformed corpora and a balanced, manually checked cross-schema test set. Non-SQL partly reflects the grammar supported by contemporary parsers, not absolute SQL impossibility. Evaluation concerns input triage only; SQL correctness and recovery dialogues are not tested.",
+      "summary": "Classifies a question with its schema into one of five intentions before SQL generation. In the public test data, 11 questions appear under both answerable and missing-data labels with different visible columns. The non-SQL class reflects the parser capabilities considered in the study. The task does not test a follow-up dialogue.",
       "tags": [
         "unanswerability",
         "detection",
@@ -9598,14 +9629,24 @@
         "answerability"
       ],
       "evidence": "EMNLP 2020 IntEx-SemPar workshop",
-      "status": "Artifact execution and independent reproduction were not assessed.",
+      "status": "Verified 2,500 labeled test records and the corresponding three-array classifier input. The model folder includes training and evaluation code and example splits. The inspected tree does not include the configured checkpoint. The paper and README give different scores.",
       "sources": [
         "https://arxiv.org/abs/2010.12634",
         "https://github.com/yszh8/TriageSQL",
         "https://intex-sempar.github.io/assets/book.pdf",
-        "https://arxiv.org/pdf/2010.12634v1"
+        "https://arxiv.org/pdf/2010.12634v1",
+        "https://intex-sempar.github.io/",
+        "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/testset/test.json",
+        "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/dataset/final_new_testset.json",
+        "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/dataset/final_small_trainset.json",
+        "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/dataset/final_devset.json",
+        "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/README.md",
+        "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/dataset/dataset_preprocess.py",
+        "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/config.py",
+        "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/eval.py",
+        "https://github.com/yszh8/TriageSQL/tree/28ad632997856d7cdd912a9aa3de6b624194723e"
       ],
-      "checked": "2026-11-09",
+      "checked": "2027-01-01",
       "added_on": "2026-10-22",
       "url": "https://arxiv.org/abs/2010.12634",
       "code_links": [
@@ -9619,24 +9660,34 @@
         "publication_status": "EMNLP 2020 IntEx-SemPar workshop",
         "primary_url": "https://arxiv.org/abs/2010.12634",
         "code_url": "https://github.com/yszh8/TriageSQL",
-        "dataset_url": "https://github.com/yszh8/TriageSQL",
+        "dataset_url": "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/testset/test.json",
         "topics": [
           "unanswerability",
           "detection",
           "benchmark"
         ],
         "scope": "core",
-        "summary": "Classifies schema-question pairs into answerable, improper, missing-knowledge, ambiguous and Non-SQL categories using transformed corpora and a balanced, manually checked cross-schema test set. Non-SQL partly reflects the grammar supported by contemporary parsers, not absolute SQL impossibility. Evaluation concerns input triage only; SQL correctness and recovery dialogues are not tested.",
+        "summary": "Classifies a question with its schema into one of five intentions before SQL generation. In the public test data, 11 questions appear under both answerable and missing-data labels with different visible columns. The non-SQL class reflects the parser capabilities considered in the study. The task does not test a follow-up dialogue.",
         "evidence": [
           "https://arxiv.org/abs/2010.12634",
           "https://github.com/yszh8/TriageSQL",
           "https://intex-sempar.github.io/assets/book.pdf",
-          "https://arxiv.org/pdf/2010.12634v1"
+          "https://arxiv.org/pdf/2010.12634v1",
+          "https://intex-sempar.github.io/",
+          "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/testset/test.json",
+          "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/dataset/final_new_testset.json",
+          "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/dataset/final_small_trainset.json",
+          "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/dataset/final_devset.json",
+          "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/README.md",
+          "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/dataset/dataset_preprocess.py",
+          "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/config.py",
+          "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/eval.py",
+          "https://github.com/yszh8/TriageSQL/tree/28ad632997856d7cdd912a9aa3de6b624194723e"
         ],
-        "checked_on": "2026-11-09",
+        "checked_on": "2027-01-01",
         "category": "answerability",
         "source_depth": "full-text-reviewed",
-        "artifact_status": "Artifact execution and independent reproduction were not assessed.",
+        "artifact_status": "Verified 2,500 labeled test records and the corresponding three-array classifier input. The model folder includes training and evaluation code and example splits. The inspected tree does not include the configured checkpoint. The paper and README give different scores.",
         "added_on": "2026-10-22",
         "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/triagesql.md"
       },
@@ -18201,12 +18252,12 @@
     },
     {
       "id": "taco-sql-system",
-      "name": "TACO-SQL baseline",
+      "name": "TACO-SQL baseline (partial implementation)",
       "kind": "system",
       "year": 2026,
       "date": "2026",
       "date_label": "Latest linked paper year",
-      "summary": "Reference pipeline combines question rewriting, table linking, and query planning for open-domain SQL tasks.",
+      "summary": "The paper combines question rewriting, table retrieval and planning for queries over one or more databases. The agent infers missing details without asking the user.",
       "tags": [
         "ambiguity",
         "benchmark",
@@ -18217,12 +18268,21 @@
         "ambiguity"
       ],
       "evidence": "resource",
-      "status": "Public source and usage instructions inspected; not executed or independently reproduced.",
+      "status": "The released ablation runner has placeholder methods for rewriting, retrieval, planning and SQL generation. It expects a prepared test split that is absent from the inspected Hugging Face tree. The separate Drive archive was not checked.",
       "sources": [
         "https://github.com/Akanezora0/TACO-Benchmark",
-        "https://arxiv.org/abs/2606.14201"
+        "https://arxiv.org/abs/2606.14201",
+        "https://www.vldb.org/pvldb/vol19/p1386-fan.pdf",
+        "https://arxiv.org/pdf/2606.14201v2",
+        "https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/README.md",
+        "https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/LICENSE",
+        "https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/experiments/taco_sql_exp/README.md",
+        "https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/experiments/taco_sql_exp/qr_tl_qp/run_qr_tl_qp.py",
+        "https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/experiments/taco_sql_exp/experiment_runner.py",
+        "https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/taco/core/dataset.py",
+        "https://huggingface.co/api/datasets/Akanezora/TACO-Benchmark/revision/68432cbd9fea4002f9b553a093a7ac2515a6e228"
       ],
-      "checked": "2026-10-22",
+      "checked": "2027-01-01",
       "added_on": null,
       "url": "https://github.com/Akanezora0/TACO-Benchmark",
       "code_links": [
@@ -18231,21 +18291,30 @@
       "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#taco-sql-system",
       "original": {
         "id": "taco-sql-system",
-        "name": "TACO-SQL baseline",
+        "name": "TACO-SQL baseline (partial implementation)",
         "kind": "system",
         "paper_ids": [
           "taco"
         ],
         "url": "https://github.com/Akanezora0/TACO-Benchmark",
-        "description": "Reference pipeline combines question rewriting, table linking, and query planning for open-domain SQL tasks.",
-        "protocol": "Retrieves target tables and handles cross-database queries; primary evaluation is execution accuracy.",
-        "availability": "Public source and usage instructions inspected; not executed or independently reproduced.",
+        "description": "The paper combines question rewriting, table retrieval and planning for queries over one or more databases. The agent infers missing details without asking the user.",
+        "protocol": "The table-linking ablation supplies the relevant tables. Rewriting followed by linking tests retrieval. Distinguish both from the full method with planning.",
+        "availability": "The released ablation runner has placeholder methods for rewriting, retrieval, planning and SQL generation. It expects a prepared test split that is absent from the inspected Hugging Face tree. The separate Drive archive was not checked.",
         "license_note": "Repository and author dataset card declare MIT.",
         "evidence": [
           "https://github.com/Akanezora0/TACO-Benchmark",
-          "https://arxiv.org/abs/2606.14201"
+          "https://arxiv.org/abs/2606.14201",
+          "https://www.vldb.org/pvldb/vol19/p1386-fan.pdf",
+          "https://arxiv.org/pdf/2606.14201v2",
+          "https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/README.md",
+          "https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/LICENSE",
+          "https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/experiments/taco_sql_exp/README.md",
+          "https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/experiments/taco_sql_exp/qr_tl_qp/run_qr_tl_qp.py",
+          "https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/experiments/taco_sql_exp/experiment_runner.py",
+          "https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/taco/core/dataset.py",
+          "https://huggingface.co/api/datasets/Akanezora/TACO-Benchmark/revision/68432cbd9fea4002f9b553a093a7ac2515a6e228"
         ],
-        "checked_on": "2026-10-22"
+        "checked_on": "2027-01-01"
       },
       "work_id": "taco"
     },
@@ -18582,12 +18651,19 @@
         "answerability"
       ],
       "evidence": "resource",
-      "status": "Public source and usage instructions inspected; not executed or independently reproduced.",
+      "status": "The public source defines six categories. In the inspected revision the calculation generator supplies three arguments to a helper requiring four. Generation and the external model calls were not run.",
       "sources": [
         "https://github.com/spapicchio/squab",
-        "https://aclanthology.org/2025.emnlp-main.906/"
+        "https://aclanthology.org/2025.emnlp-main.906/",
+        "https://aclanthology.org/2025.emnlp-main.906.pdf",
+        "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/LICENSE",
+        "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/README.md",
+        "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/main_generate_datasets.py",
+        "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/generate_datasets/generators/unanswerable_generators/column_unanswerable.py",
+        "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/generate_datasets/generators/unanswerable_generators/calculation_unanswerable.py",
+        "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/generate_datasets/generators/unanswerable_generators/out_of_scope.py"
       ],
-      "checked": "2026-10-22",
+      "checked": "2027-01-01",
       "added_on": null,
       "url": "https://github.com/spapicchio/squab",
       "code_links": [
@@ -18603,14 +18679,21 @@
         ],
         "url": "https://github.com/spapicchio/squab",
         "description": "Combines scripted operations and LLM calls to generate ambiguous and unanswerable database questions.",
-        "protocol": "Database-specific test generation; generator availability does not establish the validity of all generated cases.",
-        "availability": "Public source and usage instructions inspected; not executed or independently reproduced.",
+        "protocol": "A failed query can identify an absent column or function. That failure does not exclude every alternative SQL expression. Review the underlying question before treating it as unanswerable.",
+        "availability": "The public source defines six categories. In the inspected revision the calculation generator supplies three arguments to a helper requiring four. Generation and the external model calls were not run.",
         "license_note": "Apache-2.0.",
         "evidence": [
           "https://github.com/spapicchio/squab",
-          "https://aclanthology.org/2025.emnlp-main.906/"
+          "https://aclanthology.org/2025.emnlp-main.906/",
+          "https://aclanthology.org/2025.emnlp-main.906.pdf",
+          "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/LICENSE",
+          "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/README.md",
+          "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/main_generate_datasets.py",
+          "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/generate_datasets/generators/unanswerable_generators/column_unanswerable.py",
+          "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/generate_datasets/generators/unanswerable_generators/calculation_unanswerable.py",
+          "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/generate_datasets/generators/unanswerable_generators/out_of_scope.py"
         ],
-        "checked_on": "2026-10-22"
+        "checked_on": "2027-01-01"
       },
       "work_id": "squab"
     },
@@ -19459,7 +19542,7 @@
       "year": 2020,
       "date": "2020",
       "date_label": "Latest linked paper year",
-      "summary": "Question-intention labels distinguish answerable questions, ambiguity, missing data, non-SQL requests, and small talk.",
+      "summary": "Five classes distinguish answerable questions from ambiguous requests, missing data, small talk and questions outside the studied SQL grammar.",
       "tags": [
         "benchmark",
         "detection",
@@ -19469,14 +19552,23 @@
         "answerability"
       ],
       "evidence": "resource",
-      "status": "Public test examples and official full-dataset download link visible; archive not downloaded.",
+      "status": "Checked all public test records, the corresponding classifier inputs and the small training and development files. The README separately links a larger download, which was not inspected.",
       "sources": [
         "https://github.com/yszh8/TriageSQL",
-        "https://arxiv.org/abs/2010.12634"
+        "https://arxiv.org/abs/2010.12634",
+        "https://arxiv.org/pdf/2010.12634v1",
+        "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/README.md",
+        "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/testset/test.json",
+        "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/dataset/final_new_testset.json",
+        "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/dataset/final_small_trainset.json",
+        "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/dataset/final_devset.json",
+        "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/dataset/dataset_preprocess.py",
+        "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/config.py",
+        "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/LICENSE"
       ],
-      "checked": "2026-10-22",
+      "checked": "2027-01-01",
       "added_on": null,
-      "url": "https://github.com/yszh8/TriageSQL",
+      "url": "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/testset/test.json",
       "code_links": [],
       "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#triagesql-data",
       "original": {
@@ -19486,16 +19578,25 @@
         "paper_ids": [
           "triagesql"
         ],
-        "url": "https://github.com/yszh8/TriageSQL",
-        "description": "Question-intention labels distinguish answerable questions, ambiguity, missing data, non-SQL requests, and small talk.",
-        "protocol": "Question classification over question/schema inputs; does not directly measure clarification dialogue or SQL execution.",
-        "availability": "Public test examples and official full-dataset download link visible; archive not downloaded.",
-        "license_note": "CC BY-SA 4.0.",
+        "url": "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/testset/test.json",
+        "description": "Five classes distinguish answerable questions from ambiguous requests, missing data, small talk and questions outside the studied SQL grammar.",
+        "protocol": "Classify the question with its visible schema. The 2,500 test rows include 11 question texts with both answerable and missing-data labels on different schemas. Retain those pairs when comparing models.",
+        "availability": "Checked all public test records, the corresponding classifier inputs and the small training and development files. The README separately links a larger download, which was not inspected.",
+        "license_note": "The repository license states CC BY-SA 4.0. Check upstream corpus terms separately.",
         "evidence": [
           "https://github.com/yszh8/TriageSQL",
-          "https://arxiv.org/abs/2010.12634"
+          "https://arxiv.org/abs/2010.12634",
+          "https://arxiv.org/pdf/2010.12634v1",
+          "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/README.md",
+          "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/testset/test.json",
+          "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/dataset/final_new_testset.json",
+          "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/dataset/final_small_trainset.json",
+          "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/dataset/final_devset.json",
+          "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/dataset/dataset_preprocess.py",
+          "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/config.py",
+          "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/LICENSE"
         ],
-        "checked_on": "2026-10-22"
+        "checked_on": "2027-01-01"
       },
       "work_id": "triagesql"
     },
@@ -19680,7 +19781,7 @@
       "year": 2026,
       "date": "2026",
       "date_label": "Latest linked paper year",
-      "summary": "Open-domain questions with ambiguous language, unspecified target databases, and cross-database SQL.",
+      "summary": "Questions with implicit database choices, imprecise wording and joins across databases. The paper separates a restricted smart-city collection from synthetic open-data tasks.",
       "tags": [
         "ambiguity",
         "benchmark",
@@ -19691,14 +19792,22 @@
         "ambiguity"
       ],
       "evidence": "resource",
-      "status": "Author-linked public dataset snapshot was previously verified at 12,422 JSON examples, differing from the paper total of 14,500. The proceedings explicitly restrict SmartCity access to approved data-use agreements or author-run evaluation; public OpenData artifacts are separate. Files were not downloaded or reproduced.",
+      "status": "The public manifest lists 12,376 JSON files in query directories, 46 schema JSON files and 46 databases. At least one query file lacks the question field. The paper reports 13,000 synthetic and 1,500 restricted cases. SmartCity requires an agreement or evaluation by the authors.",
       "sources": [
         "https://huggingface.co/datasets/Akanezora/TACO-Benchmark",
         "https://arxiv.org/abs/2606.14201",
         "https://github.com/Akanezora0/TACO-Benchmark",
-        "https://www.vldb.org/pvldb/vol19/p1386-fan.pdf"
+        "https://www.vldb.org/pvldb/vol19/p1386-fan.pdf",
+        "https://arxiv.org/pdf/2606.14201v2",
+        "https://huggingface.co/datasets/Akanezora/TACO-Benchmark/blob/68432cbd9fea4002f9b553a093a7ac2515a6e228/README.md",
+        "https://huggingface.co/api/datasets/Akanezora/TACO-Benchmark/revision/68432cbd9fea4002f9b553a093a7ac2515a6e228",
+        "https://huggingface.co/datasets/Akanezora/TACO-Benchmark/blob/68432cbd9fea4002f9b553a093a7ac2515a6e228/us/databases/City%20of%20Austin%20-%201586/City%20of%20Austin%20-%201586.json",
+        "https://huggingface.co/datasets/Akanezora/TACO-Benchmark/blob/68432cbd9fea4002f9b553a093a7ac2515a6e228/us/natural_language_queries/City%20of%20Austin%20-%201586/generated_nl_query_1.json",
+        "https://huggingface.co/datasets/Akanezora/TACO-Benchmark/blob/68432cbd9fea4002f9b553a093a7ac2515a6e228/beijing/natural_language_queries/cross_database/cross_db_nl_query_0.json",
+        "https://huggingface.co/datasets/Akanezora/TACO-Benchmark/blob/68432cbd9fea4002f9b553a093a7ac2515a6e228/beijing/natural_language_queries/cross_database/cross_db_nl_query_999.json",
+        "https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/docs/DATASET.md"
       ],
-      "checked": "2026-11-09",
+      "checked": "2027-01-01",
       "added_on": null,
       "url": "https://huggingface.co/datasets/Akanezora/TACO-Benchmark",
       "code_links": [],
@@ -19711,17 +19820,25 @@
           "taco"
         ],
         "url": "https://huggingface.co/datasets/Akanezora/TACO-Benchmark",
-        "description": "Open-domain questions with ambiguous language, unspecified target databases, and cross-database SQL.",
-        "protocol": "Execution accuracy over retrieved tables and query plans; not a live clarification benchmark.",
-        "availability": "Author-linked public dataset snapshot was previously verified at 12,422 JSON examples, differing from the paper total of 14,500. The proceedings explicitly restrict SmartCity access to approved data-use agreements or author-run evaluation; public OpenData artifacts are separate. Files were not downloaded or reproduced.",
-        "license_note": "Dataset card and code repository declare MIT.",
+        "description": "Questions with implicit database choices, imprecise wording and joins across databases. The paper separates a restricted smart-city collection from synthetic open-data tasks.",
+        "protocol": "The paper evaluates single-turn execution against a reference answer. Report whether the system retrieves tables or receives the relevant tables. Neither setting requires user confirmation.",
+        "availability": "The public manifest lists 12,376 JSON files in query directories, 46 schema JSON files and 46 databases. At least one query file lacks the question field. The paper reports 13,000 synthetic and 1,500 restricted cases. SmartCity requires an agreement or evaluation by the authors.",
+        "license_note": "The public dataset card declares MIT. The paper describes separate access conditions for SmartCity.",
         "evidence": [
           "https://huggingface.co/datasets/Akanezora/TACO-Benchmark",
           "https://arxiv.org/abs/2606.14201",
           "https://github.com/Akanezora0/TACO-Benchmark",
-          "https://www.vldb.org/pvldb/vol19/p1386-fan.pdf"
+          "https://www.vldb.org/pvldb/vol19/p1386-fan.pdf",
+          "https://arxiv.org/pdf/2606.14201v2",
+          "https://huggingface.co/datasets/Akanezora/TACO-Benchmark/blob/68432cbd9fea4002f9b553a093a7ac2515a6e228/README.md",
+          "https://huggingface.co/api/datasets/Akanezora/TACO-Benchmark/revision/68432cbd9fea4002f9b553a093a7ac2515a6e228",
+          "https://huggingface.co/datasets/Akanezora/TACO-Benchmark/blob/68432cbd9fea4002f9b553a093a7ac2515a6e228/us/databases/City%20of%20Austin%20-%201586/City%20of%20Austin%20-%201586.json",
+          "https://huggingface.co/datasets/Akanezora/TACO-Benchmark/blob/68432cbd9fea4002f9b553a093a7ac2515a6e228/us/natural_language_queries/City%20of%20Austin%20-%201586/generated_nl_query_1.json",
+          "https://huggingface.co/datasets/Akanezora/TACO-Benchmark/blob/68432cbd9fea4002f9b553a093a7ac2515a6e228/beijing/natural_language_queries/cross_database/cross_db_nl_query_0.json",
+          "https://huggingface.co/datasets/Akanezora/TACO-Benchmark/blob/68432cbd9fea4002f9b553a093a7ac2515a6e228/beijing/natural_language_queries/cross_database/cross_db_nl_query_999.json",
+          "https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/docs/DATASET.md"
         ],
-        "checked_on": "2026-11-09"
+        "checked_on": "2027-01-01"
       },
       "work_id": "taco"
     },
@@ -27610,6 +27727,125 @@
         "checked_on": "2026-12-31"
       },
       "work_id": "arcs"
+    },
+    {
+      "id": "triagesql-classifier",
+      "name": "TriageSQL intention classifier",
+      "kind": "tool",
+      "year": 2020,
+      "date": "2020",
+      "date_label": "Latest linked paper year",
+      "summary": "Predicts one of five intention labels from a question and a serialized schema. The evaluation produces a class report and confusion matrix.",
+      "tags": [
+        "benchmark",
+        "detection",
+        "unanswerability"
+      ],
+      "categories": [
+        "answerability"
+      ],
+      "evidence": "resource",
+      "status": "Public training and evaluation source and three model-input files are visible. The configured test filename differs from the bundled test file. The configured checkpoint was not found in the inspected tree. No training or inference was run.",
+      "sources": [
+        "https://github.com/yszh8/TriageSQL/tree/28ad632997856d7cdd912a9aa3de6b624194723e/model",
+        "https://arxiv.org/pdf/2010.12634v1",
+        "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/model.py",
+        "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/config.py",
+        "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/utils.py",
+        "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/train.py",
+        "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/eval.py",
+        "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/dataset/final_new_testset.json",
+        "https://github.com/yszh8/TriageSQL/tree/28ad632997856d7cdd912a9aa3de6b624194723e",
+        "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/LICENSE"
+      ],
+      "checked": "2027-01-01",
+      "added_on": null,
+      "url": "https://github.com/yszh8/TriageSQL/tree/28ad632997856d7cdd912a9aa3de6b624194723e/model",
+      "code_links": [
+        "https://github.com/yszh8/TriageSQL/tree/28ad632997856d7cdd912a9aa3de6b624194723e/model"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#triagesql-classifier",
+      "original": {
+        "id": "triagesql-classifier",
+        "kind": "tool",
+        "name": "TriageSQL intention classifier",
+        "paper_ids": [
+          "triagesql"
+        ],
+        "url": "https://github.com/yszh8/TriageSQL/tree/28ad632997856d7cdd912a9aa3de6b624194723e/model",
+        "description": "Predicts one of five intention labels from a question and a serialized schema. The evaluation produces a class report and confusion matrix.",
+        "protocol": "Pair each question with the matching schema and label. The configuration selects RoBERTa-base and a maximum input length of 256 tokens. The output is an intention label, with no generated SQL.",
+        "availability": "Public training and evaluation source and three model-input files are visible. The configured test filename differs from the bundled test file. The configured checkpoint was not found in the inspected tree. No training or inference was run.",
+        "license_note": "The repository license states CC BY-SA 4.0. Model and source corpus terms are separate.",
+        "evidence": [
+          "https://github.com/yszh8/TriageSQL/tree/28ad632997856d7cdd912a9aa3de6b624194723e/model",
+          "https://arxiv.org/pdf/2010.12634v1",
+          "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/model.py",
+          "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/config.py",
+          "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/utils.py",
+          "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/train.py",
+          "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/eval.py",
+          "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/dataset/final_new_testset.json",
+          "https://github.com/yszh8/TriageSQL/tree/28ad632997856d7cdd912a9aa3de6b624194723e",
+          "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/LICENSE"
+        ],
+        "checked_on": "2027-01-01"
+      },
+      "work_id": "triagesql"
+    },
+    {
+      "id": "squab-evaluator",
+      "name": "SQUAB ambiguity and refusal evaluator",
+      "kind": "tool",
+      "year": 2025,
+      "date": "2025",
+      "date_label": "Latest linked paper year",
+      "summary": "Computes interpretation precision, recall and F1 from execution matches. For unanswerable cases it checks whether the first predicted string contains the configured refusal marker.",
+      "tags": [
+        "ambiguity",
+        "benchmark",
+        "data-generation",
+        "unanswerability"
+      ],
+      "categories": [
+        "answerability"
+      ],
+      "evidence": "resource",
+      "status": "Public evaluator source inspected. The ambiguity path uses QATCH with a SQLite connector. The evaluator was not run.",
+      "sources": [
+        "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/evaluate_datasets/evaluate.py",
+        "https://aclanthology.org/2025.emnlp-main.906.pdf",
+        "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/README.md",
+        "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/LICENSE"
+      ],
+      "checked": "2027-01-01",
+      "added_on": null,
+      "url": "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/evaluate_datasets/evaluate.py",
+      "code_links": [
+        "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/evaluate_datasets/evaluate.py"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#squab-evaluator",
+      "original": {
+        "id": "squab-evaluator",
+        "kind": "tool",
+        "name": "SQUAB ambiguity and refusal evaluator",
+        "paper_ids": [
+          "squab"
+        ],
+        "url": "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/evaluate_datasets/evaluate.py",
+        "description": "Computes interpretation precision, recall and F1 from execution matches. For unanswerable cases it checks whether the first predicted string contains the configured refusal marker.",
+        "protocol": "A candidate can match multiple targets. Exact repeated strings share a match flag but still count toward list length. A refusal marker earns credit without a check of the reason given.",
+        "availability": "Public evaluator source inspected. The ambiguity path uses QATCH with a SQLite connector. The evaluator was not run.",
+        "license_note": "The repository includes an Apache 2.0 license. Dependency terms are separate.",
+        "evidence": [
+          "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/evaluate_datasets/evaluate.py",
+          "https://aclanthology.org/2025.emnlp-main.906.pdf",
+          "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/README.md",
+          "https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/LICENSE"
+        ],
+        "checked_on": "2027-01-01"
+      },
+      "work_id": "squab"
     }
   ],
   "themes": [
@@ -29527,7 +29763,7 @@
       "relevance": "direct",
       "ambiguity": {
         "status": "yes",
-        "detail": "Noisy phrasing, unspecified databases and cross-database grounding."
+        "detail": "The question may leave the target database or constraints implicit. Execution uses one reference reading."
       },
       "unanswerability": {
         "status": "not_reported",
@@ -29535,37 +29771,76 @@
       },
       "clarification": {
         "mode": "not_targeted",
-        "detail": "Baseline rewrites the question without a runtime user."
+        "detail": "The system rewrites the request without a user reply."
       },
       "interaction": {
         "mode": "static",
-        "detail": "Open-domain question, table retrieval and SQL planning."
+        "detail": "Single-turn table retrieval, planning and execution."
       },
-      "domain": "Cross-domain; Smart City and constructed cross-database tasks",
-      "evaluation": "SQL execution over selected databases; pin released versus paper data.",
+      "domain": "Restricted SmartCity questions and synthetic open-data queries across domains.",
+      "evaluation": "Separate oracle-table input from retrieval. The public query directory count does not establish a complete evaluation split.",
       "data_access": "public_artifacts",
       "evidence": [
         {
-          "url": "https://arxiv.org/html/2606.14201v1",
-          "locator": "Sections 3-4: task construction and question rewriting",
+          "url": "https://www.vldb.org/pvldb/vol19/p1386-fan.pdf",
+          "locator": "Sections 2.1, 3 and 5.4, including SmartCity access and the oracle-table ablation",
           "supports": [
             "ambiguity",
             "unanswerability",
             "clarification",
             "interaction",
             "domain",
-            "evaluation"
+            "evaluation",
+            "data_access"
           ]
         },
         {
-          "url": "https://huggingface.co/datasets/Akanezora/TACO-Benchmark",
-          "locator": "Official artifact page and access instructions; files were not executed.",
+          "url": "https://arxiv.org/pdf/2606.14201v2",
+          "locator": "Sections 3.2.4 and 3.3 and Tables 2 and 4, revised audit and evaluation conditions",
           "supports": [
+            "evaluation",
+            "domain"
+          ]
+        },
+        {
+          "url": "https://huggingface.co/datasets/Akanezora/TACO-Benchmark/blob/68432cbd9fea4002f9b553a093a7ac2515a6e228/README.md",
+          "locator": "Release statistics and directory conventions",
+          "supports": [
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/Akanezora/TACO-Benchmark/revision/68432cbd9fea4002f9b553a093a7ac2515a6e228",
+          "locator": "All 12,470 paths grouped by directory and file extension",
+          "supports": [
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://huggingface.co/datasets/Akanezora/TACO-Benchmark/blob/68432cbd9fea4002f9b553a093a7ac2515a6e228/beijing/natural_language_queries/cross_database/cross_db_nl_query_999.json",
+          "locator": "Sampled query file without the natural language field",
+          "supports": [
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/experiments/taco_sql_exp/README.md",
+          "locator": "Implementation status in Notes",
+          "supports": [
+            "evaluation",
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://github.com/Akanezora0/TACO-Benchmark/blob/c282cfbb16d26fece5f84cda2ed5c67790edb1a6/experiments/taco_sql_exp/experiment_runner.py",
+          "locator": "Placeholder stages and default test-data path, lines 145–243 and 326–334",
+          "supports": [
+            "evaluation",
             "data_access"
           ]
         }
       ],
-      "checked_on": "2026-10-22"
+      "checked_on": "2027-01-01"
     },
     {
       "resource_id": "tide-bench-data",
@@ -29633,27 +29908,27 @@
       "relevance": "direct",
       "ambiguity": {
         "status": "yes",
-        "detail": "Ambiguous input is one intention class."
+        "detail": "500 manually checked test cases carry the ambiguous label."
       },
       "unanswerability": {
         "status": "yes",
-        "detail": "Missing data, non-SQL requests and improper input."
+        "detail": "Missing data, unsupported SQL and improper requests have separate labels."
       },
       "clarification": {
         "mode": "not_targeted",
-        "detail": "Input classification rather than dialogue or SQL generation."
+        "detail": "The classifier supplies a label without asking a follow-up."
       },
       "interaction": {
         "mode": "static",
-        "detail": "Question/schema classification; no runtime user."
+        "detail": "Fixed question and schema pairs."
       },
-      "domain": "Cross-domain; aggregated question/schema sources",
-      "evaluation": "Five-way intention classification and per-class detection.",
+      "domain": "Cross-domain classification with 1,470 distinct serialized schemas in the public test input.",
+      "evaluation": "Five-way classification. The paper and repository report different F1 values. Compare by class and record which model inputs were used.",
       "data_access": "public_artifacts",
       "evidence": [
         {
-          "url": "https://arxiv.org/abs/2010.12634",
-          "locator": "Primary abstract and official README class definitions",
+          "url": "https://arxiv.org/pdf/2010.12634v1",
+          "locator": "Sections 2–4, Tables 1, 3 and 4 on category definitions, test selection and evaluation",
           "supports": [
             "ambiguity",
             "unanswerability",
@@ -29664,26 +29939,49 @@
           ]
         },
         {
-          "url": "https://github.com/yszh8/TriageSQL",
-          "locator": "Official artifact page and access instructions; files were not executed.",
+          "url": "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/README.md",
+          "locator": "Dataset and Model sections, including a separate F1 table",
           "supports": [
+            "evaluation",
             "data_access"
           ]
         },
         {
-          "url": "https://github.com/yszh8/TriageSQL",
-          "locator": "Dataset types and RoBERTa classification task.",
+          "url": "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/testset/test.json",
+          "locator": "All 2,500 raw test records and intention labels",
           "supports": [
             "ambiguity",
             "unanswerability",
-            "clarification",
-            "interaction",
             "domain",
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/dataset/final_new_testset.json",
+          "locator": "All question, schema and label arrays",
+          "supports": [
+            "domain",
+            "evaluation",
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/config.py",
+          "locator": "Numeric label assignments in label_dict",
+          "supports": [
             "evaluation"
+          ]
+        },
+        {
+          "url": "https://github.com/yszh8/TriageSQL/blob/28ad632997856d7cdd912a9aa3de6b624194723e/model/eval.py",
+          "locator": "Five-class prediction and reporting, lines 16–35",
+          "supports": [
+            "evaluation",
+            "interaction"
           ]
         }
       ],
-      "checked_on": "2026-10-22"
+      "checked_on": "2027-01-01"
     },
     {
       "resource_id": "trustsql-data",

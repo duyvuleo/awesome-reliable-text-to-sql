@@ -4,11 +4,13 @@
 
 [All reading notes](../reading-notes.md) · [Catalog entry](../README.md#squab)
 
-**Full paper read · 2026-11-09**
+**Full paper read · 2027-01-01**
 
 [Original source](https://aclanthology.org/2025.emnlp-main.906.pdf) · EMNLP 2025 proceedings pp. 17926-17946
 
-**Reading coverage:** All 21 pages, Sections 1-6 and limitations, Appendices A-E, all category examples, Tables 1-15, prompts and figure captions.
+**Reading coverage:** The 9 November 2026 reading covered all 21 pages, Sections 1–6, limitations, Appendices A–E, Tables 1–15 and prompts. The 1 January 2027 check compared the scoring description with the author repository’s evaluator, generator entry point and three unanswerable case generators.
+
+**Additional inspected sources:** [Generator entry point](https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/main_generate_datasets.py) · [Column cases](https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/generate_datasets/generators/unanswerable_generators/column_unanswerable.py) · [Calculation cases](https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/generate_datasets/generators/unanswerable_generators/calculation_unanswerable.py) · [Out-of-scope cases](https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/generate_datasets/generators/unanswerable_generators/out_of_scope.py) · [Evaluator](https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/evaluate_datasets/evaluate.py)
 
 ## Research question
 
@@ -32,7 +34,7 @@ Single-table patterns do not test join reasoning. Out-of-scope functions are not
 
 ## Relevance to reliable Text-to-SQL
 
-Useful generator for tailored ambiguity/refusal evaluation, provided generated labels are audited rather than treated as ground-truth certificates.
+The benchmark separates covering several SQL readings from recognizing an unsupported question. Record the refusal marker and duplicate handling before comparing implementations.
 
 ## Checks against the paper
 
@@ -40,7 +42,10 @@ These are interpretations checked against the source, not verbatim quotations at
 
 | Claim or inference examined | Original evidence | Location | Assessment |
 | --- | --- | --- | --- |
-| Generation ensures unanswerability. | Section 3.2 discards executable queries, but limitations state out-of-scope UDF absence/inexpressibility is manually assessed or deferred. | Section 3.2 and Limitations p. 17934 | Operational filtering, not proof of request-level unanswerability. |
+| Generation ensures unanswerability. | Section 3.2 screens out queries that execute successfully. The limitations discuss the difficulty of establishing whether an alternative expression exists for an out-of-scope function. | Section 3.2 and Limitations p. 17934 | This checks a generated query. Other ways to answer the underlying request may exist. |
 | High aggregate annotation quality implies uniformly valid categories. | Table 14 reports 9/24 calculation-unanswerability cases with low correctness despite 88% high aggregate judgments. | Appendix B/Table 14 p. 17937 | Retain category-level validity caveat. |
+| Does refusal accuracy validate an explanation of why the request is unsupported? | For an unanswerable test the evaluator searches only the first prediction for a configurable, case-insensitive substring. The paper instructs models to use a refusal marker. The evaluator does not inspect evidence for a refusal. | Evaluation Metrics and experimental setup, page 17931. BaseEvaluator.evaluate and evaluate_unanswerable, lines 58–60 and 101–115 | Report this as marker detection. A correct marker alone cannot establish that the agent identified the missing evidence. |
+| How does a repeated prediction affect ambiguity scoring? | The evaluator marks matches in dictionaries keyed by SQL strings but divides by the original list lengths. Each pair with execution accuracy above 0.5 can mark both strings as matched. | evaluate_datasets/evaluate.py lines 64–99 | An exact repeated prediction increases the denominator without adding another matching key. Document any deduplication before comparing precision. |
+| Are all six generator paths ready to run as published? | The calculation check declares four required parameters, including a function name and a connector. Its call in tests_generator supplies only three arguments. The column and out-of-scope paths each pass the two arguments their respective helpers require. | main_generate_datasets.py and calculation_unanswerable.py lines 23 and 154 | This is a static mismatch in one public revision. It does not establish which code produced the paper’s results. |
 
 Reading and source inspection do not establish independent reproduction. Artifact availability is recorded separately in the catalog.

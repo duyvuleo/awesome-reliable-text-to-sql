@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01
+
+- Checked [TACO’s revised human evaluation](papers/notes/taco.md) and [public release](docs/search-log/2027-01-01.md#what-does-the-taco-file-count-include). The 12,422 JSON files include 46 schema files. The public ablation runner still uses placeholders.
+- Added the [TriageSQL classifier](systems/README.md#triagesql-classifier) and [SQUAB evaluator](systems/README.md#squab-evaluator). A [worked example](docs/evaluation.md#when-the-schema-changes-the-answer) shows how the same question can require an answer, a clarification or a refusal. The [test-file comparison](docs/search-log/2027-01-01.md#when-does-the-same-triagesql-question-change-label) identifies 11 questions whose labels change with the visible schema.
+
 ## 2026-12-31
 
 - Added the [TabulaFlow agent](systems/README.md#arcs-agent) and checked the [ARCS release](papers/notes/arcs.md). Its 311 test instances come from 101 questions. For 14 questions, different intended readings share a saved result. A [worked example](docs/evaluation.md#when-the-right-values-belong-to-the-wrong-rows) explains what the execution check can miss.
