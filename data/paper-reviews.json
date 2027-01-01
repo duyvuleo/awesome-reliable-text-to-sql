@@ -899,10 +899,10 @@
   {
     "paper_id": "bird-interact",
     "status": "full-text-reviewed",
-    "reviewed_on": "2026-11-09",
+    "reviewed_on": "2027-01-02",
     "source_url": "https://arxiv.org/pdf/2510.05318v3",
-    "version": "arXiv v3, 24 March 2026; ICLR 2026 conference paper",
-    "coverage": "All 49 PDF pages: Sections 1-9, ethics/reproducibility, Appendices A-R, annotation taxonomies, metrics and executable-test examples, simulator design/evaluation and every prompt. Read extracted tables and figure captions; no claim of independently reproducing plotted trajectories.",
+    "version": "arXiv v3, 24 March 2026. ICLR 2026 conference paper",
+    "coverage": "The 9 November 2026 reading covered all 49 pages, Sections 1–9 and Appendices A–R. The 2 January 2027 check revisited cumulative scoring, compared all rows of the public Lite and Full files and inspected the ADK budget callbacks.",
     "unread": [],
     "problem": "Static dialogue benchmarks cannot measure an agent choosing what to ask, retrieve or execute when user intent, documentation and database state interact.",
     "method": "BIRD-Interact injects recoverable ambiguities into database tasks and adds dependent follow-ups. A function-driven simulator maps requests to annotated clarification, SQL-fragment localization or refusal. Conversational and autonomous protocols impose different action budgets and test executable outcomes.",
@@ -928,6 +928,48 @@
         "evidence": "Appendix G describes execution comparisons with DISTINCT/ROUND removal and task-specific postconditions; Table 2 states cumulative success.",
         "locator": "Table 2; Appendices F-G",
         "disposition": "Report success under the task checker; avoid equivalence guarantees or unconditional follow-up comparisons."
+      },
+      {
+        "claim": "Can Lite be treated as the first 300 examples of Full?",
+        "evidence": "The pinned Lite and Full files have 300 and 600 unique instance IDs respectively. No ID or selected_database label is shared across those two snapshots. There are 292 and 596 distinct pairs of selected database and initial ambiguous question text. Some repeated pairs have different follow-ups.",
+        "locator": "Dataset cards and both bird_interact_data.jsonl files, fields instance_id, selected_database, amb_user_query and follow_up.query.",
+        "disposition": "Join runs by split and instance ID. The older Lite experiment described in the GitHub README has 270 tasks. Specify the actual split used."
+      },
+      {
+        "claim": "Does a negative balance always mean the same thing across implementations?",
+        "evidence": "The public ADK callback permits a final SQL submission when coins are insufficient, sets the balance to −1 and checks for a negative balance before the next model call. The inspected PASCAL research callback keeps deducting costs without that check.",
+        "locator": "BIRD-Interact-ADK/system_agent/callbacks.py lines 62–102 and PASCAL src/system_agent/callbacks.py lines 212–218 and 329–360.",
+        "disposition": "Distinguish an allowed last submission from additional calls after the balance has fallen below zero. Record the chosen runner and stopping rule."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Lite dataset card",
+        "url": "https://huggingface.co/datasets/birdsql/bird-interact-lite/blob/f7881a9c2b9630cc4fc13b0c39279740b0a2fd87/README.md"
+      },
+      {
+        "label": "Lite release",
+        "url": "https://huggingface.co/datasets/birdsql/bird-interact-lite/blob/f7881a9c2b9630cc4fc13b0c39279740b0a2fd87/bird_interact_data.jsonl"
+      },
+      {
+        "label": "Full dataset card",
+        "url": "https://huggingface.co/datasets/birdsql/bird-interact-full/blob/5d78b0722433c3821e1ebda5d8c39d24070049d7/README.md"
+      },
+      {
+        "label": "Full release",
+        "url": "https://huggingface.co/datasets/birdsql/bird-interact-full/blob/5d78b0722433c3821e1ebda5d8c39d24070049d7/bird_interact_data.jsonl"
+      },
+      {
+        "label": "ADK mode guide",
+        "url": "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/BIRD-Interact-ADK/README.md"
+      },
+      {
+        "label": "ADK callbacks",
+        "url": "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/BIRD-Interact-ADK/system_agent/callbacks.py"
+      },
+      {
+        "label": "PASCAL research callbacks",
+        "url": "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/system_agent/callbacks.py"
       }
     ]
   },
@@ -2296,16 +2338,16 @@
   {
     "paper_id": "dysql-bench",
     "status": "full-text-reviewed",
-    "reviewed_on": "2026-11-09",
+    "reviewed_on": "2027-01-02",
     "source_url": "https://aclanthology.org/2026.findings-acl.1654.pdf",
     "version": "Findings of ACL 2026 proceedings, pp. 33047–33069",
-    "coverage": "All 23 pages: main sections 1–9; Appendices A–J with all repeated-run tables, qualitative failures, expert-review description, schema tree and complete displayed synthesis/verification/refinement/user prompts. Figure 3–4 visually inspected.",
+    "coverage": "The 9 November 2026 reading covered all 23 pages, Sections 1–9 and Appendices A–J, including Figures 3–4. The 2 January 2027 check compared Section 3.4 with all 13 released task lists, the database manifest, the state comparator and the repeated-run scorer.",
     "unread": [],
     "problem": "SQL translation benchmarks often miss the dialogue management and database-state consequences of a user pursuing a multi-step goal involving updates, inserts or deletions.",
     "method": "DySQL-Bench synthesizes instructions and reference actions from relational data serialized as logic trees, then applies model validation, instruction backfilling, execution checks and reported expert review. A simulated user, evaluated agent and SQLite environment interact; task success compares final database-state hashes against reference execution.",
-    "evaluation": "The paper reports 1,072 tasks across 13 databases, divides them by reference-action length, and tests multiple models with a 30-turn cap. Pass^k measures all k sampled runs succeeding, alongside per-domain accuracy, dialogue length, failed SQL calls and a marker-based fabricated-result diagnostic.",
+    "evaluation": "The released test lists contain 1,062 entries over 13 environments. The authors classify tasks with one or two reference actions as short. The runner permits 30 agent steps. Pass^k estimates the probability that all k sampled runs succeed. The paper also reports dialogue length, failed SQL calls and a diagnostic for fabricated results.",
     "findings": "The reported GPT-4o score drops from 58.34% overall to 23.81% under Pass^5. Some models produce largely executable SQL yet fail the task, while others repeat or fabricate tool results. Few-shot examples yield modest gains in three tested domains.",
-    "limitations": "The simulator dynamically responds toward an original fully parameterized instruction, so this is not unrestricted changing-goal evaluation. Final-state equality does not itself validate every conversational answer or intermediate action. Expert review is author-reported and cannot establish error-free data. Short/long counts total 1,062 rather than the stated 1,072. Performance uses one simulator family, and model-size or post-training explanations are observational.",
+    "limitations": "The user pursues a fixed hidden instruction. The evaluator compares the final state of configured tables and excludes volatile fields. A matching state alone cannot establish that intermediate answers were correct. The authors report expert review. The released counts match the paper’s subtotals but fall ten short of the headline.",
     "relevance": "A valuable adjacent testbed for stateful interaction, correction and repeated-run reliability, with a scoring boundary distinct from semantic equivalence of every SQL statement or user response.",
     "claims": [
       {
@@ -2321,10 +2363,46 @@
         "disposition": "Qualify to dynamic dialogue toward a task-defined goal."
       },
       {
-        "claim": "The stated short/long breakdown reconciles with 1,072 tasks.",
-        "evidence": "§3.4 reports 561 Short and 501 Long tasks, totaling 1,062; the Figure 3 domain totals are likewise 354+405+303=1,062.",
-        "locator": "§3.4 and Figure 3, p. 33051",
-        "disposition": "Flag count inconsistency; retain 1,072 only as the stated headline until released artifacts reconcile the counts."
+        "claim": "How many task entries are in the release?",
+        "evidence": "The paper and README say 1,072. Counting the literal TASKS_TEST lists gives 1,062 entries, matching 561 short and 501 long tasks in Section 3.4 and the domain counts in Figure 3. Zero-based positions 42 and 43 in retail repeat the same task expression.",
+        "locator": "Section 3.4 and Figure 3 on page 33051, the 13 environment task files and retail/tasks_test.py lines 904–929.",
+        "disposition": "Report 1,062 list entries. Removing the one repeated expression yields 1,061 distinct environment, instruction and reference-action combinations. The public code does not identify the exact inputs of every historical run."
+      },
+      {
+        "claim": "Can the state comparison verify every read-only answer?",
+        "evidence": "Three task entries have only SELECT reference actions. The reward function compares stored table values after replaying the reference actions. It does not compare the text of the agent’s answer with a reference response.",
+        "locator": "envs/base.py lines 103–225, eu_soccer/tasks_test.py lines 632–644 and 5466–5484, retail/tasks_test.py lines 1202–1214.",
+        "disposition": "A read-only exchange can leave the expected state unchanged. Its answer needs a separate content check. This is a scoring limitation, without a measured effect on model scores."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Environment task files",
+        "url": "https://github.com/Aurora-slz/DySQL-Bench/tree/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs"
+      },
+      {
+        "label": "Retail task definitions",
+        "url": "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/retail/tasks_test.py"
+      },
+      {
+        "label": "Soccer task definitions",
+        "url": "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/eu_soccer/tasks_test.py"
+      },
+      {
+        "label": "State comparison",
+        "url": "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/base.py"
+      },
+      {
+        "label": "Repeated-run scoring",
+        "url": "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/run.py"
+      },
+      {
+        "label": "Database manifest",
+        "url": "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/scripts/db_manifest.json"
+      },
+      {
+        "label": "Database file listing",
+        "url": "https://huggingface.co/datasets/gtysssp/Real-World-SQL-Bench-Databases/tree/0b1f59c0d5292ed67a7a731aa77539a38f7c956d"
       }
     ]
   },
@@ -4644,17 +4722,17 @@
   {
     "paper_id": "pascal",
     "status": "full-text-reviewed",
-    "reviewed_on": "2026-11-09",
+    "reviewed_on": "2027-01-02",
     "source_url": "https://aclanthology.org/2026.emnlp-main.465.pdf",
     "version": "EMNLP 2026 proceedings, pages 10655-10687",
-    "coverage": "All 33 PDF pages: Sections 1-6, limitations, Appendices A-I, algorithms, sufficiency extraction, all six detailed SQL/trajectory case studies, robustness controls and PRACTIQ comparison. Visually checked PDF pages 30 and 32 for cost and efficiency figures.",
+    "coverage": "The 9 November 2026 reading covered the full 33-page paper and Appendices A–I. On 2 January 2027 the phase definitions, Tables 4, 37, 38 and 45, three public trace archives, tool accounting and PRACTIQ input and scoring paths were checked. The archive check counted events and flags without rerunning the system.",
     "unread": [],
     "problem": "Interactive SQL agents can spend scarce environment calls generating queries before obtaining necessary schema, business rules or user intent.",
     "method": "PASCAL uses training-free source-aware acquisition gates, schema injection, typed knowledge retrieval, informed clarification, bounded retries and follow-up state carry. A gold-derived coverage score diagnoses missing evidence after execution; it is not a runtime oracle.",
     "evaluation": "A local Qwen3.6-35B backbone is evaluated on BIRD-Interact Lite/Full, with additive ablations, schema-matched controls and 100-task simulator, budget and retry sensitivity experiments. PRACTIQ evaluation uses a 1,069-task subset and an explicit abstention path.",
     "findings": "The paper reports 51.0% first-phase and 37.0% cumulative two-phase success on Lite, with larger gains on knowledge-intensive queries. Controls support a benefit beyond initial schema access; delayed clarification still creates regressions. Three subset runs yield 54, 54 and 53 percent first-phase success.",
-    "limitations": "Coverage is partly constructed from submitted SQL mentions and gold annotations, not independent semantic understanding. Cost totals and detailed trajectories conflict with stated budgets, and value-diff case studies are not reconciled with the no-value-diff result setting. PRACTIQ abstention and prior post-clarification SQL scores require protocol qualification.",
-    "relevance": "Offers concrete acquisition-control mechanisms and diagnostics; numerical efficiency and leaderboard-equivalence claims need clarification before reuse.",
+    "limitations": "The coverage diagnostic partly uses the submitted SQL and reference annotations. The research callback records costs even when the balance goes negative. The summary caps reported spending at the initial allocation. Enforcing a stop could change earlier actions, so removing later successes cannot recover a strict-budget score. The PRACTIQ variant also changes how unsupported requests are scored.",
+    "relevance": "Separates two questions about interactive agents. Did the agent find enough evidence to answer, and did it do so before the available budget ran out? The released traces let readers inspect both events.",
     "claims": [
       {
         "claim": "The sufficiency score independently verifies evidence acquisition.",
@@ -4664,15 +4742,79 @@
       },
       {
         "claim": "Reported tool counts reconcile with the stated coin budget.",
-        "evidence": "Table 38 charges 3 coins per submission; Appendix I.4 reports 5.7 submissions but only 12.6 total coins/task. Submissions alone imply 17.1 coins. Table 37 also lists 31 failed submissions before success against a stated 30-coin budget.",
-        "locator": "Table 37, Table 38; Appendix G.3; Appendix I.4",
-        "disposition": "Flag reporting inconsistency; do not publish exact efficiency or equal-budget superiority as established."
+        "evidence": "Table 38 charges three coins per submission. Appendix I.4 reports 5.7 submissions and 12.6 coins spent per PRACTIQ task. The submissions alone imply an average charge of 17.1. Table 37 separately lists a Lite case with 31 failed submissions before success.",
+        "locator": "Tables 37–38 and Appendices G.3 and I.4",
+        "disposition": "Separate the nominal allowance, actual event charges and capped summary. The released BIRD files permit this check but do not explain the PRACTIQ averages."
       },
       {
         "claim": "The diagnostic cases use the stated no-value-diff condition.",
         "evidence": "Appendix G.1 says all numbers use NVD, while F.2 and F.4 show access to expected numeric outputs and use value-diff feedback to recover formulas.",
         "locator": "Appendices F.2, F.4 and G.1",
         "disposition": "Keep case evidence and aggregate NVD claims distinct pending reconciliation."
+      },
+      {
+        "claim": "Does the saved Lite score demonstrate success under a hard coin limit?",
+        "evidence": "All 153 first-phase passes have a corresponding successful submission. For 68, the balance stayed nonnegative. Fourteen crossed below zero on that submission and 71 started it already below zero. The research callback records deductions with the balance check disabled. The orchestrator floors remaining coins at zero when writing the summary.",
+        "locator": "Section 2.1 and Appendix G.3, Table 38. Lite trace tool_trajectory, callbacks.py lines 329–382 and ainteract.py lines 86–105 and 380–390.",
+        "disposition": "The archived first-phase count matches the paper. A comparison with a hard stopping rule needs a separate run. A last submission that crosses zero is distinct from a submission begun after an earlier deficit."
+      },
+      {
+        "claim": "Do the three archives cover every task in the named splits?",
+        "evidence": "Lite includes all 300 PASCAL IDs and 290 ReAct IDs. Full has 593 IDs, including one error with zero reward. Its 227 first-phase passes give 38.3% over those 593 records. The paper reports 38.1% on Full and 22.7% for the official Lite scaffold, while the archived ReAct run has 96 passes in 290 records.",
+        "locator": "Main results and Tables 4 and 40, repository README reference traces, three result archives and the public BIRD-Interact task IDs.",
+        "disposition": "State which file and denominator produced a number. The archive does not establish that the baseline batch or Full population is identical to the paper’s."
+      },
+      {
+        "claim": "Does a pass on an ambiguous PRACTIQ item establish that the agent elicited the intended meaning?",
+        "evidence": "The 1,069 released inputs comprise 563 ambiguous cases and 506 abstention targets. Of the 563, 387 have at least one stored reply. The simulator has a first-reply shortcut. With references supplied, the submission checker accepts a match to any valid result and does not require a prior question.",
+        "locator": "Appendix I and Table 45. data/practiq_medium.jsonl.gz, user_simulator/server.py lines 222–241 and db_environment/server.py lines 399–485 and 1198–1222.",
+        "disposition": "Report the agent’s questions separately from result matching. The public inputs alone cannot reproduce SQL accuracy."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Trace descriptions",
+        "url": "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/README.md"
+      },
+      {
+        "label": "Lite PASCAL archive",
+        "url": "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/traces/pascal_lite300.json.gz"
+      },
+      {
+        "label": "Full PASCAL archive",
+        "url": "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/traces/pascal_full600.json.gz"
+      },
+      {
+        "label": "Lite ReAct archive",
+        "url": "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/traces/react_lite300.json.gz"
+      },
+      {
+        "label": "Tool charging and event logging",
+        "url": "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/system_agent/callbacks.py"
+      },
+      {
+        "label": "Budget and summary calculation",
+        "url": "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/orchestrator/ainteract.py"
+      },
+      {
+        "label": "Phase transitions",
+        "url": "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/system_agent/tools.py"
+      },
+      {
+        "label": "Upstream ADK budget handling",
+        "url": "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/BIRD-Interact-ADK/system_agent/callbacks.py"
+      },
+      {
+        "label": "PRACTIQ medium inputs",
+        "url": "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/practiq_medium.jsonl.gz"
+      },
+      {
+        "label": "Simulator response selection",
+        "url": "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/user_simulator/server.py"
+      },
+      {
+        "label": "Submission and abstention checks",
+        "url": "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/db_environment/server.py"
       }
     ]
   },
@@ -5044,10 +5186,10 @@
   {
     "paper_id": "practiq",
     "status": "full-text-reviewed",
-    "reviewed_on": "2026-11-09",
+    "reviewed_on": "2027-01-02",
     "source_url": "https://aclanthology.org/2025.naacl-long.13.pdf",
     "version": "NAACL 2025 proceedings, pages 255-273",
-    "coverage": "All nineteen PDF pages, Sections 1-6, limitations and Appendices A-G, full construction prompts, examples, annotation instructions and result tables; figure captions and main reported results covered.",
+    "coverage": "The 9 November 2026 reading covered all 19 pages and Appendices A–G. The 2 January 2027 update checked the archived upstream project and the separate medium inputs and evaluation rules released by PASCAL.",
     "unread": [],
     "problem": "Conventional SQL benchmarks omit requests needing clarification, missing data or a change to the requested task.",
     "method": "PRACTIQ mutates Spider schemas/values or questions into four ambiguous and four unanswerable types. It constructs final SQL first, then reverse-generates clarification replies, with executable-output filtering and LLM quality checks. Some ambiguity types also receive all-options SQL.",
@@ -5073,6 +5215,34 @@
         "evidence": "Table 2 and Appendix E.5 define this operational category and replace the missing value in follow-up.",
         "locator": "Table 2; Appendix E.5",
         "disposition": "Preserve benchmark semantics; do not generalize to rejecting every valid empty result."
+      },
+      {
+        "claim": "Does PASCAL’s medium release settle the original benchmark size?",
+        "evidence": "The derived release has 1,069 inputs across 20 database labels. It contains 563 ambiguous requests and 506 that require abstention, with no ordinary answerable category. Its submission checker can accept any valid reference for an ambiguous request.",
+        "locator": "Original Sections 3–4. PASCAL Appendix I and Table 45, medium input file and submission checker.",
+        "disposition": "Keep the original dialogue task and this later adaptation separate. The adaptation omits reference SQL and cannot resolve the original total."
+      }
+    ],
+    "additional_sources": [
+      {
+        "label": "Upstream project",
+        "url": "https://github.com/amazon-science/conversational-ambiguous-unanswerable-text2sql/tree/03d8ff1a530c8a3c3e6c5eb581fdb1b216808619"
+      },
+      {
+        "label": "PASCAL protocol",
+        "url": "https://aclanthology.org/2026.emnlp-main.465.pdf"
+      },
+      {
+        "label": "Derived medium input file",
+        "url": "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/practiq_medium.jsonl.gz"
+      },
+      {
+        "label": "Input access instructions",
+        "url": "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/README.md"
+      },
+      {
+        "label": "Scoring logic",
+        "url": "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/db_environment/server.py"
       }
     ]
   },

@@ -4,11 +4,13 @@
 
 [All reading notes](../reading-notes.md) · [Catalog entry](../README.md#dysql-bench)
 
-**Full paper read · 2026-11-09**
+**Full paper read · 2027-01-02**
 
 [Original source](https://aclanthology.org/2026.findings-acl.1654.pdf) · Findings of ACL 2026 proceedings, pp. 33047–33069
 
-**Reading coverage:** All 23 pages: main sections 1–9; Appendices A–J with all repeated-run tables, qualitative failures, expert-review description, schema tree and complete displayed synthesis/verification/refinement/user prompts. Figure 3–4 visually inspected.
+**Reading coverage:** The 9 November 2026 reading covered all 23 pages, Sections 1–9 and Appendices A–J, including Figures 3–4. The 2 January 2027 check compared Section 3.4 with all 13 released task lists, the database manifest, the state comparator and the repeated-run scorer.
+
+**Additional inspected sources:** [Environment task files](https://github.com/Aurora-slz/DySQL-Bench/tree/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs) · [Retail task definitions](https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/retail/tasks_test.py) · [Soccer task definitions](https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/eu_soccer/tasks_test.py) · [State comparison](https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/base.py) · [Repeated-run scoring](https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/run.py) · [Database manifest](https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/scripts/db_manifest.json) · [Database file listing](https://huggingface.co/datasets/gtysssp/Real-World-SQL-Bench-Databases/tree/0b1f59c0d5292ed67a7a731aa77539a38f7c956d)
 
 ## Research question
 
@@ -20,7 +22,7 @@ DySQL-Bench synthesizes instructions and reference actions from relational data 
 
 ## Evaluation
 
-The paper reports 1,072 tasks across 13 databases, divides them by reference-action length, and tests multiple models with a 30-turn cap. Pass^k measures all k sampled runs succeeding, alongside per-domain accuracy, dialogue length, failed SQL calls and a marker-based fabricated-result diagnostic.
+The released test lists contain 1,062 entries over 13 environments. The authors classify tasks with one or two reference actions as short. The runner permits 30 agent steps. Pass^k estimates the probability that all k sampled runs succeed. The paper also reports dialogue length, failed SQL calls and a diagnostic for fabricated results.
 
 ## What the results support
 
@@ -28,7 +30,7 @@ The reported GPT-4o score drops from 58.34% overall to 23.81% under Pass^5. Some
 
 ## Limits and qualifications
 
-The simulator dynamically responds toward an original fully parameterized instruction, so this is not unrestricted changing-goal evaluation. Final-state equality does not itself validate every conversational answer or intermediate action. Expert review is author-reported and cannot establish error-free data. Short/long counts total 1,062 rather than the stated 1,072. Performance uses one simulator family, and model-size or post-training explanations are observational.
+The user pursues a fixed hidden instruction. The evaluator compares the final state of configured tables and excludes volatile fields. A matching state alone cannot establish that intermediate answers were correct. The authors report expert review. The released counts match the paper’s subtotals but fall ten short of the headline.
 
 ## Relevance to reliable Text-to-SQL
 
@@ -42,6 +44,7 @@ These are interpretations checked against the source, not verbatim quotations at
 | --- | --- | --- | --- |
 | Expert review proves all tasks are perfectly correct. | §3.3 and Appendix H report full-scope review by ten experts and agreement after consensus, but this is not independent verification or a proof of absence of annotation errors. | §3.3; Appendix H, p. 33064 | Report the review procedure as an author claim; remove the older catalog wording that describes this version as sampled validation. |
 | The simulator changes the underlying user goal without restriction. | §4 says it responds to agent outputs to fulfill the original instruction; generation/refinement prompts require all SQL parameters in that instruction. | §4; Appendix J, Figures 15–18 | Qualify to dynamic dialogue toward a task-defined goal. |
-| The stated short/long breakdown reconciles with 1,072 tasks. | §3.4 reports 561 Short and 501 Long tasks, totaling 1,062; the Figure 3 domain totals are likewise 354+405+303=1,062. | §3.4 and Figure 3, p. 33051 | Flag count inconsistency; retain 1,072 only as the stated headline until released artifacts reconcile the counts. |
+| How many task entries are in the release? | The paper and README say 1,072. Counting the literal TASKS_TEST lists gives 1,062 entries, matching 561 short and 501 long tasks in Section 3.4 and the domain counts in Figure 3. Zero-based positions 42 and 43 in retail repeat the same task expression. | Section 3.4 and Figure 3 on page 33051, the 13 environment task files and retail/tasks_test.py lines 904–929. | Report 1,062 list entries. Removing the one repeated expression yields 1,061 distinct environment, instruction and reference-action combinations. The public code does not identify the exact inputs of every historical run. |
+| Can the state comparison verify every read-only answer? | Three task entries have only SELECT reference actions. The reward function compares stored table values after replaying the reference actions. It does not compare the text of the agent’s answer with a reference response. | envs/base.py lines 103–225, eu_soccer/tasks_test.py lines 632–644 and 5466–5484, retail/tasks_test.py lines 1202–1214. | A read-only exchange can leave the expected state unchanged. Its answer needs a separate content check. This is a scoring limitation, without a measured effect on model scores. |
 
 Reading and source inspection do not establish independent reproduction. Artifact availability is recorded separately in the catalog.

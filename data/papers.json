@@ -235,16 +235,23 @@
       "benchmark"
     ],
     "scope": "core",
-    "summary": "Evaluates 600 Full and 300 Lite tasks with ambiguity chains, dependent follow-ups, changing database state and a guarded user simulator. Models choose clarification and environment actions under budgets; success follows executable tests. Simulator-human alignment is measured across seven systems on 100 tasks. Ground-truth-informed replies, cumulative follow-up scoring and artificial costs bound generalization; simulator refusal is distinct from database unanswerability.",
+    "summary": "BIRD-Interact tests whether an agent can gather missing information, execute SQL and handle a dependent follow-up. The public PostgreSQL files have 300 Lite and 600 Full tasks. Second-phase success requires first-phase success. The simulator can decline requests for privileged information even when the database task is solvable.",
     "evidence": [
       "https://arxiv.org/abs/2510.05318",
       "https://bird-interact.github.io/",
       "https://github.com/bird-bench/BIRD-Interact",
       "https://huggingface.co/datasets/birdsql/bird-interact-full",
-      "https://arxiv.org/pdf/2510.05318v3"
+      "https://arxiv.org/pdf/2510.05318v3",
+      "https://huggingface.co/datasets/birdsql/bird-interact-lite/blob/f7881a9c2b9630cc4fc13b0c39279740b0a2fd87/bird_interact_data.jsonl",
+      "https://huggingface.co/datasets/birdsql/bird-interact-full/blob/5d78b0722433c3821e1ebda5d8c39d24070049d7/bird_interact_data.jsonl",
+      "https://huggingface.co/datasets/birdsql/bird-interact-lite/blob/f7881a9c2b9630cc4fc13b0c39279740b0a2fd87/README.md",
+      "https://huggingface.co/datasets/birdsql/bird-interact-full/blob/5d78b0722433c3821e1ebda5d8c39d24070049d7/README.md",
+      "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/README.md",
+      "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/BIRD-Interact-ADK/README.md",
+      "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/BIRD-Interact-ADK/system_agent/callbacks.py"
     ],
-    "artifact_status": "Code and dataset listings verified; not executed. Code MIT; dataset CC BY-SA 4.0. Full has 600 PostgreSQL tasks; Lite 300; Mini-Interact is a separate SQLite variant. BIRD-Interact-ADK offers modular agent, user-simulator, and database-environment services. Ground-truth solution, knowledge, and test fields are separated from public examples; use official evaluator access procedures.",
-    "checked_on": "2026-11-09",
+    "artifact_status": "Checked all 900 public task records. Both phases have empty reference SQL, test and external knowledge lists. The authors distribute evaluation material separately. The Lite and Full files use disjoint task IDs and database labels. Mini-Interact uses a different SQLite setting.",
+    "checked_on": "2027-01-02",
     "category": "interaction",
     "source_depth": "full-text-reviewed",
     "added_on": "2026-10-22",
@@ -611,7 +618,7 @@
     "publication_status": "Findings of ACL 2026; first preprint 2025",
     "primary_url": "https://aclanthology.org/2026.findings-acl.1654/",
     "code_url": "https://github.com/Aurora-slz/DySQL-Bench",
-    "dataset_url": "https://github.com/Aurora-slz/DySQL-Bench",
+    "dataset_url": "https://github.com/Aurora-slz/DySQL-Bench/tree/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs",
     "topics": [
       "intent-evolution",
       "interactive-agents",
@@ -619,15 +626,24 @@
       "benchmark"
     ],
     "scope": "adjacent",
-    "summary": "Evaluates SQL agents in dialogue with a simulated user and a mutable SQLite database, using final-state comparison and all-runs-success Pass^k. Tasks pursue a fixed, fully specified hidden objective through dynamic interaction; the paper reports full expert review but contains an unresolved total-versus-short/long count discrepancy, so neither perfect dataset correctness nor unrestricted intent evolution is established.",
+    "summary": "Tests whether an agent reaches a requested database state through dialogue and SQL operations. The released task lists contain 1,062 entries, matching the paper’s short and long subtotals. The simulator pursues a fixed goal. Matching the final database state does not verify every answer the agent gives along the way.",
     "evidence": [
       "https://aclanthology.org/2026.findings-acl.1654/",
       "https://arxiv.org/abs/2510.26495",
       "https://github.com/Aurora-slz/DySQL-Bench",
-      "https://aclanthology.org/2026.findings-acl.1654.pdf"
+      "https://aclanthology.org/2026.findings-acl.1654.pdf",
+      "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/README.md",
+      "https://github.com/Aurora-slz/DySQL-Bench/tree/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs",
+      "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/__init__.py",
+      "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/run.py",
+      "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/base.py",
+      "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/scripts/db_manifest.json",
+      "https://huggingface.co/datasets/gtysssp/Real-World-SQL-Bench-Databases/tree/0b1f59c0d5292ed67a7a731aa77539a38f7c956d",
+      "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/retail/tasks_test.py",
+      "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/eu_soccer/tasks_test.py"
     ],
-    "artifact_status": "Official source, task-generation/evaluation paths and database-fetch instructions were previously verified; artifacts were not executed. The older repository name Real-World-SQL-Bench resolves to DySQL-Bench. The reviewed ACL 2026 paper reports full-scope expert review, but this does not prove error-free annotations; its headline and short/long task counts remain unreconciled.",
-    "checked_on": "2026-11-09",
+    "artifact_status": "The 13 public test lists contain 561 short and 501 long entries. The paper and README state 1,072. Two retail entries repeat the same instruction and actions. The database manifest names 13 files available on Hugging Face. Task definitions were parsed without executing them.",
+    "checked_on": "2027-01-02",
     "category": "context",
     "source_depth": "full-text-reviewed",
     "added_on": "2026-10-22",
@@ -1187,12 +1203,16 @@
     "evidence": [
       "https://aclanthology.org/2025.naacl-long.13/",
       "https://github.com/amazon-science/conversational-ambiguous-unanswerable-text2sql",
-      "https://aclanthology.org/2025.naacl-long.13.pdf"
+      "https://aclanthology.org/2025.naacl-long.13.pdf",
+      "https://github.com/amazon-science/conversational-ambiguous-unanswerable-text2sql/tree/03d8ff1a530c8a3c3e6c5eb581fdb1b216808619",
+      "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/README.md",
+      "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/practiq_medium.jsonl.gz",
+      "https://aclanthology.org/2026.emnlp-main.465.pdf"
     ],
-    "checked_on": "2026-11-09",
+    "checked_on": "2027-01-02",
     "category": "interaction",
     "source_depth": "full-text-reviewed",
-    "artifact_status": "Official repository was archived on 2026-07-10 and documents a data-generation pipeline; a ready-to-use dataset download was not confirmed.",
+    "artifact_status": "The archived upstream project provides generation code. PASCAL separately distributes 1,069 derived medium inputs for clarification and abstention. Those inputs omit reference SQL and test cases. A complete download of the original four-turn benchmark remains unverified.",
     "added_on": "2026-10-22",
     "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/practiq.md"
   },
@@ -2488,7 +2508,7 @@
     "publication_status": "EMNLP 2026",
     "primary_url": "https://aclanthology.org/2026.emnlp-main.465/",
     "code_url": "https://github.com/authurlord/PASCAL_Release",
-    "dataset_url": null,
+    "dataset_url": "https://github.com/authurlord/PASCAL_Release/tree/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/traces",
     "category": "interaction",
     "scope": "core",
     "topics": [
@@ -2498,15 +2518,24 @@
       "context",
       "evaluation"
     ],
-    "summary": "Routes schema inspection, typed knowledge retrieval and clarification before SQL generation, with retry control and follow-up state carry. Reports 51.0% first-phase and 37.0% two-phase success on BIRD-Interact Lite. Gold-derived coverage is a diagnostic proxy; inconsistent budget totals and value-feedback case descriptions limit exact efficiency and equal-protocol comparisons.",
+    "summary": "PASCAL gathers schema details, business rules and user input before generating SQL. Its archived BIRD-Interact Lite run records 153 first-phase successes in 300 tasks. In 71 of those successes, the passing submission began with a negative coin balance. The archive cannot establish what a strictly enforced budget would achieve.",
     "evidence": [
       "https://aclanthology.org/2026.emnlp-main.465/",
       "https://aclanthology.org/2026.emnlp-main.465.pdf",
-      "https://github.com/authurlord/PASCAL_Release"
+      "https://github.com/authurlord/PASCAL_Release",
+      "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/README.md",
+      "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/traces/pascal_lite300.json.gz",
+      "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/traces/pascal_full600.json.gz",
+      "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/traces/react_lite300.json.gz",
+      "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/system_agent/callbacks.py",
+      "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/orchestrator/ainteract.py",
+      "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/practiq_medium.jsonl.gz",
+      "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/README.md",
+      "https://authurlord.github.io/PASCAL_Release/"
     ],
-    "artifact_status": "Official source modules and archived trace filenames are visible. The website replays stored runs; live inference needs model services and upstream benchmark access. Code and experiments were not executed or reproduced.",
+    "artifact_status": "Inspected three archived runs and the public accounting code. Lite contains 300 PASCAL and 290 ReAct records. Full contains 593 PASCAL records, including one error row. A separate PRACTIQ medium file has 1,069 inputs without reference SQL or tests. No models or databases were run.",
     "source_depth": "full-text-reviewed",
-    "checked_on": "2026-11-09",
+    "checked_on": "2027-01-02",
     "added_on": "2026-11-05",
     "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/pascal.md"
   },

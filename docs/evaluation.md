@@ -94,3 +94,18 @@ A user asks, “How many orders were returned in March 2026?” Assume each orde
 [TriageSQL](../datasets/README.md#triagesql-data) tests classification with a supplied schema. [TACO](../datasets/README.md#taco-data) tests whether a system can find relevant tables when the user leaves the database implicit. Record which tables the agent saw and which it could have retrieved. Otherwise a retrieval error can look like a justified refusal.
 
 The [SQUAB evaluator](https://github.com/spapicchio/squab/blob/4decb888a78c87c4395b7a494da3b9919c71a760/squab/evaluate_datasets/evaluate.py) checks for a refusal marker in the first prediction on unanswerable cases. Score the reason separately if it matters whether the agent identified the missing facts. The [release checks](search-log/2027-01-01.md) explain which files support these distinctions.
+
+## When does an interaction budget stop the agent?
+
+Suppose an agent has one coin left. A clarification costs two coins and a SQL submission costs three. The final balance alone cannot show which of these paths it took.
+
+| Path | Balance before submission | What to check |
+| --- | ---: | --- |
+| Submit immediately | 1 | Does the runner permit a final submission when the agent cannot pay the full cost? |
+| Ask first, then submit | −1 | Did the runner allow another action after the earlier deficit? |
+
+The [BIRD-Interact ADK callback](https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/BIRD-Interact-ADK/system_agent/callbacks.py) permits a final submission in the first case. It would decline the unaffordable clarification in the second. The [PASCAL research callback](https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/system_agent/callbacks.py) keeps deducting costs, and its [summary calculation](https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/orchestrator/ainteract.py) treats a negative final balance as zero. Both paths can therefore show the same amount spent in that summary.
+
+For the [archived PASCAL Lite run](https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/traces/pascal_lite300.json.gz), 153 first-phase submissions passed. Of those, 68 left a nonnegative balance, 14 crossed below zero on the submission and 71 started below zero. Check [the event counts and denominators](search-log/2027-01-02.md#what-do-the-pascal-cost-fields-measure) before comparing runs.
+
+For a budgeted evaluation, report the starting allowance, the cost of each action, the balance before the accepted submission and any final-submission exception. A policy facing an enforced limit might choose different actions earlier. Truncating an existing trace cannot measure that alternative policy.

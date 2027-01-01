@@ -398,13 +398,13 @@
       "mode": "simulated",
       "detail": "Function-driven user simulator plus database tools."
     },
-    "domain": "Cross-domain business/operational tasks; CRUD",
-    "evaluation": "Executable task success under the chosen c-Interact/a-Interact budget and Full/Lite variant; follow-up success is cumulative and includes prior-phase failures.",
+    "domain": "PostgreSQL Lite and Full with 18 and 22 distinct selected database labels. Mini uses SQLite.",
+    "evaluation": "Report first-phase and cumulative follow-up success using the same task IDs. State whether the runner enforces the budget and whether a final submission is allowed.",
     "data_access": "public_artifacts",
     "evidence": [
       {
-        "url": "https://arxiv.org/abs/2510.05318",
-        "locator": "Abstract; interaction environment, c-Interact/a-Interact and Full/Lite variants",
+        "url": "https://arxiv.org/pdf/2510.05318v3",
+        "locator": "Table 2 and Appendices D, F–H and O on the task, simulator and follow-up scoring",
         "supports": [
           "ambiguity",
           "unanswerability",
@@ -415,22 +415,41 @@
         ]
       },
       {
-        "url": "https://huggingface.co/datasets/birdsql/bird-interact-full",
-        "locator": "Official artifact page and access instructions; files were not executed.",
+        "url": "https://huggingface.co/datasets/birdsql/bird-interact-lite/blob/f7881a9c2b9630cc4fc13b0c39279740b0a2fd87/bird_interact_data.jsonl",
+        "locator": "300 Lite records and follow-up fields",
         "supports": [
+          "domain",
+          "data_access",
+          "ambiguity"
+        ]
+      },
+      {
+        "url": "https://huggingface.co/datasets/birdsql/bird-interact-full/blob/5d78b0722433c3821e1ebda5d8c39d24070049d7/bird_interact_data.jsonl",
+        "locator": "600 Full records and follow-up fields",
+        "supports": [
+          "domain",
+          "data_access",
+          "ambiguity"
+        ]
+      },
+      {
+        "url": "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/README.md",
+        "locator": "Release variants and reference access requirements",
+        "supports": [
+          "domain",
           "data_access"
         ]
       },
       {
-        "url": "https://arxiv.org/pdf/2510.05318v3",
-        "locator": "Table 2; Appendices D, F–G, H.1 and O.1",
+        "url": "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/BIRD-Interact-ADK/system_agent/callbacks.py",
+        "locator": "ADK model and tool callbacks, lines 62–102",
         "supports": [
-          "unanswerability",
+          "interaction",
           "evaluation"
         ]
       }
     ],
-    "checked_on": "2026-11-09"
+    "checked_on": "2027-01-02"
   },
   {
     "resource_id": "clambsql-data",
@@ -616,7 +635,7 @@
     "relevance": "adjacent",
     "ambiguity": {
       "status": "not_reported",
-      "detail": "The dialogue is dynamic, but the simulator pursues an original fully parameterized hidden objective; separate ambiguity labels are not reported."
+      "detail": "The simulator pursues a fixed goal. Separate ambiguity labels were not verified."
     },
     "unanswerability": {
       "status": "not_reported",
@@ -630,13 +649,13 @@
       "mode": "simulated",
       "detail": "Qwen2.5-72B user, tested agent and mutable SQLite database; replies aim to fulfill the original task instruction."
     },
-    "domain": "Cross-domain database exploration; CRUD",
-    "evaluation": "Final database-state hash agreement with reference execution, excluding volatile timestamps, plus all-runs-success Pass^k. This does not by itself validate every conversational answer or intermediate action.",
+    "domain": "13 SQLite environments, 1,062 test entries covering reads and writes.",
+    "evaluation": "Final database-state agreement and Pass^k across repeated trials. A correct final state can coexist with an incorrect conversational answer.",
     "data_access": "public_artifacts",
     "evidence": [
       {
-        "url": "https://aclanthology.org/2026.findings-acl.1654/",
-        "locator": "Abstract; dynamic interaction framework and triadic evaluation environment",
+        "url": "https://aclanthology.org/2026.findings-acl.1654.pdf",
+        "locator": "Sections 2–5, Figure 3 and Appendix J",
         "supports": [
           "ambiguity",
           "unanswerability",
@@ -647,24 +666,52 @@
         ]
       },
       {
-        "url": "https://github.com/Aurora-slz/DySQL-Bench",
-        "locator": "Official artifact page and access instructions; files were not executed.",
+        "url": "https://github.com/Aurora-slz/DySQL-Bench/tree/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs",
+        "locator": "TASKS_TEST lists across all 13 environments",
+        "supports": [
+          "domain",
+          "data_access",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/base.py",
+        "locator": "Lines 103–225 on dialogue termination and state comparison",
+        "supports": [
+          "interaction",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/run.py",
+        "locator": "Lines 165–188 on all-runs success",
+        "supports": [
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/scripts/db_manifest.json",
+        "locator": "13 database download entries",
         "supports": [
           "data_access"
         ]
       },
       {
-        "url": "https://aclanthology.org/2026.findings-acl.1654.pdf",
-        "locator": "Section 2 state-hash definition; Section 4 agent behavior/interaction logic; Section 5.1; Appendix J Figures 15–18",
+        "url": "https://huggingface.co/datasets/gtysssp/Real-World-SQL-Bench-Databases/tree/0b1f59c0d5292ed67a7a731aa77539a38f7c956d",
+        "locator": "Pinned database file inventory",
         "supports": [
-          "ambiguity",
-          "clarification",
-          "interaction",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/retail/tasks_test.py",
+        "locator": "Repeated task expressions at lines 904–929 and a read-only reference at lines 1202–1214",
+        "supports": [
           "evaluation"
         ]
       }
     ],
-    "checked_on": "2026-11-09"
+    "checked_on": "2027-01-02"
   },
   {
     "resource_id": "ehrsql-data",
@@ -1091,11 +1138,11 @@
     },
     "unanswerability": {
       "status": "yes",
-      "detail": "Four operational categories include nonexistent filter values; some follow-ups change the requested attribute/entity. This does not mean every valid empty result is unanswerable."
+      "detail": "Four categories include nonexistent filter values. Some follow-ups change the entity or attribute. Empty results can be valid in other settings."
     },
     "clarification": {
       "mode": "supplied",
-      "detail": "Baseline SQL prediction receives the generated assistant clarification and user reply; the tested generator does not choose the clarification."
+      "detail": "The SQL generator receives the assistant question and user reply as context. It does not choose what to ask."
     },
     "interaction": {
       "mode": "recorded",
@@ -1138,9 +1185,23 @@
           "unanswerability",
           "clarification"
         ]
+      },
+      {
+        "url": "https://github.com/amazon-science/conversational-ambiguous-unanswerable-text2sql/tree/03d8ff1a530c8a3c3e6c5eb581fdb1b216808619",
+        "locator": "Archived generator inventory",
+        "supports": [
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/README.md",
+        "locator": "Separate PASCAL adaptation and its upstream dependencies",
+        "supports": [
+          "data_access"
+        ]
       }
     ],
-    "checked_on": "2026-11-09"
+    "checked_on": "2027-01-02"
   },
   {
     "resource_id": "premisesql-data",
@@ -4617,5 +4678,79 @@
       }
     ],
     "checked_on": "2026-12-30"
+  },
+  {
+    "resource_id": "pascal-practiq-medium",
+    "label": "PASCAL on PRACTIQ medium",
+    "relevance": "direct",
+    "ambiguity": {
+      "status": "yes",
+      "detail": "563 cases across four categories. Scoring allows any valid interpretation."
+    },
+    "unanswerability": {
+      "status": "yes",
+      "detail": "506 missing-column, missing-value or unsupported-join cases require an explicit abstain action."
+    },
+    "clarification": {
+      "mode": "mixed",
+      "detail": "The agent can ask a question. The simulator uses a stored reply when available and has a model-based fallback."
+    },
+    "interaction": {
+      "mode": "simulated",
+      "detail": "One scored phase with user and database tools. The file has no second-phase tasks."
+    },
+    "domain": "20 Spider database labels, with task-specific schema changes.",
+    "evaluation": "Match one valid SQL result or abstain, depending on the task. A passing submission does not independently verify that the agent asked a useful question.",
+    "data_access": "public_artifacts",
+    "evidence": [
+      {
+        "url": "https://aclanthology.org/2026.emnlp-main.465.pdf",
+        "locator": "Appendices G.3 and I, Table 45",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "interaction",
+          "domain",
+          "evaluation"
+        ]
+      },
+      {
+        "url": "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/practiq_medium.jsonl.gz",
+        "locator": "Task IDs, database labels, expected behaviour, schema changes and valid reply fields",
+        "supports": [
+          "ambiguity",
+          "unanswerability",
+          "clarification",
+          "domain",
+          "data_access"
+        ]
+      },
+      {
+        "url": "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/user_simulator/server.py",
+        "locator": "Simulator reply selection, lines 222–241",
+        "supports": [
+          "clarification",
+          "interaction"
+        ]
+      },
+      {
+        "url": "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/db_environment/server.py",
+        "locator": "Schema changes, SQL comparison and abstention, lines 308–326, 399–485 and 1198–1222",
+        "supports": [
+          "evaluation",
+          "interaction",
+          "unanswerability"
+        ]
+      },
+      {
+        "url": "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/README.md",
+        "locator": "PRACTIQ medium input file and requirements for grading",
+        "supports": [
+          "data_access"
+        ]
+      }
+    ],
+    "checked_on": "2027-01-02"
   }
 ]

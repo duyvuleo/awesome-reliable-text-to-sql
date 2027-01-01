@@ -4,11 +4,13 @@
 
 [All reading notes](../reading-notes.md) · [Catalog entry](../README.md#bird-interact)
 
-**Full paper read · 2026-11-09**
+**Full paper read · 2027-01-02**
 
-[Original source](https://arxiv.org/pdf/2510.05318v3) · arXiv v3, 24 March 2026; ICLR 2026 conference paper
+[Original source](https://arxiv.org/pdf/2510.05318v3) · arXiv v3, 24 March 2026. ICLR 2026 conference paper
 
-**Reading coverage:** All 49 PDF pages: Sections 1-9, ethics/reproducibility, Appendices A-R, annotation taxonomies, metrics and executable-test examples, simulator design/evaluation and every prompt. Read extracted tables and figure captions; no claim of independently reproducing plotted trajectories.
+**Reading coverage:** The 9 November 2026 reading covered all 49 pages, Sections 1–9 and Appendices A–R. The 2 January 2027 check revisited cumulative scoring, compared all rows of the public Lite and Full files and inspected the ADK budget callbacks.
+
+**Additional inspected sources:** [Lite dataset card](https://huggingface.co/datasets/birdsql/bird-interact-lite/blob/f7881a9c2b9630cc4fc13b0c39279740b0a2fd87/README.md) · [Lite release](https://huggingface.co/datasets/birdsql/bird-interact-lite/blob/f7881a9c2b9630cc4fc13b0c39279740b0a2fd87/bird_interact_data.jsonl) · [Full dataset card](https://huggingface.co/datasets/birdsql/bird-interact-full/blob/5d78b0722433c3821e1ebda5d8c39d24070049d7/README.md) · [Full release](https://huggingface.co/datasets/birdsql/bird-interact-full/blob/5d78b0722433c3821e1ebda5d8c39d24070049d7/bird_interact_data.jsonl) · [ADK mode guide](https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/BIRD-Interact-ADK/README.md) · [ADK callbacks](https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/BIRD-Interact-ADK/system_agent/callbacks.py) · [PASCAL research callbacks](https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/system_agent/callbacks.py)
 
 ## Research question
 
@@ -43,5 +45,7 @@ These are interpretations checked against the source, not verbatim quotations at
 | The simulator lacks human alignment evidence. | Section 6 reports a 100-task, seven-system human comparison; GPT-4o function-driven model-level Pearson r=0.84, p=0.02. This is not 100 independent model-ranking observations. | Section 6, Table 3, Figure 16 | Include the study and its model-level/sample boundary. |
 | UNA evaluates whether the database can answer the original question. | Appendix O.1 labels requests for ground-truth SQL, schema or solution steps as UNA; the benchmark tasks are built to be recoverable after clarification. | Appendices D, H.1, O.1 and R.2 | Separate simulator information safeguards from database answerability. |
 | Passing the evaluator proves semantic equivalence and isolates follow-up difficulty. | Appendix G describes execution comparisons with DISTINCT/ROUND removal and task-specific postconditions; Table 2 states cumulative success. | Table 2; Appendices F-G | Report success under the task checker; avoid equivalence guarantees or unconditional follow-up comparisons. |
+| Can Lite be treated as the first 300 examples of Full? | The pinned Lite and Full files have 300 and 600 unique instance IDs respectively. No ID or selected_database label is shared across those two snapshots. There are 292 and 596 distinct pairs of selected database and initial ambiguous question text. Some repeated pairs have different follow-ups. | Dataset cards and both bird_interact_data.jsonl files, fields instance_id, selected_database, amb_user_query and follow_up.query. | Join runs by split and instance ID. The older Lite experiment described in the GitHub README has 270 tasks. Specify the actual split used. |
+| Does a negative balance always mean the same thing across implementations? | The public ADK callback permits a final SQL submission when coins are insufficient, sets the balance to −1 and checks for a negative balance before the next model call. The inspected PASCAL research callback keeps deducting costs without that check. | BIRD-Interact-ADK/system_agent/callbacks.py lines 62–102 and PASCAL src/system_agent/callbacks.py lines 212–218 and 329–360. | Distinguish an allowed last submission from additional calls after the balance has fallen below zero. Record the chosen runner and stopping rule. |
 
 Reading and source inspection do not establish independent reproduction. Artifact availability is recorded separately in the catalog.

@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked": "2027-01-01",
-  "updated": "2027-01-01",
+  "checked": "2027-01-02",
+  "updated": "2027-01-02",
   "repository": "https://github.com/duyvuleo/awesome-reliable-text-to-sql",
   "counts": {
     "paper": 192,
     "system": 46,
-    "tool": 55,
-    "benchmark": 78
+    "tool": 56,
+    "benchmark": 79
   },
   "categories": {
     "ambiguity": "Ambiguity and multiple interpretations",
@@ -607,7 +607,7 @@
       "date": "2026",
       "year": 2026,
       "kind": "paper",
-      "summary": "Evaluates 600 Full and 300 Lite tasks with ambiguity chains, dependent follow-ups, changing database state and a guarded user simulator. Models choose clarification and environment actions under budgets; success follows executable tests. Simulator-human alignment is measured across seven systems on 100 tasks. Ground-truth-informed replies, cumulative follow-up scoring and artificial costs bound generalization; simulator refusal is distinct from database unanswerability.",
+      "summary": "BIRD-Interact tests whether an agent can gather missing information, execute SQL and handle a dependent follow-up. The public PostgreSQL files have 300 Lite and 600 Full tasks. Second-phase success requires first-phase success. The simulator can decline requests for privileged information even when the database task is solvable.",
       "entry_ids": [
         "bird-interact",
         "bird-interact-harness",
@@ -2490,10 +2490,11 @@
       "date": "2026",
       "year": 2026,
       "kind": "paper",
-      "summary": "Evaluates SQL agents in dialogue with a simulated user and a mutable SQLite database, using final-state comparison and all-runs-success Pass^k. Tasks pursue a fixed, fully specified hidden objective through dynamic interaction; the paper reports full expert review but contains an unresolved total-versus-short/long count discrepancy, so neither perfect dataset correctness nor unrestricted intent evolution is established.",
+      "summary": "Tests whether an agent reaches a requested database state through dialogue and SQL operations. The released task lists contain 1,062 entries, matching the paper’s short and long subtotals. The simulator pursues a fixed goal. Matching the final database state does not verify every answer the agent gives along the way.",
       "entry_ids": [
         "dysql-bench",
-        "dysql-data"
+        "dysql-data",
+        "dysql-evaluator"
       ],
       "themes": [
         "database-state",
@@ -2505,7 +2506,8 @@
       ],
       "kinds": [
         "benchmark",
-        "paper"
+        "paper",
+        "tool"
       ],
       "years": [
         2026
@@ -3478,10 +3480,11 @@
       "date": "2026",
       "year": 2026,
       "kind": "paper",
-      "summary": "Routes schema inspection, typed knowledge retrieval and clarification before SQL generation, with retry control and follow-up state carry. Reports 51.0% first-phase and 37.0% two-phase success on BIRD-Interact Lite. Gold-derived coverage is a diagnostic proxy; inconsistent budget totals and value-feedback case descriptions limit exact efficiency and equal-protocol comparisons.",
+      "summary": "PASCAL gathers schema details, business rules and user input before generating SQL. Its archived BIRD-Interact Lite run records 153 first-phase successes in 300 tasks. In 71 of those successes, the passing submission began with a negative coin balance. The archive cannot establish what a strictly enforced budget would achieve.",
       "entry_ids": [
         "pascal",
-        "pascal-system"
+        "pascal-system",
+        "pascal-practiq-medium"
       ],
       "themes": [
         "agent",
@@ -3494,6 +3497,7 @@
         "interaction"
       ],
       "kinds": [
+        "benchmark",
         "paper",
         "system"
       ],
@@ -6035,7 +6039,7 @@
       "year": 2026,
       "date": "2026",
       "date_label": "Publication year",
-      "summary": "Evaluates 600 Full and 300 Lite tasks with ambiguity chains, dependent follow-ups, changing database state and a guarded user simulator. Models choose clarification and environment actions under budgets; success follows executable tests. Simulator-human alignment is measured across seven systems on 100 tasks. Ground-truth-informed replies, cumulative follow-up scoring and artificial costs bound generalization; simulator refusal is distinct from database unanswerability.",
+      "summary": "BIRD-Interact tests whether an agent can gather missing information, execute SQL and handle a dependent follow-up. The public PostgreSQL files have 300 Lite and 600 Full tasks. Second-phase success requires first-phase success. The simulator can decline requests for privileged information even when the database task is solvable.",
       "tags": [
         "interactive-agents",
         "clarification",
@@ -6046,15 +6050,22 @@
         "interaction"
       ],
       "evidence": "ICLR 2026 oral; first preprint 2025",
-      "status": "Code and dataset listings verified; not executed. Code MIT; dataset CC BY-SA 4.0. Full has 600 PostgreSQL tasks; Lite 300; Mini-Interact is a separate SQLite variant. BIRD-Interact-ADK offers modular agent, user-simulator, and database-environment services. Ground-truth solution, knowledge, and test fields are separated from public examples; use official evaluator access procedures.",
+      "status": "Checked all 900 public task records. Both phases have empty reference SQL, test and external knowledge lists. The authors distribute evaluation material separately. The Lite and Full files use disjoint task IDs and database labels. Mini-Interact uses a different SQLite setting.",
       "sources": [
         "https://arxiv.org/abs/2510.05318",
         "https://bird-interact.github.io/",
         "https://github.com/bird-bench/BIRD-Interact",
         "https://huggingface.co/datasets/birdsql/bird-interact-full",
-        "https://arxiv.org/pdf/2510.05318v3"
+        "https://arxiv.org/pdf/2510.05318v3",
+        "https://huggingface.co/datasets/birdsql/bird-interact-lite/blob/f7881a9c2b9630cc4fc13b0c39279740b0a2fd87/bird_interact_data.jsonl",
+        "https://huggingface.co/datasets/birdsql/bird-interact-full/blob/5d78b0722433c3821e1ebda5d8c39d24070049d7/bird_interact_data.jsonl",
+        "https://huggingface.co/datasets/birdsql/bird-interact-lite/blob/f7881a9c2b9630cc4fc13b0c39279740b0a2fd87/README.md",
+        "https://huggingface.co/datasets/birdsql/bird-interact-full/blob/5d78b0722433c3821e1ebda5d8c39d24070049d7/README.md",
+        "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/README.md",
+        "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/BIRD-Interact-ADK/README.md",
+        "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/BIRD-Interact-ADK/system_agent/callbacks.py"
       ],
-      "checked": "2026-11-09",
+      "checked": "2027-01-02",
       "added_on": "2026-10-22",
       "url": "https://arxiv.org/abs/2510.05318",
       "code_links": [
@@ -6076,16 +6087,23 @@
           "benchmark"
         ],
         "scope": "core",
-        "summary": "Evaluates 600 Full and 300 Lite tasks with ambiguity chains, dependent follow-ups, changing database state and a guarded user simulator. Models choose clarification and environment actions under budgets; success follows executable tests. Simulator-human alignment is measured across seven systems on 100 tasks. Ground-truth-informed replies, cumulative follow-up scoring and artificial costs bound generalization; simulator refusal is distinct from database unanswerability.",
+        "summary": "BIRD-Interact tests whether an agent can gather missing information, execute SQL and handle a dependent follow-up. The public PostgreSQL files have 300 Lite and 600 Full tasks. Second-phase success requires first-phase success. The simulator can decline requests for privileged information even when the database task is solvable.",
         "evidence": [
           "https://arxiv.org/abs/2510.05318",
           "https://bird-interact.github.io/",
           "https://github.com/bird-bench/BIRD-Interact",
           "https://huggingface.co/datasets/birdsql/bird-interact-full",
-          "https://arxiv.org/pdf/2510.05318v3"
+          "https://arxiv.org/pdf/2510.05318v3",
+          "https://huggingface.co/datasets/birdsql/bird-interact-lite/blob/f7881a9c2b9630cc4fc13b0c39279740b0a2fd87/bird_interact_data.jsonl",
+          "https://huggingface.co/datasets/birdsql/bird-interact-full/blob/5d78b0722433c3821e1ebda5d8c39d24070049d7/bird_interact_data.jsonl",
+          "https://huggingface.co/datasets/birdsql/bird-interact-lite/blob/f7881a9c2b9630cc4fc13b0c39279740b0a2fd87/README.md",
+          "https://huggingface.co/datasets/birdsql/bird-interact-full/blob/5d78b0722433c3821e1ebda5d8c39d24070049d7/README.md",
+          "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/README.md",
+          "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/BIRD-Interact-ADK/README.md",
+          "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/BIRD-Interact-ADK/system_agent/callbacks.py"
         ],
-        "artifact_status": "Code and dataset listings verified; not executed. Code MIT; dataset CC BY-SA 4.0. Full has 600 PostgreSQL tasks; Lite 300; Mini-Interact is a separate SQLite variant. BIRD-Interact-ADK offers modular agent, user-simulator, and database-environment services. Ground-truth solution, knowledge, and test fields are separated from public examples; use official evaluator access procedures.",
-        "checked_on": "2026-11-09",
+        "artifact_status": "Checked all 900 public task records. Both phases have empty reference SQL, test and external knowledge lists. The authors distribute evaluation material separately. The Lite and Full files use disjoint task IDs and database labels. Mini-Interact uses a different SQLite setting.",
+        "checked_on": "2027-01-02",
         "category": "interaction",
         "source_depth": "full-text-reviewed",
         "added_on": "2026-10-22",
@@ -6856,7 +6874,7 @@
       "year": 2026,
       "date": "2026",
       "date_label": "Publication year",
-      "summary": "Evaluates SQL agents in dialogue with a simulated user and a mutable SQLite database, using final-state comparison and all-runs-success Pass^k. Tasks pursue a fixed, fully specified hidden objective through dynamic interaction; the paper reports full expert review but contains an unresolved total-versus-short/long count discrepancy, so neither perfect dataset correctness nor unrestricted intent evolution is established.",
+      "summary": "Tests whether an agent reaches a requested database state through dialogue and SQL operations. The released task lists contain 1,062 entries, matching the paper’s short and long subtotals. The simulator pursues a fixed goal. Matching the final database state does not verify every answer the agent gives along the way.",
       "tags": [
         "intent-evolution",
         "interactive-agents",
@@ -6867,14 +6885,23 @@
         "context"
       ],
       "evidence": "Findings of ACL 2026; first preprint 2025",
-      "status": "Official source, task-generation/evaluation paths and database-fetch instructions were previously verified; artifacts were not executed. The older repository name Real-World-SQL-Bench resolves to DySQL-Bench. The reviewed ACL 2026 paper reports full-scope expert review, but this does not prove error-free annotations; its headline and short/long task counts remain unreconciled.",
+      "status": "The 13 public test lists contain 561 short and 501 long entries. The paper and README state 1,072. Two retail entries repeat the same instruction and actions. The database manifest names 13 files available on Hugging Face. Task definitions were parsed without executing them.",
       "sources": [
         "https://aclanthology.org/2026.findings-acl.1654/",
         "https://arxiv.org/abs/2510.26495",
         "https://github.com/Aurora-slz/DySQL-Bench",
-        "https://aclanthology.org/2026.findings-acl.1654.pdf"
+        "https://aclanthology.org/2026.findings-acl.1654.pdf",
+        "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/README.md",
+        "https://github.com/Aurora-slz/DySQL-Bench/tree/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs",
+        "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/__init__.py",
+        "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/run.py",
+        "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/base.py",
+        "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/scripts/db_manifest.json",
+        "https://huggingface.co/datasets/gtysssp/Real-World-SQL-Bench-Databases/tree/0b1f59c0d5292ed67a7a731aa77539a38f7c956d",
+        "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/retail/tasks_test.py",
+        "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/eu_soccer/tasks_test.py"
       ],
-      "checked": "2026-11-09",
+      "checked": "2027-01-02",
       "added_on": "2026-10-22",
       "url": "https://aclanthology.org/2026.findings-acl.1654/",
       "code_links": [
@@ -6888,7 +6915,7 @@
         "publication_status": "Findings of ACL 2026; first preprint 2025",
         "primary_url": "https://aclanthology.org/2026.findings-acl.1654/",
         "code_url": "https://github.com/Aurora-slz/DySQL-Bench",
-        "dataset_url": "https://github.com/Aurora-slz/DySQL-Bench",
+        "dataset_url": "https://github.com/Aurora-slz/DySQL-Bench/tree/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs",
         "topics": [
           "intent-evolution",
           "interactive-agents",
@@ -6896,15 +6923,24 @@
           "benchmark"
         ],
         "scope": "adjacent",
-        "summary": "Evaluates SQL agents in dialogue with a simulated user and a mutable SQLite database, using final-state comparison and all-runs-success Pass^k. Tasks pursue a fixed, fully specified hidden objective through dynamic interaction; the paper reports full expert review but contains an unresolved total-versus-short/long count discrepancy, so neither perfect dataset correctness nor unrestricted intent evolution is established.",
+        "summary": "Tests whether an agent reaches a requested database state through dialogue and SQL operations. The released task lists contain 1,062 entries, matching the paper’s short and long subtotals. The simulator pursues a fixed goal. Matching the final database state does not verify every answer the agent gives along the way.",
         "evidence": [
           "https://aclanthology.org/2026.findings-acl.1654/",
           "https://arxiv.org/abs/2510.26495",
           "https://github.com/Aurora-slz/DySQL-Bench",
-          "https://aclanthology.org/2026.findings-acl.1654.pdf"
+          "https://aclanthology.org/2026.findings-acl.1654.pdf",
+          "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/README.md",
+          "https://github.com/Aurora-slz/DySQL-Bench/tree/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs",
+          "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/__init__.py",
+          "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/run.py",
+          "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/base.py",
+          "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/scripts/db_manifest.json",
+          "https://huggingface.co/datasets/gtysssp/Real-World-SQL-Bench-Databases/tree/0b1f59c0d5292ed67a7a731aa77539a38f7c956d",
+          "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/retail/tasks_test.py",
+          "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/eu_soccer/tasks_test.py"
         ],
-        "artifact_status": "Official source, task-generation/evaluation paths and database-fetch instructions were previously verified; artifacts were not executed. The older repository name Real-World-SQL-Bench resolves to DySQL-Bench. The reviewed ACL 2026 paper reports full-scope expert review, but this does not prove error-free annotations; its headline and short/long task counts remain unreconciled.",
-        "checked_on": "2026-11-09",
+        "artifact_status": "The 13 public test lists contain 561 short and 501 long entries. The paper and README state 1,072. Two retail entries repeat the same instruction and actions. The database manifest names 13 files available on Hugging Face. Task definitions were parsed without executing them.",
+        "checked_on": "2027-01-02",
         "category": "context",
         "source_depth": "full-text-reviewed",
         "added_on": "2026-10-22",
@@ -8075,13 +8111,17 @@
         "interaction"
       ],
       "evidence": "NAACL 2025",
-      "status": "Official repository was archived on 2026-07-10 and documents a data-generation pipeline; a ready-to-use dataset download was not confirmed.",
+      "status": "The archived upstream project provides generation code. PASCAL separately distributes 1,069 derived medium inputs for clarification and abstention. Those inputs omit reference SQL and test cases. A complete download of the original four-turn benchmark remains unverified.",
       "sources": [
         "https://aclanthology.org/2025.naacl-long.13/",
         "https://github.com/amazon-science/conversational-ambiguous-unanswerable-text2sql",
-        "https://aclanthology.org/2025.naacl-long.13.pdf"
+        "https://aclanthology.org/2025.naacl-long.13.pdf",
+        "https://github.com/amazon-science/conversational-ambiguous-unanswerable-text2sql/tree/03d8ff1a530c8a3c3e6c5eb581fdb1b216808619",
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/README.md",
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/practiq_medium.jsonl.gz",
+        "https://aclanthology.org/2026.emnlp-main.465.pdf"
       ],
-      "checked": "2026-11-09",
+      "checked": "2027-01-02",
       "added_on": "2026-10-22",
       "url": "https://aclanthology.org/2025.naacl-long.13/",
       "code_links": [
@@ -8108,12 +8148,16 @@
         "evidence": [
           "https://aclanthology.org/2025.naacl-long.13/",
           "https://github.com/amazon-science/conversational-ambiguous-unanswerable-text2sql",
-          "https://aclanthology.org/2025.naacl-long.13.pdf"
+          "https://aclanthology.org/2025.naacl-long.13.pdf",
+          "https://github.com/amazon-science/conversational-ambiguous-unanswerable-text2sql/tree/03d8ff1a530c8a3c3e6c5eb581fdb1b216808619",
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/README.md",
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/practiq_medium.jsonl.gz",
+          "https://aclanthology.org/2026.emnlp-main.465.pdf"
         ],
-        "checked_on": "2026-11-09",
+        "checked_on": "2027-01-02",
         "category": "interaction",
         "source_depth": "full-text-reviewed",
-        "artifact_status": "Official repository was archived on 2026-07-10 and documents a data-generation pipeline; a ready-to-use dataset download was not confirmed.",
+        "artifact_status": "The archived upstream project provides generation code. PASCAL separately distributes 1,069 derived medium inputs for clarification and abstention. Those inputs omit reference SQL and test cases. A complete download of the original four-turn benchmark remains unverified.",
         "added_on": "2026-10-22",
         "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/practiq.md"
       },
@@ -10871,7 +10915,7 @@
       "year": 2026,
       "date": "2026",
       "date_label": "Publication year",
-      "summary": "Routes schema inspection, typed knowledge retrieval and clarification before SQL generation, with retry control and follow-up state carry. Reports 51.0% first-phase and 37.0% two-phase success on BIRD-Interact Lite. Gold-derived coverage is a diagnostic proxy; inconsistent budget totals and value-feedback case descriptions limit exact efficiency and equal-protocol comparisons.",
+      "summary": "PASCAL gathers schema details, business rules and user input before generating SQL. Its archived BIRD-Interact Lite run records 153 first-phase successes in 300 tasks. In 71 of those successes, the passing submission began with a negative coin balance. The archive cannot establish what a strictly enforced budget would achieve.",
       "tags": [
         "ambiguity",
         "clarification",
@@ -10883,13 +10927,22 @@
         "interaction"
       ],
       "evidence": "EMNLP 2026",
-      "status": "Official source modules and archived trace filenames are visible. The website replays stored runs; live inference needs model services and upstream benchmark access. Code and experiments were not executed or reproduced.",
+      "status": "Inspected three archived runs and the public accounting code. Lite contains 300 PASCAL and 290 ReAct records. Full contains 593 PASCAL records, including one error row. A separate PRACTIQ medium file has 1,069 inputs without reference SQL or tests. No models or databases were run.",
       "sources": [
         "https://aclanthology.org/2026.emnlp-main.465/",
         "https://aclanthology.org/2026.emnlp-main.465.pdf",
-        "https://github.com/authurlord/PASCAL_Release"
+        "https://github.com/authurlord/PASCAL_Release",
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/README.md",
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/traces/pascal_lite300.json.gz",
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/traces/pascal_full600.json.gz",
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/traces/react_lite300.json.gz",
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/system_agent/callbacks.py",
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/orchestrator/ainteract.py",
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/practiq_medium.jsonl.gz",
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/README.md",
+        "https://authurlord.github.io/PASCAL_Release/"
       ],
-      "checked": "2026-11-09",
+      "checked": "2027-01-02",
       "added_on": "2026-11-05",
       "url": "https://aclanthology.org/2026.emnlp-main.465/",
       "code_links": [
@@ -10903,7 +10956,7 @@
         "publication_status": "EMNLP 2026",
         "primary_url": "https://aclanthology.org/2026.emnlp-main.465/",
         "code_url": "https://github.com/authurlord/PASCAL_Release",
-        "dataset_url": null,
+        "dataset_url": "https://github.com/authurlord/PASCAL_Release/tree/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/traces",
         "category": "interaction",
         "scope": "core",
         "topics": [
@@ -10913,15 +10966,24 @@
           "context",
           "evaluation"
         ],
-        "summary": "Routes schema inspection, typed knowledge retrieval and clarification before SQL generation, with retry control and follow-up state carry. Reports 51.0% first-phase and 37.0% two-phase success on BIRD-Interact Lite. Gold-derived coverage is a diagnostic proxy; inconsistent budget totals and value-feedback case descriptions limit exact efficiency and equal-protocol comparisons.",
+        "summary": "PASCAL gathers schema details, business rules and user input before generating SQL. Its archived BIRD-Interact Lite run records 153 first-phase successes in 300 tasks. In 71 of those successes, the passing submission began with a negative coin balance. The archive cannot establish what a strictly enforced budget would achieve.",
         "evidence": [
           "https://aclanthology.org/2026.emnlp-main.465/",
           "https://aclanthology.org/2026.emnlp-main.465.pdf",
-          "https://github.com/authurlord/PASCAL_Release"
+          "https://github.com/authurlord/PASCAL_Release",
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/README.md",
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/traces/pascal_lite300.json.gz",
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/traces/pascal_full600.json.gz",
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/traces/react_lite300.json.gz",
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/system_agent/callbacks.py",
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/orchestrator/ainteract.py",
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/practiq_medium.jsonl.gz",
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/README.md",
+          "https://authurlord.github.io/PASCAL_Release/"
         ],
-        "artifact_status": "Official source modules and archived trace filenames are visible. The website replays stored runs; live inference needs model services and upstream benchmark access. Code and experiments were not executed or reproduced.",
+        "artifact_status": "Inspected three archived runs and the public accounting code. Lite contains 300 PASCAL and 290 ReAct records. Full contains 593 PASCAL records, including one error row. A separate PRACTIQ medium file has 1,069 inputs without reference SQL or tests. No models or databases were run.",
         "source_depth": "full-text-reviewed",
-        "checked_on": "2026-11-09",
+        "checked_on": "2027-01-02",
         "added_on": "2026-11-05",
         "reading_notes_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/papers/notes/pascal.md"
       },
@@ -18216,13 +18278,17 @@
         "interaction"
       ],
       "evidence": "resource",
-      "status": "Public source and usage instructions inspected; not executed or independently reproduced. Official ground-truth access procedure applies.",
+      "status": "Public runner, simulator and upstream ADK callback source inspected. The project distributes evaluator references and tests separately. No agent runs were performed.",
       "sources": [
         "https://github.com/bird-bench/BIRD-Interact",
         "https://bird-interact.github.io/",
-        "https://arxiv.org/abs/2510.05318"
+        "https://arxiv.org/abs/2510.05318",
+        "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/README.md",
+        "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/BIRD-Interact-ADK/README.md",
+        "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/BIRD-Interact-ADK/system_agent/callbacks.py",
+        "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/LICENSE"
       ],
-      "checked": "2026-10-22",
+      "checked": "2027-01-02",
       "added_on": null,
       "url": "https://github.com/bird-bench/BIRD-Interact",
       "code_links": [
@@ -18238,15 +18304,19 @@
         ],
         "url": "https://github.com/bird-bench/BIRD-Interact",
         "description": "Provides conversational and autonomous-agent runners, a user simulator, database environments, and an ADK implementation.",
-        "protocol": "c-Interact and a-Interact with controlled action budgets and executable tests; simulator behavior is part of the protocol.",
-        "availability": "Public source and usage instructions inspected; not executed or independently reproduced. Official ground-truth access procedure applies.",
+        "protocol": "The ADK agent mode charges for tools. When the balance cannot cover another submission, its callback allows a final submission and marks the balance negative to stop the next model call. Report the runner when comparing budgets.",
+        "availability": "Public runner, simulator and upstream ADK callback source inspected. The project distributes evaluator references and tests separately. No agent runs were performed.",
         "license_note": "Code: MIT; benchmark data: CC BY-SA 4.0.",
         "evidence": [
           "https://github.com/bird-bench/BIRD-Interact",
           "https://bird-interact.github.io/",
-          "https://arxiv.org/abs/2510.05318"
+          "https://arxiv.org/abs/2510.05318",
+          "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/README.md",
+          "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/BIRD-Interact-ADK/README.md",
+          "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/BIRD-Interact-ADK/system_agent/callbacks.py",
+          "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/LICENSE"
         ],
-        "checked_on": "2026-10-22"
+        "checked_on": "2027-01-02"
       },
       "work_id": "bird-interact"
     },
@@ -19358,13 +19428,17 @@
         "interaction"
       ],
       "evidence": "resource",
-      "status": "Paper-described benchmark; archived official release contains generation code, but completed benchmark download was not verified.",
+      "status": "The archived upstream repository provides the generator. A complete download of the original dialogues was not verified. PASCAL distributes a separate medium adaptation with 1,069 inputs and a different abstention protocol.",
       "sources": [
         "https://aclanthology.org/2025.naacl-long.13/",
         "https://github.com/amazon-science/conversational-ambiguous-unanswerable-text2sql",
-        "https://aclanthology.org/2025.naacl-long.13.pdf"
+        "https://aclanthology.org/2025.naacl-long.13.pdf",
+        "https://github.com/amazon-science/conversational-ambiguous-unanswerable-text2sql/tree/03d8ff1a530c8a3c3e6c5eb581fdb1b216808619",
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/practiq_medium.jsonl.gz",
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/README.md",
+        "https://aclanthology.org/2026.emnlp-main.465.pdf"
       ],
-      "checked": "2026-11-09",
+      "checked": "2027-01-02",
       "added_on": null,
       "url": "https://aclanthology.org/2025.naacl-long.13/",
       "code_links": [],
@@ -19379,14 +19453,18 @@
         "url": "https://aclanthology.org/2025.naacl-long.13/",
         "description": "Four-turn conversational examples for ambiguous, unanswerable, and answerable questions, including alternative helpful responses.",
         "protocol": "Fixed dialogues with question-type classification and SQL generation after supplied clarification. Replies are reverse-generated from target SQL; some unanswerable cases become solvable by changing the requested attribute or entity.",
-        "availability": "Paper-described benchmark; archived official release contains generation code, but completed benchmark download was not verified.",
+        "availability": "The archived upstream repository provides the generator. A complete download of the original dialogues was not verified. PASCAL distributes a separate medium adaptation with 1,069 inputs and a different abstention protocol.",
         "license_note": "Completed dataset terms unverified; generator repository LICENSE is CC BY-NC 4.0.",
         "evidence": [
           "https://aclanthology.org/2025.naacl-long.13/",
           "https://github.com/amazon-science/conversational-ambiguous-unanswerable-text2sql",
-          "https://aclanthology.org/2025.naacl-long.13.pdf"
+          "https://aclanthology.org/2025.naacl-long.13.pdf",
+          "https://github.com/amazon-science/conversational-ambiguous-unanswerable-text2sql/tree/03d8ff1a530c8a3c3e6c5eb581fdb1b216808619",
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/practiq_medium.jsonl.gz",
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/README.md",
+          "https://aclanthology.org/2026.emnlp-main.465.pdf"
         ],
-        "checked_on": "2026-11-09"
+        "checked_on": "2027-01-02"
       },
       "work_id": "practiq"
     },
@@ -19729,7 +19807,7 @@
       "year": 2026,
       "date": "2026",
       "date_label": "Latest linked paper year",
-      "summary": "Interactive SQL tasks with ambiguity annotations, follow-ups, database environments, and user simulation.",
+      "summary": "The public PostgreSQL splits contain 300 Lite and 600 Full tasks. Every record includes a follow-up request, sometimes involving a different operation. Mini-Interact is a separate SQLite variant.",
       "tags": [
         "benchmark",
         "clarification",
@@ -19740,14 +19818,20 @@
         "interaction"
       ],
       "evidence": "resource",
-      "status": "Public task cards/files verified; evaluator ground truth and some materials follow the authors' access procedure.",
+      "status": "Both pinned PostgreSQL task files were parsed. Reference SQL, tests and external knowledge lists are empty for both phases. The project documents separate access to evaluator materials. The code README also mentions a 270-task experimental Lite version.",
       "sources": [
         "https://huggingface.co/datasets/birdsql/bird-interact-full",
         "https://bird-interact.github.io/",
         "https://github.com/bird-bench/BIRD-Interact",
-        "https://arxiv.org/pdf/2510.05318v3"
+        "https://arxiv.org/pdf/2510.05318v3",
+        "https://huggingface.co/datasets/birdsql/bird-interact-lite/blob/f7881a9c2b9630cc4fc13b0c39279740b0a2fd87/README.md",
+        "https://huggingface.co/datasets/birdsql/bird-interact-lite/blob/f7881a9c2b9630cc4fc13b0c39279740b0a2fd87/bird_interact_data.jsonl",
+        "https://huggingface.co/datasets/birdsql/bird-interact-full/blob/5d78b0722433c3821e1ebda5d8c39d24070049d7/README.md",
+        "https://huggingface.co/datasets/birdsql/bird-interact-full/blob/5d78b0722433c3821e1ebda5d8c39d24070049d7/bird_interact_data.jsonl",
+        "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/README.md",
+        "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/LICENSE"
       ],
-      "checked": "2026-11-09",
+      "checked": "2027-01-02",
       "added_on": null,
       "url": "https://huggingface.co/datasets/birdsql/bird-interact-full",
       "code_links": [],
@@ -19760,17 +19844,23 @@
           "bird-interact"
         ],
         "url": "https://huggingface.co/datasets/birdsql/bird-interact-full",
-        "description": "Interactive SQL tasks with ambiguity annotations, follow-ups, database environments, and user simulation.",
-        "protocol": "Full/Lite PostgreSQL and Mini SQLite are distinct variants; c-Interact and a-Interact differ in who controls interaction. Follow-up success is cumulative; UserSim-Guard refusal labels concern simulator information requests, not infeasible database questions.",
-        "availability": "Public task cards/files verified; evaluator ground truth and some materials follow the authors' access procedure.",
-        "license_note": "CC BY-SA 4.0 data; MIT code.",
+        "description": "The public PostgreSQL splits contain 300 Lite and 600 Full tasks. Every record includes a follow-up request, sometimes involving a different operation. Mini-Interact is a separate SQLite variant.",
+        "protocol": "Keep the split and instance ID together. Lite and Full have no shared task IDs or selected database names in the checked files. Second-phase success includes first-phase failures in its denominator. A simulator refusal concerns what it may disclose.",
+        "availability": "Both pinned PostgreSQL task files were parsed. Reference SQL, tests and external knowledge lists are empty for both phases. The project documents separate access to evaluator materials. The code README also mentions a 270-task experimental Lite version.",
+        "license_note": "The Lite and Full dataset cards list CC BY-SA 4.0. The code repository has an MIT license.",
         "evidence": [
           "https://huggingface.co/datasets/birdsql/bird-interact-full",
           "https://bird-interact.github.io/",
           "https://github.com/bird-bench/BIRD-Interact",
-          "https://arxiv.org/pdf/2510.05318v3"
+          "https://arxiv.org/pdf/2510.05318v3",
+          "https://huggingface.co/datasets/birdsql/bird-interact-lite/blob/f7881a9c2b9630cc4fc13b0c39279740b0a2fd87/README.md",
+          "https://huggingface.co/datasets/birdsql/bird-interact-lite/blob/f7881a9c2b9630cc4fc13b0c39279740b0a2fd87/bird_interact_data.jsonl",
+          "https://huggingface.co/datasets/birdsql/bird-interact-full/blob/5d78b0722433c3821e1ebda5d8c39d24070049d7/README.md",
+          "https://huggingface.co/datasets/birdsql/bird-interact-full/blob/5d78b0722433c3821e1ebda5d8c39d24070049d7/bird_interact_data.jsonl",
+          "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/README.md",
+          "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/LICENSE"
         ],
-        "checked_on": "2026-11-09"
+        "checked_on": "2027-01-02"
       },
       "work_id": "bird-interact"
     },
@@ -20065,7 +20155,7 @@
       "year": 2026,
       "date": "2026",
       "date_label": "Latest linked paper year",
-      "summary": "Dynamic user–agent dialogues pursue a predefined hidden objective while changing database state through CRUD operations.",
+      "summary": "A simulated user pursues a fixed objective while a SQL agent reads and changes a SQLite database. The release contains 1,062 test entries in 13 environments.",
       "tags": [
         "benchmark",
         "database-state",
@@ -20076,15 +20166,25 @@
         "context"
       ],
       "evidence": "resource",
-      "status": "Public generation/evaluation code and database-fetch instructions visible; not executed.",
+      "status": "Parsed all 13 task lists without importing them. Two retail entries are identical. All 13 database files named in the manifest appear in the public Hugging Face inventory. Database contents and execution were not checked.",
       "sources": [
-        "https://github.com/Aurora-slz/DySQL-Bench",
         "https://aclanthology.org/2026.findings-acl.1654/",
-        "https://aclanthology.org/2026.findings-acl.1654.pdf"
+        "https://aclanthology.org/2026.findings-acl.1654.pdf",
+        "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/README.md",
+        "https://github.com/Aurora-slz/DySQL-Bench/tree/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs",
+        "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/__init__.py",
+        "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/base.py",
+        "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/run.py",
+        "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/scripts/db_manifest.json",
+        "https://huggingface.co/datasets/gtysssp/Real-World-SQL-Bench-Databases/blob/0b1f59c0d5292ed67a7a731aa77539a38f7c956d/README.md",
+        "https://huggingface.co/datasets/gtysssp/Real-World-SQL-Bench-Databases/tree/0b1f59c0d5292ed67a7a731aa77539a38f7c956d",
+        "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/LICENSE",
+        "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/retail/tasks_test.py",
+        "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/eu_soccer/tasks_test.py"
       ],
-      "checked": "2026-11-09",
+      "checked": "2027-01-02",
       "added_on": null,
-      "url": "https://github.com/Aurora-slz/DySQL-Bench",
+      "url": "https://github.com/Aurora-slz/DySQL-Bench/tree/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs",
       "code_links": [],
       "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#dysql-data",
       "original": {
@@ -20094,17 +20194,27 @@
         "paper_ids": [
           "dysql-bench"
         ],
-        "url": "https://github.com/Aurora-slz/DySQL-Bench",
-        "description": "Dynamic user–agent dialogues pursue a predefined hidden objective while changing database state through CRUD operations.",
-        "protocol": "A Qwen2.5-72B user simulator responds toward the original parameter-complete instruction. Success compares final database-state hashes; Pass^k measures all k sampled runs succeeding, not at least one successful run.",
-        "availability": "Public generation/evaluation code and database-fetch instructions visible; not executed.",
-        "license_note": "License not verified; consult the resource and any upstream data terms before reuse.",
+        "url": "https://github.com/Aurora-slz/DySQL-Bench/tree/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs",
+        "description": "A simulated user pursues a fixed objective while a SQL agent reads and changes a SQLite database. The release contains 1,062 test entries in 13 environments.",
+        "protocol": "There are 561 entries with fewer than three reference actions and 501 with at least three. The paper’s headline is 1,072. Success uses final state agreement. Pass^k requires all k sampled runs to succeed.",
+        "availability": "Parsed all 13 task lists without importing them. Two retail entries are identical. All 13 database files named in the manifest appear in the public Hugging Face inventory. Database contents and execution were not checked.",
+        "license_note": "The benchmark code directory has an MIT license. The database card lists Apache 2.0. Check source database terms separately.",
         "evidence": [
-          "https://github.com/Aurora-slz/DySQL-Bench",
           "https://aclanthology.org/2026.findings-acl.1654/",
-          "https://aclanthology.org/2026.findings-acl.1654.pdf"
+          "https://aclanthology.org/2026.findings-acl.1654.pdf",
+          "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/README.md",
+          "https://github.com/Aurora-slz/DySQL-Bench/tree/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs",
+          "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/__init__.py",
+          "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/base.py",
+          "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/run.py",
+          "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/scripts/db_manifest.json",
+          "https://huggingface.co/datasets/gtysssp/Real-World-SQL-Bench-Databases/blob/0b1f59c0d5292ed67a7a731aa77539a38f7c956d/README.md",
+          "https://huggingface.co/datasets/gtysssp/Real-World-SQL-Bench-Databases/tree/0b1f59c0d5292ed67a7a731aa77539a38f7c956d",
+          "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/LICENSE",
+          "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/retail/tasks_test.py",
+          "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/eu_soccer/tasks_test.py"
         ],
-        "checked_on": "2026-11-09"
+        "checked_on": "2027-01-02"
       },
       "work_id": "dysql-bench"
     },
@@ -20982,7 +21092,7 @@
       "year": 2026,
       "date": "2026",
       "date_label": "Latest linked paper year",
-      "summary": "Interactive Text-to-SQL agent protocol that orders schema, knowledge-base and user-information acquisition before query generation.",
+      "summary": "An interactive agent that decides when to inspect the schema, retrieve business rules or ask the user before submitting SQL. It carries context into the follow-up.",
       "tags": [
         "agent",
         "ambiguity",
@@ -20994,13 +21104,24 @@
         "interaction"
       ],
       "evidence": "resource",
-      "status": "Source directories, evaluation scripts and archived trace files are visible. Live execution requires configured model services, databases and upstream ground-truth access; none were run or reproduced.",
+      "status": "Checked source and three archived result files. The Lite files cover 300 PASCAL and 290 ReAct tasks. The Full file has 593 IDs, including one error row. These are stored outcomes. The evaluation was not rerun.",
       "sources": [
         "https://github.com/authurlord/PASCAL_Release",
         "https://github.com/authurlord/PASCAL_Release/blob/main/LICENSE",
-        "https://aclanthology.org/2026.emnlp-main.465.pdf"
+        "https://aclanthology.org/2026.emnlp-main.465.pdf",
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/README.md",
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/system_agent/agent.py",
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/system_agent/callbacks.py",
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/orchestrator/ainteract.py",
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/shared/config.py",
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/system_agent/tools.py",
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/traces/pascal_lite300.json.gz",
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/traces/pascal_full600.json.gz",
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/traces/react_lite300.json.gz",
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/LICENSE",
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/README.md"
       ],
-      "checked": "2026-11-05",
+      "checked": "2027-01-02",
       "added_on": null,
       "url": "https://github.com/authurlord/PASCAL_Release",
       "code_links": [
@@ -21015,16 +21136,27 @@
           "pascal"
         ],
         "url": "https://github.com/authurlord/PASCAL_Release",
-        "description": "Interactive Text-to-SQL agent protocol that orders schema, knowledge-base and user-information acquisition before query generation.",
-        "protocol": "BIRD-Interact evaluation uses a model-based user simulator and fixed interaction budgets. The repository also documents an upstream PRACTIQ path; the web demo replays archived runs.",
-        "availability": "Source directories, evaluation scripts and archived trace files are visible. Live execution requires configured model services, databases and upstream ground-truth access; none were run or reproduced.",
+        "description": "An interactive agent that decides when to inspect the schema, retrieve business rules or ask the user before submitting SQL. It carries context into the follow-up.",
+        "protocol": "The released research callback records coin costs without enforcing a hard stop at zero. The summary caps usage at the initial allocation. For cost comparisons, sum the individual tool costs and distinguish a final submission from work begun after the balance went negative.",
+        "availability": "Checked source and three archived result files. The Lite files cover 300 PASCAL and 290 ReAct tasks. The Full file has 593 IDs, including one error row. These are stored outcomes. The evaluation was not rerun.",
         "license_note": "Root LICENSE is MIT for the software. Upstream benchmark data, models and derived database artifacts require their own terms; no blanket dataset license is inferred.",
         "evidence": [
           "https://github.com/authurlord/PASCAL_Release",
           "https://github.com/authurlord/PASCAL_Release/blob/main/LICENSE",
-          "https://aclanthology.org/2026.emnlp-main.465.pdf"
+          "https://aclanthology.org/2026.emnlp-main.465.pdf",
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/README.md",
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/system_agent/agent.py",
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/system_agent/callbacks.py",
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/orchestrator/ainteract.py",
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/shared/config.py",
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/system_agent/tools.py",
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/traces/pascal_lite300.json.gz",
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/traces/pascal_full600.json.gz",
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/traces/react_lite300.json.gz",
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/LICENSE",
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/README.md"
         ],
-        "checked_on": "2026-11-05"
+        "checked_on": "2027-01-02"
       },
       "work_id": "pascal"
     },
@@ -27846,6 +27978,133 @@
         "checked_on": "2027-01-01"
       },
       "work_id": "squab"
+    },
+    {
+      "id": "dysql-evaluator",
+      "name": "DySQL-Bench state evaluator",
+      "kind": "tool",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "Replays reference SQL on a fresh copy and compares the resulting database state with the agent’s final state. Repeated trials support an all-runs-success metric.",
+      "tags": [
+        "benchmark",
+        "database-state",
+        "intent-evolution",
+        "interactive-agents"
+      ],
+      "categories": [
+        "context"
+      ],
+      "evidence": "resource",
+      "status": "Read the environment, agent and runner source and parsed the released task definitions. The manifest points to 13 SQLite files. No databases were loaded or modified.",
+      "sources": [
+        "https://aclanthology.org/2026.findings-acl.1654.pdf",
+        "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/base.py",
+        "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/run.py",
+        "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/agents/sql_calling_agent.py",
+        "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/__init__.py",
+        "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/LICENSE",
+        "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/scripts/db_manifest.json",
+        "https://huggingface.co/datasets/gtysssp/Real-World-SQL-Bench-Databases/tree/0b1f59c0d5292ed67a7a731aa77539a38f7c956d",
+        "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/retail/tasks_test.py",
+        "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/eu_soccer/tasks_test.py"
+      ],
+      "checked": "2027-01-02",
+      "added_on": null,
+      "url": "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/base.py",
+      "code_links": [
+        "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/base.py"
+      ],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/systems/README.md#dysql-evaluator",
+      "original": {
+        "id": "dysql-evaluator",
+        "name": "DySQL-Bench state evaluator",
+        "kind": "tool",
+        "paper_ids": [
+          "dysql-bench"
+        ],
+        "url": "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/base.py",
+        "description": "Replays reference SQL on a fresh copy and compares the resulting database state with the agent’s final state. Repeated trials support an all-runs-success metric.",
+        "protocol": "The comparator examines configured tables and skips columns with designated volatile names. It compares row counts for tables with no stable columns. Three released entries use only SELECT actions, so final state alone cannot check the reported answer.",
+        "availability": "Read the environment, agent and runner source and parsed the released task definitions. The manifest points to 13 SQLite files. No databases were loaded or modified.",
+        "license_note": "The code directory contains an MIT license. The database collection has a separate license declaration.",
+        "evidence": [
+          "https://aclanthology.org/2026.findings-acl.1654.pdf",
+          "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/base.py",
+          "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/run.py",
+          "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/agents/sql_calling_agent.py",
+          "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/__init__.py",
+          "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/LICENSE",
+          "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/scripts/db_manifest.json",
+          "https://huggingface.co/datasets/gtysssp/Real-World-SQL-Bench-Databases/tree/0b1f59c0d5292ed67a7a731aa77539a38f7c956d",
+          "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/retail/tasks_test.py",
+          "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/eu_soccer/tasks_test.py"
+        ],
+        "checked_on": "2027-01-02"
+      },
+      "work_id": "dysql-bench"
+    },
+    {
+      "id": "pascal-practiq-medium",
+      "name": "PRACTIQ medium inputs for PASCAL",
+      "kind": "benchmark",
+      "year": 2026,
+      "date": "2026",
+      "date_label": "Latest linked paper year",
+      "summary": "An adaptation with 563 ambiguous requests and 506 abstention targets across 20 Spider database labels. The public file contains 1,069 task IDs but only 498 distinct database and question pairs.",
+      "tags": [
+        "agent",
+        "ambiguity",
+        "clarification",
+        "context",
+        "evaluation"
+      ],
+      "categories": [
+        "interaction"
+      ],
+      "evidence": "resource",
+      "status": "Inputs and metadata are public. Of 563 ambiguous items, 387 include a stored reply. The file omits reference SQL and test cases. The authors document separate requirements for grading and database access.",
+      "sources": [
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/practiq_medium.jsonl.gz",
+        "https://aclanthology.org/2026.emnlp-main.465.pdf",
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/README.md",
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/db_environment/server.py",
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/user_simulator/server.py",
+        "https://aclanthology.org/2025.naacl-long.13.pdf",
+        "https://github.com/amazon-science/conversational-ambiguous-unanswerable-text2sql",
+        "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/LICENSE"
+      ],
+      "checked": "2027-01-02",
+      "added_on": null,
+      "url": "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/practiq_medium.jsonl.gz",
+      "code_links": [],
+      "catalog_url": "https://github.com/duyvuleo/awesome-reliable-text-to-sql/blob/main/datasets/README.md#pascal-practiq-medium",
+      "original": {
+        "id": "pascal-practiq-medium",
+        "name": "PRACTIQ medium inputs for PASCAL",
+        "kind": "dataset",
+        "paper_ids": [
+          "pascal"
+        ],
+        "url": "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/practiq_medium.jsonl.gz",
+        "description": "An adaptation with 563 ambiguous requests and 506 abstention targets across 20 Spider database labels. The public file contains 1,069 task IDs but only 498 distinct database and question pairs.",
+        "protocol": "Preserve schema modifications when joining records. In 203 groups with identical database labels and question text, the expected action varies across versions. Ambiguous cases can pass by matching any valid reference. Unsupported cases use a dedicated abstain action.",
+        "availability": "Inputs and metadata are public. Of 563 ambiguous items, 387 include a stored reply. The file omits reference SQL and test cases. The authors document separate requirements for grading and database access.",
+        "license_note": "The PASCAL repository’s MIT license covers its code. Separate terms for the adapted inputs were not verified. Consult the PRACTIQ and Spider sources before reuse.",
+        "evidence": [
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/practiq_medium.jsonl.gz",
+          "https://aclanthology.org/2026.emnlp-main.465.pdf",
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/README.md",
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/db_environment/server.py",
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/user_simulator/server.py",
+          "https://aclanthology.org/2025.naacl-long.13.pdf",
+          "https://github.com/amazon-science/conversational-ambiguous-unanswerable-text2sql",
+          "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/LICENSE"
+        ],
+        "checked_on": "2027-01-02"
+      },
+      "work_id": "pascal"
     }
   ],
   "themes": [
@@ -28755,13 +29014,13 @@
         "mode": "simulated",
         "detail": "Function-driven user simulator plus database tools."
       },
-      "domain": "Cross-domain business/operational tasks; CRUD",
-      "evaluation": "Executable task success under the chosen c-Interact/a-Interact budget and Full/Lite variant; follow-up success is cumulative and includes prior-phase failures.",
+      "domain": "PostgreSQL Lite and Full with 18 and 22 distinct selected database labels. Mini uses SQLite.",
+      "evaluation": "Report first-phase and cumulative follow-up success using the same task IDs. State whether the runner enforces the budget and whether a final submission is allowed.",
       "data_access": "public_artifacts",
       "evidence": [
         {
-          "url": "https://arxiv.org/abs/2510.05318",
-          "locator": "Abstract; interaction environment, c-Interact/a-Interact and Full/Lite variants",
+          "url": "https://arxiv.org/pdf/2510.05318v3",
+          "locator": "Table 2 and Appendices D, F–H and O on the task, simulator and follow-up scoring",
           "supports": [
             "ambiguity",
             "unanswerability",
@@ -28772,22 +29031,41 @@
           ]
         },
         {
-          "url": "https://huggingface.co/datasets/birdsql/bird-interact-full",
-          "locator": "Official artifact page and access instructions; files were not executed.",
+          "url": "https://huggingface.co/datasets/birdsql/bird-interact-lite/blob/f7881a9c2b9630cc4fc13b0c39279740b0a2fd87/bird_interact_data.jsonl",
+          "locator": "300 Lite records and follow-up fields",
           "supports": [
+            "domain",
+            "data_access",
+            "ambiguity"
+          ]
+        },
+        {
+          "url": "https://huggingface.co/datasets/birdsql/bird-interact-full/blob/5d78b0722433c3821e1ebda5d8c39d24070049d7/bird_interact_data.jsonl",
+          "locator": "600 Full records and follow-up fields",
+          "supports": [
+            "domain",
+            "data_access",
+            "ambiguity"
+          ]
+        },
+        {
+          "url": "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/README.md",
+          "locator": "Release variants and reference access requirements",
+          "supports": [
+            "domain",
             "data_access"
           ]
         },
         {
-          "url": "https://arxiv.org/pdf/2510.05318v3",
-          "locator": "Table 2; Appendices D, F–G, H.1 and O.1",
+          "url": "https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/BIRD-Interact-ADK/system_agent/callbacks.py",
+          "locator": "ADK model and tool callbacks, lines 62–102",
           "supports": [
-            "unanswerability",
+            "interaction",
             "evaluation"
           ]
         }
       ],
-      "checked_on": "2026-11-09"
+      "checked_on": "2027-01-02"
     },
     {
       "resource_id": "clambsql-data",
@@ -28973,7 +29251,7 @@
       "relevance": "adjacent",
       "ambiguity": {
         "status": "not_reported",
-        "detail": "The dialogue is dynamic, but the simulator pursues an original fully parameterized hidden objective; separate ambiguity labels are not reported."
+        "detail": "The simulator pursues a fixed goal. Separate ambiguity labels were not verified."
       },
       "unanswerability": {
         "status": "not_reported",
@@ -28987,13 +29265,13 @@
         "mode": "simulated",
         "detail": "Qwen2.5-72B user, tested agent and mutable SQLite database; replies aim to fulfill the original task instruction."
       },
-      "domain": "Cross-domain database exploration; CRUD",
-      "evaluation": "Final database-state hash agreement with reference execution, excluding volatile timestamps, plus all-runs-success Pass^k. This does not by itself validate every conversational answer or intermediate action.",
+      "domain": "13 SQLite environments, 1,062 test entries covering reads and writes.",
+      "evaluation": "Final database-state agreement and Pass^k across repeated trials. A correct final state can coexist with an incorrect conversational answer.",
       "data_access": "public_artifacts",
       "evidence": [
         {
-          "url": "https://aclanthology.org/2026.findings-acl.1654/",
-          "locator": "Abstract; dynamic interaction framework and triadic evaluation environment",
+          "url": "https://aclanthology.org/2026.findings-acl.1654.pdf",
+          "locator": "Sections 2–5, Figure 3 and Appendix J",
           "supports": [
             "ambiguity",
             "unanswerability",
@@ -29004,24 +29282,52 @@
           ]
         },
         {
-          "url": "https://github.com/Aurora-slz/DySQL-Bench",
-          "locator": "Official artifact page and access instructions; files were not executed.",
+          "url": "https://github.com/Aurora-slz/DySQL-Bench/tree/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs",
+          "locator": "TASKS_TEST lists across all 13 environments",
+          "supports": [
+            "domain",
+            "data_access",
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/base.py",
+          "locator": "Lines 103–225 on dialogue termination and state comparison",
+          "supports": [
+            "interaction",
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/run.py",
+          "locator": "Lines 165–188 on all-runs success",
+          "supports": [
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/scripts/db_manifest.json",
+          "locator": "13 database download entries",
           "supports": [
             "data_access"
           ]
         },
         {
-          "url": "https://aclanthology.org/2026.findings-acl.1654.pdf",
-          "locator": "Section 2 state-hash definition; Section 4 agent behavior/interaction logic; Section 5.1; Appendix J Figures 15–18",
+          "url": "https://huggingface.co/datasets/gtysssp/Real-World-SQL-Bench-Databases/tree/0b1f59c0d5292ed67a7a731aa77539a38f7c956d",
+          "locator": "Pinned database file inventory",
           "supports": [
-            "ambiguity",
-            "clarification",
-            "interaction",
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://github.com/Aurora-slz/DySQL-Bench/blob/87f716e88df6bf97263d48977286368c249237d7/DySQL-Bench/dysql_bench/envs/retail/tasks_test.py",
+          "locator": "Repeated task expressions at lines 904–929 and a read-only reference at lines 1202–1214",
+          "supports": [
             "evaluation"
           ]
         }
       ],
-      "checked_on": "2026-11-09"
+      "checked_on": "2027-01-02"
     },
     {
       "resource_id": "ehrsql-data",
@@ -29448,11 +29754,11 @@
       },
       "unanswerability": {
         "status": "yes",
-        "detail": "Four operational categories include nonexistent filter values; some follow-ups change the requested attribute/entity. This does not mean every valid empty result is unanswerable."
+        "detail": "Four categories include nonexistent filter values. Some follow-ups change the entity or attribute. Empty results can be valid in other settings."
       },
       "clarification": {
         "mode": "supplied",
-        "detail": "Baseline SQL prediction receives the generated assistant clarification and user reply; the tested generator does not choose the clarification."
+        "detail": "The SQL generator receives the assistant question and user reply as context. It does not choose what to ask."
       },
       "interaction": {
         "mode": "recorded",
@@ -29495,9 +29801,23 @@
             "unanswerability",
             "clarification"
           ]
+        },
+        {
+          "url": "https://github.com/amazon-science/conversational-ambiguous-unanswerable-text2sql/tree/03d8ff1a530c8a3c3e6c5eb581fdb1b216808619",
+          "locator": "Archived generator inventory",
+          "supports": [
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/README.md",
+          "locator": "Separate PASCAL adaptation and its upstream dependencies",
+          "supports": [
+            "data_access"
+          ]
         }
       ],
-      "checked_on": "2026-11-09"
+      "checked_on": "2027-01-02"
     },
     {
       "resource_id": "premisesql-data",
@@ -32974,6 +33294,80 @@
         }
       ],
       "checked_on": "2026-12-30"
+    },
+    {
+      "resource_id": "pascal-practiq-medium",
+      "label": "PASCAL on PRACTIQ medium",
+      "relevance": "direct",
+      "ambiguity": {
+        "status": "yes",
+        "detail": "563 cases across four categories. Scoring allows any valid interpretation."
+      },
+      "unanswerability": {
+        "status": "yes",
+        "detail": "506 missing-column, missing-value or unsupported-join cases require an explicit abstain action."
+      },
+      "clarification": {
+        "mode": "mixed",
+        "detail": "The agent can ask a question. The simulator uses a stored reply when available and has a model-based fallback."
+      },
+      "interaction": {
+        "mode": "simulated",
+        "detail": "One scored phase with user and database tools. The file has no second-phase tasks."
+      },
+      "domain": "20 Spider database labels, with task-specific schema changes.",
+      "evaluation": "Match one valid SQL result or abstain, depending on the task. A passing submission does not independently verify that the agent asked a useful question.",
+      "data_access": "public_artifacts",
+      "evidence": [
+        {
+          "url": "https://aclanthology.org/2026.emnlp-main.465.pdf",
+          "locator": "Appendices G.3 and I, Table 45",
+          "supports": [
+            "ambiguity",
+            "unanswerability",
+            "clarification",
+            "interaction",
+            "domain",
+            "evaluation"
+          ]
+        },
+        {
+          "url": "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/practiq_medium.jsonl.gz",
+          "locator": "Task IDs, database labels, expected behaviour, schema changes and valid reply fields",
+          "supports": [
+            "ambiguity",
+            "unanswerability",
+            "clarification",
+            "domain",
+            "data_access"
+          ]
+        },
+        {
+          "url": "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/user_simulator/server.py",
+          "locator": "Simulator reply selection, lines 222–241",
+          "supports": [
+            "clarification",
+            "interaction"
+          ]
+        },
+        {
+          "url": "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/db_environment/server.py",
+          "locator": "Schema changes, SQL comparison and abstention, lines 308–326, 399–485 and 1198–1222",
+          "supports": [
+            "evaluation",
+            "interaction",
+            "unanswerability"
+          ]
+        },
+        {
+          "url": "https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/README.md",
+          "locator": "PRACTIQ medium input file and requirements for grading",
+          "supports": [
+            "data_access"
+          ]
+        }
+      ],
+      "checked_on": "2027-01-02"
     }
   ]
 }

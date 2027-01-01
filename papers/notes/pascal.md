@@ -4,11 +4,13 @@
 
 [All reading notes](../reading-notes.md) · [Catalog entry](../README.md#pascal)
 
-**Full paper read · 2026-11-09**
+**Full paper read · 2027-01-02**
 
 [Original source](https://aclanthology.org/2026.emnlp-main.465.pdf) · EMNLP 2026 proceedings, pages 10655-10687
 
-**Reading coverage:** All 33 PDF pages: Sections 1-6, limitations, Appendices A-I, algorithms, sufficiency extraction, all six detailed SQL/trajectory case studies, robustness controls and PRACTIQ comparison. Visually checked PDF pages 30 and 32 for cost and efficiency figures.
+**Reading coverage:** The 9 November 2026 reading covered the full 33-page paper and Appendices A–I. On 2 January 2027 the phase definitions, Tables 4, 37, 38 and 45, three public trace archives, tool accounting and PRACTIQ input and scoring paths were checked. The archive check counted events and flags without rerunning the system.
+
+**Additional inspected sources:** [Trace descriptions](https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/README.md) · [Lite PASCAL archive](https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/traces/pascal_lite300.json.gz) · [Full PASCAL archive](https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/traces/pascal_full600.json.gz) · [Lite ReAct archive](https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/traces/react_lite300.json.gz) · [Tool charging and event logging](https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/system_agent/callbacks.py) · [Budget and summary calculation](https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/orchestrator/ainteract.py) · [Phase transitions](https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/system_agent/tools.py) · [Upstream ADK budget handling](https://github.com/bird-bench/BIRD-Interact/blob/a0c1eedf9ed47e735687308311ea3d6cd2f32514/BIRD-Interact-ADK/system_agent/callbacks.py) · [PRACTIQ medium inputs](https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/practiq_medium.jsonl.gz) · [Simulator response selection](https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/user_simulator/server.py) · [Submission and abstention checks](https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/db_environment/server.py)
 
 ## Research question
 
@@ -28,11 +30,11 @@ The paper reports 51.0% first-phase and 37.0% cumulative two-phase success on Li
 
 ## Limits and qualifications
 
-Coverage is partly constructed from submitted SQL mentions and gold annotations, not independent semantic understanding. Cost totals and detailed trajectories conflict with stated budgets, and value-diff case studies are not reconciled with the no-value-diff result setting. PRACTIQ abstention and prior post-clarification SQL scores require protocol qualification.
+The coverage diagnostic partly uses the submitted SQL and reference annotations. The research callback records costs even when the balance goes negative. The summary caps reported spending at the initial allocation. Enforcing a stop could change earlier actions, so removing later successes cannot recover a strict-budget score. The PRACTIQ variant also changes how unsupported requests are scored.
 
 ## Relevance to reliable Text-to-SQL
 
-Offers concrete acquisition-control mechanisms and diagnostics; numerical efficiency and leaderboard-equivalence claims need clarification before reuse.
+Separates two questions about interactive agents. Did the agent find enough evidence to answer, and did it do so before the available budget ran out? The released traces let readers inspect both events.
 
 ## Checks against the paper
 
@@ -41,7 +43,10 @@ These are interpretations checked against the source, not verbatim quotations at
 | Claim or inference examined | Original evidence | Location | Assessment |
 | --- | --- | --- | --- |
 | The sufficiency score independently verifies evidence acquisition. | Appendix D counts tables/columns from SQL arguments and intent via token overlap, uses gold sets, and explicitly acknowledges partly construction-induced association. | Appendix D, pages 10669-10670 | Describe a post-hoc proxy, not a proof or independent causal test. |
-| Reported tool counts reconcile with the stated coin budget. | Table 38 charges 3 coins per submission; Appendix I.4 reports 5.7 submissions but only 12.6 total coins/task. Submissions alone imply 17.1 coins. Table 37 also lists 31 failed submissions before success against a stated 30-coin budget. | Table 37, Table 38; Appendix G.3; Appendix I.4 | Flag reporting inconsistency; do not publish exact efficiency or equal-budget superiority as established. |
+| Reported tool counts reconcile with the stated coin budget. | Table 38 charges three coins per submission. Appendix I.4 reports 5.7 submissions and 12.6 coins spent per PRACTIQ task. The submissions alone imply an average charge of 17.1. Table 37 separately lists a Lite case with 31 failed submissions before success. | Tables 37–38 and Appendices G.3 and I.4 | Separate the nominal allowance, actual event charges and capped summary. The released BIRD files permit this check but do not explain the PRACTIQ averages. |
 | The diagnostic cases use the stated no-value-diff condition. | Appendix G.1 says all numbers use NVD, while F.2 and F.4 show access to expected numeric outputs and use value-diff feedback to recover formulas. | Appendices F.2, F.4 and G.1 | Keep case evidence and aggregate NVD claims distinct pending reconciliation. |
+| Does the saved Lite score demonstrate success under a hard coin limit? | All 153 first-phase passes have a corresponding successful submission. For 68, the balance stayed nonnegative. Fourteen crossed below zero on that submission and 71 started it already below zero. The research callback records deductions with the balance check disabled. The orchestrator floors remaining coins at zero when writing the summary. | Section 2.1 and Appendix G.3, Table 38. Lite trace tool_trajectory, callbacks.py lines 329–382 and ainteract.py lines 86–105 and 380–390. | The archived first-phase count matches the paper. A comparison with a hard stopping rule needs a separate run. A last submission that crosses zero is distinct from a submission begun after an earlier deficit. |
+| Do the three archives cover every task in the named splits? | Lite includes all 300 PASCAL IDs and 290 ReAct IDs. Full has 593 IDs, including one error with zero reward. Its 227 first-phase passes give 38.3% over those 593 records. The paper reports 38.1% on Full and 22.7% for the official Lite scaffold, while the archived ReAct run has 96 passes in 290 records. | Main results and Tables 4 and 40, repository README reference traces, three result archives and the public BIRD-Interact task IDs. | State which file and denominator produced a number. The archive does not establish that the baseline batch or Full population is identical to the paper’s. |
+| Does a pass on an ambiguous PRACTIQ item establish that the agent elicited the intended meaning? | The 1,069 released inputs comprise 563 ambiguous cases and 506 abstention targets. Of the 563, 387 have at least one stored reply. The simulator has a first-reply shortcut. With references supplied, the submission checker accepts a match to any valid result and does not require a prior question. | Appendix I and Table 45. data/practiq_medium.jsonl.gz, user_simulator/server.py lines 222–241 and db_environment/server.py lines 399–485 and 1198–1222. | Report the agent’s questions separately from result matching. The public inputs alone cannot reproduce SQL accuracy. |
 
 Reading and source inspection do not establish independent reproduction. Artifact availability is recorded separately in the catalog.

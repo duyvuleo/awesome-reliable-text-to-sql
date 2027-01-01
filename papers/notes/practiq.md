@@ -4,11 +4,13 @@
 
 [All reading notes](../reading-notes.md) · [Catalog entry](../README.md#practiq)
 
-**Full paper read · 2026-11-09**
+**Full paper read · 2027-01-02**
 
 [Original source](https://aclanthology.org/2025.naacl-long.13.pdf) · NAACL 2025 proceedings, pages 255-273
 
-**Reading coverage:** All nineteen PDF pages, Sections 1-6, limitations and Appendices A-G, full construction prompts, examples, annotation instructions and result tables; figure captions and main reported results covered.
+**Reading coverage:** The 9 November 2026 reading covered all 19 pages and Appendices A–G. The 2 January 2027 update checked the archived upstream project and the separate medium inputs and evaluation rules released by PASCAL.
+
+**Additional inspected sources:** [Upstream project](https://github.com/amazon-science/conversational-ambiguous-unanswerable-text2sql/tree/03d8ff1a530c8a3c3e6c5eb581fdb1b216808619) · [PASCAL protocol](https://aclanthology.org/2026.emnlp-main.465.pdf) · [Derived medium input file](https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/practiq_medium.jsonl.gz) · [Input access instructions](https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/data/README.md) · [Scoring logic](https://github.com/authurlord/PASCAL_Release/blob/b6c35b579ba8e770319e7f6a5c51b2e9b645c3f3/src/db_environment/server.py)
 
 ## Research question
 
@@ -43,5 +45,6 @@ These are interpretations checked against the source, not verbatim quotations at
 | Clarification SQL scores measure a complete interactive policy. | Section 4 supplies the assistant clarification and user reply as generation inputs; Appendices E.4-E.7 sometimes replace the original request with another answerable one. | Section 4; Appendices E.4-E.7 | Report supplied-dialogue SQL performance, not successful recovery of original intent. |
 | The dataset size is internally consistent. | Section 3.4 says 1,802 problematic plus 1,034 answerable examples, which sum to 2,836; Table 3 prints total 2,812. | Section 3.4; Table 3 | Use approximately 2,800 unless the released snapshot is independently counted. |
 | Missing filter values make all such SQL requests unanswerable. | Table 2 and Appendix E.5 define this operational category and replace the missing value in follow-up. | Table 2; Appendix E.5 | Preserve benchmark semantics; do not generalize to rejecting every valid empty result. |
+| Does PASCAL’s medium release settle the original benchmark size? | The derived release has 1,069 inputs across 20 database labels. It contains 563 ambiguous requests and 506 that require abstention, with no ordinary answerable category. Its submission checker can accept any valid reference for an ambiguous request. | Original Sections 3–4. PASCAL Appendix I and Table 45, medium input file and submission checker. | Keep the original dialogue task and this later adaptation separate. The adaptation omits reference SQL and cannot resolve the original total. |
 
 Reading and source inspection do not establish independent reproduction. Artifact availability is recorded separately in the catalog.

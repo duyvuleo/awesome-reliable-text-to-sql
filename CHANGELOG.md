@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-02
+
+- Added the [DySQL-Bench evaluator](systems/README.md#dysql-evaluator). Its [13 released task lists](docs/search-log/2027-01-02.md#how-many-tasks-are-in-dysql-bench) contain 1,062 entries, matching the paper’s short and long subtotals.
+- Checked [PASCAL](papers/notes/pascal.md) against the [BIRD-Interact](papers/notes/bird-interact.md) task files. In 71 of 153 first-phase successes on Lite, the passing submission began with a negative balance. A [worked example](docs/evaluation.md#when-does-an-interaction-budget-stop-the-agent) explains why the summary alone cannot show when the agent stopped.
+- Added [PASCAL’s PRACTIQ medium inputs](datasets/README.md#pascal-practiq-medium) separately from the [original dialogue benchmark](papers/notes/practiq.md). The adaptation changes how agents receive clarification and how abstention earns credit.
+
 ## 2027-01-01
 
 - Checked [TACO’s revised human evaluation](papers/notes/taco.md) and [public release](docs/search-log/2027-01-01.md#what-does-the-taco-file-count-include). The 12,422 JSON files include 46 schema files. The public ablation runner still uses placeholders.

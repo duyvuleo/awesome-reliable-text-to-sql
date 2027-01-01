@@ -1,5 +1,7 @@
 # Search records
 
+- [2027-01-02: interaction budgets, clarification replies and database state](2027-01-02.md)
+
 - [2027-01-01: schema context, test labels and the TACO release](2027-01-01.md)
 
 - [2026-12-31: intended answers in ARCS and request coverage in SpecBridge](2026-12-31.md)
